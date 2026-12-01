@@ -1,0 +1,85 @@
+{
+  "environment": "local Node 24.15.0; SSD npm cache; outputs remain in web/dist and node_modules",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "returncode": 0,
+      "output_tail": "\u2714 only supported operations, and all invalid/permission states fail closed (1.375349ms)\n\u2714 minimum reader requests only declared paths; close discards late replies (20.738073ms)\n\u2714 missing Rust capability endpoint never falls back to legacy Go requests (0.531502ms)\n\u2714 legacy Go bootstrap is retained and Rust has a separate bounded graph (0.322502ms)\n\u2714 late capability reply after close cannot start business requests (0.451384ms)\n\u2714 oversized capability response is rejected before starting business requests (0.492819ms)\n\u2714 mount success message escapes API-supplied disk and mount names (2.049461ms)\n\u2714 immutable clients retain targets; aggregate cannot write (104.040468ms)\n\u2714 network discovery falls back only for explicitly missing APIs (16.328181ms)\n\u2714 identical device identities remain distinct across networks (2.472976ms)\n\u2714 network discovery deadline includes a stalled response body (10.078798ms)\n\u2714 legacy password, reboot and module settings clients meet the JSON-only write boundary (112.315767ms)\n\u2714 byteToSize handles omitted without NaN (0.814614ms)\n\u2714 byteToSize handles null without NaN (0.096266ms)\n\u2714 byteToSize handles NaN without NaN (0.078621ms)\n\u2714 byteToSize handles infinity without NaN (0.076247ms)\n\u2714 byteToSize handles negative infinity without NaN (0.083045ms)\n\u2714 byteToSize handles negative without NaN (0.075135ms)\n\u2714 byteToSize handles non-numeric without NaN (0.072839ms)\n\u2714 byteToSize preserves formatting for 0 (0.109466ms)\n\u2714 byteToSize preserves formatting for 42 (0.098811ms)\n\u2714 byteToSize preserves formatting for 999 (0.139187ms)\n\u2714 byteToSize preserves formatting for 1000 (0.099338ms)\n\u2714 byteToSize preserves formatting for 1500 (0.065165ms)\n\u2714 byteToSize preserves formatting for 1000000 (0.066995ms)\n\u2714 byteToSize preserves formatting for 1000000000 (0.04825ms)\n\u2714 legacy idle statistics response displays zero rates (0.081665ms)\n\u2139 tests 27\n\u2139 suites 0\n\u2139 pass 27\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 329.973786"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "test/advancedNetwork.test.mjs",
+        "test/appEntryClient.test.mjs",
+        "test/applicationIconPath.test.mjs",
+        "test/cardBootstrap.test.mjs",
+        "test/cardContext.test.mjs",
+        "test/cardContract.test.mjs",
+        "test/cardForms.test.mjs",
+        "test/cardInstall.test.mjs",
+        "test/cardLoader.test.mjs",
+        "test/cardRegistry.test.mjs",
+        "test/deviceAssets.test.mjs",
+        "test/deviceCapabilities.test.mjs",
+        "test/deviceClassification.test.mjs",
+        "test/deviceGroups.test.mjs",
+        "test/deviceHomeAddress.test.mjs",
+        "test/deviceInventory.test.mjs",
+        "test/devicePolicy.test.mjs",
+        "test/deviceProfile.test.mjs",
+        "test/deviceTelemetry.test.mjs",
+        "test/externalLayout.test.mjs",
+        "test/featureComponents.test.mjs",
+        "test/floatingGateway.test.mjs",
+        "test/formalDeviceUi.test.mjs",
+        "test/homeConfig.test.mjs",
+        "test/homeConfigClient.test.mjs",
+        "test/homeEntryMemory.test.mjs",
+        "test/homeI18n.test.mjs",
+        "test/installedAppsClient.test.mjs",
+        "test/lanSettingsStatus.test.mjs",
+        "test/launcherMetadata.test.mjs",
+        "test/launcherRouteState.test.mjs",
+        "test/networkRules.test.mjs",
+        "test/requestError.test.mjs",
+        "test/servicePresentation.test.mjs",
+        "test/speedTestTarget.test.mjs",
+        "test/theme.test.mjs",
+        "test/themeService.test.mjs",
+        "test/trafficInsights.test.mjs"
+      ],
+      "returncode": 0,
+      "output_tail": "\u2714 network failure and aborted reads propagate without a hidden fallback or retry (0.275517ms)\n\u2714 DHCP summaries require a successful complete local snapshot; false and empty are legitimate values (0.829351ms)\n\u2714 speed observations accept unavailable providers and preserve the real capability reason (0.70518ms)\n\u2714 HTTP-200 business failures, missing capabilities and malformed provider lists cannot become ready observations (0.432845ms)\n\u2714 invalid identity makes catalogue unknown instead of reporting an uninstall (1.563563ms)\n\u2714 valid missing entry and duplicate identity retain their existing semantics (0.167567ms)\n\u2714 only declared entrysh capability plus a valid UCI identity enables dynamic entries (0.268583ms)\n\u2714 launcher URL accepts only bounded browsing state (1.207524ms)\n\u2714 launcher query updates preserve unrelated route parameters (0.157979ms)\n\u2714 private browser memory is bounded and contains no arbitrary properties (0.217805ms)\n\u2714 M30 primary navigation is the unique devices groups and LAN settings IA (11.552062ms)\n\u2714 M30 rule ledger keeps unified filters and bulk preview without duplicate editors (1.21602ms)\n\u2714 requestErrorMessage prefers an API response error (0.67479ms)\n\u2714 requestErrorMessage falls back for opaque errors (0.124179ms)\n\u2714 service snapshots distinguish installed but stopped, missing and unknown, in both languages (0.772005ms)\n\u2714 a configured domain never asserts observed health and DDNS sentinel states remain distinct (0.152662ms)\n\u2714 running FastNet goes directly to resolved Web without an installation check or confirmation (0.830623ms)\n\u2714 missing FastNet keeps the existing installation confirmation owner and settings destination (0.199968ms)\n\u2714 stopped or legacy FastNet requires explicit confirmation before the existing check/config flow (0.220767ms)\n\u2714 unknown, permission, timeout and bad entry responses never offer installation or navigate (0.553499ms)\n\u2714 late status and installation results are discarded after cancellation (0.474826ms)\n\u2714 theme preference resolves the three supported modes (39.68152ms)\n\u2714 production shell exposes an accessible persistent three-state selector (11.745361ms)\n\u2714 resolved theme drives semantic surfaces and every ECharts owner (15.120859ms)\n\u2714 FN02 theme owner persists, follows OS/LuCI/storage, and releases 50 subscriptions (41.40553ms)\n\u2714 M19 keeps historical usage in device details and out of list columns (4.281915ms)\n\u2714 M19 clearly separates quota from speed limits and exposes safe optional capability (1.049439ms)\n\u2139 tests 172\n\u2139 suites 0\n\u2139 pass 171\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 1\n\u2139 todo 0\n\u2139 duration_ms 1129.276206"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build:rust"
+      ],
+      "returncode": 0,
+      "output_tail": "\n> web@0.0.0 build:rust\n> vue-tsc --noEmit && vite build --mode rust-lite\n\nvite v7.3.7 building client environment for rust-lite...\ntransforming...\nDEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.\n\nMore info and automated migrator: https://sass-lang.com/d/import\n\n  \u2577\n2 \u2502                     @import \"/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/0b29-quickstart-rust/quickstart-web-rust/web/src/style/theme.scss\";\n  \u2502                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  \u2575\n    src/style/root.scss 2:14  root stylesheet\n\n\u2713 15 modules transformed.\nrendering chunks...\nrename:  luci-static/quickstart/vendor.js?v=DhU6E4lY luci-static/quickstart/vendor.js\nrename:  luci-static/quickstart/app.js?v=CUrga4IX luci-static/quickstart/app.js\ncomputing gzip size...\ndist/rust-lite/.vite/manifest.json                0.51 kB \u2502 gzip:  0.19 kB\ndist/rust-lite/index.html                         0.61 kB \u2502 gzip:  0.32 kB\ndist/rust-lite/luci-static/quickstart/style.css   6.64 kB \u2502 gzip:  1.12 kB\ndist/rust-lite/luci-static/quickstart/index.js    0.77 kB \u2502 gzip:  0.44 kB\ndist/rust-lite/luci-static/quickstart/app.js      6.76 kB \u2502 gzip:  3.07 kB\ndist/rust-lite/luci-static/quickstart/vendor.js  64.95 kB \u2502 gzip: 25.65 kB\n\u2713 built in 989ms"
+    },
+    {
+      "command": [
+        "node",
+        "test/checkRustBuild.cjs"
+      ],
+      "returncode": 0,
+      "output_tail": "PASS: Rust entry and manifest exclude unimplemented business readers."
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build:go"
+      ],
+      "returncode": 0,
+      "output_tail": "More info and automated migrator: https://sass-lang.com/d/import\n\n  \u2577\n2 \u2502                     @import \"/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/0b29-quickstart-rust/quickstart-web-rust/web/src/style/theme.scss\";\n  \u2502                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  \u2575\n    src/components/action-ddnsto/setup-ddnsto-bind.vue 2:14  root stylesheet\n\nDEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.\n\nMore info and automated migrator: https://sass-lang.com/d/import\n\n  \u2577\n2 \u2502                     @import \"/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/0b29-quickstart-rust/quickstart-web-rust/web/src/style/theme.scss\";\n  \u2502                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  \u2575\n    src/components/action-disk/item.vue 2:14  root stylesheet\n\n\u2713 1277 modules transformed.\nrendering chunks...\nrename:  luci-static/quickstart/vendor.js?v=D8lHsFec luci-static/quickstart/vendor.js\nrename:  luci-static/quickstart/app.js?v=2C8vcjWG luci-static/quickstart/app.js\nrename:  luci-static/quickstart/FastnetInstallDialog.js?v=CNQLjogj luci-static/quickstart/FastnetInstallDialog.js\nrename:  luci-static/quickstart/installClient.js?v=B1FR9KKf luci-static/quickstart/installClient.js\ncomputing gzip size...\ndist/go-full/index.html                                        0.61 kB \u2502 gzip:   0.32 kB\ndist/go-full/.vite/manifest.json                               1.22 kB \u2502 gzip:   0.29 kB\ndist/go-full/luci-static/quickstart/card-runtime-v1.js       114.05 kB\ndist/go-full/luci-static/quickstart/style.css                573.05 kB \u2502 gzip:  73.08 kB\ndist/go-full/luci-static/quickstart/index.js                   1.44 kB \u2502 gzip:   0.73 kB\ndist/go-full/luci-static/quickstart/installClient.js           3.59 kB \u2502 gzip:   1.78 kB\ndist/go-full/luci-static/quickstart/FastnetInstallDialog.js    4.54 kB \u2502 gzip:   2.10 kB\ndist/go-full/luci-static/quickstart/vendor.js                673.84 kB \u2502 gzip: 233.49 kB\ndist/go-full/luci-static/quickstart/app.js                   788.97 kB \u2502 gzip: 244.58 kB\n\u2713 built in 6.20s"
+    }
+  ]
+}

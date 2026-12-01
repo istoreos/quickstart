@@ -25,7 +25,7 @@ const path=window.location.pathname.replace(/\/$/,'')
 const base=(window.vue_base||'/cgi-bin/luci/admin/quickstart').replace(/\/$/,'')
 const unsupported=path!==''&&path!==base
 const labels: Record<string,string>=english?{}:{model:'设备型号',firmwareVersion:'固件版本',kernelVersion:'内核版本',quickstart:'Quickstart 版本',cpuUsage:'CPU 使用率 (%)',memTotal:'总内存',memAvailable:'可用内存',memAvailablePercentage:'可用内存 (%)',localtime:'UTC 时间',uptime:'运行时间 (秒)',uptimeHuman:'运行时间'}
-const reader=new SystemReader((operation,result)=>{error.value='';if(operation==='system.version.read')version.value=result;else status.value=result},reason=>{error.value=reason;version.value=undefined;status.value=undefined},allowed=>{if(!allowed.has('system.version.read'))version.value=undefined;if(!allowed.has('system.status.read'))status.value=undefined})
+const reader=new SystemReader((operation,result)=>{error.value='';if(operation==='system.version.read')version.value=result;else status.value=result},reason=>{error.value=reason;version.value=undefined;status.value=undefined},allowed=>{if(!allowed.has('system.version.read'))version.value=undefined;if(!allowed.has('system.status.read'))status.value=undefined;if(!allowed.size)error.value='unavailable'})
 function refresh(){if(!unsupported&&!document.hidden)void reader.refresh()}
 function visibility(){reader.pause();version.value=undefined;status.value=undefined;refresh()}
 onMounted(()=>{refresh();document.addEventListener('visibilitychange',visibility)})

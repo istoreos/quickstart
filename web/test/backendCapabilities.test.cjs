@@ -32,3 +32,15 @@ test('legacy Go bootstrap is retained and Rust has a separate bounded graph',()=
  assert.match(main,/app\.use\(router\)/);assert.match(vite,/mode==='rust-lite'/)
  const lite=readFileSync('src/lite/main.ts','utf8');assert.doesNotMatch(lite,/plugins\/router|pages\/index/)
 })
+test('late capability reply after close cannot start business requests',async()=>{
+ const original=global.fetch;const paths=[];let release
+ global.fetch=async path=>{paths.push(path);await new Promise(r=>release=r);return Response.json(envelope)}
+ const reader=new SystemReader(()=>assert.fail('closed'),()=>assert.fail('closed'))
+ try{const pending=reader.refresh();reader.close();release();await pending;assert.deepEqual(paths,[capabilityPath])}finally{reader.close();global.fetch=original}
+})
+test('oversized capability response is rejected before starting business requests',async()=>{
+ const original=global.fetch;const paths=[],errors=[]
+ global.fetch=async path=>{paths.push(path);return new Response('x'.repeat(65537))}
+ const reader=new SystemReader(()=>assert.fail('invalid'),reason=>errors.push(reason))
+ try{await reader.refresh();assert.deepEqual(paths,[capabilityPath]);assert.deepEqual(errors,['response-limit'])}finally{reader.close();global.fetch=original}
+})

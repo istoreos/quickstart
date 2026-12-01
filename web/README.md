@@ -13,3 +13,5 @@ Rust 精简后端共用本目录源码；适配分支为 `feat/quickstart-rust-w
 M0 最小系统页面已接入版本化能力协议。`npm run build:go` 保持旧 Go 页面/入口，产物为 `dist/go-full`；`npm run build:rust` 构建最小系统页面到 `dist/rust-lite`。Rust 只请求能力、版本和状态，不启动完整首页或未支持功能。默认旧的 `npm run build` 行为保持不变。
 
 执行前按本机 SSD 构建缓存约定加载 wrapper。`npm test` 含能力/取消/legacy Go 测试；Rust 构建后运行 `node test/checkRustBuild.cjs` 检查产物。当前为本地 M0 构建与契约通过，尚未真实 LuCI/目标设备验收，也未提供 M1–M5 页面。
+
+已构建 Rust 服务的跨仓库联通由 Rust 仓库 scripts/m0-smoke.py 调用本目录 `test/udsSmoke.cjs` 验证；它使用测试注入的 root 会话头，不是生产鉴权绕过。检查结果见 [本地前端证据](../docs/archive/evidence/rust-m0/frontend-checks.json)。

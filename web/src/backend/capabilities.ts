@@ -10,7 +10,7 @@ export function parseCapabilities(envelope: unknown): ReadonlySet<Operation> {
   const value = envelope as any
   if (!value || value.error || value.success !== undefined && value.success !== 0 ||
       value.result?.schemaVersion !== 1 || typeof value.result?.product !== 'string' ||
-      value.result.product.length > 64 || !Array.isArray(value.result.operations) ||
+      value.result.product.length === 0 || value.result.product.length > 64 || !Array.isArray(value.result.operations) ||
       value.result.operations.length > 128 || value.result.operations.some((op: unknown) => typeof op !== 'string' || op.length > 128)) {
     throw new Error(value?.success === -1001 ? 'permission' : 'capabilities-unavailable')
   }
