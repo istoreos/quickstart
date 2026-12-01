@@ -6,10 +6,13 @@ const ts=require('typescript'),assert=require('node:assert/strict')
 const source=ts.transpileModule(readFileSync('src/backend/capabilities.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText
 const moduleState={exports:{}};new Function('exports','require','module',source)(moduleState.exports,require,moduleState)
 const {SystemReader,capabilityPath}=moduleState.exports
-const clientModule={exports:{}}
-const clientSource=ts.transpileModule(readFileSync('src/lite/homeClient.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText
-new Function('exports','require','module',clientSource)(clientModule.exports,name=>name==='../backend/capabilities'?moduleState.exports:require(name),clientModule)
-const {HomeClient}=clientModule.exports
+function loadClient(file){
+ const mod={exports:{}}
+ const source=ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText
+ new Function('exports','require','module',source)(mod.exports,name=>name==='../backend/capabilities'?moduleState.exports:name==='./jobClient'?loadClient('src/lite/jobClient.ts'):require(name),mod)
+ return mod.exports
+}
+const {HomeClient}=loadClient('src/lite/homeClient.ts')
 const socketPath=process.argv[2];if(!socketPath)throw Error('socket path required')
 const paths=[]
 global.fetch=(path,options)=>new Promise((resolve,reject)=>{
@@ -38,7 +41,7 @@ const reader=new SystemReader((operation,result)=>results.set(operation,result),
   assert.equal(results.get('apps.catalog.read').status,'metadata-unavailable')
   assert.equal(results.get('home.layout.read').state,'missing')
   assert.equal(results.get('home.launcher.read').value.schemaVersion,1)
-  assert.deepEqual(paths,[capabilityPath,'/cgi-bin/luci/istore/u/system/version/','/cgi-bin/luci/istore/system/status/','/cgi-bin/luci/istore/network/overview/','/cgi-bin/luci/istore/network/port/list/','/cgi-bin/luci/istore/u/network/statistics/','/cgi-bin/luci/istore/storage/mounts/','/cgi-bin/luci/istore/devices/observed/','/cgi-bin/luci/istore/apps/installed/','/cgi-bin/luci/istore/home/v1/layout/','/cgi-bin/luci/istore/home/v1/launcher/'])
+  assert.deepEqual(paths,[capabilityPath,'/cgi-bin/luci/istore/u/system/version/','/cgi-bin/luci/istore/system/status/','/cgi-bin/luci/istore/network/overview/','/cgi-bin/luci/istore/network/port/list/','/cgi-bin/luci/istore/u/network/statistics/','/cgi-bin/luci/istore/storage/mounts/','/cgi-bin/luci/istore/devices/observed/','/cgi-bin/luci/istore/apps/installed/','/cgi-bin/luci/istore/guide/download-service/status/','/cgi-bin/luci/istore/guide/download/partition/list/','/cgi-bin/luci/istore/home/v1/layout/','/cgi-bin/luci/istore/home/v1/launcher/'])
   reader.pause()
   const writer=new HomeClient(()=>new Set(['home.launcher.configure','home.jobs.read']))
   try{

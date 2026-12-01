@@ -1,7 +1,7 @@
 // Business support is separate from widget geometry and service installation.
-export type Operation = 'system.version.read' | 'system.status.read' | 'network.overview.read' | 'network.ports.read' | 'network.traffic.read' | 'storage.mounts.read' | 'devices.observed.read' | 'apps.catalog.read' | 'home.layout.read' | 'home.launcher.read' | 'home.layout.configure' | 'home.launcher.configure' | 'home.layout.import' | 'home.launcher.import' | 'home.layout.recover' | 'home.launcher.recover' | 'home.jobs.read'
+export type Operation = 'system.version.read' | 'system.status.read' | 'network.overview.read' | 'network.ports.read' | 'network.traffic.read' | 'storage.mounts.read' | 'devices.observed.read' | 'apps.catalog.read' | 'home.layout.read' | 'home.launcher.read' | 'home.layout.configure' | 'home.launcher.configure' | 'home.layout.import' | 'home.launcher.import' | 'home.layout.recover' | 'home.launcher.recover' | 'home.jobs.read' | 'downloads.status.read' | 'downloads.partitions.read' | 'downloads.aria2.configure' | 'downloads.qbittorrent.configure' | 'downloads.transmission.configure' | 'downloads.aria2.recover' | 'downloads.qbittorrent.recover' | 'downloads.transmission.recover'
 export const capabilityPath = '/cgi-bin/luci/istore/system/capabilities/'
-export type ReadOperation = Exclude<Operation, 'home.layout.configure' | 'home.launcher.configure' | 'home.layout.import' | 'home.launcher.import' | 'home.layout.recover' | 'home.launcher.recover' | 'home.jobs.read'>
+export type ReadOperation = Exclude<Operation, 'home.layout.configure' | 'home.launcher.configure' | 'home.layout.import' | 'home.launcher.import' | 'home.layout.recover' | 'home.launcher.recover' | 'home.jobs.read' | 'downloads.aria2.configure' | 'downloads.qbittorrent.configure' | 'downloads.transmission.configure' | 'downloads.aria2.recover' | 'downloads.qbittorrent.recover' | 'downloads.transmission.recover'>
 export const operationPaths: Record<ReadOperation, string> = {
   'system.version.read': '/cgi-bin/luci/istore/u/system/version/',
   'system.status.read': '/cgi-bin/luci/istore/system/status/',
@@ -11,10 +11,12 @@ export const operationPaths: Record<ReadOperation, string> = {
   'storage.mounts.read': '/cgi-bin/luci/istore/storage/mounts/',
   'devices.observed.read': '/cgi-bin/luci/istore/devices/observed/',
   'apps.catalog.read': '/cgi-bin/luci/istore/apps/installed/',
+  'downloads.status.read': '/cgi-bin/luci/istore/guide/download-service/status/',
+  'downloads.partitions.read': '/cgi-bin/luci/istore/guide/download/partition/list/',
   'home.layout.read': '/cgi-bin/luci/istore/home/v1/layout/',
   'home.launcher.read': '/cgi-bin/luci/istore/home/v1/launcher/',
 }
-const known = new Set<string>([...Object.keys(operationPaths), 'home.layout.configure', 'home.launcher.configure', 'home.layout.import', 'home.launcher.import', 'home.layout.recover', 'home.launcher.recover', 'home.jobs.read'])
+const known = new Set<string>([...Object.keys(operationPaths), 'home.layout.configure', 'home.launcher.configure', 'home.layout.import', 'home.launcher.import', 'home.layout.recover', 'home.launcher.recover', 'home.jobs.read','downloads.aria2.configure','downloads.qbittorrent.configure','downloads.transmission.configure','downloads.aria2.recover','downloads.qbittorrent.recover','downloads.transmission.recover'])
 export function parseCapabilities(envelope: unknown): ReadonlySet<Operation> {
   const value = envelope as any
   if (!value || value.error || value.success !== undefined && value.success !== 0 ||
@@ -61,7 +63,8 @@ export class SystemReader {
   private closed = false
   constructor(private publish: (operation: Operation, result: Record<string, unknown>) => void,
               private failure: (reason: string, operation?: Operation) => void,
-              private changed: (operations: ReadonlySet<Operation>) => void = () => {}) {}
+              private changed: (operations: ReadonlySet<Operation>) => void = () => {},
+              private wanted: (operation: ReadOperation) => boolean = () => true) {}
   pause() { this.generation++; this.controller?.abort(); clearTimeout(this.timer) }
   close() { this.closed = true; this.pause() }
   async refresh() {
@@ -74,7 +77,7 @@ export class SystemReader {
       if (this.closed || generation !== this.generation) return
       this.changed(allowed)
       for (const operation of Object.keys(operationPaths) as ReadOperation[]) {
-        if (!allowed.has(operation)) continue
+        if (!allowed.has(operation)||!this.wanted(operation)) continue
         try {
           const response = await readEnvelope(operationPaths[operation], controller.signal)
           if (!response.result || typeof response.result !== 'object' || Array.isArray(response.result)) throw new Error('invalid-response')

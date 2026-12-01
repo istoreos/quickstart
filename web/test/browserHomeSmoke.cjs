@@ -2,6 +2,7 @@
 // Uses synthetic rpcd credentials; never install this gateway in a device package.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{spawn}=require('node:child_process')
 const socketPath=process.argv[2],output=process.argv[3]
+const mode=process.argv[4]||'home'
 if(!socketPath||!output)throw Error('socket path and evidence path required')
 const dist=path.resolve('dist/rust-lite'),profile=fs.mkdtempSync(path.join(os.tmpdir(),'qsr-firefox-'))
 const requests=[],logs=[];let firefox,complete,timer
@@ -12,6 +13,28 @@ async function harness(){
  const button=(root,text)=>[...root.querySelectorAll('button')].find(b=>b.textContent.trim()===text)
  const field=name=>[...document.querySelectorAll('fieldset')].find(f=>f.querySelector('legend')?.textContent.trim()===name)
  try{
+  if(window.__downloadTest){
+    await wait(()=>document.querySelectorAll('section[data-service]').length===3)
+    for(const service of ['aria2','qbittorrent','transmission']){
+      const card=document.querySelector('section[data-service="'+service+'"]')
+      await wait(()=>card.textContent.includes('Installed')&&card.querySelector('select')?.options.length>1)
+      const select=card.querySelector('select');select.value=select.options[1].value;select.dispatchEvent(new Event('change',{bubbles:true}))
+      await wait(()=>[...card.querySelectorAll('input[maxlength="512"]')].every(input=>input.value.length>0))
+      if(service==='aria2'){const trackers=card.querySelector('textarea');trackers.value='udp://browser-fixture.example:80/a';trackers.dispatchEvent(new Event('input',{bubbles:true}))}
+      button(card,'Preview configuration').click()
+      await wait(()=>button(card,'Confirm and restart'))
+      if(!card.textContent.includes('enables at boot'))throw Error('missing explicit effect preview')
+      const before=await fetch('/cgi-bin/luci/istore/guide/download-service/status/').then(r=>r.json())
+      if(before.result[service].enabled!==false||before.result[service].running!==false)throw Error('preview had side effects')
+      button(card,'Confirm and restart').click()
+      await wait(()=>card.textContent.includes('Configuration saved and service verified.'))
+      const status=await fetch('/cgi-bin/luci/istore/guide/download-service/status/').then(r=>r.json())
+      if(status.result[service].enabled!==true||status.result[service].running!==true)throw Error('service status not verified: '+service)
+      if(JSON.stringify(status).includes('synthetic-token'))throw Error('token disclosure')
+    }
+    await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:true,checks:['three independent DOM forms','mounted directory choice','preview without effects','explicit confirmation and owned job progress','persisted enabled/running status','token redaction'],errors})})
+    return
+  }
   await wait(()=>field('Layout')&&button(field('Layout'),'Save')&&field('Layout').textContent.includes('missing'))
   const layout=field('Layout'),row=layout.querySelectorAll('ol li')[1]
   button(row,'↑').click();await wait(()=>!button(layout,'Save').disabled)
@@ -33,10 +56,10 @@ async function harness(){
   if(!custom||!savedLauncher.result.value.favorites.includes(custom.id))throw Error('custom favorite not persisted')
   await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:true,checks:['DOM row reorder/save','link add/pin/save','persisted favorite display'],errors})})
  }catch(error){
-  await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:false,error:String(error),errors,text:document.body.innerText.slice(0,3000)})})
+  await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:false,error:String(error),errors,text:document.body.innerText.slice(0,3000),inputs:[...document.querySelectorAll('input[maxlength="512"]')].map(i=>i.value),selects:[...document.querySelectorAll('select')].map(s=>[...s.options].map(o=>({text:o.text,value:o.value}))),downloads:window.__downloadTest?await fetch('/cgi-bin/luci/istore/guide/download/partition/list/').then(r=>r.json()):undefined})})
  }
 }
-const script='('+harness.toString()+')()'
+const script='window.__downloadTest='+JSON.stringify(mode==='downloads')+';('+harness.toString()+')()'
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost')
  if(requests.length<256)requests.push({method:req.method,path:url.pathname})
@@ -48,7 +71,7 @@ const server=http.createServer((req,res)=>{
   const proxy=http.request({socketPath,path:req.url,method:req.method,headers:{...req.headers,'x-forwarded-sid':'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','x-forwarded-token':'fixture-token'}},upstream=>{res.writeHead(upstream.statusCode,upstream.headers);upstream.pipe(res)})
   proxy.on('error',error=>{res.writeHead(502);res.end(String(error))});req.pipe(proxy);return
  }
- if(url.pathname==='/cgi-bin/luci/admin/quickstart'){
+ if(['/cgi-bin/luci/admin/quickstart','/cgi-bin/luci/admin/quickstart/downloads'].includes(url.pathname)){
   let html=fs.readFileSync(path.join(dist,'index.html'),'utf8')
   html=html.replace('<head>','<head><script>window.vue_lang="en";window.vue_base="/cgi-bin/luci/admin/quickstart";</script>')
   html=html.replace('</body>','<script type="module">'+script+'</script></body>')
@@ -61,7 +84,7 @@ const server=http.createServer((req,res)=>{
 ;(async()=>{
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
-  const url='http://127.0.0.1:'+server.address().port+'/cgi-bin/luci/admin/quickstart'
+  const url='http://127.0.0.1:'+server.address().port+'/cgi-bin/luci/admin/quickstart'+(mode==='downloads'?'/downloads':'')
   firefox=spawn('/bin/firefox',['--headless','--no-remote','--profile',profile,url],{detached:true,env:{...process.env,MOZ_HEADLESS:'1'},stdio:['ignore','pipe','pipe']})
   for(const stream of [firefox.stdout,firefox.stderr])stream.on('data',chunk=>{if(logs.join('').length<8192)logs.push(chunk.toString())})
   firefox.on('error',error=>complete({passed:false,error:String(error)}))
@@ -71,7 +94,7 @@ const server=http.createServer((req,res)=>{
   result.logs=logs.join('').slice(0,8192)
   if(requests.some(r=>/\/(raid|docker|dhns|lvm|sandbox)\//.test(r.path))){result.passed=false;result.error='unsupported business request'}
   fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n')
-  console.log(result.passed?'PASS browser DOM edit/save/favorites':'FAIL browser: '+result.error)
+  console.log(result.passed?'PASS browser '+mode+' DOM workflow':'FAIL browser: '+result.error)
   if(!result.passed)process.exitCode=1
  }finally{
   clearTimeout(timer)

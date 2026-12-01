@@ -67,3 +67,30 @@ test('capability removal rejects a late job result and stops subsequent reads',a
   allowed.clear();release();await assert.rejects(pending,e=>e.name==='AbortError');assert.deepEqual(states,['queued'])
  }finally{client.close();global.fetch=original}
 })
+
+const {JobClient}=load('src/lite/jobClient.ts')
+test('each downloader previews without job polling and submits only its own capability',async()=>{
+ const original=global.fetch
+ try{
+  for(const service of ['aria2','qbittorrent','transmission']){
+   const op='downloads.'+service+'.configure',calls=[]
+   const denied=new JobClient(()=>new Set(['downloads.status.read','home.jobs.read']))
+   global.fetch=()=>assert.fail('read-only cannot configure');await assert.rejects(denied.preview('/guide/'+service+'/plan/',op,{}),/unsupported/);denied.close()
+   const client=new JobClient(()=>new Set([op,'home.jobs.read']))
+   global.fetch=async(path,options)=>{calls.push(path);if(path.endsWith('/plan/'))return Response.json({result:{service,version:'a'.repeat(64)}});if(options.method==='POST')return Response.json({result:{jobId:'abc-2',state:'queued'}},{status:202});return Response.json({result:{jobId:'abc-2',state:'failed',error:'restart_failed',phase:'compensating'}})}
+   try{
+    const plan=await client.preview('/guide/'+service+'/plan/',op,{configPath:'/mnt/storage/cache',downloadPath:'/mnt/storage/downloads'})
+    assert.equal(plan.service,service);assert.equal(calls.length,1)
+    await assert.rejects(client.submit('/guide/'+service+'/init/',op,{version:plan.version},()=>{}),/restart_failed/)
+    assert.deepEqual(calls,['/guide/'+service+'/plan/','/guide/'+service+'/init/','/cgi-bin/luci/istore/home/v1/jobs/abc-2/'])
+   }finally{client.close()}
+  }
+ }finally{global.fetch=original}
+})
+test('download page readers skip home and unsupported modules entirely',async()=>{
+ const {SystemReader,capabilityPath}=load('src/backend/capabilities.ts'),original=global.fetch,calls=[]
+ const operations=['home.layout.read','network.overview.read','downloads.status.read','downloads.partitions.read','downloads.aria2.configure']
+ global.fetch=async path=>{calls.push(path);return Response.json(path===capabilityPath?{result:{schemaVersion:1,product:'fixture',operations}}:{result:{complete:true}})}
+ const reader=new SystemReader(()=>{},()=>assert.fail('unexpected'),()=>{},op=>op.startsWith('downloads.'))
+ try{await reader.refresh();assert.deepEqual(calls,[capabilityPath,'/cgi-bin/luci/istore/guide/download-service/status/','/cgi-bin/luci/istore/guide/download/partition/list/'])}finally{reader.close();global.fetch=original}
+})

@@ -1,7 +1,7 @@
 import type {Operation} from '../backend/capabilities'
 export type HomeDomain = 'layout' | 'launcher'
 export type HomeSnapshot = {version:string,state:string,value?:any,recoveryVersion?:string,recoveryDomain?:HomeDomain,backupAvailable?:boolean}
-export const cardOperations:Record<string,Operation> = {system:'system.status.read',traffic:'network.traffic.read',connection:'network.overview.read',networkInterface:'network.overview.read',storage:'storage.mounts.read',devices:'devices.observed.read',applications:'apps.catalog.read'}
+export const cardOperations:Record<string,Operation> = {downloads:'downloads.status.read',system:'system.status.read',traffic:'network.traffic.read',connection:'network.overview.read',networkInterface:'network.overview.read',storage:'storage.mounts.read',devices:'devices.observed.read',applications:'apps.catalog.read'}
 export function visibleCards(layout:unknown,allowed:ReadonlySet<Operation>):string[] {
   const rows=(layout as any)?.rows
   const ids=Array.isArray(rows)?rows.slice(0,32).flatMap(row=>Array.isArray(row?.columns)?row.columns.slice(0,3).flatMap((col:any)=>Array.isArray(col?.cards)?col.cards.slice(0,2):[]):[]):Object.keys(cardOperations)

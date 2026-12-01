@@ -1,12 +1,15 @@
 <template>
   <main class="system-page">
     <h1>Quickstart Rust</h1>
+    <nav><a :href="base">{{english?'Home':'首页'}}</a> · <a v-if="allowed.has('downloads.status.read')" :href="base+'/downloads'">{{english?'Downloaders':'下载器'}}</a></nav>
     <p>{{ english ? 'System overview' : '系统概览' }}</p>
     <p v-if="unsupported" role="status">{{ english ? 'This page is unavailable.' : '当前页面暂不支持。' }}</p>
     <template v-else>
       <p v-if="error" role="alert">{{ error === 'permission' ? (english ? 'Please sign in again.' : '请重新登录。') : (english ? 'System data is unavailable. Retry.' : '系统数据暂不可用，请重试。') }}</p>
       <p v-if="!Object.keys(records).length && !error" role="status">{{ english ? 'Loading…' : '正在加载…' }}</p>
       <p v-for="(reason,operation) in failures" :key="operation" role="status">{{ operation }}: {{ english ? 'Data unavailable' : '数据暂不可用' }}</p>
+      <DownloaderCards v-if="downloadPage&&allowed.has('downloads.status.read')" :status="records['downloads.status.read']" :partitions="records['downloads.partitions.read']" :allowed="allowed" @reload="refresh"/>
+      <template v-if="!downloadPage">
       <p v-if="homeLayout&&!homeLayout.value" role="status">{{english?'Saved layout is unavailable; showing a read-only overview.':'已保存布局暂不可用，当前仅展示只读概览。'}}</p>
       <section v-if="favorites.length"><h2>{{english?'Favorites':'收藏'}}</h2><ul><li v-for="item in favorites" :key="item.id"><a :href="item.href" target="_blank" rel="noopener noreferrer">{{item.name}}</a></li></ul></section>
       <div v-for="row in rows" :key="row.id" class="home-row" :style="{minHeight:row.height+'px',gridTemplateColumns:row.columns.map(col=>col.weight+'fr').join(' ')}">
@@ -19,11 +22,13 @@
               </section>
             </template>
             <OverviewCards v-else-if="['traffic','connection','networkInterface','storage'].includes(card)" :kind="card" :network="records['network.overview.read']" :traffic="records['network.traffic.read']" :storage="records['storage.mounts.read']"/>
+            <DownloaderCards v-else-if="card==='downloads'" :status="records['downloads.status.read']" :partitions="records['downloads.partitions.read']" :allowed="allowed" @reload="refresh"/>
             <DeviceAppsCards v-else :kind="card" :devices="records['devices.observed.read']" :apps="records['apps.catalog.read']"/>
           </template>
         </div>
       </div>
       <HomeEditor v-if="allowed.has('home.layout.read')||allowed.has('home.launcher.read')" :allowed="allowed" :layout="homeLayout" :launcher="homeLauncher" :apps="records['apps.catalog.read']" @reload="refresh"/>
+      </template>
       <button type="button" @click="refresh">{{ english ? 'Refresh' : '刷新' }}</button>
     </template>
   </main>
@@ -34,6 +39,7 @@ import {SystemReader,type Operation} from '../backend/capabilities'
 import OverviewCards from './OverviewCards.vue'
 import DeviceAppsCards from './DeviceAppsCards.vue'
 import HomeEditor from './HomeEditor.vue'
+import DownloaderCards from './DownloaderCards.vue'
 import {homeSnapshot,visibleRows,safeHomeURL} from './homeModel'
 import {applicationEntry} from './applicationEntry'
 const english=window.vue_lang==='en'
@@ -58,7 +64,8 @@ function clear(){for(const key of Object.keys(records) as Operation[])delete rec
 // the old app and therefore cannot start its background readers or dialogs.
 const path=window.location.pathname.replace(/\/$/,'')
 const base=(window.vue_base||'/cgi-bin/luci/admin/quickstart').replace(/\/$/,'')
-const unsupported=path!==''&&path!==base
+const downloadPage=path===base+'/downloads'
+const unsupported=path!==''&&path!==base&&!downloadPage
 const labels: Record<string,string>=english?{}:{model:'设备型号',firmwareVersion:'固件版本',kernelVersion:'内核版本',quickstart:'Quickstart 版本',cpuUsage:'CPU 使用率 (%)',memTotal:'总内存',memAvailable:'可用内存',memAvailablePercentage:'可用内存 (%)',localtime:'UTC 时间',uptime:'运行时间 (秒)',uptimeHuman:'运行时间'}
 const reader=new SystemReader((operation,result)=>{
   delete failures[operation];records[operation]=result
@@ -70,7 +77,7 @@ const reader=new SystemReader((operation,result)=>{
   error.value=operations.size?'':'unavailable'
   for(const key of Object.keys(records) as Operation[])if(!operations.has(key))delete records[key]
   for(const key of Object.keys(failures) as Operation[])if(!operations.has(key))delete failures[key]
-})
+},operation=>downloadPage?operation.startsWith('downloads.'):!operation.startsWith('downloads.')||visibleRows(homeLayout.value?.value,allowed.value).some(row=>row.columns.some(col=>col.cards.includes('downloads'))))
 function refresh(){if(!unsupported&&!document.hidden)void reader.refresh()}
 function visibility(){reader.pause();clear();refresh()}
 onMounted(()=>{refresh();document.addEventListener('visibilitychange',visibility)})
