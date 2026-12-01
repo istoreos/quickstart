@@ -17,7 +17,9 @@ function rename() {
 	};
 };
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({mode}) => {
+const lite=mode==='rust-lite'
+return {
 	base: "/",
 	server: {
 		host: "0.0.0.0",
@@ -42,8 +44,10 @@ export default defineConfig({
 		],
 	},
 	plugins: [
-		cardRuntimePlugin(),vue(),
+		...(lite?[{name:'rust-lite-entry',transformIndexHtml:{order:'pre' as const,handler(html:string){return html.replace('/src/main.ts','/src/lite/main.ts')}}}]:[cardRuntimePlugin()]),
+		vue(),
 	],
+	publicDir: lite?false:'public',
 	css: {
 		preprocessorOptions: {
 			scss: {
@@ -55,8 +59,9 @@ export default defineConfig({
 		}
 	},
 	build: {
+		manifest: true,
 		target: "es2015",
-		outDir: "dist",
+		outDir: lite?"dist/rust-lite":mode==='go-full'?"dist/go-full":"dist",
 		assetsDir: "",
 		cssCodeSplit: false,
 		assetsInlineLimit: 0,
@@ -78,4 +83,4 @@ export default defineConfig({
 			]
 		}
 	},
-})
+}})

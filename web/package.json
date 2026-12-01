@@ -2,6 +2,9 @@
   "name": "web",
   "version": "0.0.0",
   "scripts": {
+    "build:go": "vue-tsc --noEmit && vite build --mode go-full",
+    "build:rust": "vue-tsc --noEmit && vite build --mode rust-lite",
+    "test:capabilities": "node --test test/backendCapabilities.test.cjs",
     "dev": "vite",
     "build": "vue-tsc --noEmit && npm run builds",
     "builds": "vite build && npm run zip",

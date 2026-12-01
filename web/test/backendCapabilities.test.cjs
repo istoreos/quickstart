@@ -1,0 +1,34 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const {readFileSync}=require('node:fs')
+const ts=require('typescript')
+const code=ts.transpileModule(readFileSync('src/backend/capabilities.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText
+const shared={exports:{}};new Function('exports','require','module',code)(shared.exports,require,shared)
+const {parseCapabilities,SystemReader,capabilityPath}=shared.exports
+const envelope={result:{schemaVersion:1,product:'quickstart-rust',operations:['system.version.read','system.status.read','docker.manage']}}
+test('only supported operations, and all invalid/permission states fail closed',()=>{
+ assert.deepEqual([...parseCapabilities(envelope)],['system.version.read','system.status.read'])
+ for(const value of [undefined,{}, {success:-1001}, {result:{...envelope.result,schemaVersion:2}}, {result:{...envelope.result,operations:'all'}}])assert.throws(()=>parseCapabilities(value))
+ assert.equal(parseCapabilities({result:{...envelope.result,product:'quickstart-go',operations:[]}}).size,0)
+})
+test('minimum reader requests only declared paths; close discards late replies',async()=>{
+ const original=global.fetch;const paths=[],published=[];let release
+ global.fetch=async path=>{paths.push(path);if(path===capabilityPath)return Response.json({result:{...envelope.result,operations:['system.status.read']}});await new Promise(r=>release=r);return Response.json({result:{uptime:1}})}
+ const reader=new SystemReader((...args)=>published.push(args),()=>assert.fail('unexpected failure'))
+ try{
+  const pending=reader.refresh();while(!release)await new Promise(r=>setImmediate(r))
+  reader.close();release();await pending
+  assert.deepEqual(paths,[capabilityPath,'/cgi-bin/luci/istore/system/status/']);assert.equal(published.length,0)
+ }finally{reader.close();global.fetch=original}
+})
+test('missing Rust capability endpoint never falls back to legacy Go requests',async()=>{
+ const original=global.fetch;const paths=[],errors=[]
+ global.fetch=async path=>{paths.push(path);return new Response('missing',{status:404})}
+ const reader=new SystemReader(()=>assert.fail('must not publish'),reason=>errors.push(reason))
+ try{await reader.refresh();assert.deepEqual(paths,[capabilityPath]);assert.equal(errors.length,1)}finally{reader.close();global.fetch=original}
+})
+test('legacy Go bootstrap is retained and Rust has a separate bounded graph',()=>{
+ const main=readFileSync('src/main.ts','utf8'),vite=readFileSync('vite.config.ts','utf8')
+ assert.match(main,/app\.use\(router\)/);assert.match(vite,/mode==='rust-lite'/)
+ const lite=readFileSync('src/lite/main.ts','utf8');assert.doesNotMatch(lite,/plugins\/router|pages\/index/)
+})
