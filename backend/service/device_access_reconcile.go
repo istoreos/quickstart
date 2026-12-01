@@ -53,12 +53,17 @@ func reconcileDeviceAccessBindings(ctx context.Context) error {
 // Called by serve, not by constructors or HTTP reads. One worker keeps saved
 // pauses scoped even when there is no quota, group, browser or access change.
 func (backend *ServiceBackend) StartLANPolicyReconciliation(ctx context.Context) {
+	resolver := backend.lanScopeModule()
+	backend.startLANPolicyReconciliation(ctx, func(cycle context.Context) error {
+		return reconcileDeviceAccessBindings(context.WithValue(cycle, lanScopeResolverKey{}, resolver))
+	})
+}
+func (backend *ServiceBackend) startLANPolicyReconciliation(ctx context.Context, reconcile func(context.Context) error) {
 	backend.accessBindingsOnce.Do(func() {
-		resolver := backend.lanScopeModule()
 		lastError := ""
 		run := func() {
-			cycle, cancel := context.WithTimeout(ctx, 10*time.Second)
-			err := reconcileDeviceAccessBindings(context.WithValue(cycle, lanScopeResolverKey{}, resolver))
+			cycle, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+			err := reconcile(cycle)
 			cancel()
 			message := ""
 			if err != nil {
@@ -69,18 +74,34 @@ func (backend *ServiceBackend) StartLANPolicyReconciliation(ctx context.Context)
 			}
 			lastError = message
 		}
-		run()
-		go func() {
+		first := make(chan struct{})
+		started := backend.accessBindingsWorker.start(func(stop <-chan struct{}) {
+			if ctx.Err() != nil || backend.accessBindingsWorker.stopping() {
+				close(first)
+				return
+			}
+			run()
+			close(first)
 			ticker := time.NewTicker(30 * time.Second)
 			defer ticker.Stop()
 			for {
 				select {
+				case <-stop:
+					return
 				case <-ctx.Done():
 					return
 				case <-ticker.C:
+					if ctx.Err() != nil || backend.accessBindingsWorker.stopping() {
+						return
+					}
 					run()
 				}
 			}
-		}()
+		})
+		// Preserve startup ordering: the first restore finishes before serve
+		// admits requests, and is already owned while it runs.
+		if started {
+			<-first
+		}
 	})
 }

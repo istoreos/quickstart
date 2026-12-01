@@ -60,6 +60,9 @@ func (module *TrafficInsightsModule) collectAllQuotaSamples() {
 	module.mu.Unlock()
 	module.collectQuotaSample()
 	for _, child := range children {
+		if module.collectWorker.stopping() {
+			return
+		}
 		child.mu.Lock()
 		child.collector, child.resolver = collector, resolver
 		if audit != nil {

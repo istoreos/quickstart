@@ -463,6 +463,7 @@ func (backend *ServiceBackend) advancedNetworkModule() *AdvancedNetworkModule {
 	}
 	if backend.deviceGroups == nil {
 		backend.deviceGroups = NewDefaultDeviceGroupModule(backend.devicePolicy, backend.deviceNetworkPolicy, backend.trafficInsights)
+		backend.deviceGroups.StartSavedScheduler()
 	}
 	if backend.trafficInsights == nil {
 		backend.trafficInsights = NewDefaultTrafficInsightsModule(backend.devicePolicy)
@@ -485,7 +486,7 @@ func (backend *ServiceBackend) GetDeviceRuntimeDiagnosticsV2(ctx context.Context
 	inventory, traffic, sampler := backend.deviceInventory, backend.deviceTraffic, backend.lstats
 	backend.mu.Unlock()
 	oui := GomanufDiagnostics()
-	return &models.DeviceRuntimeDiagnosticsResponse{Result: &models.DeviceRuntimeDiagnostics{ResourceScope:"process",SamplerScope:"legacy_default_lan",
+	return &models.DeviceRuntimeDiagnosticsResponse{Result: &models.DeviceRuntimeDiagnostics{ResourceScope: "process", SamplerScope: "legacy_default_lan",
 		Inventory: inventory.diagnostics(),
 		Traffic:   traffic.diagnostics(),
 		Sampler:   sampler.diagnostics(),
@@ -820,6 +821,7 @@ func (backend *ServiceBackend) deviceGroupsModule() *DeviceGroupModule {
 	}
 	if backend.deviceGroups == nil {
 		backend.deviceGroups = NewDefaultDeviceGroupModule(backend.devicePolicy, backend.deviceNetworkPolicy, backend.trafficInsights)
+		backend.deviceGroups.StartSavedScheduler()
 	}
 	return backend.deviceGroups
 }

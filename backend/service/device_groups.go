@@ -52,7 +52,7 @@ type DeviceGroupModule struct {
 	events      []*models.DeviceGroupEvent
 	lastApplied map[string]string
 	lastBatch   *models.DeviceGroupBatchResult
-	startOnce   sync.Once
+	scheduler   policyWorker
 	root        *DeviceGroupModule
 	network     string
 	scopes      map[string]*DeviceGroupModule
@@ -61,12 +61,6 @@ type DeviceGroupModule struct {
 
 func NewDeviceGroupModule(store deviceGroupStore, applier groupPolicyApplier) *DeviceGroupModule {
 	module := &DeviceGroupModule{store: store, applier: applier, now: time.Now, events: []*models.DeviceGroupEvent{}, lastApplied: map[string]string{}}
-	if store != nil {
-		state, err := store.Read(context.Background())
-		if err == nil && deviceGroupStateHasWork(state) {
-			module.startScheduler()
-		}
-	}
 	return module
 }
 
@@ -508,19 +502,51 @@ func deviceGroupsFailure(err *models.DevicePolicyError) *models.DeviceGroupsResp
 	}}
 }
 
+// StartSavedScheduler is explicit: constructors do not launch a producer.
+func (module *DeviceGroupModule) StartSavedScheduler() {
+	if module.root != nil {
+		module.root.StartSavedScheduler()
+		return
+	}
+	if module.store != nil {
+		state, err := module.store.Read(context.Background())
+		if err == nil && deviceGroupStateHasWork(state) {
+			module.startScheduler()
+		}
+	}
+}
+func (module *DeviceGroupModule) CloseScheduler() {
+	if module.root != nil {
+		module.root.CloseScheduler()
+		return
+	}
+	module.scheduler.close()
+}
+func (module *DeviceGroupModule) WaitScheduler(ctx context.Context) error {
+	if module.root != nil {
+		return module.root.WaitScheduler(ctx)
+	}
+	return module.scheduler.wait(ctx)
+}
 func (module *DeviceGroupModule) startScheduler() {
 	if module.root != nil {
 		module.root.startScheduler()
 		return
 	}
-	module.startOnce.Do(func() {
-		go func() {
-			ticker := time.NewTicker(time.Minute)
-			defer ticker.Stop()
-			for now := range ticker.C {
+	module.scheduler.start(func(stop <-chan struct{}) {
+		ticker := time.NewTicker(time.Minute)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-stop:
+				return
+			case now := <-ticker.C:
+				if module.scheduler.stopping() {
+					return
+				}
 				module.runScheduledNetworks(now)
 			}
-		}()
+		}
 	})
 }
 

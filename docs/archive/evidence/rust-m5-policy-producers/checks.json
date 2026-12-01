@@ -1,0 +1,58 @@
+{
+  "timestamp": 1796138248,
+  "sourceSha256": {
+    "service/policy_worker.go": "90f790fd9d30ac23732f86dd5ab6008443fc2faa005fa2cc4a9b324c6fd23dd8",
+    "service/policy_producers.go": "402cbc648ee7444fe1bc08f8bc0dc5b9d2670abf2881d5707bb0bb2196e2ecf8",
+    "service/policy_worker_test.go": "1dcb93621b8ec305b096e2ffbaa68be79647ffa8971eddf10b43c7940976aa8b",
+    "service/device_access_reconcile.go": "88a424a29ac66c71609a1bde0e1f54f668251c2d10ef849b415ea70f075c82a4",
+    "service/device_groups.go": "5cef793bfcd1a893c05fdc649f286d5dc0b2bb093ffa94fe966f570d3bbedc5d",
+    "service/device_groups_scope.go": "a03b0496c50d36f1d06b43688df5fe19c1d2ae4698cd243d649f65d946e1f9db",
+    "service/service-backend.go": "68ec45d45a1d5fec8ca9c13be3b6b31c6af29fd0003fcc1743297da70babb3b2",
+    "service/lan_control_backend.go": "ab8631d6468bcfaf0efa456149ce0f1e9fe3782c5d2512df2bf26001c96cafcb",
+    "service/traffic_insights.go": "470f4eec061e61582ecdc4ed48aa6f3e1206b4debdc416ecdcded1e3a9d38737",
+    "service/traffic_insights_scope.go": "449f2ee14d0d07d16dcdbc64994b59eb4a42149bcea465e5100609d3e947d1ed",
+    "service/lcd_simple.go": "c37e6ae4ac5c785cd9b5e74fd52e7b69e4801b811812e5a095ff46e4c518f860",
+    "cmd/backend/backend-main.go": "08179faac8dcbe806a26496fc771e82f1ea6aa235c45dd2b187c6e952f87993f"
+  },
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/backend",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t5.678s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.007s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.010s\n"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "-run",
+        "^Test(PolicyWorker|QuotaCollectorClose|PolicyProducer|AccessReconciliationStartup)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t1.028s\n"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "output": ""
+    }
+  ],
+  "passed": true,
+  "fullPolicyHandoverPassed": false,
+  "runtimeMainHandoverEnabled": false
+}

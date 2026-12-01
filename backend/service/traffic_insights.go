@@ -21,23 +21,24 @@ const (
 )
 
 type TrafficInsightsModule struct {
-	mu          sync.Mutex
-	store       *trafficInsightsFileStore
-	policy      *DevicePolicyModule
-	now         func() time.Time
-	loaded      bool
-	document    trafficInsightsDocument
-	storageSize int64
-	lastWrite   time.Time
-	dirty       bool
-	audit       *NetworkAuditModule
-	collector   func(context.Context) (*models.DeviceTrafficResponse, error)
-	collectOnce sync.Once
-	collectWake chan struct{}
-	network     string
-	root        *TrafficInsightsModule
-	children    map[string]*TrafficInsightsModule
-	resolver    *LANScopeModule
+	mu              sync.Mutex
+	store           *trafficInsightsFileStore
+	policy          *DevicePolicyModule
+	now             func() time.Time
+	loaded          bool
+	document        trafficInsightsDocument
+	storageSize     int64
+	lastWrite       time.Time
+	dirty           bool
+	checkpointDirty bool
+	audit           *NetworkAuditModule
+	collector       func(context.Context) (*models.DeviceTrafficResponse, error)
+	collectWorker   policyWorker
+	collectWake     chan struct{}
+	network         string
+	root            *TrafficInsightsModule
+	children        map[string]*TrafficInsightsModule
+	resolver        *LANScopeModule
 }
 
 func NewTrafficInsightsModule(store *trafficInsightsFileStore, policy *DevicePolicyModule) *TrafficInsightsModule {
@@ -63,17 +64,27 @@ func (module *TrafficInsightsModule) AttachCollector(collector func(context.Cont
 	}
 	wake := module.collectWake
 	module.mu.Unlock()
-	module.collectOnce.Do(func() { go module.collectorWorker(wake) })
+	module.collectWorker.start(func(stop <-chan struct{}) { module.collectorWorker(wake, stop) })
 	module.wakeCollector()
 }
 
-func (module *TrafficInsightsModule) collectorWorker(wake <-chan struct{}) {
+func (module *TrafficInsightsModule) collectorWorker(wake <-chan struct{}, stop <-chan struct{}) {
 	ticker := time.NewTicker(trafficInsightsCollectEvery)
 	defer ticker.Stop()
 	for {
 		select {
+		case <-stop:
+			return
+		default:
+		}
+		select {
+		case <-stop:
+			return
 		case <-ticker.C:
 		case <-wake:
+		}
+		if module.collectWorker.stopping() {
+			return
 		}
 		module.collectAllQuotaSamples()
 	}
@@ -157,6 +168,7 @@ func (module *TrafficInsightsModule) Record(ctx context.Context, response *model
 			if item.State == "warming_up" && item.CounterEpoch != "" && item.UploadBytes == 0 && item.DownloadBytes == 0 && (!exists || baseline.Epoch != item.CounterEpoch) {
 				module.document.Baselines[item.DeviceID] = trafficCounterBaseline{Epoch: item.CounterEpoch}
 				module.document.BaselineSeen[item.DeviceID] = now.UTC().Format(time.RFC3339Nano)
+				module.checkpointDirty = true
 			}
 			continue
 		}
@@ -169,6 +181,9 @@ func (module *TrafficInsightsModule) Record(ctx context.Context, response *model
 		}
 		module.document.Baselines[item.DeviceID] = trafficCounterBaseline{UploadBytes: item.UploadBytes, DownloadBytes: item.DownloadBytes, Epoch: item.CounterEpoch}
 		module.document.BaselineSeen[item.DeviceID] = now.UTC().Format(time.RFC3339Nano)
+		// Baseline-only/epoch-reset samples still need a handover checkpoint,
+		// without changing the legacy periodic history write cadence.
+		module.checkpointDirty = true
 		if uploadDelta == 0 && downloadDelta == 0 {
 			continue
 		}
@@ -359,6 +374,7 @@ func (module *TrafficInsightsModule) SetQuotaBatch(ctx context.Context, requests
 			return nil, &networkRecoveryError{fmt.Errorf("quota batch recovery_required: %v; %v; %v", cause, saveErr, accessErr)}
 		}
 		module.dirty = false
+		module.checkpointDirty = false
 		return nil, cause
 	}
 	if err := module.stageQuotaAccessBindings(ctx); err != nil {
@@ -402,6 +418,7 @@ func (module *TrafficInsightsModule) RestoreQuotaBatch(ctx context.Context, snap
 		return err
 	}
 	module.document, module.loaded, module.dirty = copyValue, true, false
+	module.checkpointDirty = false
 	return nil
 }
 
@@ -423,6 +440,7 @@ func (module *TrafficInsightsModule) persist(now time.Time) error {
 		return err
 	}
 	module.storageSize, module.lastWrite, module.dirty = size, now, false
+	module.checkpointDirty = false
 	return nil
 }
 

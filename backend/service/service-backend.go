@@ -18,9 +18,10 @@ import (
 )
 
 type ServiceBackend struct {
-	mu                 sync.Mutex
-	lanScopes          *LANScopeModule
-	accessBindingsOnce sync.Once
+	mu                   sync.Mutex
+	lanScopes            *LANScopeModule
+	accessBindingsOnce   sync.Once
+	accessBindingsWorker policyWorker
 
 	st                   *WanStats
 	lstats               *LanStats
@@ -186,6 +187,7 @@ func NewServiceBackend() *ServiceBackend {
 		backend.lanScopes = NewLANScopeModule()
 	}
 	backend.deviceGroups.AttachLANScopes(backend.lanScopes)
+	backend.deviceGroups.StartSavedScheduler()
 	backend.trafficInsights.AttachLANScopes(backend.lanScopes)
 	backend.trafficInsights.AttachCollector(backend.deviceTraffic.Snapshot)
 	backend.advancedNetwork = NewAdvancedNetworkModule(inventory, backend.deviceGroups, backend.trafficInsights, backend.networkAudit)

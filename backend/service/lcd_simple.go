@@ -30,7 +30,7 @@ type LcdSimpleResponse struct {
 	NetErr       string           `json:"netErr,omitempty"`
 	Upload       string           `json:"upload,omitempty"`
 	Download     string           `json:"download,omitempty"`
-	IPv4         string           `json:"ipv4,omitempty"%%`
+	IPv4         string           `json:"ipv4,omitempty"`
 	IPv6         string           `json:"ipv6,omitempty"`
 	PublicIPv4   string           `json:"publicIpv4,omitempty"`
 	DnsList      []string         `json:"dnsList,omitempty"`

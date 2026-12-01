@@ -313,7 +313,6 @@ func main() {
 					cli := dhns.NewDhnsClient(c.String("unix"))
 					defer cli.Close()
 					select {}
-					return nil
 				},
 			},
 		},

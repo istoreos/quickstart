@@ -54,6 +54,9 @@ func (module *DeviceGroupModule) runScheduledNetworks(now time.Time) {
 		}
 	}
 	for network := range networks {
+		if module.scheduler.stopping() {
+			return
+		}
 		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 		if resolver != nil {
 			scope, err := resolver.resolve(ctx, network, true)

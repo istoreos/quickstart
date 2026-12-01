@@ -1,0 +1,56 @@
+{
+  "timestamp": 1796138126,
+  "sourceSha256": {
+    "service/policy_worker.go": "90f790fd9d30ac23732f86dd5ab6008443fc2faa005fa2cc4a9b324c6fd23dd8",
+    "service/policy_producers.go": "0ce361616182619545a08f7498b940b0e5f80fc3ae306fa25990e1ed8c88be12",
+    "service/policy_worker_test.go": "23d88be3d2383a96b56c3fddb42a46cf60cefbcc09cf7df1385e249c3b0e8ce6",
+    "service/device_access_reconcile.go": "88a424a29ac66c71609a1bde0e1f54f668251c2d10ef849b415ea70f075c82a4",
+    "service/device_groups.go": "5cef793bfcd1a893c05fdc649f286d5dc0b2bb093ffa94fe966f570d3bbedc5d",
+    "service/device_groups_scope.go": "a03b0496c50d36f1d06b43688df5fe19c1d2ae4698cd243d649f65d946e1f9db",
+    "service/service-backend.go": "68ec45d45a1d5fec8ca9c13be3b6b31c6af29fd0003fcc1743297da70babb3b2",
+    "service/lan_control_backend.go": "ab8631d6468bcfaf0efa456149ce0f1e9fe3782c5d2512df2bf26001c96cafcb",
+    "service/traffic_insights.go": "470f4eec061e61582ecdc4ed48aa6f3e1206b4debdc416ecdcded1e3a9d38737",
+    "service/traffic_insights_scope.go": "449f2ee14d0d07d16dcdbc64994b59eb4a42149bcea465e5100609d3e947d1ed"
+  },
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/backend",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t6.620s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.007s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.011s\n"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "-run",
+        "^Test(PolicyWorker|QuotaCollectorClose|PolicyProducer|AccessReconciliationStartup)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t1.032s\n"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 1,
+      "output": "cmd/backend/backend-main.go:316:6: unreachable code\nservice/lcd_simple.go:33:2: struct field tag `json:\"ipv4,omitempty\"%%` not compatible with reflect.StructTag.Get: key:\"value\" pairs not separated by spaces\n"
+    }
+  ],
+  "passed": false,
+  "fullPolicyHandoverPassed": false,
+  "runtimeMainHandoverEnabled": false
+}
