@@ -6,6 +6,6 @@ export class HomeClient extends JobClient {
   apply(domain:HomeDomain,kind:Kind,body:Record<string,unknown>,progress:(report:Progress)=>void):Promise<Progress> {
     const capability=('home.'+domain+'.'+(kind==='reset'?'recover':kind)) as Operation
     const suffix=kind==='configure'?'':kind==='reset'?'reset-damaged/':kind==='recover'?'restore/':'import/'
-    return this.submit('/cgi-bin/luci/istore/home/v1/'+domain+'/'+suffix,capability,body,progress)
+    return this.submit('/cgi-bin/luci/istore/rust/v1/home/'+domain+'/'+suffix,capability,body,progress)
   }
 }

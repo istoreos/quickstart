@@ -1,0 +1,32 @@
+[
+  {
+    "command": [
+      "swagger",
+      "validate",
+      "backend/yamls/quickstart.yaml"
+    ],
+    "returncode": 0,
+    "output": "2026/12/01 10:19:23 \nThe swagger spec at \"backend/yamls/quickstart.yaml\" is valid against swagger specification 2.0\n"
+  },
+  {
+    "command": [
+      "gofmt",
+      "-w",
+      "backend/contract/compat_test.go"
+    ],
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "go",
+      "test",
+      "./contract",
+      "./internal/httpapi",
+      "./modules/homeconfig",
+      "./modules/guidestorage/..."
+    ],
+    "returncode": 0,
+    "output": "ok  \tgithub.com/istoreos/quickstart/backend/contract\t0.004s\nok  \tgithub.com/istoreos/quickstart/backend/internal/httpapi\t(cached)\nok  \tgithub.com/istoreos/quickstart/backend/modules/homeconfig\t(cached)\nok  \tgithub.com/istoreos/quickstart/backend/modules/guidestorage\t(cached)\nok  \tgithub.com/istoreos/quickstart/backend/modules/guidestorage/dockertransfer\t(cached)\nok  \tgithub.com/istoreos/quickstart/backend/modules/guidestorage/downloadservices\t(cached)\n"
+  }
+]

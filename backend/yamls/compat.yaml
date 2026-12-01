@@ -1,0 +1,74 @@
+# Existing Go HTTP contracts absent from the older YAML; wire behavior is unchanged.
+definitions:
+  SystemStatusResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+      error:
+        type: string
+      scope:
+        type: string
+      result:
+        type: object
+        properties:
+          cpuTemperature:
+            type: integer
+          cpuUsage:
+            type: integer
+          localtime:
+            type: string
+          memAvailable:
+            type: string
+          memAvailablePercentage:
+            type: integer
+          memTotal:
+            type: string
+          uptime:
+            type: integer
+          uptimeHuman:
+            type: string
+  HomeSnapshot:
+    type: object
+    required:
+    - version
+    - state
+    properties:
+      version:
+        type: string
+      state:
+        type: string
+      value: {}
+      recoveryVersion:
+        type: string
+  HomeResponse:
+    type: object
+    required:
+    - success
+    - result
+    - canEdit
+    properties:
+      success:
+        type: integer
+      result:
+        $ref: '#/definitions/HomeSnapshot'
+      canEdit:
+        type: boolean
+  HomeSaveRequest:
+    type: object
+    required:
+    - expectedVersion
+    - value
+    additionalProperties: false
+    properties:
+      expectedVersion:
+        type: string
+      value: {}
+  HomeRestoreRequest:
+    type: object
+    required:
+    - expectedRecovery
+    additionalProperties: false
+    properties:
+      expectedRecovery:
+        type: string

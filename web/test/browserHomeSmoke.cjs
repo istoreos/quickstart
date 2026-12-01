@@ -24,15 +24,26 @@ async function harness(){
       button(card,'Preview configuration').click()
       await wait(()=>button(card,'Confirm and restart'))
       if(!card.textContent.includes('enables at boot'))throw Error('missing explicit effect preview')
-      const before=await fetch('/cgi-bin/luci/istore/guide/download-service/status/').then(r=>r.json())
+      const before=await fetch('/cgi-bin/luci/istore/rust/v1/downloads/download-service/status/').then(r=>r.json())
       if(before.result[service].enabled!==false||before.result[service].running!==false)throw Error('preview had side effects')
       button(card,'Confirm and restart').click()
       await wait(()=>card.textContent.includes('Configuration saved and service verified.'))
-      const status=await fetch('/cgi-bin/luci/istore/guide/download-service/status/').then(r=>r.json())
+      const status=await fetch('/cgi-bin/luci/istore/rust/v1/downloads/download-service/status/').then(r=>r.json())
       if(status.result[service].enabled!==true||status.result[service].running!==true)throw Error('service status not verified: '+service)
       if(JSON.stringify(status).includes('synthetic-token'))throw Error('token disclosure')
     }
-    await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:true,checks:['three independent DOM forms','mounted directory choice','preview without effects','explicit confirmation and owned job progress','persisted enabled/running status','token redaction'],errors})})
+    for(const service of ['aria2','qbittorrent','transmission']){
+      const status=await fetch('/cgi-bin/luci/istore/rust/v1/downloads/download-service/status/').then(r=>r.json())
+      const input={configPath:status.result[service].configPath,downloadPath:status.result[service].downloadPath,...(service==='aria2'?{btTracker:'udp://legacy-fixture.example:80/a',rpcToken:'synthetic-token'}:{})}
+      const response=await fetch('/cgi-bin/luci/istore/guide/'+service+'/init/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)})
+      const result=await response.json()
+      if(response.status!==200||JSON.stringify(result)!==JSON.stringify({success:0}))throw Error('legacy flat synchronous contract: '+service)
+    }
+    const legacy=await fetch('/cgi-bin/luci/istore/guide/download-service/status/').then(r=>r.json())
+    if(legacy.result.aria2.rpcPort!==6800||legacy.result.aria2.webPath!=='/ariang'||legacy.result.aria2.rpcToken!=='synthetic-token'||'port' in legacy.result.aria2)throw Error('legacy download status field contract')
+    const partitions=await fetch('/cgi-bin/luci/istore/guide/download/partition/list/').then(r=>r.json())
+    if(!Array.isArray(partitions.result.partitionList)||typeof partitions.result.partitionList[0]!=='string'||'partitions' in partitions.result)throw Error('legacy partitionList contract')
+    await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:true,checks:['three independent DOM forms','mounted directory choice','preview without effects','explicit confirmation and owned job progress','persisted enabled/running status','token redaction in extended status','Go flat synchronous init for all services','Go rpcPort/webPath/rpcToken contract','Go partitionList contract'],errors})})
     return
   }
   await wait(()=>field('Layout')&&button(field('Layout'),'Save')&&field('Layout').textContent.includes('missing'))
@@ -40,7 +51,7 @@ async function harness(){
   button(row,'↑').click();await wait(()=>!button(layout,'Save').disabled)
   button(layout,'Save').click()
   await wait(()=>layout.textContent.includes('saved')&&!layout.textContent.includes('Unsaved changes'))
-  const savedLayout=await fetch('/cgi-bin/luci/istore/home/v1/layout/').then(r=>r.json())
+  const savedLayout=await fetch('/cgi-bin/luci/istore/rust/v1/home/layout/').then(r=>r.json())
   if(savedLayout.result.value.rows[0].id!=='traffic')throw Error('row order was not saved through UI')
   const launcher=field('Favorites and links'),name=launcher.querySelector('input[maxlength="64"]'),url=launcher.querySelector('input[type="url"]')
   name.value='Example';name.dispatchEvent(new Event('input',{bubbles:true}))
@@ -51,12 +62,12 @@ async function harness(){
   button(link,'Pin').click();button(launcher,'Save').click()
   await wait(()=>launcher.textContent.includes('saved')&&!launcher.textContent.includes('Unsaved changes'))
   await wait(()=>[...document.querySelectorAll('a')].some(a=>a.textContent==='Example'&&a.href==='https://example.com/test'))
-  const savedLauncher=await fetch('/cgi-bin/luci/istore/home/v1/launcher/').then(r=>r.json())
+  const savedLauncher=await fetch('/cgi-bin/luci/istore/rust/v1/home/launcher/').then(r=>r.json())
   const custom=savedLauncher.result.value.links.find(l=>l.name==='Example')
   if(!custom||!savedLauncher.result.value.favorites.includes(custom.id))throw Error('custom favorite not persisted')
   await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:true,checks:['DOM row reorder/save','link add/pin/save','persisted favorite display'],errors})})
  }catch(error){
-  await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:false,error:String(error),errors,text:document.body.innerText.slice(0,3000),inputs:[...document.querySelectorAll('input[maxlength="512"]')].map(i=>i.value),selects:[...document.querySelectorAll('select')].map(s=>[...s.options].map(o=>({text:o.text,value:o.value}))),downloads:window.__downloadTest?await fetch('/cgi-bin/luci/istore/guide/download/partition/list/').then(r=>r.json()):undefined})})
+  await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:false,error:String(error),errors,text:document.body.innerText.slice(0,3000),inputs:[...document.querySelectorAll('input[maxlength="512"]')].map(i=>i.value),selects:[...document.querySelectorAll('select')].map(s=>[...s.options].map(o=>({text:o.text,value:o.value}))),downloads:window.__downloadTest?await fetch('/cgi-bin/luci/istore/rust/v1/downloads/download/partition/list/').then(r=>r.json()):undefined})})
  }
 }
 const script='window.__downloadTest='+JSON.stringify(mode==='downloads')+';('+harness.toString()+')()'

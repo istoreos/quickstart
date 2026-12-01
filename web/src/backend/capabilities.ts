@@ -7,14 +7,14 @@ export const operationPaths: Record<ReadOperation, string> = {
   'system.status.read': '/cgi-bin/luci/istore/system/status/',
   'network.overview.read': '/cgi-bin/luci/istore/network/overview/',
   'network.ports.read': '/cgi-bin/luci/istore/network/port/list/',
-  'network.traffic.read': '/cgi-bin/luci/istore/u/network/statistics/',
+  'network.traffic.read': '/cgi-bin/luci/istore/rust/v1/network/statistics/',
   'storage.mounts.read': '/cgi-bin/luci/istore/storage/mounts/',
   'devices.observed.read': '/cgi-bin/luci/istore/devices/observed/',
   'apps.catalog.read': '/cgi-bin/luci/istore/apps/installed/',
-  'downloads.status.read': '/cgi-bin/luci/istore/guide/download-service/status/',
-  'downloads.partitions.read': '/cgi-bin/luci/istore/guide/download/partition/list/',
-  'home.layout.read': '/cgi-bin/luci/istore/home/v1/layout/',
-  'home.launcher.read': '/cgi-bin/luci/istore/home/v1/launcher/',
+  'downloads.status.read': '/cgi-bin/luci/istore/rust/v1/downloads/download-service/status/',
+  'downloads.partitions.read': '/cgi-bin/luci/istore/rust/v1/downloads/download/partition/list/',
+  'home.layout.read': '/cgi-bin/luci/istore/rust/v1/home/layout/',
+  'home.launcher.read': '/cgi-bin/luci/istore/rust/v1/home/launcher/',
 }
 const known = new Set<string>([...Object.keys(operationPaths), 'home.layout.configure', 'home.launcher.configure', 'home.layout.import', 'home.launcher.import', 'home.layout.recover', 'home.launcher.recover', 'home.jobs.read','downloads.aria2.configure','downloads.qbittorrent.configure','downloads.transmission.configure','downloads.aria2.recover','downloads.qbittorrent.recover','downloads.transmission.recover'])
 export function parseCapabilities(envelope: unknown): ReadonlySet<Operation> {

@@ -51,7 +51,7 @@ export class JobClient {
       progress(report)
       for(let i=0;i<120;i++){
         if(!active())throw cancelled()
-        const result=await readEnvelope('/cgi-bin/luci/istore/home/v1/jobs/'+report.jobId+'/',controller.signal)
+        const result=await readEnvelope('/cgi-bin/luci/istore/rust/v1/home/jobs/'+report.jobId+'/',controller.signal)
         if(!active())throw cancelled()
         if(!result.result||result.result.jobId!==report.jobId||!['queued','running','succeeded','failed','expired','interrupted'].includes(result.result.state))throw Error('invalid-response')
         report=result.result;progress(report)

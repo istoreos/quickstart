@@ -41,13 +41,13 @@ const reader=new SystemReader((operation,result)=>results.set(operation,result),
   assert.equal(results.get('apps.catalog.read').status,'metadata-unavailable')
   assert.equal(results.get('home.layout.read').state,'missing')
   assert.equal(results.get('home.launcher.read').value.schemaVersion,1)
-  assert.deepEqual(paths,[capabilityPath,'/cgi-bin/luci/istore/u/system/version/','/cgi-bin/luci/istore/system/status/','/cgi-bin/luci/istore/network/overview/','/cgi-bin/luci/istore/network/port/list/','/cgi-bin/luci/istore/u/network/statistics/','/cgi-bin/luci/istore/storage/mounts/','/cgi-bin/luci/istore/devices/observed/','/cgi-bin/luci/istore/apps/installed/','/cgi-bin/luci/istore/guide/download-service/status/','/cgi-bin/luci/istore/guide/download/partition/list/','/cgi-bin/luci/istore/home/v1/layout/','/cgi-bin/luci/istore/home/v1/launcher/'])
+  assert.deepEqual(paths,[capabilityPath,'/cgi-bin/luci/istore/u/system/version/','/cgi-bin/luci/istore/system/status/','/cgi-bin/luci/istore/network/overview/','/cgi-bin/luci/istore/network/port/list/','/cgi-bin/luci/istore/rust/v1/network/statistics/','/cgi-bin/luci/istore/storage/mounts/','/cgi-bin/luci/istore/devices/observed/','/cgi-bin/luci/istore/apps/installed/','/cgi-bin/luci/istore/rust/v1/downloads/download-service/status/','/cgi-bin/luci/istore/rust/v1/downloads/download/partition/list/','/cgi-bin/luci/istore/rust/v1/home/layout/','/cgi-bin/luci/istore/rust/v1/home/launcher/'])
   reader.pause()
   const writer=new HomeClient(()=>new Set(['home.launcher.configure','home.jobs.read']))
   try{
     const result=await writer.apply('launcher','configure',{version:'missing',value:{schemaVersion:1,favorites:['aria2'],links:[]}},()=>{})
     assert.equal(result.state,'succeeded')
-    const saved=await moduleState.exports.readEnvelope('/cgi-bin/luci/istore/home/v1/launcher/',new AbortController().signal)
+    const saved=await moduleState.exports.readEnvelope('/cgi-bin/luci/istore/rust/v1/home/launcher/',new AbortController().signal)
     assert.deepEqual(saved.result.value.favorites,['aria2'])
   }finally{writer.close()}
   console.log('PASS: shared frontend readers and owned-write client -> Rust UDS, declared reads, accepted job, persisted favorites.')

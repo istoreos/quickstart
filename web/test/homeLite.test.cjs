@@ -41,7 +41,7 @@ test('accepted write polls only its receipt and preserves JSON/auth request boun
  try{
   const result=await client.apply('layout','configure',{version:'missing',value:{}},r=>states.push(r.state))
   assert.equal(result.state,'succeeded');assert.deepEqual(states,['queued','succeeded'])
-  assert.deepEqual(calls,['/cgi-bin/luci/istore/home/v1/layout/','/cgi-bin/luci/istore/home/v1/jobs/abc-1/'])
+  assert.deepEqual(calls,['/cgi-bin/luci/istore/rust/v1/home/layout/','/cgi-bin/luci/istore/rust/v1/home/jobs/abc-1/'])
  }finally{client.close();global.fetch=original}
 })
 test('close after POST discards late acceptance and starts no job poll',async()=>{
@@ -82,7 +82,7 @@ test('each downloader previews without job polling and submits only its own capa
     const plan=await client.preview('/guide/'+service+'/plan/',op,{configPath:'/mnt/storage/cache',downloadPath:'/mnt/storage/downloads'})
     assert.equal(plan.service,service);assert.equal(calls.length,1)
     await assert.rejects(client.submit('/guide/'+service+'/init/',op,{version:plan.version},()=>{}),/restart_failed/)
-    assert.deepEqual(calls,['/guide/'+service+'/plan/','/guide/'+service+'/init/','/cgi-bin/luci/istore/home/v1/jobs/abc-2/'])
+    assert.deepEqual(calls,['/guide/'+service+'/plan/','/guide/'+service+'/init/','/cgi-bin/luci/istore/rust/v1/home/jobs/abc-2/'])
    }finally{client.close()}
   }
  }finally{global.fetch=original}
@@ -92,5 +92,5 @@ test('download page readers skip home and unsupported modules entirely',async()=
  const operations=['home.layout.read','network.overview.read','downloads.status.read','downloads.partitions.read','downloads.aria2.configure']
  global.fetch=async path=>{calls.push(path);return Response.json(path===capabilityPath?{result:{schemaVersion:1,product:'fixture',operations}}:{result:{complete:true}})}
  const reader=new SystemReader(()=>{},()=>assert.fail('unexpected'),()=>{},op=>op.startsWith('downloads.'))
- try{await reader.refresh();assert.deepEqual(calls,[capabilityPath,'/cgi-bin/luci/istore/guide/download-service/status/','/cgi-bin/luci/istore/guide/download/partition/list/'])}finally{reader.close();global.fetch=original}
+ try{await reader.refresh();assert.deepEqual(calls,[capabilityPath,'/cgi-bin/luci/istore/rust/v1/downloads/download-service/status/','/cgi-bin/luci/istore/rust/v1/downloads/download/partition/list/'])}finally{reader.close();global.fetch=original}
 })

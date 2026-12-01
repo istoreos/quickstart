@@ -27,6 +27,9 @@ tags:
 paths:
   /cgi-bin/luci/istore/network/statistics/:
     get:
+      operationId: GetNetworkStatistics
+      x-wire-aliases:
+        - /cgi-bin/luci/istore/u/network/statistics/
       tags:
         - "network"
       summary: "网速统计，单位KB"  
@@ -53,6 +56,7 @@ paths:
 
   /cgi-bin/luci/istore/network/interface/status/:
     get:
+      operationId: GetNetworkInterfaceStatus
       tags:
         - "network"
       summary: "网络接口状态"  
@@ -99,6 +103,7 @@ paths:
 
   /cgi-bin/luci/istore/network/port/list/:
     get:
+      operationId: GetNetworkPortList
       tags:
         - "network"
       summary: "查看网络接口状态"  
@@ -126,6 +131,9 @@ paths:
   
   /cgi-bin/luci/istore/system/version/:
     get:
+      operationId: GetSystemVersion
+      x-wire-aliases:
+        - /cgi-bin/luci/istore/u/system/version/
       tags:
         - "system"
       summary: "当前系统版本"  
@@ -578,6 +586,7 @@ paths:
   
   /cgi-bin/luci/istore/guide/download/partition/list/:
     get:
+      operationId: GetGuideDownloadPartitionList
       tags:
         - "guide"
       summary: "下载目录推荐安装位置"
@@ -592,6 +601,7 @@ paths:
   
   /cgi-bin/luci/istore/guide/aria2/init/:
     post:
+      operationId: PostGuideAria2Init
       tags:
         - "guide"
       summary: "配置aria2"
@@ -613,6 +623,7 @@ paths:
 
   /cgi-bin/luci/istore/guide/qbittorrent/init/:
     post:
+      operationId: PostGuideQbittorrentInit
       tags:
         - "guide"
       summary: "配置qbit"
@@ -634,6 +645,7 @@ paths:
 
   /cgi-bin/luci/istore/guide/transmission/init/:
     post:
+      operationId: PostGuideTransmissionInit
       tags:
         - "guide"
       summary: "配置 transmission"
@@ -655,6 +667,7 @@ paths:
 
   /cgi-bin/luci/istore/guide/download-service/status/:
     get:
+      operationId: GetGuideDownloadServiceStatus
       tags:
         - "guide"
       summary: "下载服务状态"  
@@ -2165,3 +2178,109 @@ paths:
           description: "成功或者失败"
           schema:
             $ref: "system.yaml#/definitions/SystemModuleSettingsResponse"
+
+  # Contracts already served by Go; documented for shared code generation.
+  /cgi-bin/luci/istore/system/status/:
+    get:
+      operationId: GetSystemStatus
+      tags:
+      - compat
+      produces:
+      - application/json
+      responses:
+        200:
+          description: Existing Go response
+          schema:
+            $ref: compat.yaml#/definitions/SystemStatusResponse
+  /cgi-bin/luci/istore/home/v1/{domain}/:
+    parameters:
+    - in: path
+      name: domain
+      required: true
+      type: string
+      enum:
+      - layout
+      - launcher
+    get:
+      operationId: GetHomeConfig
+      tags:
+      - compat
+      produces:
+      - application/json
+      responses:
+        200:
+          description: Existing Go response
+          schema:
+            $ref: compat.yaml#/definitions/HomeResponse
+    post:
+      operationId: PostHomeConfig
+      x-rust-body-limit: 49152
+      tags:
+      - compat
+      produces:
+      - application/json
+      responses:
+        200:
+          description: Existing Go response
+          schema:
+            $ref: compat.yaml#/definitions/HomeResponse
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: compat.yaml#/definitions/HomeSaveRequest
+  /cgi-bin/luci/istore/home/v1/{domain}/restore/:
+    parameters:
+    - in: path
+      name: domain
+      required: true
+      type: string
+      enum:
+      - layout
+      - launcher
+    post:
+      operationId: PostHomeRestore
+      x-rust-body-limit: 49152
+      tags:
+      - compat
+      produces:
+      - application/json
+      responses:
+        200:
+          description: Existing Go response
+          schema:
+            $ref: compat.yaml#/definitions/HomeResponse
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: compat.yaml#/definitions/HomeRestoreRequest
+  /cgi-bin/luci/istore/home/v1/{domain}/reset-damaged/:
+    parameters:
+    - in: path
+      name: domain
+      required: true
+      type: string
+      enum:
+      - layout
+      - launcher
+    post:
+      operationId: PostHomeReset
+      x-rust-body-limit: 49152
+      tags:
+      - compat
+      produces:
+      - application/json
+      responses:
+        200:
+          description: Existing Go response
+          schema:
+            $ref: compat.yaml#/definitions/HomeResponse
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: compat.yaml#/definitions/HomeRestoreRequest
