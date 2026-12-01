@@ -3,9 +3,11 @@
     <h2 id="devices-title">{{ english ? 'Observed devices' : '当前观察到的设备' }}</h2>
     <p>{{ english ? 'Current observations only; this is not a complete online inventory.' : '仅展示当前数据源的观察结果，不代表完整在线清单。' }}</p>
     <p v-if="!devices.complete" role="status">{{ english ? 'Some sources are unavailable or limited.' : '部分数据源不可用或已达到数量上限。' }}</p>
+    <p v-if="devices.manufacturers?.state==='not-installed'" role="status">{{english?'The manufacturer library is not installed.':'厂商识别库尚未安装。'}}</p>
+    <p v-else-if="devices.manufacturers?.state==='unavailable'" role="status">{{english?'The manufacturer library is unavailable.':'厂商识别库暂不可用。'}}</p>
     <dl><template v-for="(state,source) in devices.sources" :key="source"><dt>{{ source }}</dt><dd>{{ state }}</dd></template></dl>
-    <div class="table-scroll"><table><thead><tr><th>{{ english ? 'Device' : '设备' }}</th><th>{{ english ? 'Network' : '网络' }}</th><th>{{ english ? 'Addresses' : '地址' }}</th><th>{{ english ? 'Observation' : '观察状态' }}</th></tr></thead>
-      <tbody><tr v-for="device in deviceRows" :key="device.id"><td>{{ device.name || device.mac }}</td><td>{{ device.networkId }}</td><td>{{ device.addresses?.join(', ') }}</td><td>{{ device.state }}</td></tr></tbody></table></div>
+    <div class="table-scroll"><table><thead><tr><th>{{ english ? 'Device' : '设备' }}</th><th>{{ english ? 'Manufacturer' : '厂商' }}</th><th>{{ english ? 'Network' : '网络' }}</th><th>{{ english ? 'Addresses' : '地址' }}</th><th>{{ english ? 'Observation' : '观察状态' }}</th></tr></thead>
+      <tbody><tr v-for="device in deviceRows" :key="device.id"><td>{{ device.name || device.mac }}</td><td>{{ device.manufacturer || (english?'Unknown':'未知') }}</td><td>{{ device.networkId }}</td><td>{{ device.addresses?.join(', ') }}</td><td>{{ device.state }}</td></tr></tbody></table></div>
   </section>
   <section v-if="apps&&(!kind||kind==='applications')" aria-labelledby="apps-title">
     <h2 id="apps-title">{{ english ? 'Installed applications' : '已安装应用' }}</h2>

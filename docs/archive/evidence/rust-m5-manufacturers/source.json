@@ -1,0 +1,14 @@
+{
+  "sourceSha256": {
+    "web/src/lite/DeviceAppsCards.vue": "e2eba57cfa4a01ec99b93bdb7751b470168b6b87705e775009c5386b0099ab62",
+    "backend/service/gomanuf_test.go": "cda82b184716a8f84a7e6b548f70e022656a774275f043432beb47959f992861"
+  },
+  "rustLiteBuild": {
+    "command": "npm run build:rust",
+    "exit": 0
+  },
+  "goParity": {
+    "command": "go test ./service -run 'Test(RustManufacturerParityFixture|Gomanuf|ParseUsesObservedPrefixLength|LoadManuf)' -count=1",
+    "exit": 0
+  }
+}

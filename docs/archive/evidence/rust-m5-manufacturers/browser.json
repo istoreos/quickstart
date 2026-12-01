@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "checks": [
+    "real UDS device collector",
+    "full synthetic database longest prefix",
+    "manufacturer column in observed device row"
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/admin/quickstart"
+    },
+    {
+      "method": "GET",
+      "path": "/luci-static/quickstart/index.js"
+    },
+    {
+      "method": "GET",
+      "path": "/luci-static/quickstart/vendor.js"
+    },
+    {
+      "method": "GET",
+      "path": "/luci-static/quickstart/app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/luci-static/quickstart/style.css"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/capabilities/"
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/module-settings/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/u/system/version/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/status/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/network/overview/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/network/port/list/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/rust/v1/network/statistics/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/mounts/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/devices/observed/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/apps/installed/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/devices/observed/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/rust/v1/downloads/download-service/status/"
+    },
+    {
+      "method": "POST",
+      "path": "/__test/result"
+    }
+  ],
+  "environment": "fresh headless Firefox, loopback test gateway, Rust UDS, synthetic rpcd fixtures",
+  "logs": "*** You are running in headless mode.\n[GFX1-]: glxtest: Unable to open a connection to the X server\n[GFX1-]: RenderCompositorSWGL failed mapping default framebuffer, no dt\n"
+}

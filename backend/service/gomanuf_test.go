@@ -1,6 +1,8 @@
 package service
 
 import (
+	"encoding/json"
+	"os"
 	"path/filepath"
 	"testing"
 )
@@ -80,5 +82,35 @@ func TestParseUsesObservedPrefixLengthWhenMaskIsOmitted(t *testing.T) {
 	}
 	if got := entries[0x001B00000000]; got != "Two-byte vendor" {
 		t.Fatalf("expected parsed vendor, got %q", got)
+	}
+}
+
+func TestRustManufacturerParityFixture(t *testing.T) {
+	useManufData(t, make(map[int]map[uint64]string))
+	source := "00:1B\tBroad16\n00:1B:C5\tBroad24\n00:1B:C5:00/28\tNarrow28\n00:1B:C5:00:10/36\tNarrow36\n00:1B:C5:00:1A:BC/48\tOld48\n00:1B:C5:00:1A:BC\tFinal48\n02:00:00\tRandom\n"
+	path := filepath.Join(t.TempDir(), "manuf")
+	if err := os.WriteFile(path, []byte(source), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := loadManufData(path); err != nil {
+		t.Fatal(err)
+	}
+	finalizeManufIndex()
+	queries := []string{"00:1b:c5:00:1a:bc", "00:1b:c5:00:1a:bd", "00:1b:c5:03:00:00", "00:1b:c5:10:00:00", "00:1b:ee:00:00:00", "02:00:00:00:00:01", "01:00:00:00:00:01", "00:ff:00:00:00:00"}
+	names := make([]string, 0, len(queries))
+	for _, query := range queries {
+		names = append(names, GomanufSearch(query))
+	}
+	if output := os.Getenv("QSR_MANUFACTURER_FIXTURE"); output != "" {
+		raw, err := json.MarshalIndent(map[string]any{"source": source, "queries": queries, "names": names}, "", "  ")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(output, append(raw, '\n'), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if names[0] != "Final48" || names[1] != "Narrow36" || names[2] != "Narrow28" {
+		t.Fatal("prefix precedence changed")
 	}
 }

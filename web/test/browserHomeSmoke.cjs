@@ -13,7 +13,15 @@ async function harness(){
  const button=(root,text)=>[...(root?.querySelectorAll('button')||[])].find(b=>b.textContent.trim()===text)
  const field=name=>[...document.querySelectorAll('fieldset')].find(f=>f.querySelector('legend')?.textContent.trim()===name)
  try{
-  if(window.__systemTest){
+  if(window.__manufacturersTest){
+    await wait(()=>document.querySelector('#devices-title')?.parentElement.innerText.includes('Final48'))
+    const devices=document.querySelector('#devices-title').parentElement
+    if(!devices.innerText.includes('Manufacturer'))throw Error('missing manufacturer column')
+    if(!devices.innerText.includes('manufacturer-probe'))throw Error('missing observed device')
+    const value=await fetch('/cgi-bin/luci/istore/devices/observed/').then(r=>r.json())
+    if(value.result.manufacturers.state!=='available'||value.result.manufacturers.records!==7)throw Error('incomplete manufacturer lookup')
+    await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:true,checks:['real UDS device collector','full synthetic database longest prefix','manufacturer column in observed device row'],errors})});return
+  }else if(window.__systemTest){
     const checks=[]
     await wait(()=>document.querySelector('section form select'))
     const root=()=>document.querySelector('section'),select=()=>root().querySelector('select')
@@ -126,7 +134,7 @@ async function harness(){
   await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:false,error:String(error),errors,text:document.body.innerText.slice(0,3000),inputs:[...document.querySelectorAll('input[maxlength="512"]')].map(i=>i.value),selects:[...document.querySelectorAll('select')].map(s=>[...s.options].map(o=>({text:o.text,value:o.value}))),downloads:window.__downloadTest?await fetch('/cgi-bin/luci/istore/rust/v1/downloads/download/partition/list/').then(r=>r.json()):undefined})})
  }
 }
-const script='window.__systemTest='+JSON.stringify(mode==='system')+';window.__settingsTest='+JSON.stringify(mode==='settings')+';window.__downloadTest='+JSON.stringify(mode==='downloads')+';('+harness.toString()+')()'
+const script='window.__manufacturersTest='+JSON.stringify(mode==='manufacturers')+';window.__systemTest='+JSON.stringify(mode==='system')+';window.__settingsTest='+JSON.stringify(mode==='settings')+';window.__downloadTest='+JSON.stringify(mode==='downloads')+';('+harness.toString()+')()'
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost')
  if(requests.length<256)requests.push({method:req.method,path:url.pathname})
