@@ -52,6 +52,13 @@ func TestGoWireContracts(t *testing.T) {
 		"dnsManual":   &models.GuideDNSConfigResponse{Result: &models.GuideDNSConfigResponseResult{InterfaceName: "wan", DNSProto: "manual", ManualDNSIP: []string{"1.1.1.1"}}},
 		"pppoe":       &models.GuidePppoeStatusResponse{Result: &models.GuidePppoeStatusResponseResult{Account: "fixture-account", Password: "fixture-password"}},
 	}
+	result["systemOperations"] = map[string]any{
+        "token": &models.SystemCsrfTokenResponse{Result: &models.SystemCsrfTokenResponseResult{Token: "fixture-token"}},
+        "modulesEmpty": &models.SystemModuleSettingsResponse{Result: &models.SystemModuleSettingsResponseResult{DiableDisplay: []string{}}},
+        "modules": &models.SystemModuleSettingsResponse{Result: &models.SystemModuleSettingsResponseResult{DiableDisplay: []string{"devices", "unknown ' $ ` module"}}},
+        "passwordUnchanged": &models.SDKNormalResponse{Error: models.ResponseError("-100"), Scope: models.ResponseScope("system.setpassd")},
+    }
+
 	raw, err := json.MarshalIndent(result, "", "  ")
 	if err != nil {
 		t.Fatal(err)

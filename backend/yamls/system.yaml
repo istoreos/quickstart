@@ -155,6 +155,7 @@ definitions:
 
   SystemModuleSettingsResponse:
     type: object
+    required: [result]
     properties:
       success:
         $ref: "common.yaml#/definitions/responseSuccess"
@@ -164,8 +165,11 @@ definitions:
         $ref: "common.yaml#/definitions/responseScope"
       result:
         type: object
+        x-nullable: true
+        required: [diableDisplay]
         properties: 
           diableDisplay:
             type: array
+            x-nullable: true
             items:
               type: string

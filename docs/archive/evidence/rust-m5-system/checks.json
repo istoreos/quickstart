@@ -1,0 +1,36 @@
+{
+  "timestamp": 1796135559,
+  "evidenceType": "observed command exits summarized; browser raw evidence alongside",
+  "checks": [
+    {
+      "command": "npm test",
+      "exit": 0,
+      "tests": 46
+    },
+    {
+      "command": "npm run build:rust",
+      "exit": 0
+    },
+    {
+      "command": "npm run build:go",
+      "exit": 0
+    },
+    {
+      "command": "node test/checkRustBuild.cjs",
+      "exit": 0
+    },
+    {
+      "command": "QSR_WIRE_FIXTURES=... go test ./contract ./modules/system/...",
+      "exit": 0
+    }
+  ],
+  "sourceSha256": {
+    "web/src/lite/SystemOperations.vue": "9578c5eb6021e53c6986e9bab5c11c7de3ac28770ef691efd6d57d0b40f12303",
+    "web/src/lite/systemClient.ts": "9a5d4c628df70f0f42ccc6b74d65b08bbf7461bd0401b81079b6ca8e920f6e12",
+    "web/src/lite/SystemPage.vue": "6511a4b64570cd58eda95945fd0006601d5782f5736cd83892cb775bcda88418",
+    "web/src/backend/capabilities.ts": "6467bfc81cfab5d39ed17e6e29686e71117557f6f172888a0a6c4180165f3b02",
+    "backend/yamls/quickstart.yaml": "b46792c96e8b9ff6bf66fa3302e7d216eb227fd516b44120a15252bd19250daf",
+    "backend/yamls/system.yaml": "a1407f9f0ee366f5a7b94cb70ae81644c6193eae6995a3b8c045dcb14e23d3f8"
+  },
+  "passed": true
+}

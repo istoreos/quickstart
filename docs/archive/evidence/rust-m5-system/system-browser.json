@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "checks": [
+    "administrator password submitted once and form cleared",
+    "module display configuration persisted, including unknown module",
+    "current authenticated token read without browser persistence",
+    "confirmed reboot helper called without automatic retry"
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/admin/quickstart/system"
+    },
+    {
+      "method": "GET",
+      "path": "/luci-static/quickstart/index.js"
+    },
+    {
+      "method": "GET",
+      "path": "/luci-static/quickstart/vendor.js"
+    },
+    {
+      "method": "GET",
+      "path": "/luci-static/quickstart/app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/luci-static/quickstart/style.css"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/capabilities/"
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/module-settings/"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/system/setPassword/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/capabilities/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/module-settings/"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/system/module-settings/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/capabilities/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/module-settings/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/module-settings/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/getToken/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/capabilities/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/module-settings/"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/system/reboot/"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/system/capabilities/"
+    },
+    {
+      "method": "POST",
+      "path": "/__test/result"
+    }
+  ],
+  "environment": "fresh headless Firefox, loopback test gateway, Rust UDS, synthetic rpcd fixtures",
+  "logs": "*** You are running in headless mode.\n[GFX1-]: glxtest: Unable to open a connection to the X server\n[GFX1-]: RenderCompositorSWGL failed mapping default framebuffer, no dt\n"
+}

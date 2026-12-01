@@ -232,6 +232,7 @@ paths:
 
   /cgi-bin/luci/istore/system/reboot/:
     post:
+      operationId: PostSystemReboot
       tags:
         - "system"
       summary: "重启系统"  
@@ -245,6 +246,7 @@ paths:
   
   /cgi-bin/luci/istore/system/setPassword/:
     post:
+      operationId: PostSystemSetPassword
       tags:
         - "system"
       summary: "设置密码"  
@@ -265,6 +267,7 @@ paths:
 
   /cgi-bin/luci/istore/system/getToken/:
     get:
+      operationId: GetSystemGetSession
       tags:
         - "system"
       summary: " 获取 csrftoken"  
@@ -2161,6 +2164,7 @@ paths:
 
   /cgi-bin/luci/istore/system/module-settings/:
     post:
+      operationId: PostSystemModuleSettings
       tags:
         - "system"
       summary: "配置模块显示设置"
@@ -2180,6 +2184,7 @@ paths:
           schema:
             $ref: "common.yaml#/definitions/SDKNormalResponse"
     get:
+      operationId: GetSystemModuleSettings
       tags:
         - "system"
       summary: "获取当前模块显示设置"
@@ -2309,3 +2314,13 @@ paths:
           description: Existing Go synchronous response; success is explicitly null when unset
           schema:
             $ref: "common.yaml#/definitions/SDKNormalResponse"
+
+  /cgi-bin/luci/istore/system/poweroff/:
+    post:
+      operationId: PostSystemPowerOff
+      summary: Existing Go poweroff operation
+      responses:
+        200:
+          description: OK
+          schema:
+            $ref: common.yaml#/definitions/SDKNormalResponse

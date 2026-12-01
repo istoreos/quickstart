@@ -13,7 +13,31 @@ async function harness(){
  const button=(root,text)=>[...(root?.querySelectorAll('button')||[])].find(b=>b.textContent.trim()===text)
  const field=name=>[...document.querySelectorAll('fieldset')].find(f=>f.querySelector('legend')?.textContent.trim()===name)
  try{
-  if(window.__settingsTest){
+  if(window.__systemTest){
+    const checks=[]
+    await wait(()=>document.querySelector('section form select'))
+    const root=()=>document.querySelector('section'),select=()=>root().querySelector('select')
+    const choose=async action=>{select().value=action;select().dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,20))}
+    const set=(input,value)=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}))}
+    const confirm=async()=>{const input=root().querySelector('input[type=checkbox]');input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,20))}
+    await choose('password');const passwords=root().querySelectorAll('input[type=password]');set(passwords[0],'browser-system-password');set(passwords[1],'browser-system-password');await confirm();button(root(),'Change administrator password').click();await new Promise(r=>setTimeout(r,20))
+    await wait(()=>root().innerText.includes('Completed.'))
+    if([...root().querySelectorAll('input[type=password]')].some(input=>input.value))throw Error('password remained in form')
+    checks.push('administrator password submitted once and form cleared')
+    await choose('modules');await wait(()=>root().querySelector('textarea')&&!root().querySelector('textarea').disabled);set(root().querySelector('textarea'),'devices\nunknown-module');await confirm();button(root(),'Save hidden modules').click();await new Promise(r=>setTimeout(r,20))
+    await wait(()=>root().innerText.includes('Completed.'))
+    const state=await fetch('/cgi-bin/luci/istore/system/module-settings/').then(r=>r.json())
+    if(JSON.stringify(state.result.diableDisplay)!==JSON.stringify(['devices','unknown-module']))throw Error('module configuration mismatch')
+    checks.push('module display configuration persisted, including unknown module')
+    await choose('token');button(root(),'Read current session token').click();await wait(()=>root().querySelector('input[readonly]'))
+    if(root().querySelector('input[readonly]').value!=='fixture-token')throw Error('session token mismatch')
+    if(sessionStorage.length||localStorage.length)throw Error('system credentials persisted in browser storage')
+    checks.push('current authenticated token read without browser persistence')
+    await choose('reboot');await confirm();button(root(),'Reboot').click();await wait(()=>root().innerText.includes('System command accepted'))
+    if(root().querySelector('input[type=checkbox]').checked)throw Error('power confirmation remained armed')
+    checks.push('confirmed reboot helper called without automatic retry')
+    await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:true,checks,errors})});return
+  }else if(window.__settingsTest){
     await wait(()=>document.querySelector('.settings form'))
     const root=()=>document.querySelector('.settings')
     const checks=[]
@@ -102,7 +126,7 @@ async function harness(){
   await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:false,error:String(error),errors,text:document.body.innerText.slice(0,3000),inputs:[...document.querySelectorAll('input[maxlength="512"]')].map(i=>i.value),selects:[...document.querySelectorAll('select')].map(s=>[...s.options].map(o=>({text:o.text,value:o.value}))),downloads:window.__downloadTest?await fetch('/cgi-bin/luci/istore/rust/v1/downloads/download/partition/list/').then(r=>r.json()):undefined})})
  }
 }
-const script='window.__settingsTest='+JSON.stringify(mode==='settings')+';window.__downloadTest='+JSON.stringify(mode==='downloads')+';('+harness.toString()+')()'
+const script='window.__systemTest='+JSON.stringify(mode==='system')+';window.__settingsTest='+JSON.stringify(mode==='settings')+';window.__downloadTest='+JSON.stringify(mode==='downloads')+';('+harness.toString()+')()'
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost')
  if(requests.length<256)requests.push({method:req.method,path:url.pathname})
@@ -114,7 +138,7 @@ const server=http.createServer((req,res)=>{
   const proxy=http.request({socketPath,path:req.url,method:req.method,headers:{...req.headers,'x-forwarded-sid':'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','x-forwarded-token':'fixture-token'}},upstream=>{res.writeHead(upstream.statusCode,upstream.headers);upstream.pipe(res)})
   proxy.on('error',error=>{res.writeHead(502);res.end(String(error))});req.pipe(proxy);return
  }
- if(['/cgi-bin/luci/admin/quickstart','/cgi-bin/luci/admin/quickstart/downloads','/cgi-bin/luci/admin/quickstart/settings'].includes(url.pathname)){
+ if(['/cgi-bin/luci/admin/quickstart','/cgi-bin/luci/admin/quickstart/downloads','/cgi-bin/luci/admin/quickstart/settings','/cgi-bin/luci/admin/quickstart/system'].includes(url.pathname)){
   let html=fs.readFileSync(path.join(dist,'index.html'),'utf8')
   html=html.replace('<head>','<head><script>window.vue_lang="en";window.vue_base="/cgi-bin/luci/admin/quickstart";</script>')
   html=html.replace('</body>','<script type="module">'+script+'</script></body>')
@@ -127,7 +151,7 @@ const server=http.createServer((req,res)=>{
 ;(async()=>{
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
-  const url='http://127.0.0.1:'+server.address().port+'/cgi-bin/luci/admin/quickstart'+(mode==='downloads'?'/downloads':mode==='settings'?'/settings':'')
+  const url='http://127.0.0.1:'+server.address().port+'/cgi-bin/luci/admin/quickstart'+(mode==='downloads'?'/downloads':mode==='settings'?'/settings':mode==='system'?'/system':'')
   firefox=spawn('/bin/firefox',['--headless','--no-remote','--profile',profile,url],{detached:true,env:{...process.env,MOZ_HEADLESS:'1'},stdio:['ignore','pipe','pipe']})
   for(const stream of [firefox.stdout,firefox.stderr])stream.on('data',chunk=>{if(logs.join('').length<8192)logs.push(chunk.toString())})
   firefox.on('error',error=>complete({passed:false,error:String(error)}))
@@ -135,6 +159,7 @@ const server=http.createServer((req,res)=>{
   const result=await finished;clearTimeout(timer)
   result.requests=requests;result.environment='fresh headless Firefox, loopback test gateway, Rust UDS, synthetic rpcd fixtures'
   result.logs=logs.join('').slice(0,8192)
+  if(mode==='system'&&['setPassword','module-settings','reboot'].some(name=>requests.filter(r=>r.method==='POST'&&r.path==='/cgi-bin/luci/istore/system/'+name+'/').length!==1)){result.passed=false;result.error='system operation duplicated or omitted'}
   if(mode==='settings'&&requests.filter(r=>r.method==='POST'&&r.path==='/cgi-bin/luci/istore/rust/v1/settings/apply/').length!==9){result.passed=false;result.error='settings operation was duplicated or omitted'}
   if(requests.some(r=>/\/(raid|docker|dhns|lvm|sandbox)\//.test(r.path))){result.passed=false;result.error='unsupported business request'}
   fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n')
