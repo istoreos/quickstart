@@ -1,7 +1,7 @@
 <template>
   <main class="system-page">
     <h1>Quickstart Rust</h1>
-    <nav><a :href="base">{{english?'Home':'首页'}}</a> · <a v-if="allowed.has('downloads.status.read')" :href="base+'/downloads'">{{english?'Downloaders':'下载器'}}</a></nav>
+    <nav><a :href="base">{{english?'Home':'首页'}}</a> · <a v-if="allowed.has('downloads.status.read')" :href="base+'/downloads'">{{english?'Downloaders':'下载器'}}</a> · <a v-if="allowed.has('settings.read')" :href="base+'/settings'">{{english?'Network settings':'网络设置'}}</a></nav>
     <p>{{ english ? 'System overview' : '系统概览' }}</p>
     <p v-if="unsupported" role="status">{{ english ? 'This page is unavailable.' : '当前页面暂不支持。' }}</p>
     <template v-else>
@@ -9,7 +9,8 @@
       <p v-if="!Object.keys(records).length && !error" role="status">{{ english ? 'Loading…' : '正在加载…' }}</p>
       <p v-for="(reason,operation) in failures" :key="operation" role="status">{{ operation }}: {{ english ? 'Data unavailable' : '数据暂不可用' }}</p>
       <DownloaderCards v-if="downloadPage&&allowed.has('downloads.status.read')" :status="records['downloads.status.read']" :partitions="records['downloads.partitions.read']" :allowed="allowed" @reload="refresh"/>
-      <template v-if="!downloadPage">
+      <SettingsEditor v-if="settingsPage&&allowed.has('settings.read')" :snapshot="records['settings.read']" :allowed="allowed" @reload="refresh"/>
+      <template v-if="!downloadPage&&!settingsPage">
       <p v-if="homeLayout&&!homeLayout.value" role="status">{{english?'Saved layout is unavailable; showing a read-only overview.':'已保存布局暂不可用，当前仅展示只读概览。'}}</p>
       <section v-if="favorites.length"><h2>{{english?'Favorites':'收藏'}}</h2><ul><li v-for="item in favorites" :key="item.id"><a :href="item.href" target="_blank" rel="noopener noreferrer">{{item.name}}</a></li></ul></section>
       <div v-for="row in rows" :key="row.id" class="home-row" :style="{minHeight:row.height+'px',gridTemplateColumns:row.columns.map(col=>col.weight+'fr').join(' ')}">
@@ -40,6 +41,7 @@ import OverviewCards from './OverviewCards.vue'
 import DeviceAppsCards from './DeviceAppsCards.vue'
 import HomeEditor from './HomeEditor.vue'
 import DownloaderCards from './DownloaderCards.vue'
+import SettingsEditor from './SettingsEditor.vue'
 import {homeSnapshot,visibleRows,safeHomeURL} from './homeModel'
 import {applicationEntry} from './applicationEntry'
 const english=window.vue_lang==='en'
@@ -65,7 +67,8 @@ function clear(){for(const key of Object.keys(records) as Operation[])delete rec
 const path=window.location.pathname.replace(/\/$/,'')
 const base=(window.vue_base||'/cgi-bin/luci/admin/quickstart').replace(/\/$/,'')
 const downloadPage=path===base+'/downloads'
-const unsupported=path!==''&&path!==base&&!downloadPage
+const settingsPage=path===base+'/settings'
+const unsupported=path!==''&&path!==base&&!downloadPage&&!settingsPage
 const labels: Record<string,string>=english?{}:{model:'设备型号',firmwareVersion:'固件版本',kernelVersion:'内核版本',quickstart:'Quickstart 版本',cpuUsage:'CPU 使用率 (%)',memTotal:'总内存',memAvailable:'可用内存',memAvailablePercentage:'可用内存 (%)',localtime:'UTC 时间',uptime:'运行时间 (秒)',uptimeHuman:'运行时间'}
 const reader=new SystemReader((operation,result)=>{
   delete failures[operation];records[operation]=result
@@ -77,7 +80,7 @@ const reader=new SystemReader((operation,result)=>{
   error.value=operations.size?'':'unavailable'
   for(const key of Object.keys(records) as Operation[])if(!operations.has(key))delete records[key]
   for(const key of Object.keys(failures) as Operation[])if(!operations.has(key))delete failures[key]
-},operation=>downloadPage?operation.startsWith('downloads.'):!operation.startsWith('downloads.')||visibleRows(homeLayout.value?.value,allowed.value).some(row=>row.columns.some(col=>col.cards.includes('downloads'))))
+},operation=>settingsPage?operation==='settings.read':operation==='settings.read'?false:downloadPage?operation.startsWith('downloads.'):!operation.startsWith('downloads.')||visibleRows(homeLayout.value?.value,allowed.value).some(row=>row.columns.some(col=>col.cards.includes('downloads'))))
 function refresh(){if(!unsupported&&!document.hidden)void reader.refresh()}
 function visibility(){reader.pause();clear();refresh()}
 onMounted(()=>{refresh();document.addEventListener('visibilitychange',visibility)})

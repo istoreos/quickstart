@@ -40,10 +40,12 @@ definitions:
 
   SDKNormalResponse:
     type: object
-    required:
-      - success
+    required: [success]
+    # Go SDKNormalResponse.Success is a nullable pointer without omitempty.
     properties:
       success:
+        x-omitempty: false
+        x-nullable: true
         $ref: "#/definitions/responseSuccess"
       error:
         $ref: "#/definitions/responseError"

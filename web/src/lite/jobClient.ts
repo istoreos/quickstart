@@ -32,6 +32,28 @@ export class JobClient {
       return value.result
     }finally{clearTimeout(deadline);if(this.controller===controller)this.controller=undefined}
   }
+  async resume(jobId:string,capability:Operation,progress:(report:Progress)=>void):Promise<Progress> {
+    if(this.closed||!this.allowed().has(capability)||!this.allowed().has('home.jobs.read'))throw Error('unsupported')
+    if(!/^[a-f0-9-]{1,80}$/.test(jobId))throw Error('invalid-response')
+    if(this.controller)throw Error('busy')
+    const controller=new AbortController();this.controller=controller;const generation=this.generation
+    const deadline=setTimeout(()=>controller.abort(),30000)
+    try {
+      for(let i=0;i<120;i++){
+        if(this.closed||generation!==this.generation||controller.signal.aborted||!this.allowed().has(capability)||!this.allowed().has('home.jobs.read'))throw cancelled()
+        const value=await readEnvelope('/cgi-bin/luci/istore/rust/v1/home/jobs/'+jobId+'/',controller.signal)
+        if(this.closed||generation!==this.generation||controller.signal.aborted||!this.allowed().has(capability)||!this.allowed().has('home.jobs.read'))throw cancelled()
+        const report=value.result as Progress
+        if(!report||report.jobId!==jobId||!['queued','running','succeeded','failed','expired','interrupted'].includes(report.state))throw Error('invalid-response')
+        progress(report)
+        if(report.state==='succeeded')return report
+        if(report.state==='failed')throw Error(report.error||'unavailable')
+        if(report.state==='expired'||report.state==='interrupted')throw Error('outcome-unknown')
+        await delay(controller.signal)
+      }
+      throw Error('outcome-unknown')
+    }finally{clearTimeout(deadline);if(this.controller===controller)this.controller=undefined}
+  }
   async submit(path:string,capability:Operation,body:Record<string,unknown>,progress:(report:Progress)=>void):Promise<Progress> {
     const supported=()=>this.allowed().has(capability)&&this.allowed().has('home.jobs.read')
     if(this.closed||!supported())throw Error('unsupported')

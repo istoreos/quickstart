@@ -94,3 +94,31 @@ test('download page readers skip home and unsupported modules entirely',async()=
  const reader=new SystemReader(()=>{},()=>assert.fail('unexpected'),()=>{},op=>op.startsWith('downloads.'))
  try{await reader.refresh();assert.deepEqual(calls,[capabilityPath,'/cgi-bin/luci/istore/rust/v1/downloads/download-service/status/','/cgi-bin/luci/istore/rust/v1/downloads/download/partition/list/'])}finally{reader.close();global.fetch=original}
 })
+
+const {settingsDraft,settingsAction,reconnectURL}=load('src/lite/settingsModel.ts')
+test('settings drafts never import passwords and selected actions carry only relevant fields',()=>{
+ const source={pppoe:{account:'user',password:'secret'},wireless:{ifaces:[{ifaceName:'ap',ssid:'test',key:'secret'}]},lan:{lanIp:'192.168.8.1'}}
+ const draft=settingsDraft('pppoe',source);assert.equal(draft.password,'');assert.equal(draft.key,'');draft.password='new-secret';
+ assert.deepEqual(settingsAction('pppoe',draft),{kind:'pppoe',account:'user',password:'new-secret',enable_lan_dhcp:false})
+ assert.deepEqual(settingsAction('finish_guide',draft),{kind:'finish_guide'})
+ draft.ssid='a'.repeat(33);draft.encryption='none';assert.throws(()=>settingsAction('wifi',draft),/invalid/)
+ draft.account='user\ncommand';assert.throws(()=>settingsAction('pppoe',draft),/invalid/)
+ const url=reconnectURL('192.168.9.1',{href:'http://old.example/cgi-bin/luci/admin/quickstart/settings?token=sensitive#sid'});assert.equal(url,'http://192.168.9.1/cgi-bin/luci/admin/quickstart/settings')
+ for(const ip of ['javascript:alert(1)','127.0.0.1','192.168.9.999','192.168.9.1/steal'])assert.equal(reconnectURL(ip,{href:'http://host/'}),undefined)
+})
+test('resuming settings observes only the existing receipt without submitting configuration',async()=>{
+ const original=global.fetch,calls=[],reports=[];const client=new JobClient(()=>new Set(['settings.lan.configure','home.jobs.read']))
+ global.fetch=async(path,options)=>{calls.push({path,method:options.method});return Response.json({result:{jobId:'abc-9',state:'succeeded'}})}
+ try{assert.equal((await client.resume('abc-9','settings.lan.configure',r=>reports.push(r.state))).state,'succeeded');assert.deepEqual(reports,['succeeded']);assert.deepEqual(calls,[{path:'/cgi-bin/luci/istore/rust/v1/home/jobs/abc-9/',method:undefined}])}finally{client.close();global.fetch=original}
+})
+test('late settings receipt is discarded after capability revocation',async()=>{
+ const original=global.fetch,allowed=new Set(['settings.lan.configure','home.jobs.read']),reports=[];let release
+ const client=new JobClient(()=>allowed);global.fetch=async()=>{await new Promise(r=>release=r);return Response.json({result:{jobId:'abc-9',state:'succeeded'}})}
+ try{const pending=client.resume('abc-9','settings.lan.configure',r=>reports.push(r));allowed.clear();release();await assert.rejects(pending,e=>e.name==='AbortError');assert.deepEqual(reports,[])}finally{client.close();global.fetch=original}
+})
+test('settings page reads only its capability-approved settings state',async()=>{
+ const {SystemReader,capabilityPath}=load('src/backend/capabilities.ts'),original=global.fetch,calls=[]
+ global.fetch=async path=>{calls.push(path);return Response.json(path===capabilityPath?{result:{schemaVersion:1,product:'quickstart-rust',operations:['settings.read','settings.plan','settings.lan.configure','system.status.read','home.layout.read','downloads.status.read']}}:{result:{state:'ready'}})}
+ const reader=new SystemReader(()=>{},()=>assert.fail('unexpected failure'),()=>{},op=>op==='settings.read')
+ try{await reader.refresh();assert.deepEqual(calls,[capabilityPath,'/cgi-bin/luci/istore/rust/v1/settings/'])}finally{reader.close();global.fetch=original}
+})

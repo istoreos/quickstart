@@ -490,6 +490,7 @@ paths:
 
   /cgi-bin/luci/istore/guide/need/setup/:
     get:
+      operationId: GetGuideNeedSetup
       tags:
         - "guide"
       summary: "需要快速设置无线或者网络"
@@ -504,6 +505,7 @@ paths:
 
   /cgi-bin/luci/istore/guide/pppoe/:
     post:
+      operationId: PostGuidePppoe
       tags:
         - "guide"
       summary: "配置pppoe拨号"
@@ -523,6 +525,7 @@ paths:
           schema:
             $ref: "common.yaml#/definitions/SDKNormalResponse"
     get:
+      operationId: GetGuidePppoe
       tags:
         - "guide"
       summary: "查看pppoe拨号配置"
@@ -681,6 +684,7 @@ paths:
   
   /cgi-bin/luci/istore/guide/lan/:
     post:
+      operationId: PostGuideLan
       tags:
         - "guide"
       summary: "更换内网地址"
@@ -700,6 +704,7 @@ paths:
           schema:
             $ref: "common.yaml#/definitions/SDKNormalResponse"
     get:
+      operationId: GetGuideLan
       tags:
         - "guide"
       summary: "lan口网络信息"
@@ -714,6 +719,7 @@ paths:
 
   /cgi-bin/luci/istore/guide/client-mode/:
     post:
+      operationId: PostGuideClientMode
       tags:
         - "guide"
       summary: "配置为连接现有路由模式"
@@ -733,6 +739,7 @@ paths:
           schema:
             $ref: "common.yaml#/definitions/SDKNormalResponse"
     get:
+      operationId: GetGuideClientMode
       tags:
         - "guide"
       summary: "配置为连接现有路由模式"
@@ -768,6 +775,7 @@ paths:
 
   /cgi-bin/luci/istore/guide/dns-config/:
     post:
+      operationId: PostGuideDnsConfig
       tags:
         - "guide"
       summary: "配置DNS"
@@ -787,6 +795,7 @@ paths:
           schema:
             $ref: "network.yaml#/definitions/GuideDnsConfigResponse"
     get:
+      operationId: GetGuideDnsConfig
       tags:
         - "guide"
       summary: "获取当前DNS配置"
@@ -1433,6 +1442,7 @@ paths:
 
   /cgi-bin/luci/istore/wireless/list-iface/:
     get:
+      operationId: GetWirelessListIface
       tags:
         - "wireless"
       summary: "list iface of wireless"
@@ -1447,6 +1457,7 @@ paths:
 
   /cgi-bin/luci/istore/wireless/enable-iface/:
     post:
+      operationId: PostWirelessEnableIface
       tags:
         - "wireless"
       summary: "enable iface"
@@ -1601,6 +1612,7 @@ paths:
 
   /cgi-bin/luci/istore/lanctrl/listStaticDevices/:
     get:
+      operationId: GetLanStaticDevices
       tags:
         - "lanctrl"
       summary: "List all static assigned devices in LAN"
@@ -2064,6 +2076,7 @@ paths:
 
   /cgi-bin/luci/istore/lanctrl/staticDeviceConfig/:
     post:
+      operationId: PostLanStaticDeviceConfig
       tags:
         - "lanctrl"
       summary: "Assign static address to device"
@@ -2081,7 +2094,7 @@ paths:
         200:
           description: "成功或者失败"
           schema:
-            $ref: "common.yaml#/definitions/SDKNormalResponse"
+            $ref: "common.yaml#/definitions/JsonResponse"
 
   /cgi-bin/luci/istore/lanctrl/speedLimitConfig/:
     post:
@@ -2284,3 +2297,15 @@ paths:
         required: true
         schema:
           $ref: compat.yaml#/definitions/HomeRestoreRequest
+
+  /cgi-bin/luci/istore/guide/finish/setup/:
+    post:
+      operationId: PostGuideFinishSetup
+      tags: [guide]
+      summary: Finish the legacy guide without rewriting network configuration
+      produces: [application/json]
+      responses:
+        200:
+          description: Existing Go synchronous response; success is explicitly null when unset
+          schema:
+            $ref: "common.yaml#/definitions/SDKNormalResponse"

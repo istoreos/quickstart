@@ -218,6 +218,9 @@ definitions:
   LANStaticAssigned:
     type: object
     properties:
+      networkId:
+        type: string
+        description: Optional request scope consumed by the Go route before DTO decoding; absent selects lan.
       hostname:
         type: string
       assignedIP:

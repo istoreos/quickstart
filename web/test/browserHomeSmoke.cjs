@@ -10,9 +10,41 @@ const finished=new Promise(resolve=>complete=resolve)
 async function harness(){
  const errors=[];window.addEventListener('error',e=>{if(errors.length<8)errors.push(e.message)})
  const wait=async predicate=>{const deadline=Date.now()+20000;while(!predicate()){if(Date.now()>deadline)throw Error('DOM readiness deadline');await new Promise(r=>setTimeout(r,25))}}
- const button=(root,text)=>[...root.querySelectorAll('button')].find(b=>b.textContent.trim()===text)
+ const button=(root,text)=>[...(root?.querySelectorAll('button')||[])].find(b=>b.textContent.trim()===text)
  const field=name=>[...document.querySelectorAll('fieldset')].find(f=>f.querySelector('legend')?.textContent.trim()===name)
  try{
+  if(window.__settingsTest){
+    await wait(()=>document.querySelector('.settings form'))
+    const root=()=>document.querySelector('.settings')
+    const checks=[]
+    const input=(label,value)=>{const holder=[...root()?.querySelectorAll('fieldset label')].find(v=>v.textContent.trim().startsWith(label));if(!holder)throw Error('missing field '+label);const target=holder.querySelector('input,select');if(target.type==='checkbox'){target.checked=value;target.dispatchEvent(new Event('change',{bubbles:true}))}else{target.value=value;target.dispatchEvent(new Event(target.tagName==='SELECT'?'change':'input',{bubbles:true}))}}
+    async function apply(kind,fill,reload=false){
+      await wait(()=>root()?.querySelector('form>label select'));const operation=root()?.querySelector('form>label select')
+      operation.value=kind;operation.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,30));await fill(input)
+      button(root(),'Preview changes').click();await wait(()=>button(root(),'Confirm and apply'))
+      if(!button(root(),'Confirm and apply').disabled)throw Error('confirmation was not required')
+      const confirm=[...root()?.querySelectorAll('label')].find(v=>v.textContent.includes('I have checked')).querySelector('input');confirm.checked=true;confirm.dispatchEvent(new Event('change',{bubbles:true}))
+      await wait(()=>!button(root(),'Confirm and apply').disabled);button(root(),'Confirm and apply').click()
+      if(reload){await wait(()=>sessionStorage.getItem('quickstart-rust:settings:last-job'));sessionStorage.setItem('qsm5-reloaded','1');window.location.reload();return}
+      await wait(()=>root()?.textContent.includes('Configuration applied and verified.')&&button(root(),'Preview changes')&&!button(root(),'Preview changes').disabled)
+      checks.push(kind+' DOM preview/confirm/owned verification')
+    }
+    if(!sessionStorage.getItem('qsm5-reloaded')){await apply('lan',async set=>set('LAN IP','192.168.9.1'),true);return}
+    await wait(()=>root()?.textContent.includes('Configuration applied and verified.'));checks.push('accepted LAN operation survives full page reload and receipt resume without resubmission')
+    await apply('pppoe',async set=>{set('Account','fixture-account');set('Password','fixture-password')})
+    await apply('dns',async set=>{set('DNS mode','manual');await new Promise(r=>setTimeout(r,10));set('DNS servers','1.1.1.1')})
+    await apply('wifi',async set=>{set('SSID','browser-wifi');set('Wireless password','browser-password')})
+    await apply('wifi_enable',async set=>set('Enable this wireless interface',false))
+    await apply('dhcp',async set=>{set('Enable DHCP server',true);await new Promise(r=>setTimeout(r,10));set('Pool start','192.168.9.20');set('Pool end','192.168.9.30');set('Lease time','30m')})
+    await apply('lease',async set=>{set('MAC address','02:00:00:00:00:01');set('Hostname','browser-host');set('Assigned IP','192.168.9.50')})
+    await apply('finish_guide',async()=>{})
+    await apply('wan',async set=>set('Protocol','dhcp'))
+    const state=await fetch('/cgi-bin/luci/istore/rust/v1/settings/').then(r=>r.json())
+    if(state.result.lan.lanIp!=='192.168.9.1'||state.result.lan.dhcpStart!=='192.168.9.20'||state.result.lan.dhcpEnd!=='192.168.9.30'||state.result.leases[0].assignedIP!=='192.168.9.50'||state.result.wireless.ifaces[0].ssid!=='browser-wifi'||state.result.wireless.ifaces[0].disabled!==true)throw Error('persisted settings mismatch')
+    if(JSON.stringify(state).includes('fixture-password')||JSON.stringify(state).includes('browser-password'))throw Error('settings credential disclosure')
+    checks.push('persisted settings and credential redaction');sessionStorage.removeItem('qsm5-reloaded')
+    await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:true,checks,errors})});return
+  }
   if(window.__downloadTest){
     await wait(()=>document.querySelectorAll('section[data-service]').length===3)
     for(const service of ['aria2','qbittorrent','transmission']){
@@ -70,7 +102,7 @@ async function harness(){
   await fetch('/__test/result',{method:'POST',body:JSON.stringify({passed:false,error:String(error),errors,text:document.body.innerText.slice(0,3000),inputs:[...document.querySelectorAll('input[maxlength="512"]')].map(i=>i.value),selects:[...document.querySelectorAll('select')].map(s=>[...s.options].map(o=>({text:o.text,value:o.value}))),downloads:window.__downloadTest?await fetch('/cgi-bin/luci/istore/rust/v1/downloads/download/partition/list/').then(r=>r.json()):undefined})})
  }
 }
-const script='window.__downloadTest='+JSON.stringify(mode==='downloads')+';('+harness.toString()+')()'
+const script='window.__settingsTest='+JSON.stringify(mode==='settings')+';window.__downloadTest='+JSON.stringify(mode==='downloads')+';('+harness.toString()+')()'
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost')
  if(requests.length<256)requests.push({method:req.method,path:url.pathname})
@@ -82,7 +114,7 @@ const server=http.createServer((req,res)=>{
   const proxy=http.request({socketPath,path:req.url,method:req.method,headers:{...req.headers,'x-forwarded-sid':'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','x-forwarded-token':'fixture-token'}},upstream=>{res.writeHead(upstream.statusCode,upstream.headers);upstream.pipe(res)})
   proxy.on('error',error=>{res.writeHead(502);res.end(String(error))});req.pipe(proxy);return
  }
- if(['/cgi-bin/luci/admin/quickstart','/cgi-bin/luci/admin/quickstart/downloads'].includes(url.pathname)){
+ if(['/cgi-bin/luci/admin/quickstart','/cgi-bin/luci/admin/quickstart/downloads','/cgi-bin/luci/admin/quickstart/settings'].includes(url.pathname)){
   let html=fs.readFileSync(path.join(dist,'index.html'),'utf8')
   html=html.replace('<head>','<head><script>window.vue_lang="en";window.vue_base="/cgi-bin/luci/admin/quickstart";</script>')
   html=html.replace('</body>','<script type="module">'+script+'</script></body>')
@@ -95,7 +127,7 @@ const server=http.createServer((req,res)=>{
 ;(async()=>{
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
-  const url='http://127.0.0.1:'+server.address().port+'/cgi-bin/luci/admin/quickstart'+(mode==='downloads'?'/downloads':'')
+  const url='http://127.0.0.1:'+server.address().port+'/cgi-bin/luci/admin/quickstart'+(mode==='downloads'?'/downloads':mode==='settings'?'/settings':'')
   firefox=spawn('/bin/firefox',['--headless','--no-remote','--profile',profile,url],{detached:true,env:{...process.env,MOZ_HEADLESS:'1'},stdio:['ignore','pipe','pipe']})
   for(const stream of [firefox.stdout,firefox.stderr])stream.on('data',chunk=>{if(logs.join('').length<8192)logs.push(chunk.toString())})
   firefox.on('error',error=>complete({passed:false,error:String(error)}))
@@ -103,6 +135,7 @@ const server=http.createServer((req,res)=>{
   const result=await finished;clearTimeout(timer)
   result.requests=requests;result.environment='fresh headless Firefox, loopback test gateway, Rust UDS, synthetic rpcd fixtures'
   result.logs=logs.join('').slice(0,8192)
+  if(mode==='settings'&&requests.filter(r=>r.method==='POST'&&r.path==='/cgi-bin/luci/istore/rust/v1/settings/apply/').length!==9){result.passed=false;result.error='settings operation was duplicated or omitted'}
   if(requests.some(r=>/\/(raid|docker|dhns|lvm|sandbox)\//.test(r.path))){result.passed=false;result.error='unsupported business request'}
   fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n')
   console.log(result.passed?'PASS browser '+mode+' DOM workflow':'FAIL browser: '+result.error)

@@ -29,7 +29,8 @@ global.fetch=(path,options)=>new Promise((resolve,reject)=>{
  req.on('error',reject);req.end(options.body)
 })
 const results=new Map(),failures=[]
-const reader=new SystemReader((operation,result)=>results.set(operation,result),reason=>failures.push(reason))
+// This fixture exercises the home reader; settings reads belong to its own page.
+const reader=new SystemReader((operation,result)=>results.set(operation,result),reason=>failures.push(reason),()=>{},op=>op!=='settings.read')
 ;(async()=>{
  try{
   await reader.refresh()

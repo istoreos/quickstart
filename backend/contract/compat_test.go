@@ -41,6 +41,17 @@ func TestGoWireContracts(t *testing.T) {
 		t.Fatal(err)
 	}
 	result := map[string]any{"downloadMissing": missing, "sdkSuccess": success, "homeMissingRepository": home}
+	result["settings"] = map[string]any{
+		"finish":      &models.SDKNormalResponse{},
+		"staticWrite": &models.JSONResponse{},
+		"need":        &models.GuideNeedSetupResponse{Result: &models.GuideNeedSetupInfo{Need: true, Wifi: true}},
+		"needFalse":   &models.GuideNeedSetupResponse{Result: &models.GuideNeedSetupInfo{}},
+		"lan":         &models.GuideLanSettingResponse{Result: &models.GuideLanSettingResponseResult{LanIP: "192.168.8.1", NetMask: "255.255.255.0", EnableDhcp: true, DhcpStart: "192.168.8.100", DhcpEnd: "192.168.8.249"}},
+		"client":      &models.GuideClientModeResponse{Result: &models.GuideClientModeResponseResult{WanProto: "dhcp", StaticIP: "10.0.0.2", SubnetMask: "255.255.255.0", Gateway: "10.0.0.1", DNSProto: "auto"}},
+		"dnsAuto":     &models.GuideDNSConfigResponse{Result: &models.GuideDNSConfigResponseResult{InterfaceName: "wan", DNSProto: "auto"}},
+		"dnsManual":   &models.GuideDNSConfigResponse{Result: &models.GuideDNSConfigResponseResult{InterfaceName: "wan", DNSProto: "manual", ManualDNSIP: []string{"1.1.1.1"}}},
+		"pppoe":       &models.GuidePppoeStatusResponse{Result: &models.GuidePppoeStatusResponseResult{Account: "fixture-account", Password: "fixture-password"}},
+	}
 	raw, err := json.MarshalIndent(result, "", "  ")
 	if err != nil {
 		t.Fatal(err)

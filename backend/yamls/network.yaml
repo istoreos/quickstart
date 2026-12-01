@@ -347,6 +347,7 @@ definitions:
         $ref: "common.yaml#/definitions/responseScope"
       result:
         type: object
+        required: [manualDnsIp]
         properties:
           wanProto:
             type: string
@@ -369,6 +370,8 @@ definitions:
           gateway:
             type: string
           manualDnsIp:
+            x-omitempty: false
+            x-nullable: true
             type: array
             items:
               type: string 
@@ -425,6 +428,7 @@ definitions:
         $ref: "common.yaml#/definitions/responseScope"
       result:
         type: object
+        required: [manualDnsIp]
         properties:
           interfaceName:
             type: string
@@ -435,6 +439,8 @@ definitions:
               - "manual"
               - "auto"     
           manualDnsIp:
+            x-omitempty: false
+            x-nullable: true
             type: array
             items:
               type: string 
