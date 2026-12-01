@@ -1,0 +1,72 @@
+{
+  "environment": "local Node/npm; SSD build wrapper; node_modules and dist in this worktree",
+  "recordKind": "summary of successful command outputs observed in this execution, plus generated artifact hashes; not a browser or LuCI acceptance",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "returncode": 0,
+      "result": "31 passed; 0 failed"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build:rust"
+      ],
+      "returncode": 0,
+      "result": "vue-tsc and Vite passed; 23 modules; existing Sass @import warning"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build:go"
+      ],
+      "returncode": 0,
+      "result": "vue-tsc and Vite passed; 1277 modules; existing Sass @import warnings"
+    },
+    {
+      "command": [
+        "node",
+        "test/checkRustBuild.cjs"
+      ],
+      "returncode": 0,
+      "result": "PASS: Rust entry and manifest exclude unimplemented business readers."
+    }
+  ],
+  "rustLiteArtifacts": [
+    {
+      "path": ".vite/manifest.json",
+      "bytes": 509,
+      "sha256": "1ee084145ffa16f272a0ec1d52feab2fa5c8d5f3e3309594d9bfb5b97307d284"
+    },
+    {
+      "path": "index.html",
+      "bytes": 605,
+      "sha256": "8bccb72d341b11b4592623523345cd70b69521f8c39238c3efb054e9f9028917"
+    },
+    {
+      "path": "luci-static/quickstart/app.js",
+      "bytes": 13680,
+      "sha256": "3e8450a6658adbb6b2792090ea0f1e95b20c11aff33cb94481c61740f93214b3"
+    },
+    {
+      "path": "luci-static/quickstart/index.js",
+      "bytes": 770,
+      "sha256": "f079e7aaa350f6307955cba4bfb47a6bb38d414d15f24b1d5000845bcd761944"
+    },
+    {
+      "path": "luci-static/quickstart/style.css",
+      "bytes": 7367,
+      "sha256": "8e49940043961400fcd86affbcc3cebed8eb9e8798a56873208df6dcb279de6f"
+    },
+    {
+      "path": "luci-static/quickstart/vendor.js",
+      "bytes": 64978,
+      "sha256": "c0f66aa3bda0060323f255eb88e1a4e8eb40d8eb80b98db6f6a51bb10c94d52c"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // Business support is separate from widget geometry and service installation.
-export type Operation = 'system.version.read' | 'system.status.read' | 'network.overview.read' | 'network.ports.read' | 'network.traffic.read' | 'storage.mounts.read'
+export type Operation = 'system.version.read' | 'system.status.read' | 'network.overview.read' | 'network.ports.read' | 'network.traffic.read' | 'storage.mounts.read' | 'devices.observed.read' | 'apps.catalog.read'
 export const capabilityPath = '/cgi-bin/luci/istore/system/capabilities/'
 export const operationPaths: Record<Operation, string> = {
   'system.version.read': '/cgi-bin/luci/istore/u/system/version/',
@@ -8,6 +8,8 @@ export const operationPaths: Record<Operation, string> = {
   'network.ports.read': '/cgi-bin/luci/istore/network/port/list/',
   'network.traffic.read': '/cgi-bin/luci/istore/u/network/statistics/',
   'storage.mounts.read': '/cgi-bin/luci/istore/storage/mounts/',
+  'devices.observed.read': '/cgi-bin/luci/istore/devices/observed/',
+  'apps.catalog.read': '/cgi-bin/luci/istore/apps/installed/',
 }
 const known = new Set<string>(Object.keys(operationPaths))
 export function parseCapabilities(envelope: unknown): ReadonlySet<Operation> {
@@ -51,7 +53,7 @@ export class SystemReader {
   private generation = 0
   private closed = false
   constructor(private publish: (operation: Operation, result: Record<string, unknown>) => void,
-              private failure: (reason: string) => void,
+              private failure: (reason: string, operation?: Operation) => void,
               private changed: (operations: ReadonlySet<Operation>) => void = () => {}) {}
   pause() { this.generation++; this.controller?.abort(); clearTimeout(this.timer) }
   close() { this.closed = true; this.pause() }
@@ -66,10 +68,17 @@ export class SystemReader {
       this.changed(allowed)
       for (const operation of Object.keys(operationPaths) as Operation[]) {
         if (!allowed.has(operation)) continue
-        const response = await readEnvelope(operationPaths[operation], controller.signal)
-        if (!response.result || typeof response.result !== 'object' || Array.isArray(response.result)) throw new Error('invalid-response')
-        if (this.closed || generation !== this.generation) return
-        this.publish(operation, response.result)
+        try {
+          const response = await readEnvelope(operationPaths[operation], controller.signal)
+          if (!response.result || typeof response.result !== 'object' || Array.isArray(response.result)) throw new Error('invalid-response')
+          if (this.closed || generation !== this.generation) return
+          this.publish(operation, response.result)
+        } catch (error) {
+          if (this.closed || generation !== this.generation) return
+          const reason = error instanceof Error ? error.message : 'unavailable'
+          if (reason === 'permission' || controller.signal.aborted) throw error
+          this.failure(reason, operation)
+        }
       }
     } catch (error) {
       if (!this.closed && generation === this.generation) this.failure(error instanceof Error ? error.message : 'unavailable')

@@ -57,3 +57,24 @@ test('traffic chart is bounded to 60 samples and rejects invalid values',()=>{
  assert.equal(moduleState.exports.trafficSeries(Array.from({length:100},(_,i)=>({downloadSpeed:i})), 'downloadSpeed').split(' ').length,60)
  assert.equal(moduleState.exports.trafficSeries([{downloadSpeed:NaN},{downloadSpeed:-1}], 'downloadSpeed'),'')
 })
+
+test('one unavailable module does not erase other modules; auth failure stops all reads',async()=>{
+ const original=global.fetch,paths=[],published=[],failures=[]
+ const operations=['devices.observed.read','apps.catalog.read']
+ const reader=new SystemReader((op,result)=>published.push([op,result]),(...args)=>failures.push(args))
+ try{
+  global.fetch=async path=>{paths.push(path);return Response.json(path===capabilityPath?{result:{...envelope.result,operations}}:path.includes('/devices/')?{success:-1000,error:'unavailable'}:{result:{apps:[],complete:false,status:'metadata-unavailable'}})}
+  await reader.refresh();assert.deepEqual(failures,[['unavailable','devices.observed.read']]);assert.equal(published[0][0],'apps.catalog.read');assert.equal(published[0][1].complete,false)
+  paths.length=0;failures.length=0;published.length=0
+  global.fetch=async path=>{paths.push(path);return Response.json(path===capabilityPath?{result:{...envelope.result,operations}}:{success:-1001,error:'Forbidden'})}
+  await reader.refresh();assert.deepEqual(failures,[['permission']]);assert.equal(paths.length,2);assert.equal(published.length,0)
+ }finally{reader.close();global.fetch=original}
+})
+test('application entries reject external script encoded traversal and oversized links',()=>{
+ const moduleState={exports:{}}
+ const code=ts.transpileModule(readFileSync('src/lite/applicationEntry.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText
+ new Function('exports','require','module',code)(moduleState.exports,require,moduleState)
+ const entry=moduleState.exports.applicationEntry
+ assert.equal(entry('/cgi-bin/luci/admin/services/aria2'),'/cgi-bin/luci/admin/services/aria2')
+ for(const value of ['javascript:alert(1)','//evil.com','/cgi-bin/luci/../admin','/cgi-bin/luci/%2e%2e','/cgi-bin/luci/'+ 'x'.repeat(257),null])assert.equal(entry(value),undefined)
+})
