@@ -1,9 +1,13 @@
 // Business support is separate from widget geometry and service installation.
-export type Operation = 'system.version.read' | 'system.status.read'
+export type Operation = 'system.version.read' | 'system.status.read' | 'network.overview.read' | 'network.ports.read' | 'network.traffic.read' | 'storage.mounts.read'
 export const capabilityPath = '/cgi-bin/luci/istore/system/capabilities/'
 export const operationPaths: Record<Operation, string> = {
   'system.version.read': '/cgi-bin/luci/istore/u/system/version/',
   'system.status.read': '/cgi-bin/luci/istore/system/status/',
+  'network.overview.read': '/cgi-bin/luci/istore/network/overview/',
+  'network.ports.read': '/cgi-bin/luci/istore/network/port/list/',
+  'network.traffic.read': '/cgi-bin/luci/istore/u/network/statistics/',
+  'storage.mounts.read': '/cgi-bin/luci/istore/storage/mounts/',
 }
 const known = new Set<string>(Object.keys(operationPaths))
 export function parseCapabilities(envelope: unknown): ReadonlySet<Operation> {

@@ -44,3 +44,16 @@ test('oversized capability response is rejected before starting business request
  const reader=new SystemReader(()=>assert.fail('invalid'),reason=>errors.push(reason))
  try{await reader.refresh();assert.deepEqual(paths,[capabilityPath]);assert.deepEqual(errors,['response-limit'])}finally{reader.close();global.fetch=original}
 })
+test('mount-only support never calls RAID or unrelated modules',async()=>{
+ const original=global.fetch,paths=[]
+ global.fetch=async path=>{paths.push(path);return Response.json(path===capabilityPath?{result:{...envelope.result,operations:['storage.mounts.read']}}:{result:{mounts:[]}})}
+ const reader=new SystemReader(()=>{},()=>assert.fail('unexpected'))
+ try{await reader.refresh();assert.deepEqual(paths,[capabilityPath,'/cgi-bin/luci/istore/storage/mounts/'])}finally{reader.close();global.fetch=original}
+})
+test('traffic chart is bounded to 60 samples and rejects invalid values',()=>{
+ const moduleState={exports:{}}
+ const code=ts.transpileModule(readFileSync('src/lite/trafficSeries.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText
+ new Function('exports','require','module',code)(moduleState.exports,require,moduleState)
+ assert.equal(moduleState.exports.trafficSeries(Array.from({length:100},(_,i)=>({downloadSpeed:i})), 'downloadSpeed').split(' ').length,60)
+ assert.equal(moduleState.exports.trafficSeries([{downloadSpeed:NaN},{downloadSpeed:-1}], 'downloadSpeed'),'')
+})

@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "returncode": 0,
+      "output_tail": "\u2714 missing Rust capability endpoint never falls back to legacy Go requests (0.473715ms)\n\u2714 legacy Go bootstrap is retained and Rust has a separate bounded graph (65.699732ms)\n\u2714 late capability reply after close cannot start business requests (0.501708ms)\n\u2714 oversized capability response is rejected before starting business requests (0.570544ms)\n\u2714 mount-only support never calls RAID or unrelated modules (0.577126ms)\n\u2714 traffic chart is bounded to 60 samples and rejects invalid values (5.0419ms)\n\u2714 mount success message escapes API-supplied disk and mount names (57.955368ms)\n\u2714 immutable clients retain targets; aggregate cannot write (110.393054ms)\n\u2714 network discovery falls back only for explicitly missing APIs (32.115137ms)\n\u2714 identical device identities remain distinct across networks (2.750422ms)\n\u2714 network discovery deadline includes a stalled response body (9.894533ms)\n\u2714 legacy password, reboot and module settings clients meet the JSON-only write boundary (122.009743ms)\n\u2714 byteToSize handles omitted without NaN (0.835953ms)\n\u2714 byteToSize handles null without NaN (0.093401ms)\n\u2714 byteToSize handles NaN without NaN (0.079721ms)\n\u2714 byteToSize handles infinity without NaN (0.074899ms)\n\u2714 byteToSize handles negative infinity without NaN (0.082667ms)\n\u2714 byteToSize handles negative without NaN (0.076051ms)\n\u2714 byteToSize handles non-numeric without NaN (0.072831ms)\n\u2714 byteToSize preserves formatting for 0 (0.108498ms)\n\u2714 byteToSize preserves formatting for 42 (0.087476ms)\n\u2714 byteToSize preserves formatting for 999 (0.147162ms)\n\u2714 byteToSize preserves formatting for 1000 (0.084551ms)\n\u2714 byteToSize preserves formatting for 1500 (0.060928ms)\n\u2714 byteToSize preserves formatting for 1000000 (0.063342ms)\n\u2714 byteToSize preserves formatting for 1000000000 (0.048029ms)\n\u2714 legacy idle statistics response displays zero rates (0.086912ms)\n\u2139 tests 29\n\u2139 suites 0\n\u2139 pass 29\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 1079.717327"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build:rust"
+      ],
+      "returncode": 0,
+      "output_tail": "\n> web@0.0.0 build:rust\n> vue-tsc --noEmit && vite build --mode rust-lite\n\nvite v7.3.7 building client environment for rust-lite...\ntransforming...\nDEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.\n\nMore info and automated migrator: https://sass-lang.com/d/import\n\n  \u2577\n2 \u2502                     @import \"/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/0b29-quickstart-rust/quickstart-web-rust/web/src/style/theme.scss\";\n  \u2502                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  \u2575\n    src/style/root.scss 2:14  root stylesheet\n\n\u2713 19 modules transformed.\nrendering chunks...\nrename:  luci-static/quickstart/vendor.js?v=DV3YVbSP luci-static/quickstart/vendor.js\nrename:  luci-static/quickstart/app.js?v=DWFH-ssO luci-static/quickstart/app.js\ncomputing gzip size...\ndist/rust-lite/.vite/manifest.json                0.51 kB \u2502 gzip:  0.19 kB\ndist/rust-lite/index.html                         0.61 kB \u2502 gzip:  0.32 kB\ndist/rust-lite/luci-static/quickstart/style.css   6.96 kB \u2502 gzip:  1.23 kB\ndist/rust-lite/luci-static/quickstart/index.js    0.77 kB \u2502 gzip:  0.44 kB\ndist/rust-lite/luci-static/quickstart/app.js     10.90 kB \u2502 gzip:  4.65 kB\ndist/rust-lite/luci-static/quickstart/vendor.js  64.97 kB \u2502 gzip: 25.66 kB\n\u2713 built in 879ms"
+    },
+    {
+      "command": [
+        "node",
+        "test/checkRustBuild.cjs"
+      ],
+      "returncode": 0,
+      "output_tail": "PASS: Rust entry and manifest exclude unimplemented business readers."
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build:go"
+      ],
+      "returncode": 0,
+      "output_tail": "More info and automated migrator: https://sass-lang.com/d/import\n\n  \u2577\n2 \u2502                     @import \"/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/0b29-quickstart-rust/quickstart-web-rust/web/src/style/theme.scss\";\n  \u2502                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  \u2575\n    src/components/action-ddnsto/setup-ddnsto-save.vue 2:14  root stylesheet\n\nDEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.\n\nMore info and automated migrator: https://sass-lang.com/d/import\n\n  \u2577\n2 \u2502                     @import \"/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/0b29-quickstart-rust/quickstart-web-rust/web/src/style/theme.scss\";\n  \u2502                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  \u2575\n    src/components/action-ddnsto/setup-ddnsto-bind.vue 2:14  root stylesheet\n\n\u2713 1277 modules transformed.\nrendering chunks...\nrename:  luci-static/quickstart/vendor.js?v=D8lHsFec luci-static/quickstart/vendor.js\nrename:  luci-static/quickstart/app.js?v=2C8vcjWG luci-static/quickstart/app.js\nrename:  luci-static/quickstart/FastnetInstallDialog.js?v=CNQLjogj luci-static/quickstart/FastnetInstallDialog.js\nrename:  luci-static/quickstart/installClient.js?v=B1FR9KKf luci-static/quickstart/installClient.js\ncomputing gzip size...\ndist/go-full/index.html                                        0.61 kB \u2502 gzip:   0.32 kB\ndist/go-full/.vite/manifest.json                               1.22 kB \u2502 gzip:   0.29 kB\ndist/go-full/luci-static/quickstart/card-runtime-v1.js       114.05 kB\ndist/go-full/luci-static/quickstart/style.css                573.05 kB \u2502 gzip:  73.08 kB\ndist/go-full/luci-static/quickstart/index.js                   1.44 kB \u2502 gzip:   0.73 kB\ndist/go-full/luci-static/quickstart/installClient.js           3.59 kB \u2502 gzip:   1.78 kB\ndist/go-full/luci-static/quickstart/FastnetInstallDialog.js    4.54 kB \u2502 gzip:   2.10 kB\ndist/go-full/luci-static/quickstart/vendor.js                673.84 kB \u2502 gzip: 233.49 kB\ndist/go-full/luci-static/quickstart/app.js                   788.97 kB \u2502 gzip: 244.58 kB\n\u2713 built in 6.15s"
+    }
+  ]
+}

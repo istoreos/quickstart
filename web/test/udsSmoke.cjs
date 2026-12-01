@@ -29,7 +29,8 @@ const reader=new SystemReader((operation,result)=>results.set(operation,result),
   assert.deepEqual(failures,[])
   assert.equal(results.get('system.status.read').memTotal,'128MB')
   assert.equal(results.get('system.version.read').model,'x86 Generic')
-  assert.deepEqual(paths,[capabilityPath,'/cgi-bin/luci/istore/u/system/version/','/cgi-bin/luci/istore/system/status/'])
-  console.log('PASS: actual shared frontend reader -> Rust UDS, only M0 paths requested.')
+  assert.equal(results.get('network.overview.read').interfaces.length,2)
+  assert.deepEqual(paths,[capabilityPath,'/cgi-bin/luci/istore/u/system/version/','/cgi-bin/luci/istore/system/status/','/cgi-bin/luci/istore/network/overview/','/cgi-bin/luci/istore/network/port/list/','/cgi-bin/luci/istore/u/network/statistics/','/cgi-bin/luci/istore/storage/mounts/'])
+  console.log('PASS: actual shared frontend reader -> Rust UDS, only declared readonly paths requested.')
  }finally{reader.close()}
 })().catch(error=>{console.error(error);process.exitCode=1})
