@@ -163,7 +163,7 @@ func TestNetworkAuditIsBoundedFilteredAndDNSPrivate(t *testing.T) {
 	if len(response.Result.Events) != networkAuditLimit || response.Result.Events[0].Reason != "" || response.Result.Events[0].Resource != "dns" {
 		t.Fatalf("audit result=%#v", response.Result.Events[:1])
 	}
-	if response.Result.Webhook.Enabled || len(module.queue) != 0 || cap(module.queue) != webhookQueueLimit {
+	if response.Result.Webhook.Enabled || len(module.document.Outbox) != 0 || cap(module.wake) != 1 {
 		t.Fatalf("unsafe webhook defaults: %#v", response.Result.Webhook)
 	}
 }
@@ -236,6 +236,7 @@ func TestWebhookUsesStablePseudonymousDeviceIdentifiers(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "audit.json")
 	firstSender := &capturingWebhookSender{events: make(chan *models.NetworkAuditEvent, 2)}
 	first := NewNetworkAuditModule(path, firstSender)
+	t.Cleanup(func() { stopTestAudit(t, first) })
 	if response, err := first.SetWebhook(&models.WebhookConfig{Enabled: true, URL: "https://example.com/hook", Events: []string{"policy_changed"}}); err != nil || response.Result.Error != nil {
 		t.Fatalf("enable webhook: response=%#v err=%v", response, err)
 	}
@@ -245,8 +246,10 @@ func TestWebhookUsesStablePseudonymousDeviceIdentifiers(t *testing.T) {
 		t.Fatalf("webhook leaked local data: %#v", firstEvent)
 	}
 
+	stopTestAudit(t, first)
 	secondSender := &capturingWebhookSender{events: make(chan *models.NetworkAuditEvent, 2)}
 	restarted := NewNetworkAuditModule(path, secondSender)
+	t.Cleanup(func() { stopTestAudit(t, restarted) })
 	restarted.Record("mac:aa:bb:cc:dd:ee:01", "device_policy", "policy_changed", "success", "another private detail")
 	restarted.Record("mac:aa:bb:cc:dd:ee:02", "device_policy", "policy_changed", "success", "")
 	secondEvent := receiveWebhookEvent(t, secondSender)
@@ -267,6 +270,7 @@ func TestWebhookUsesStablePseudonymousDeviceIdentifiers(t *testing.T) {
 func TestWebhookRetryKeepsTheSamePrivatePayload(t *testing.T) {
 	sender := &retryWebhookSender{events: make(chan *models.NetworkAuditEvent, 2)}
 	module := NewNetworkAuditModule(filepath.Join(t.TempDir(), "audit.json"), sender)
+	t.Cleanup(func() { stopTestAudit(t, module) })
 	module.retryDelay = func(int) time.Duration { return 0 }
 	if response, err := module.SetWebhook(&models.WebhookConfig{Enabled: true, URL: "https://example.com/hook", Events: []string{"policy_changed"}}); err != nil || response.Result.Error != nil {
 		t.Fatalf("enable webhook: response=%#v err=%v", response, err)
@@ -282,6 +286,7 @@ func TestWebhookRetryKeepsTheSamePrivatePayload(t *testing.T) {
 func TestWebhookQueueSaturationDoesNotBlockAudit(t *testing.T) {
 	sender := &blockingWebhookSender{entered: make(chan struct{}, 1), release: make(chan struct{})}
 	module := NewNetworkAuditModule(filepath.Join(t.TempDir(), "audit.json"), sender)
+	t.Cleanup(func() { stopTestAudit(t, module) })
 	module.persist = func(string, []byte) error { return nil }
 	if response, err := module.SetWebhook(&models.WebhookConfig{Enabled: true, URL: "https://example.com/hook", Events: []string{"policy_changed"}}); err != nil || response.Result.Error != nil {
 		t.Fatalf("enable webhook: response=%#v err=%v", response, err)
@@ -304,9 +309,12 @@ func TestWebhookQueueSaturationDoesNotBlockAudit(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("saturated webhook queue blocked the audit path")
 	}
-	if len(module.queue) > cap(module.queue) || cap(module.queue) != webhookQueueLimit {
-		t.Fatalf("unbounded webhook queue: len=%d cap=%d", len(module.queue), cap(module.queue))
+	module.mu.Lock()
+	if len(module.document.Outbox) != webhookQueueLimit || len(module.document.Receipts) != webhookQueueLimit {
+		t.Errorf("outbox/receipt limit: pending=%d receipts=%d", len(module.document.Outbox), len(module.document.Receipts))
 	}
+	module.mu.Unlock()
+	module.CloseWebhookDelivery()
 	close(sender.release)
 }
 

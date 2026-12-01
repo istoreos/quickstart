@@ -593,12 +593,13 @@ func (module *TrafficInsightsModule) reconcileQuotas(ctx context.Context, now ti
 			}
 		}
 		if status.Exceeded && !runtimeState.Notified {
-			if module.audit != nil {
-				module.audit.Record(deviceID, "traffic_quota", "quota_exceeded", "exceeded", quota.Period)
+			if module.audit != nil && module.audit.RecordQuota(deviceID, quota.Period, status.PeriodStart) == nil {
+				// This is durable event/outbox acceptance, not an HTTP receipt.
+				// Notification failures must not roll back a required access block.
+				runtimeState.Notified = true
+				module.document.QuotaRuntime[deviceID] = runtimeState
+				module.dirty = true
 			}
-			runtimeState.Notified = true
-			module.document.QuotaRuntime[deviceID] = runtimeState
-			module.dirty = true
 		}
 	}
 	if len(before) != len(module.document.QuotaRuntime) {

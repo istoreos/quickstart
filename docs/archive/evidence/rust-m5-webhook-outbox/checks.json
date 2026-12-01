@@ -1,0 +1,51 @@
+{
+  "timestamp": 1796167603,
+  "sourceSha256": {
+    "service/network_audit.go": "085c87bda0240a0a393375ce1106cc4b22fe7c720660ca6da5e87c7afc8d27fe",
+    "service/network_audit_delivery.go": "d425698f38c834fac5134cec26b1fed72fa3e3f569d344572bff4b55920b0d6b",
+    "service/network_audit_owner.go": "0eba378c9cb622697d46d12c648482e9a03e5fa0a46e6224ac0dc3e0ef93e84a",
+    "service/network_audit_delivery_test.go": "e8066cf60363a05993c4746c86c01f66b14258d3a30a52ba5c2b6ec630cc4244",
+    "service/network_audit_owner_test.go": "6b759e574fab04e90331431414a60e47733a8f6b054e0716c65d211a7cda60a6",
+    "service/advanced_network_test.go": "9766ea6e6e4c2d16bc76bc8c4dde9e34097951afe0a8ffa7ebd1419c701c6cdb",
+    "service/traffic_insights.go": "c6b40dd4681f893c8850a175367a50e3bcdf0d1fe58bed49e024f3a7b2f9604b"
+  },
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/backend",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t10.016s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.061s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.074s\n"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "-run",
+        "^Test(Webhook|QuotaAudit|NetworkAudit|PolicyWorker|QuotaCollectorClose|PolicyProducer|AccessReconciliationStartup)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t16.687s\n"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "output": ""
+    }
+  ],
+  "passed": true
+}

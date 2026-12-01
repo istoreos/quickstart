@@ -9,6 +9,8 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"io"
+	"math"
 	"net/http"
 	"net/url"
 	"os"
@@ -19,6 +21,7 @@ import (
 	"time"
 
 	"github.com/istoreos/quickstart/backend/models"
+	"golang.org/x/sys/unix"
 )
 
 const (
@@ -27,6 +30,8 @@ const (
 	networkAuditDeviceLimit = 2048
 	webhookQueueLimit       = 64
 	webhookAttemptLimit     = 5
+	networkAuditByteLimit   = 2 << 20
+	networkAuditScopeLimit  = 64
 )
 
 type networkAuditDocument struct {
@@ -39,11 +44,15 @@ type networkAuditDocument struct {
 	DeviceOrder    []string                    `json:"deviceOrder"`
 	FloatingHolder string                      `json:"floatingGatewayHolder,omitempty"`
 	WebhookSecret  string                      `json:"webhookSecret"`
+	Outbox         []*webhookDelivery          `json:"webhookOutbox,omitempty"`
+	Receipts       []webhookReceipt            `json:"webhookReceipts,omitempty"`
+	QuotaReceipts  []quotaAuditReceipt         `json:"quotaNotifications,omitempty"`
 }
 
 type webhookDelivery struct {
-	event   *models.NetworkAuditEvent
-	attempt int
+	Event         *models.NetworkAuditEvent `json:"event"`
+	Attempts      int                       `json:"attempts"`
+	NextAttemptAt string                    `json:"nextAttemptAt,omitempty"`
 }
 
 type webhookSender interface {
@@ -71,18 +80,22 @@ func (sender *httpWebhookSender) Send(ctx context.Context, target string, event 
 }
 
 type NetworkAuditModule struct {
-	networkID  string
-	scopes     map[string]*NetworkAuditModule
-	mu         sync.Mutex
-	path       string
-	document   networkAuditDocument
-	loaded     bool
-	sender     webhookSender
-	queue      chan webhookDelivery
-	start      sync.Once
-	now        func() time.Time
-	persist    func(string, []byte) error
-	retryDelay func(int) time.Duration
+	networkID         string
+	scopes            map[string]*NetworkAuditModule
+	mu                sync.Mutex
+	path              string
+	document          networkAuditDocument
+	loaded            bool
+	sender            webhookSender
+	wake              chan struct{}
+	worker            policyWorker
+	closed            bool
+	checkpointDirty   bool
+	lastDeliveryError error
+	scopeError        error
+	now               func() time.Time
+	persist           func(string, []byte) error
+	retryDelay        func(int) time.Duration
 }
 
 func NewNetworkAuditModule(path string, sender webhookSender) *NetworkAuditModule {
@@ -95,7 +108,7 @@ func NewNetworkAuditModule(path string, sender webhookSender) *NetworkAuditModul
 		}}
 	}
 	return &NetworkAuditModule{
-		path: path, sender: sender, queue: make(chan webhookDelivery, webhookQueueLimit), now: time.Now, persist: persistClassificationOverrides,
+		path: path, sender: sender, wake: make(chan struct{}, 1), now: time.Now, persist: persistNetworkAudit,
 		retryDelay: func(attempt int) time.Duration { return time.Second << minInt(attempt-1, 5) },
 	}
 }
@@ -111,37 +124,18 @@ func (module *NetworkAuditModule) forContext(ctx context.Context) *NetworkAuditM
 	}
 	module.mu.Lock()
 	defer module.mu.Unlock()
-	if module.scopes == nil {
-		module.scopes = map[string]*NetworkAuditModule{}
-	}
-	if module.scopes[network] == nil {
-		child := NewNetworkAuditModule(lanStatePath(module.path, network), module.sender)
-		child.networkID, child.now, child.persist, child.retryDelay = network, module.now, module.persist, module.retryDelay
-		module.scopes[network] = child
-	}
-	return module.scopes[network]
+	return module.auditScopeLocked(network)
 }
 
-func (module *NetworkAuditModule) Record(deviceID, resource, action, state, reason string) {
+// Record returns durable acceptance, not an HTTP delivery receipt. Legacy
+// callers may ignore its error; quota callers must leave Notified false on error.
+func (module *NetworkAuditModule) Record(deviceID, resource, action, state, reason string) error {
 	if module == nil {
-		return
+		return errors.New("network audit unavailable")
 	}
 	module.mu.Lock()
-	if err := module.loadLocked(); err != nil {
-		module.mu.Unlock()
-		return
-	}
-	event := module.appendEventLocked(deviceID, resource, action, state, reason)
-	_ = module.persistLocked()
-	webhook := cloneWebhookConfig(module.document.Webhook)
-	module.mu.Unlock()
-	if webhook != nil && webhook.Enabled && webhookEventEnabled(webhook, action) {
-		module.startWorker()
-		select {
-		case module.queue <- webhookDelivery{event: event}:
-		default:
-		}
-	}
+	defer module.mu.Unlock()
+	return module.recordLocked(deviceID, resource, action, state, reason, nil)
 }
 
 func (module *NetworkAuditModule) ObserveInventory(response *models.DeviceInventoryResponse) {
@@ -149,13 +143,22 @@ func (module *NetworkAuditModule) ObserveInventory(response *models.DeviceInvent
 		return
 	}
 	module.mu.Lock()
-	if err := module.loadLocked(); err != nil {
+	if err := module.prepareWriteLocked(); err != nil {
 		module.mu.Unlock()
 		return
 	}
+	if module.document.Sequence > math.MaxUint64-networkAuditDeviceLimit {
+		module.lastDeliveryError = errors.New("network audit sequence exhausted")
+		module.mu.Unlock()
+		return
+	}
+	previousDocument := cloneNetworkAuditDocument(module.document)
 	deliveries := make([]*models.NetworkAuditEvent, 0)
-	for _, device := range response.Result.Devices {
-		if device == nil || device.DeviceID == "" {
+	for index, device := range response.Result.Devices {
+		if index == networkAuditDeviceLimit {
+			break
+		}
+		if device == nil || device.DeviceID == "" || len(device.DeviceID) > 128 {
 			continue
 		}
 		previous, hasPrevious := module.document.DeviceOnline[device.DeviceID]
@@ -175,22 +178,22 @@ func (module *NetworkAuditModule) ObserveInventory(response *models.DeviceInvent
 		}
 		module.document.DeviceOnline[device.DeviceID] = device.Online
 	}
-	if len(deliveries) > 0 {
-		_ = module.persistLocked()
+	if len(deliveries) == 0 {
+		module.mu.Unlock()
+		return
 	}
-	webhook := cloneWebhookConfig(module.document.Webhook)
+	var deliveryErr error
+	for _, event := range deliveries {
+		deliveryErr = errors.Join(deliveryErr, module.enqueueLocked(event))
+	}
+	if err := module.persistLocked(); err != nil {
+		module.document = previousDocument
+		module.lastDeliveryError = err
+	} else {
+		module.lastDeliveryError = deliveryErr
+		module.startWorkerLocked()
+	}
 	module.mu.Unlock()
-	if webhook != nil && webhook.Enabled {
-		for _, event := range deliveries {
-			if webhookEventEnabled(webhook, event.Action) {
-				module.startWorker()
-				select {
-				case module.queue <- webhookDelivery{event: event}:
-				default:
-				}
-			}
-		}
-	}
 }
 
 func (module *NetworkAuditModule) ObserveFloatingGateway(response *models.FloatingGatewayResponse) {
@@ -202,28 +205,33 @@ func (module *NetworkAuditModule) ObserveFloatingGateway(response *models.Floati
 		return
 	}
 	module.mu.Lock()
-	if err := module.loadLocked(); err != nil {
+	if err := module.prepareWriteLocked(); err != nil {
+		module.mu.Unlock()
+		return
+	}
+	if module.document.Sequence == math.MaxUint64 || len(holder) > 128 {
+		module.lastDeliveryError = errors.New("network audit event exceeds limit")
 		module.mu.Unlock()
 		return
 	}
 	previous := module.document.FloatingHolder
+	previousDocument := cloneNetworkAuditDocument(module.document)
 	module.document.FloatingHolder = holder
 	var event *models.NetworkAuditEvent
 	if previous != "" && previous != holder {
 		event = module.appendEventLocked("", "floating_gateway", "gateway_failover", holder, "")
 	}
 	if previous != holder {
-		_ = module.persistLocked()
-	}
-	webhook := cloneWebhookConfig(module.document.Webhook)
-	module.mu.Unlock()
-	if event != nil && webhook != nil && webhook.Enabled && webhookEventEnabled(webhook, event.Action) {
-		module.startWorker()
-		select {
-		case module.queue <- webhookDelivery{event: event}:
-		default:
+		deliveryErr := module.enqueueLocked(event)
+		if err := module.persistLocked(); err != nil {
+			module.document = previousDocument
+			module.lastDeliveryError = err
+		} else {
+			module.lastDeliveryError = deliveryErr
+			module.startWorkerLocked()
 		}
 	}
+	module.mu.Unlock()
 }
 
 func (module *NetworkAuditModule) List(deviceID string, limit int) (*models.AdvancedNetworkResponse, error) {
@@ -255,22 +263,28 @@ func (module *NetworkAuditModule) SetWebhook(config *models.WebhookConfig) (*mod
 	}
 	module.mu.Lock()
 	defer module.mu.Unlock()
-	if err := module.loadLocked(); err != nil {
+	if err := module.prepareWriteLocked(); err != nil {
 		return nil, err
 	}
+	previous := module.document.Webhook
 	module.document.Webhook = cloneWebhookConfig(config)
 	if err := module.persistLocked(); err != nil {
+		module.document.Webhook = previous
 		return nil, err
 	}
+	module.startWorkerLocked()
 	return &models.AdvancedNetworkResponse{Result: &models.AdvancedNetworkResult{Events: []*models.NetworkAuditEvent{}, EventLimit: networkAuditLimit, Webhook: publicWebhookConfig(config)}}, nil
 }
 
 func (module *NetworkAuditModule) loadLocked() error {
+	if module.scopeError != nil {
+		return module.scopeError
+	}
 	if module.loaded {
 		return nil
 	}
 	module.document = networkAuditDocument{SchemaVersion: 1, Events: []*models.NetworkAuditEvent{}, Webhook: &models.WebhookConfig{Events: []string{}}, SeenDevices: map[string]bool{}, DeviceOnline: map[string]bool{}}
-	raw, err := os.ReadFile(module.path)
+	file, err := os.OpenFile(module.path, os.O_RDONLY|unix.O_NONBLOCK|unix.O_NOFOLLOW, 0)
 	if errors.Is(err, os.ErrNotExist) {
 		if err := module.ensureWebhookSecretLocked(); err != nil {
 			return err
@@ -280,6 +294,21 @@ func (module *NetworkAuditModule) loadLocked() error {
 	}
 	if err != nil {
 		return err
+	}
+	defer file.Close()
+	info, err := file.Stat()
+	if err != nil {
+		return err
+	}
+	if !info.Mode().IsRegular() {
+		return errors.New("network audit is not a regular file")
+	}
+	raw, err := io.ReadAll(io.LimitReader(file, networkAuditByteLimit+1))
+	if err != nil {
+		return err
+	}
+	if len(raw) > networkAuditByteLimit {
+		return errors.New("network audit file exceeds byte limit")
 	}
 	if err := json.Unmarshal(raw, &module.document); err != nil || module.document.SchemaVersion != 1 {
 		return errors.New("invalid network audit file")
@@ -300,6 +329,9 @@ func (module *NetworkAuditModule) loadLocked() error {
 		module.document.DeviceOnline = map[string]bool{}
 	}
 	if err := module.ensureWebhookSecretLocked(); err != nil {
+		return err
+	}
+	if err := module.validateDeliveryStateLocked(); err != nil {
 		return err
 	}
 	module.normalizeDeviceStateLocked()
@@ -324,36 +356,10 @@ func (module *NetworkAuditModule) persistLocked() error {
 	if err != nil {
 		return err
 	}
-	return module.persist(module.path, raw)
-}
-
-func (module *NetworkAuditModule) startWorker() {
-	module.start.Do(func() { go module.webhookWorker() })
-}
-
-func (module *NetworkAuditModule) webhookWorker() {
-	for delivery := range module.queue {
-		module.mu.Lock()
-		webhook := cloneWebhookConfig(module.document.Webhook)
-		event := module.webhookEventLocked(delivery.event)
-		module.mu.Unlock()
-		if webhook == nil || !webhook.Enabled {
-			continue
-		}
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		err := module.sender.Send(ctx, webhook.URL, event)
-		cancel()
-		if err != nil && delivery.attempt+1 < webhookAttemptLimit {
-			delivery.attempt++
-			delay := module.retryDelay(delivery.attempt)
-			timer := time.NewTimer(delay)
-			<-timer.C
-			select {
-			case module.queue <- delivery:
-			default:
-			}
-		}
+	if len(raw) > networkAuditByteLimit {
+		return errors.New("network audit file exceeds byte limit")
 	}
+	return module.persist(module.path, raw)
 }
 
 func (module *NetworkAuditModule) webhookEventLocked(event *models.NetworkAuditEvent) *models.NetworkAuditEvent {
