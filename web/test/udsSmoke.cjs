@@ -6,11 +6,15 @@ const ts=require('typescript'),assert=require('node:assert/strict')
 const source=ts.transpileModule(readFileSync('src/backend/capabilities.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText
 const moduleState={exports:{}};new Function('exports','require','module',source)(moduleState.exports,require,moduleState)
 const {SystemReader,capabilityPath}=moduleState.exports
+const clientModule={exports:{}}
+const clientSource=ts.transpileModule(readFileSync('src/lite/homeClient.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText
+new Function('exports','require','module',clientSource)(clientModule.exports,name=>name==='../backend/capabilities'?moduleState.exports:require(name),clientModule)
+const {HomeClient}=clientModule.exports
 const socketPath=process.argv[2];if(!socketPath)throw Error('socket path required')
 const paths=[]
 global.fetch=(path,options)=>new Promise((resolve,reject)=>{
  paths.push(path)
- const req=request({socketPath,path,method:'GET',headers:{Host:'router','X-Forwarded-Sid':'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','X-Forwarded-Token':'fixture-token'}},res=>{
+ const req=request({socketPath,path,method:options.method||'GET',headers:{...options.headers,...(options.body?{'Content-Length':Buffer.byteLength(options.body)}:{}),Host:'router','X-Forwarded-Sid':'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','X-Forwarded-Token':'fixture-token'}},res=>{
   const chunks=[];let bytes=0
   res.on('data',chunk=>{bytes+=chunk.length;if(bytes>65536)req.destroy(Error('response limit'));else chunks.push(chunk)})
   res.on('end',()=>resolve(new Response(Buffer.concat(chunks),{status:res.statusCode})))
@@ -19,7 +23,7 @@ global.fetch=(path,options)=>new Promise((resolve,reject)=>{
  const abort=()=>req.destroy(Error('cancelled'))
  options.signal.addEventListener('abort',abort,{once:true})
  req.on('close',()=>options.signal.removeEventListener('abort',abort))
- req.on('error',reject);req.end()
+ req.on('error',reject);req.end(options.body)
 })
 const results=new Map(),failures=[]
 const reader=new SystemReader((operation,result)=>results.set(operation,result),reason=>failures.push(reason))
@@ -32,7 +36,17 @@ const reader=new SystemReader((operation,result)=>results.set(operation,result),
   assert.equal(results.get('network.overview.read').interfaces.length,2)
   assert.equal(results.get('devices.observed.read').devices.length,1)
   assert.equal(results.get('apps.catalog.read').status,'metadata-unavailable')
-  assert.deepEqual(paths,[capabilityPath,'/cgi-bin/luci/istore/u/system/version/','/cgi-bin/luci/istore/system/status/','/cgi-bin/luci/istore/network/overview/','/cgi-bin/luci/istore/network/port/list/','/cgi-bin/luci/istore/u/network/statistics/','/cgi-bin/luci/istore/storage/mounts/','/cgi-bin/luci/istore/devices/observed/','/cgi-bin/luci/istore/apps/installed/'])
-  console.log('PASS: actual shared frontend reader -> Rust UDS, only declared readonly paths requested.')
+  assert.equal(results.get('home.layout.read').state,'missing')
+  assert.equal(results.get('home.launcher.read').value.schemaVersion,1)
+  assert.deepEqual(paths,[capabilityPath,'/cgi-bin/luci/istore/u/system/version/','/cgi-bin/luci/istore/system/status/','/cgi-bin/luci/istore/network/overview/','/cgi-bin/luci/istore/network/port/list/','/cgi-bin/luci/istore/u/network/statistics/','/cgi-bin/luci/istore/storage/mounts/','/cgi-bin/luci/istore/devices/observed/','/cgi-bin/luci/istore/apps/installed/','/cgi-bin/luci/istore/home/v1/layout/','/cgi-bin/luci/istore/home/v1/launcher/'])
+  reader.pause()
+  const writer=new HomeClient(()=>new Set(['home.launcher.configure','home.jobs.read']))
+  try{
+    const result=await writer.apply('launcher','configure',{version:'missing',value:{schemaVersion:1,favorites:['aria2'],links:[]}},()=>{})
+    assert.equal(result.state,'succeeded')
+    const saved=await moduleState.exports.readEnvelope('/cgi-bin/luci/istore/home/v1/launcher/',new AbortController().signal)
+    assert.deepEqual(saved.result.value.favorites,['aria2'])
+  }finally{writer.close()}
+  console.log('PASS: shared frontend readers and owned-write client -> Rust UDS, declared reads, accepted job, persisted favorites.')
  }finally{reader.close()}
 })().catch(error=>{console.error(error);process.exitCode=1})

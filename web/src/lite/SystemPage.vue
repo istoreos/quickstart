@@ -6,24 +6,51 @@
     <template v-else>
       <p v-if="error" role="alert">{{ error === 'permission' ? (english ? 'Please sign in again.' : '请重新登录。') : (english ? 'System data is unavailable. Retry.' : '系统数据暂不可用，请重试。') }}</p>
       <p v-if="!Object.keys(records).length && !error" role="status">{{ english ? 'Loading…' : '正在加载…' }}</p>
-      <section v-for="(record, key) in {version:records['system.version.read'],status:records['system.status.read']}" :key="key" v-show="record">
-        <h2>{{ key === 'version' ? (english ? 'Version' : '版本') : (english ? 'Status' : '状态') }}</h2>
-        <dl><template v-for="(value, field) in record" :key="field"><dt>{{ labels[field] || field }}</dt><dd>{{ value }}</dd></template></dl>
-      </section>
       <p v-for="(reason,operation) in failures" :key="operation" role="status">{{ operation }}: {{ english ? 'Data unavailable' : '数据暂不可用' }}</p>
-      <OverviewCards :network="records['network.overview.read']" :traffic="records['network.traffic.read']" :storage="records['storage.mounts.read']"/>
-      <DeviceAppsCards :devices="records['devices.observed.read']" :apps="records['apps.catalog.read']"/>
+      <p v-if="homeLayout&&!homeLayout.value" role="status">{{english?'Saved layout is unavailable; showing a read-only overview.':'已保存布局暂不可用，当前仅展示只读概览。'}}</p>
+      <section v-if="favorites.length"><h2>{{english?'Favorites':'收藏'}}</h2><ul><li v-for="item in favorites" :key="item.id"><a :href="item.href" target="_blank" rel="noopener noreferrer">{{item.name}}</a></li></ul></section>
+      <div v-for="row in rows" :key="row.id" class="home-row" :style="{minHeight:row.height+'px',gridTemplateColumns:row.columns.map(col=>col.weight+'fr').join(' ')}">
+        <div v-for="(column,index) in row.columns" :key="index">
+          <template v-for="card in column.cards" :key="card">
+            <template v-if="card==='system'">
+              <section v-for="(record,key) in {version:records['system.version.read'],status:records['system.status.read']}" :key="key" v-show="record">
+                <h2>{{key==='version'?(english?'Version':'版本'):(english?'Status':'状态')}}</h2>
+                <dl><template v-for="(value,field) in record" :key="field"><dt>{{labels[field]||field}}</dt><dd>{{value}}</dd></template></dl>
+              </section>
+            </template>
+            <OverviewCards v-else-if="['traffic','connection','networkInterface','storage'].includes(card)" :kind="card" :network="records['network.overview.read']" :traffic="records['network.traffic.read']" :storage="records['storage.mounts.read']"/>
+            <DeviceAppsCards v-else :kind="card" :devices="records['devices.observed.read']" :apps="records['apps.catalog.read']"/>
+          </template>
+        </div>
+      </div>
+      <HomeEditor v-if="allowed.has('home.layout.read')||allowed.has('home.launcher.read')" :allowed="allowed" :layout="homeLayout" :launcher="homeLauncher" :apps="records['apps.catalog.read']" @reload="refresh"/>
       <button type="button" @click="refresh">{{ english ? 'Refresh' : '刷新' }}</button>
     </template>
   </main>
 </template>
 <script setup lang="ts">
-import {onMounted,onUnmounted,ref,shallowReactive} from 'vue'
+import {onMounted,onUnmounted,ref,shallowReactive,computed,shallowRef} from 'vue'
 import {SystemReader,type Operation} from '../backend/capabilities'
 import OverviewCards from './OverviewCards.vue'
 import DeviceAppsCards from './DeviceAppsCards.vue'
+import HomeEditor from './HomeEditor.vue'
+import {homeSnapshot,visibleRows,safeHomeURL} from './homeModel'
+import {applicationEntry} from './applicationEntry'
 const english=window.vue_lang==='en'
 const error=ref('')
+const allowed=shallowRef<ReadonlySet<Operation>>(new Set())
+const homeLayout=computed(()=>homeSnapshot(records['home.layout.read']))
+const homeLauncher=computed(()=>homeSnapshot(records['home.launcher.read']))
+const rows=computed(()=>visibleRows(homeLayout.value?.value,allowed.value))
+const favorites=computed(()=>{
+ const doc=homeLauncher.value?.value,apps=records['apps.catalog.read']?.apps
+ if(!Array.isArray(doc?.favorites)||!Array.isArray(doc?.links))return []
+ return doc.favorites.slice(0,24).flatMap((id:string)=>{
+  const link=doc.links.slice(0,64).find((v:any)=>v.id===id),app=Array.isArray(apps)?apps.slice(0,32).find((v:any)=>v.name===id):undefined
+  const href=link?safeHomeURL(link.url):applicationEntry(app?.entry)
+  return href?[{id,name:link?.name||app?.title||id,href}]:[]
+ })
+})
 const records=shallowReactive<Partial<Record<Operation,Record<string,unknown>>>>({})
 const failures=shallowReactive<Partial<Record<Operation,string>>>({})
 function clear(){for(const key of Object.keys(records) as Operation[])delete records[key];for(const key of Object.keys(failures) as Operation[])delete failures[key]}
@@ -37,11 +64,12 @@ const reader=new SystemReader((operation,result)=>{
   delete failures[operation];records[operation]=result
 },(reason,operation)=>{
   if(operation){delete records[operation];failures[operation]=reason}
-  else{error.value=reason;clear()}
-},allowed=>{
-  error.value=allowed.size?'':'unavailable'
-  for(const key of Object.keys(records) as Operation[])if(!allowed.has(key))delete records[key]
-  for(const key of Object.keys(failures) as Operation[])if(!allowed.has(key))delete failures[key]
+  else{allowed.value=new Set();error.value=reason;clear()}
+},operations=>{
+  allowed.value=operations
+  error.value=operations.size?'':'unavailable'
+  for(const key of Object.keys(records) as Operation[])if(!operations.has(key))delete records[key]
+  for(const key of Object.keys(failures) as Operation[])if(!operations.has(key))delete failures[key]
 })
 function refresh(){if(!unsupported&&!document.hidden)void reader.refresh()}
 function visibility(){reader.pause();clear();refresh()}
@@ -49,5 +77,6 @@ onMounted(()=>{refresh();document.addEventListener('visibilitychange',visibility
 onUnmounted(()=>{reader.close();document.removeEventListener('visibilitychange',visibility)})
 </script>
 <style scoped>
+.home-row{display:grid;gap:20px;margin-top:16px}.home-row>div{min-width:0}@media(max-width:650px){.home-row{grid-template-columns:1fr!important}}
 .system-page{max-width:900px;margin:24px auto;padding:20px;color:var(--c-text);background:var(--c-panel);border-radius:12px}dl{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:10px}dd{margin:0;overflow-wrap:anywhere}button{min-height:44px;padding:8px 20px;cursor:pointer}
 </style>
