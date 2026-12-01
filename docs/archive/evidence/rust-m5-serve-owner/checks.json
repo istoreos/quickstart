@@ -1,0 +1,73 @@
+{
+  "timestamp": 1796168393,
+  "sourceSha256": {
+    "cmd/backend/backend-main.go": "2bdb4ecd21d5da4c538db5eb244b90d90f054d6cd8ea90bb5eefa0fe9aa3d400",
+    "cmd/backend/serve_owner.go": "3f02be47af6f6b5f88d61972f0fa19bc4c243d24e5fed153381352fb308051a3",
+    "cmd/backend/serve_owner_test.go": "78ce7efd83966ba8d2ca359b51eb3ab96d31958f007938d422786485005b602a",
+    "cmd/backend/unix_listener_test.go": "393d1955dce0b5615bc7f0c11c289d6a7ea9fc3885b2068abae25d2a308c4908",
+    "service/policy_execution_lease.go": "8068e179ac699c601a2b033e635a74750f8975f5a22f03bc61adad029e70d031",
+    "service/policy_execution_lease_test.go": "b400c7e1a7eb0ec12a33422ca1f41a2407aa7bbc78900e389dc9883ad8ce1007",
+    "service/policy_notifications.go": "a46774bf2156b7d2ec9612a4f8549b597b0798477b3e8226ea31a92467647253",
+    "service/policy_producers.go": "7a54d8d255bbd0b6681f0b697b009489f638d3a5147e597cb56e890257075ef5",
+    "service/service-backend.go": "99ea5cbf22d9031efe2d1cc8d4f56a3c314e46d90ebd8c5dcf74d77f8f4c75bb",
+    "service/device_access_reconcile.go": "688cdd09a4266398664af3b353b817eabdc9c4a49e302347bb2fbc0d76515a09"
+  },
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/backend",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t6.606s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.012s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.054s\n"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "./cmd/backend",
+        "-run",
+        "^Test(PolicyExecutionLease|AccessReconciliationStartup|ServeOwner|RequestAdmission|PolicyWorker|QuotaCollectorClose|PolicyProducer|Webhook|QuotaAudit|NetworkAudit|UnixListener)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t17.990s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t1.072s\n"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "gofmt",
+        "-l",
+        "cmd/backend/backend-main.go",
+        "cmd/backend/serve_owner.go",
+        "cmd/backend/serve_owner_test.go",
+        "cmd/backend/unix_listener_test.go",
+        "service/policy_execution_lease.go",
+        "service/policy_execution_lease_test.go",
+        "service/policy_notifications.go",
+        "service/policy_producers.go",
+        "service/service-backend.go",
+        "service/device_access_reconcile.go"
+      ],
+      "returncode": 0,
+      "output": ""
+    }
+  ],
+  "passed": true
+}

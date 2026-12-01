@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -52,16 +53,16 @@ func reconcileDeviceAccessBindings(ctx context.Context) error {
 
 // Called by serve, not by constructors or HTTP reads. One worker keeps saved
 // pauses scoped even when there is no quota, group, browser or access change.
-func (backend *ServiceBackend) StartLANPolicyReconciliation(ctx context.Context) {
+func (backend *ServiceBackend) StartLANPolicyReconciliation(ctx context.Context) error {
 	resolver := backend.lanScopeModule()
-	backend.startLANPolicyReconciliation(ctx, func(cycle context.Context) error {
+	return backend.startLANPolicyReconciliation(ctx, func(cycle context.Context) error {
 		return reconcileDeviceAccessBindings(context.WithValue(cycle, lanScopeResolverKey{}, resolver))
 	})
 }
-func (backend *ServiceBackend) startLANPolicyReconciliation(ctx context.Context, reconcile func(context.Context) error) {
+func (backend *ServiceBackend) startLANPolicyReconciliation(ctx context.Context, reconcile func(context.Context) error) error {
 	backend.accessBindingsOnce.Do(func() {
 		lastError := ""
-		run := func() {
+		run := func() error {
 			cycle, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
 			err := reconcile(cycle)
 			cancel()
@@ -73,14 +74,16 @@ func (backend *ServiceBackend) startLANPolicyReconciliation(ctx context.Context,
 				l.Warnln("restore LAN access bindings:", message)
 			}
 			lastError = message
+			return err
 		}
 		first := make(chan struct{})
 		started := backend.accessBindingsWorker.start(func(stop <-chan struct{}) {
 			if ctx.Err() != nil || backend.accessBindingsWorker.stopping() {
+				backend.accessBindingsStartupErr = errors.New("policy reconciliation closed before startup restore")
 				close(first)
 				return
 			}
-			run()
+			backend.accessBindingsStartupErr = run()
 			close(first)
 			ticker := time.NewTicker(30 * time.Second)
 			defer ticker.Stop()
@@ -102,6 +105,9 @@ func (backend *ServiceBackend) startLANPolicyReconciliation(ctx context.Context,
 		// admits requests, and is already owned while it runs.
 		if started {
 			<-first
+		} else {
+			backend.accessBindingsStartupErr = errors.New("policy reconciliation startup refused")
 		}
 	})
+	return backend.accessBindingsStartupErr
 }

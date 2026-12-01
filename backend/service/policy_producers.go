@@ -100,6 +100,15 @@ func (backend *ServiceBackend) ClosePolicyProducers() {
 // producer has ended. The eventual handover owner must also drain Webhooks and
 // release its OS lease last; success here alone is not permission to take over.
 func (backend *ServiceBackend) WaitPolicyProducersAndFlush(ctx context.Context) error {
+	if err := backend.WaitPolicyProducers(ctx); err != nil {
+		return err
+	}
+	return backend.FlushPolicyCheckpoints(ctx)
+}
+
+// WaitPolicyProducers can join independent producers even when HTTP drain has
+// failed. It never snapshots state while an admitted request may still write.
+func (backend *ServiceBackend) WaitPolicyProducers(ctx context.Context) error {
 	backend.mu.Lock()
 	groups, traffic := backend.deviceGroups, backend.trafficInsights
 	backend.mu.Unlock()
@@ -117,8 +126,14 @@ func (backend *ServiceBackend) WaitPolicyProducersAndFlush(ctx context.Context) 
 			failures = append(failures, err)
 		}
 	}
-	if len(failures) > 0 {
-		return errors.Join(failures...)
-	}
+	return errors.Join(failures...)
+}
+
+// FlushPolicyCheckpoints requires actual HTTP/config writer drain, then all
+// producer joins. Keeping this separate avoids a false checkpoint on timeout.
+func (backend *ServiceBackend) FlushPolicyCheckpoints(ctx context.Context) error {
+	backend.mu.Lock()
+	traffic := backend.trafficInsights
+	backend.mu.Unlock()
 	return traffic.FlushDirty(ctx)
 }

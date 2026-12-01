@@ -83,7 +83,10 @@ func TestUnixListenerPreservesNonSockets(t *testing.T) {
 	}
 	// An internal socket failure must also tear down the HTTP listener.
 	httpPath := filepath.Join(dir, "http.sock")
-	if err := startMain(httpPath, file); err == nil {
+	if lease, err := startMain(httpPath, file); err == nil {
+		if lease != nil {
+			_ = lease.Release()
+		}
 		t.Fatal("ignored internal listener failure")
 	}
 	if _, err := os.Lstat(httpPath); !os.IsNotExist(err) {

@@ -1,0 +1,134 @@
+{
+  "timestamp": 1796168486,
+  "host": "root@192.168.3.117",
+  "binarySha256": [
+    "46bb166e54076e8df7229977da22a17f8ef73b250b9d04f07bccda2f4326c039",
+    "b40d8089626e32c92ed8656c88db0ae625863cfdf848fdd26c946e007ab43448"
+  ],
+  "commands": [
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "uname -m"
+      ],
+      "returncode": 0,
+      "output": "aarch64\n"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "sh -c 'for qs_cfg in network dhcp wireless firewall quickstart; do qs_path=\"/etc/config/$qs_cfg\"; if [ -f \"$qs_path\" ]; then sha256sum \"$qs_path\"; else printf \"missing %s\\n\" \"$qs_path\"; fi; done'"
+      ],
+      "returncode": 0,
+      "output": "5a2ee9944115caed9439079f8e4c2d936bb2119fed6e08b2af7a5f5656df684b  /etc/config/network\n336868af1a67c2de6f20b65863b6cca7a1daa2e5ff3b4cd33a3353c0a4bf5885  /etc/config/dhcp\n8ccccf620f6f2f2e2cfd19ecfbeff3462815b220c21f7bb6d8111dc5aeffc163  /etc/config/wireless\n800a5916e71dd128bd1fa223988a59f55b1256efbb889136e42ef85ee9591f10  /etc/config/firewall\nf68aca8e1b20f5171c02665f045eb9d06629770b56649431d81ca92578d72f88  /etc/config/quickstart\n"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "mkdir -m 700 /tmp/quickstart-m5-owner-31a37dea587d"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "scp",
+        "-O",
+        "/var/cache/build-cache/users/911/projects/quickstart-web-rust-20941bf220a3/work/m5-policy-owner/service.test",
+        "/var/cache/build-cache/users/911/projects/quickstart-web-rust-20941bf220a3/work/m5-policy-owner/serve.test",
+        "root@192.168.3.117:/tmp/quickstart-m5-owner-31a37dea587d/"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "chmod 700 /tmp/quickstart-m5-owner-31a37dea587d/service.test /tmp/quickstart-m5-owner-31a37dea587d/serve.test"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "env TMPDIR=/tmp/quickstart-m5-owner-31a37dea587d /tmp/quickstart-m5-owner-31a37dea587d/service.test '-test.run=^Test(PolicyExecutionLease|AccessReconciliationStartup|PolicyWorker|QuotaCollectorClose|PolicyProducer|Webhook|QuotaAudit|NetworkAudit)' -test.count=1 -test.v"
+      ],
+      "returncode": 0,
+      "output": "=== RUN   TestNetworkAuditIsBoundedFilteredAndDNSPrivate\n--- PASS: TestNetworkAuditIsBoundedFilteredAndDNSPrivate (0.19s)\n=== RUN   TestNetworkAuditTracksNewOnlineOfflineAcrossRestart\n--- PASS: TestNetworkAuditTracksNewOnlineOfflineAcrossRestart (0.00s)\n=== RUN   TestNetworkAuditDeviceLifecycleStateIsBounded\n--- PASS: TestNetworkAuditDeviceLifecycleStateIsBounded (5.18s)\n=== RUN   TestNetworkAuditRecordsObservedFloatingGatewayHolderChanges\n--- PASS: TestNetworkAuditRecordsObservedFloatingGatewayHolderChanges (0.00s)\n=== RUN   TestWebhookValidationAndRedactedReadback\n--- PASS: TestWebhookValidationAndRedactedReadback (0.00s)\n=== RUN   TestWebhookUsesStablePseudonymousDeviceIdentifiers\n--- PASS: TestWebhookUsesStablePseudonymousDeviceIdentifiers (0.00s)\n=== RUN   TestWebhookRetryKeepsTheSamePrivatePayload\n--- PASS: TestWebhookRetryKeepsTheSamePrivatePayload (0.00s)\n=== RUN   TestWebhookQueueSaturationDoesNotBlockAudit\n--- PASS: TestWebhookQueueSaturationDoesNotBlockAudit (0.04s)\n=== RUN   TestWebhookDurableAdmissionCloseAndResume\n--- PASS: TestWebhookDurableAdmissionCloseAndResume (0.00s)\n=== RUN   TestWebhookAdmissionFailureAndSaturationAreExplicit\n--- PASS: TestWebhookAdmissionFailureAndSaturationAreExplicit (0.01s)\n=== RUN   TestWebhookOutcomeCheckpointFailureRetainsOwner\n--- PASS: TestWebhookOutcomeCheckpointFailureRetainsOwner (0.00s)\n=== RUN   TestWebhookRetryBudgetSurvivesRestartAndStopsDuringDelay\n--- PASS: TestWebhookRetryBudgetSurvivesRestartAndStopsDuringDelay (0.00s)\n=== RUN   TestWebhookDisableAndConfigFailurePreserveAcceptedWork\n--- PASS: TestWebhookDisableAndConfigFailurePreserveAcceptedWork (0.00s)\n=== RUN   TestQuotaAuditAcceptanceRetriesWithoutUndoingBlockAndDeduplicates\n--- PASS: TestQuotaAuditAcceptanceRetriesWithoutUndoingBlockAndDeduplicates (0.00s)\n=== RUN   TestWebhookStoredDeliveryBudgetsRejectWithoutMutation\n=== RUN   TestWebhookStoredDeliveryBudgetsRejectWithoutMutation/bytes\n=== RUN   TestWebhookStoredDeliveryBudgetsRejectWithoutMutation/outbox\n=== RUN   TestWebhookStoredDeliveryBudgetsRejectWithoutMutation/null\n=== RUN   TestWebhookStoredDeliveryBudgetsRejectWithoutMutation/private\n=== RUN   TestWebhookStoredDeliveryBudgetsRejectWithoutMutation/receipt\n--- PASS: TestWebhookStoredDeliveryBudgetsRejectWithoutMutation (0.01s)\n    --- PASS: TestWebhookStoredDeliveryBudgetsRejectWithoutMutation/bytes (0.01s)\n    --- PASS: TestWebhookStoredDeliveryBudgetsRejectWithoutMutation/outbox (0.00s)\n    --- PASS: TestWebhookStoredDeliveryBudgetsRejectWithoutMutation/null (0.00s)\n    --- PASS: TestWebhookStoredDeliveryBudgetsRejectWithoutMutation/private (0.00s)\n    --- PASS: TestWebhookStoredDeliveryBudgetsRejectWithoutMutation/receipt (0.00s)\n=== RUN   TestWebhookHTTPRetryUsesStablePrivateWirePayload\n--- PASS: TestWebhookHTTPRetryUsesStablePrivateWirePayload (0.00s)\n=== RUN   TestWebhookRejectsNonRegularAuditFiles\n=== RUN   TestWebhookRejectsNonRegularAuditFiles/symlink\n=== RUN   TestWebhookRejectsNonRegularAuditFiles/fifo\n=== RUN   TestWebhookRejectsNonRegularAuditFiles/directory\n--- PASS: TestWebhookRejectsNonRegularAuditFiles (0.00s)\n    --- PASS: TestWebhookRejectsNonRegularAuditFiles/symlink (0.00s)\n    --- PASS: TestWebhookRejectsNonRegularAuditFiles/fifo (0.00s)\n    --- PASS: TestWebhookRejectsNonRegularAuditFiles/directory (0.00s)\n=== RUN   TestWebhookCrashFixture\n--- PASS: TestWebhookCrashFixture (0.00s)\n=== RUN   TestWebhookSIGKILLResumesSameAcceptedEvent\n--- PASS: TestWebhookSIGKILLResumesSameAcceptedEvent (0.02s)\n=== RUN   TestWebhookSavedScopeResumeAndJoin\n--- PASS: TestWebhookSavedScopeResumeAndJoin (0.00s)\n=== RUN   TestWebhookSavedScopeValidationFailureStartsNoNewWorker\n--- PASS: TestWebhookSavedScopeValidationFailureStartsNoNewWorker (0.00s)\n=== RUN   TestWebhookScopeBudgetsRefuseWithoutDeletingSavedQueues\n--- PASS: TestWebhookScopeBudgetsRefuseWithoutDeletingSavedQueues (0.00s)\n=== RUN   TestQuotaAuditDedupeCheckpointIsBounded\n--- PASS: TestQuotaAuditDedupeCheckpointIsBounded (0.27s)\n=== RUN   TestPolicyExecutionLeasePrivateStableAndExclusive\n--- PASS: TestPolicyExecutionLeasePrivateStableAndExclusive (0.00s)\n=== RUN   TestPolicyExecutionLeaseRejectsUnsafeFiles\n=== RUN   TestPolicyExecutionLeaseRejectsUnsafeFiles/symlink\n=== RUN   TestPolicyExecutionLeaseRejectsUnsafeFiles/fifo\n=== RUN   TestPolicyExecutionLeaseRejectsUnsafeFiles/directory\n=== RUN   TestPolicyExecutionLeaseRejectsUnsafeFiles/public\n=== RUN   TestPolicyExecutionLeaseRejectsUnsafeFiles/hardlink\n--- PASS: TestPolicyExecutionLeaseRejectsUnsafeFiles (0.00s)\n    --- PASS: TestPolicyExecutionLeaseRejectsUnsafeFiles/symlink (0.00s)\n    --- PASS: TestPolicyExecutionLeaseRejectsUnsafeFiles/fifo (0.00s)\n    --- PASS: TestPolicyExecutionLeaseRejectsUnsafeFiles/directory (0.00s)\n    --- PASS: TestPolicyExecutionLeaseRejectsUnsafeFiles/public (0.00s)\n    --- PASS: TestPolicyExecutionLeaseRejectsUnsafeFiles/hardlink (0.00s)\n=== RUN   TestPolicyExecutionLeaseFixture\n--- PASS: TestPolicyExecutionLeaseFixture (0.00s)\n=== RUN   TestPolicyExecutionLeaseRealProcessesAndCrash\n=== RUN   TestPolicyExecutionLeaseRealProcessesAndCrash/kill-false\n=== RUN   TestPolicyExecutionLeaseRealProcessesAndCrash/kill-true\n--- PASS: TestPolicyExecutionLeaseRealProcessesAndCrash (0.02s)\n    --- PASS: TestPolicyExecutionLeaseRealProcessesAndCrash/kill-false (0.01s)\n    --- PASS: TestPolicyExecutionLeaseRealProcessesAndCrash/kill-true (0.01s)\n=== RUN   TestPolicyExecutionLeaseNotInheritedByHelpers\n--- PASS: TestPolicyExecutionLeaseNotInheritedByHelpers (0.00s)\n=== RUN   TestAccessReconciliationStartupErrorIsVisibleAndJoinable\n23:41:36 WARNING: restore LAN access bindings: injected restore failure\n--- PASS: TestAccessReconciliationStartupErrorIsVisibleAndJoinable (0.00s)\n=== RUN   TestPolicyWorkerOwnsAcceptedCycleAfterCloseAndWaitCancellation\n--- PASS: TestPolicyWorkerOwnsAcceptedCycleAfterCloseAndWaitCancellation (0.00s)\n=== RUN   TestQuotaCollectorCloseWaitsCurrentSampleAndNeverStartsAnotherCycle\n--- PASS: TestQuotaCollectorCloseWaitsCurrentSampleAndNeverStartsAnotherCycle (0.00s)\n=== RUN   TestPolicyProducerShutdownFlushesEveryDirtyScopeAndRetriesPersistenceFailure\n--- PASS: TestPolicyProducerShutdownFlushesEveryDirtyScopeAndRetriesPersistenceFailure (0.00s)\n=== RUN   TestPolicyProducerJoinDoesNotFlushBeforeAllWorkersReallyEnd\n--- PASS: TestPolicyProducerJoinDoesNotFlushBeforeAllWorkersReallyEnd (0.00s)\n=== RUN   TestPolicyProducerFlushPreservesBaselineOnlyResetWithoutChangingWriteCadence\n--- PASS: TestPolicyProducerFlushPreservesBaselineOnlyResetWithoutChangingWriteCadence (0.00s)\n=== RUN   TestAccessReconciliationStartupAndCloseKeepCurrentRestoreOwned\n--- PASS: TestAccessReconciliationStartupAndCloseKeepCurrentRestoreOwned (0.00s)\n=== RUN   TestPolicyProducerOversizedScopeSetRefusesHandoverWithoutWriting\n--- PASS: TestPolicyProducerOversizedScopeSetRefusesHandoverWithoutWriting (0.00s)\nPASS\n2026/12/01 23:41:30 manuf index loaded entries=55134 source_bytes=2016281 heap_delta=7790248 duration=113.426564ms\n"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "env TMPDIR=/tmp/quickstart-m5-owner-31a37dea587d /tmp/quickstart-m5-owner-31a37dea587d/serve.test '-test.run=^Test(ServeOwner|RequestAdmission|UnixListener|UnixHTTP)' -test.count=1 -test.v"
+      ],
+      "returncode": 0,
+      "output": "=== RUN   TestServeOwnerDrainsCancelledRequestBeforeCheckpointAndRelease\n--- PASS: TestServeOwnerDrainsCancelledRequestBeforeCheckpointAndRelease (0.00s)\n=== RUN   TestServeOwnerFailedNotificationCheckpointRetainsLeaseAndRetries\n--- PASS: TestServeOwnerFailedNotificationCheckpointRetainsLeaseAndRetries (0.00s)\n=== RUN   TestServeOwnerHijackedHandlerTimeoutJoinsProducersWithoutFlush\n--- PASS: TestServeOwnerHijackedHandlerTimeoutJoinsProducersWithoutFlush (0.02s)\n=== RUN   TestServeOwnerStartupFailureRollsBackBeforeAdmission\n--- PASS: TestServeOwnerStartupFailureRollsBackBeforeAdmission (0.00s)\n=== RUN   TestServeOwnerListenerAndLeaseFailureNeverConstructBackend\n--- PASS: TestServeOwnerListenerAndLeaseFailureNeverConstructBackend (0.00s)\n=== RUN   TestRequestAdmissionCloseRejectsWithoutCallingHandler\n--- PASS: TestRequestAdmissionCloseRejectsWithoutCallingHandler (0.00s)\n=== RUN   TestServeOwnerSignalDuringStartupRetainsRestoreAndLease\n--- PASS: TestServeOwnerSignalDuringStartupRetainsRestoreAndLease (0.02s)\n=== RUN   TestServeOwnerTransfersFenceToProcessExitOwner\n--- PASS: TestServeOwnerTransfersFenceToProcessExitOwner (0.00s)\n=== RUN   TestUnixListenerRestart\n--- PASS: TestUnixListenerRestart (0.00s)\n=== RUN   TestUnixListenerPreservesNonSockets\n--- PASS: TestUnixListenerPreservesNonSockets (0.00s)\n=== RUN   TestUnixListenerPreservesExistingDirectoryMode\n--- PASS: TestUnixListenerPreservesExistingDirectoryMode (0.00s)\n=== RUN   TestUnixHTTPKeepsAuthentication\n--- PASS: TestUnixHTTPKeepsAuthentication (0.01s)\nPASS\n"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "sh -c 'for qs_cfg in network dhcp wireless firewall quickstart; do qs_path=\"/etc/config/$qs_cfg\"; if [ -f \"$qs_path\" ]; then sha256sum \"$qs_path\"; else printf \"missing %s\\n\" \"$qs_path\"; fi; done'"
+      ],
+      "returncode": 0,
+      "output": "5a2ee9944115caed9439079f8e4c2d936bb2119fed6e08b2af7a5f5656df684b  /etc/config/network\n336868af1a67c2de6f20b65863b6cca7a1daa2e5ff3b4cd33a3353c0a4bf5885  /etc/config/dhcp\n8ccccf620f6f2f2e2cfd19ecfbeff3462815b220c21f7bb6d8111dc5aeffc163  /etc/config/wireless\n800a5916e71dd128bd1fa223988a59f55b1256efbb889136e42ef85ee9591f10  /etc/config/firewall\nf68aca8e1b20f5171c02665f045eb9d06629770b56649431d81ca92578d72f88  /etc/config/quickstart\n"
+    }
+  ],
+  "passed": true,
+  "productionReplacement": false,
+  "externalWebhookSent": false,
+  "lowMemoryBudgetPassed": false,
+  "configBefore": "5a2ee9944115caed9439079f8e4c2d936bb2119fed6e08b2af7a5f5656df684b  /etc/config/network\n336868af1a67c2de6f20b65863b6cca7a1daa2e5ff3b4cd33a3353c0a4bf5885  /etc/config/dhcp\n8ccccf620f6f2f2e2cfd19ecfbeff3462815b220c21f7bb6d8111dc5aeffc163  /etc/config/wireless\n800a5916e71dd128bd1fa223988a59f55b1256efbb889136e42ef85ee9591f10  /etc/config/firewall\nf68aca8e1b20f5171c02665f045eb9d06629770b56649431d81ca92578d72f88  /etc/config/quickstart\n",
+  "serviceTopLevelTests": 36,
+  "serveTopLevelTests": 12,
+  "configAfter": "5a2ee9944115caed9439079f8e4c2d936bb2119fed6e08b2af7a5f5656df684b  /etc/config/network\n336868af1a67c2de6f20b65863b6cca7a1daa2e5ff3b4cd33a3353c0a4bf5885  /etc/config/dhcp\n8ccccf620f6f2f2e2cfd19ecfbeff3462815b220c21f7bb6d8111dc5aeffc163  /etc/config/wireless\n800a5916e71dd128bd1fa223988a59f55b1256efbb889136e42ef85ee9591f10  /etc/config/firewall\nf68aca8e1b20f5171c02665f045eb9d06629770b56649431d81ca92578d72f88  /etc/config/quickstart\n",
+  "realConfigChanged": false,
+  "cleanup": {
+    "command": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "root@192.168.3.117",
+      "rm -rf -- /tmp/quickstart-m5-owner-31a37dea587d"
+    ],
+    "returncode": 0,
+    "output": ""
+  }
+}

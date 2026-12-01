@@ -12,11 +12,13 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"os/signal"
+	"runtime"
+	"syscall"
 	"time"
 
 	"github.com/istoreos/quickstart/backend/dhns"
 	"github.com/istoreos/quickstart/backend/models"
-	"github.com/istoreos/quickstart/backend/server"
 	"github.com/istoreos/quickstart/backend/service"
 	"github.com/urfave/cli/v2"
 )
@@ -26,57 +28,24 @@ var (
 	BuildDate    string
 )
 
-func startMain(httpAddr, unixAddr string) error {
+func startMain(httpAddr, unixAddr string) (*service.PolicyExecutionLease, error) {
 	l.Debugln("start HTTP socket at", httpAddr, "internal socket at", unixAddr)
-
-	lis, err := listenUnix(httpAddr)
-	if err != nil {
-		return err
-	}
-	defer lis.Close()
-
-	// Bind both sockets before starting any background work. A failed listener
-	// must stop the process so procd can restart the whole service.
-	var local *net.UnixListener
-	if unixAddr != "" {
-		local, err = listenUnix(unixAddr)
-		if err != nil {
-			return err
-		}
-		defer local.Close()
-	}
-
-	serviceBackend := service.NewServiceBackend()
-	policyContext, stopPolicies := context.WithCancel(context.Background())
-	defer stopPolicies()
-	serviceBackend.StartLANPolicyReconciliation(policyContext)
-
-	serveErr := make(chan error, 2)
-	if local != nil {
-		s := &http.Server{
-			Handler:           server.UnixRouterInit(serviceBackend),
-			ReadHeaderTimeout: 5 * time.Second,
-			IdleTimeout:       30 * time.Second,
-			MaxHeaderBytes:    32 * 1024,
-		}
-		defer s.Close()
-		go func() { serveErr <- s.Serve(local) }()
-	}
-
-	s := http.Server{
-		Handler:           server.RouterInit(serviceBackend),
-		ReadHeaderTimeout: 5 * time.Second,
-		ReadTimeout:       30 * time.Second,
-		IdleTimeout:       30 * time.Second,
-		MaxHeaderBytes:    32 * 1024,
-	}
-	defer s.Close()
-	s.SetKeepAlivesEnabled(false)
-	go func() { serveErr <- s.Serve(lis) }()
-	return <-serveErr
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
+	defer stop()
+	var processLease *service.PolicyExecutionLease
+	err := runServedBackend(ctx, httpAddr, unixAddr, service.DefaultPolicyExecutionLeasePath, 60*time.Second, func() servedBackend {
+		backend := assembleServedBackend()
+		// Legacy non-policy Go workers (including DHNS) still live until CLI
+		// process exit. Hold the fence until that exit, after policy drain.
+		backend.retireLease = func(lease *service.PolicyExecutionLease) error { processLease = lease; return nil }
+		return backend
+	})
+	return processLease, err
 }
 
 func main() {
+	var processLease *service.PolicyExecutionLease
+	defer func() { runtime.KeepAlive(processLease) }()
 	cliApp := &cli.App{
 		Name:  "quickstart",
 		Usage: "quickstart for iStoreOS.",
@@ -116,7 +85,9 @@ func main() {
 					},
 				},
 				Action: func(c *cli.Context) error {
-					return startMain(c.String("http-unix"), c.String("unix"))
+					lease, err := startMain(c.String("http-unix"), c.String("unix"))
+					processLease = lease
+					return err
 				},
 			},
 			{
@@ -319,6 +290,9 @@ func main() {
 	}
 
 	err := cliApp.Run(os.Args)
+	// An incomplete shutdown error owns live work and its executor lease until
+	// process exit. Retain it even after formatting the diagnostic below.
+	defer runtime.KeepAlive(err)
 	if err != nil {
 		fmt.Println("run command failed, err=", err)
 		os.Exit(1)

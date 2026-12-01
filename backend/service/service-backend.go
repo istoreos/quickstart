@@ -18,10 +18,11 @@ import (
 )
 
 type ServiceBackend struct {
-	mu                   sync.Mutex
-	lanScopes            *LANScopeModule
-	accessBindingsOnce   sync.Once
-	accessBindingsWorker policyWorker
+	mu                       sync.Mutex
+	lanScopes                *LANScopeModule
+	accessBindingsOnce       sync.Once
+	accessBindingsWorker     policyWorker
+	accessBindingsStartupErr error
 
 	st                   *WanStats
 	lstats               *LanStats
