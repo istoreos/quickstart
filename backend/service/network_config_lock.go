@@ -72,6 +72,11 @@ func lockNetworkConfiguration(ctx context.Context, configDir string) (context.Co
 		case <-timer.C:
 		}
 	}
+	if err := checkPolicyTakeoverAt(canonical); err != nil {
+		_ = unix.Flock(int(file.Fd()), unix.LOCK_UN)
+		_ = file.Close()
+		return nil, nil, err
+	}
 	lease := &networkWriteLease{path: path}
 	lease.active.Store(true)
 	var once sync.Once

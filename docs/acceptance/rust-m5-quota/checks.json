@@ -1,0 +1,35 @@
+{
+  "timestamp": 1796189634,
+  "scope": "Go regular regression only; C2 compatibility oracle failed when explicitly invoked by Rust",
+  "sourceHashes": {
+    "backend/service/rust_policy_recovery.go": "5b6c598abba613da8663ea2a3e8217db1d08a9144bfcf82d107b6cfba703592a",
+    "backend/service/rust_policy_recovery_test.go": "f935358b54f252adef3b6774aacb4d3fa927d3b2fc056d6db78f2a26c170030a",
+    "backend/service/rust_quota_fixture_test.go": "1b9195cf10268542901430b34965280b004add39d5bdd1cd135b78da62460c51",
+    "backend/service/network_config_lock.go": "2a9d9617deeb4af7be7ae0fb0a33ff3b0653d02c4776ff4846da6e1dceab46fe",
+    "backend/cmd/backend/serve_owner.go": "4de81b90875906cdd64dc12b43611745a27ee106b2a2b0e8f4c93a5812777936"
+  },
+  "commands": [
+    {
+      "command": [
+        "/var/cache/build-cache/run.sh",
+        "--project",
+        "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/0b29-quickstart-rust/quickstart-web-rust",
+        "--",
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/backend",
+        "-count=1"
+      ],
+      "cwd": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/0b29-quickstart-rust/quickstart-web-rust/backend",
+      "returncode": 0,
+      "output": "ok  github.com/istoreos/quickstart/backend/service 7.025s\nok  github.com/istoreos/quickstart/backend/server 0.011s\nok  github.com/istoreos/quickstart/backend/cmd/backend 0.070s\n",
+      "quotaFixtureRequested": false
+    }
+  ],
+  "regularRegressionPassed": true,
+  "quotaDifferentialPassed": false,
+  "nativePassed": false,
+  "C2Passed": false
+}

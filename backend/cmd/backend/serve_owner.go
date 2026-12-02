@@ -213,6 +213,12 @@ func runServedBackend(ctx context.Context, httpAddr, unixAddr, leasePath string,
 		}
 		return err
 	}
+	if err := service.CheckPolicyTakeover(); err != nil {
+		for _, listener := range listeners {
+			_ = listener.Close()
+		}
+		return errors.Join(err, lease.Release())
+	}
 	if err := ctx.Err(); err != nil {
 		for _, listener := range listeners {
 			_ = listener.Close()
