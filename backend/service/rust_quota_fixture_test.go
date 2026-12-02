@@ -36,8 +36,11 @@ func TestRustQuotaOracle(t *testing.T) {
 			for _, action := range []string{"notify", "block"} {
 				policyStore := availablePolicyStore()
 				module := NewTrafficInsightsModule(newTrafficInsightsFileStore(filepath.Join(t.TempDir(), "traffic.json")), newDevicePolicyModuleForTest(policyStore))
+				if err := module.load(); err != nil {
+					t.Fatal(err)
+				}
 				id := policyStore.policy.DeviceID
-				module.document.Quotas[id] = &models.TrafficQuota{Enabled: true, Period: period, LimitBytes: 100, Action: action}
+				module.document.Quotas[id] = &models.TrafficQuota{DeviceID: id, Enabled: true, Period: period, LimitBytes: 100, Action: action}
 				start, _ := trafficQuotaPeriod(date, period)
 				module.document.Daily[id] = []*models.TrafficInsightBucket{{Start: start.Format(time.RFC3339), UploadBytes: 70, DownloadBytes: 40}}
 				before, err := json.Marshal(module.document)

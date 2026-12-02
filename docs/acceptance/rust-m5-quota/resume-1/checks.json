@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "-run",
+        "^TestRustQuotaOracle$",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t0.016s\n",
+      "seconds": 0.42,
+      "quotaFixtureRequested": true
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/backend",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t5.914s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.007s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.057s\n",
+      "seconds": 6.36,
+      "quotaFixtureRequested": false
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "-run",
+        "Test(RustPolicyRecovery|TrafficQuota|TrafficInsights|PolicyExecutionLease)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t3.545s\n",
+      "seconds": 4.14,
+      "quotaFixtureRequested": false
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "output": "",
+      "seconds": 0.15,
+      "quotaFixtureRequested": false
+    }
+  ],
+  "sourceHashes": {
+    "service/rust_quota_fixture_test.go": "c1fab981a023d265eb60789e632eef6aa34f478dad1ed7ac009951221d720d19",
+    "service/rust_policy_recovery.go": "5b6c598abba613da8663ea2a3e8217db1d08a9144bfcf82d107b6cfba703592a",
+    "service/network_config_lock.go": "2a9d9617deeb4af7be7ae0fb0a33ff3b0653d02c4776ff4846da6e1dceab46fe",
+    "cmd/backend/serve_owner.go": "4de81b90875906cdd64dc12b43611745a27ee106b2a2b0e8f4c93a5812777936"
+  },
+  "fixtureRows": 24,
+  "fixtureSha256": "aa2d479694b5ae3c1ee9aaf2b7df5d914c131b4a16f906e3bae4a725c70ba68c"
+}
