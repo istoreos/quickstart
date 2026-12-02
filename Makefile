@@ -41,6 +41,7 @@ help:
 		'  ops-init-selected      Prepare remote target directories' \
 		'  ops-preflight-selected Check SSH and remote prerequisites' \
 		'  ops-deploy-selected    Build, upload, install, restart, and verify quickstart' \
+		'  ops-deploy-test-selected Build and deploy an independent quickstart_test entry' \
 		'  ops-verify-selected    Verify remote quickstart service' \
 		'  ops-rollback-selected  Restore a complete remote backup; set ROLLBACK_RELEASE=<directory name>' \
 		'  ops-ui-smoke-selected  Run authenticated responsive UI smoke on the selected target' \
@@ -103,6 +104,10 @@ ops-preflight-selected:
 
 ops-deploy-selected: build-amd64 build-web
 	./scripts/ops/deploy.sh
+
+.PHONY: ops-deploy-test-selected
+ops-deploy-test-selected:
+	./scripts/ops/deploy-test.sh
 
 ops-verify-selected:
 	./scripts/ops/verify.sh

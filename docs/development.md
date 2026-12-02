@@ -48,6 +48,10 @@ arm64 和 armv7。可用 `BUILD_DIR` 指定后端产物目录。
 
 更多构建与运维命令见 `make help`；远程检查需要开发者自己的测试设备配置。
 
+在同一路由器上保留正式入口并运行源码测试版，使用
+`make ops-deploy-test-selected`。测试页面为 `/cgi-bin/luci/admin/quickstart_test`，
+独立部署程序和静态资源，但仍操作真实设备。详见[测试部署说明](test-deployment.md)。
+
 ## 前端联调
 
 ```sh

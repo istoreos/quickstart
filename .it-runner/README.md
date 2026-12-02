@@ -8,6 +8,11 @@ Release artifacts and deployable binaries are written to the project-level `bin/
 
 ## Common loop
 
+For a test candidate alongside the existing router version, use
+`make ops-deploy-test-selected` and open `/cgi-bin/luci/admin/quickstart_test`.
+The commands below replace the existing Quickstart instance. See
+[test deployment boundaries](../docs/test-deployment.md) before choosing.
+
 ```sh
 make ops-show-selected
 make ops-preflight-selected
