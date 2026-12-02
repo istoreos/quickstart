@@ -458,6 +458,7 @@ definitions:
         enum: [persistent, boot]
   DeviceInventoryHealth:
     type: object
+    required: [state]
     properties:
       state:
         type: string
@@ -588,39 +589,32 @@ definitions:
       category: { type: string }
   DeviceTrafficItem:
     type: object
-    required: [deviceId, uploadSpeed, downloadSpeed, uploadBytes, downloadBytes, connectionCount, state]
+    required: [networkId, deviceId, uploadSpeed, downloadSpeed, uploadBytes, downloadBytes, connectionCount, state]
     properties:
-      deviceId:
-        type: string
-      uploadSpeed:
-        type: integer
-      downloadSpeed:
-        type: integer
-      uploadBytes:
-        type: integer
-      downloadBytes:
-        type: integer
-      connectionCount:
-        type: integer
-      state:
-        type: string
-        enum: [warming_up, ready, stale, partial]
-      sampledAt:
-        type: string
+      networkId: { type: string }
+      counterEpoch: { type: string }
+      deviceId: { type: string }
+      uploadSpeed: { type: integer, format: int64 }
+      downloadSpeed: { type: integer, format: int64 }
+      uploadBytes: { type: integer, format: int64 }
+      downloadBytes: { type: integer, format: int64 }
+      connectionCount: { type: integer, format: int64 }
+      state: { type: string, enum: [warming_up, ready, stale, partial, unavailable] }
+      sampledAt: { type: string }
+  DeviceTrafficResult:
+    type: object
+    required: [items, health]
+    properties:
+      networkHealth:
+        type: object
+        additionalProperties: { $ref: "#/definitions/DeviceInventoryHealth", x-nullable: true }
+      items: { type: array, x-nullable: true, items: { $ref: "#/definitions/DeviceTrafficItem" } }
+      health: { $ref: "#/definitions/DeviceInventoryHealth", x-nullable: true }
   DeviceTrafficResponse:
     type: object
-    allOf:
-      - $ref: "common.yaml#/definitions/JsonResponse"
+    allOf: [{ $ref: "common.yaml#/definitions/JsonResponse" }]
     properties:
-      result:
-        type: object
-        properties:
-          items:
-            type: array
-            items:
-              $ref: "#/definitions/DeviceTrafficItem"
-          health:
-            $ref: "#/definitions/DeviceInventoryHealth"
+      result: { $ref: "#/definitions/DeviceTrafficResult" }
   DevicePolicyCapability:
     type: object
     required: [state]
@@ -1106,37 +1100,57 @@ definitions:
       deviceId: { type: string }
       enabled: { type: boolean }
       period: { type: string, enum: [daily, weekly, monthly] }
-      limitBytes: { type: integer, format: int64, minimum: 1 }
+      limitBytes: { type: integer, format: int64 }
       action: { type: string, enum: [notify, block] }
   TrafficQuotaRequest:
     type: object
     required: [deviceId, enabled]
     properties:
+      deviceId: { type: string, x-nullable: true }
+      enabled: { type: boolean, x-nullable: true }
+      period: { type: string, x-nullable: true, enum: [daily, weekly, monthly] }
+      limitBytes: { type: integer, format: int64, x-nullable: true }
+      action: { type: string, x-nullable: true, enum: [notify, block] }
+  TrafficQuotaStatus:
+    type: object
+    required: [usedBytes, exceeded]
+    properties:
+      quota: { $ref: "#/definitions/TrafficQuota" }
+      usedBytes: { type: integer, format: int64 }
+      exceeded: { type: boolean }
+      periodStart: { type: string }
+      nextResetAt: { type: string }
+  TrafficInsightsCapability:
+    type: object
+    required: [state, adapter, limitations]
+    properties:
+      state: { type: string }
+      adapter: { type: string }
+      reason: { type: string }
+      limitations: { type: array, x-nullable: true, items: { type: string } }
+  TrafficInsightsResult:
+    type: object
+    required: [deviceId, range, buckets, uploadBytes, downloadBytes, quota, local, bandix, timezone, storageBytes, storageBudget, writeIntervalSeconds]
+    properties:
+      legacyAccessReviewRequired: { type: boolean }
       deviceId: { type: string }
-      enabled: { type: boolean }
-      period: { type: string, enum: [daily, weekly, monthly] }
-      limitBytes: { type: integer, format: int64 }
-      action: { type: string, enum: [notify, block] }
+      range: { type: string, enum: [today, week, month] }
+      buckets: { type: array, x-nullable: true, items: { $ref: "#/definitions/TrafficInsightBucket" } }
+      uploadBytes: { type: integer, format: int64 }
+      downloadBytes: { type: integer, format: int64 }
+      quota: { $ref: "#/definitions/TrafficQuotaStatus", x-nullable: true }
+      local: { $ref: "#/definitions/TrafficInsightsCapability", x-nullable: true }
+      bandix: { $ref: "#/definitions/TrafficInsightsCapability", x-nullable: true }
+      timezone: { type: string }
+      storageBytes: { type: integer, format: int64 }
+      storageBudget: { type: integer, format: int64 }
+      writeIntervalSeconds: { type: integer, format: int64 }
+      error: { $ref: "#/definitions/DevicePolicyError" }
   TrafficInsightsResponse:
     type: object
     allOf: [{ $ref: "common.yaml#/definitions/JsonResponse" }]
     properties:
-      result:
-        type: object
-        properties:
-          deviceId: { type: string }
-          range: { type: string, enum: [today, week, month] }
-          buckets: { type: array, items: { $ref: "#/definitions/TrafficInsightBucket" } }
-          uploadBytes: { type: integer, format: int64 }
-          downloadBytes: { type: integer, format: int64 }
-          quota: { type: object }
-          local: { type: object }
-          bandix: { type: object }
-          timezone: { type: string }
-          storageBytes: { type: integer, format: int64 }
-          storageBudget: { type: integer, format: int64 }
-          writeIntervalSeconds: { type: integer, format: int64 }
-          error: { $ref: "#/definitions/DevicePolicyError" }
+      result: { $ref: "#/definitions/TrafficInsightsResult" }
   NetworkAuditEvent:
     type: object
     required: [id, at, resource, action, state]

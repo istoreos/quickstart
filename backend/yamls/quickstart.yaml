@@ -1669,8 +1669,12 @@ paths:
             $ref: "lanctrl.yaml#/definitions/DeviceInventoryResponse"
   /cgi-bin/luci/istore/lanctrl/v2/device-traffic/:
     get:
+      operationId: GetDeviceTrafficV2
       tags:
         - "lanctrl"
+      parameters:
+        - { name: network, in: query, required: false, type: string }
+        - { name: lan, in: query, required: false, type: string }
       responses:
         200:
           description: "Device traffic telemetry"
@@ -1924,8 +1928,11 @@ paths:
           schema: { $ref: "lanctrl.yaml#/definitions/LanDHCPSettingsResponse" }
   /cgi-bin/luci/istore/lanctrl/v2/traffic-insights/:
     get:
+      operationId: GetTrafficInsightsV2
       tags: ["lanctrl"]
       parameters:
+        - { name: network, in: query, required: false, type: string }
+        - { name: lan, in: query, required: false, type: string }
         - { name: deviceId, in: query, required: true, type: string }
         - { name: range, in: query, required: false, type: string, enum: [today, week, month] }
       responses:
@@ -1934,8 +1941,11 @@ paths:
           schema: { $ref: "lanctrl.yaml#/definitions/TrafficInsightsResponse" }
   /cgi-bin/luci/istore/lanctrl/v2/traffic-quota/:
     post:
+      operationId: PostTrafficQuotaV2
       tags: ["lanctrl"]
       parameters:
+        - { name: network, in: query, required: false, type: string }
+        - { name: lan, in: query, required: false, type: string }
         - { name: body, in: body, required: true, schema: { $ref: "lanctrl.yaml#/definitions/TrafficQuotaRequest" } }
       responses:
         200:
