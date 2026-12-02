@@ -1,0 +1,102 @@
+{
+  "host": "root@192.168.3.117",
+  "timestamp": 1796177779,
+  "sha256": "1a725b258038664d6287b7779f481b26bb83c1331e58d49db5cf6bad01ac450f",
+  "commands": [
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "uname -m"
+      ],
+      "returncode": 0,
+      "output": "aarch64\n"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "sh -c 'for x in network dhcp wireless firewall quickstart; do if [ -f /etc/config/$x ]; then sha256sum /etc/config/$x; fi; done'"
+      ],
+      "returncode": 0,
+      "output": "5a2ee9944115caed9439079f8e4c2d936bb2119fed6e08b2af7a5f5656df684b  /etc/config/network\n336868af1a67c2de6f20b65863b6cca7a1daa2e5ff3b4cd33a3353c0a4bf5885  /etc/config/dhcp\n8ccccf620f6f2f2e2cfd19ecfbeff3462815b220c21f7bb6d8111dc5aeffc163  /etc/config/wireless\n800a5916e71dd128bd1fa223988a59f55b1256efbb889136e42ef85ee9591f10  /etc/config/firewall\nf68aca8e1b20f5171c02665f045eb9d06629770b56649431d81ca92578d72f88  /etc/config/quickstart\n"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "mkdir -m 700 /tmp/qsr-policy-store-de9d2b04b254"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "scp",
+        "-O",
+        "/var/cache/build-cache/users/911/projects/quickstart-web-rust-20941bf220a3/work/policy-store-read-arm64.test",
+        "root@192.168.3.117:/tmp/qsr-policy-store-de9d2b04b254/test"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "chmod 700 /tmp/qsr-policy-store-de9d2b04b254/test"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "env TMPDIR=/tmp/qsr-policy-store-de9d2b04b254 /tmp/qsr-policy-store-de9d2b04b254/test '-test.run=^TestSharedPolicy' -test.count=1 -test.v"
+      ],
+      "returncode": 0,
+      "output": "=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/future_schema\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/too_deep\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/root_future\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/duplicate_schema\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/trailing\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/nested_future\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/future_schema\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/too_deep\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/root_future\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/duplicate_schema\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/trailing\n=== RUN   TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/nested_future\n--- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/future_schema (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/too_deep (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/root_future (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/duplicate_schema (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/trailing (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/traffic/nested_future (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/future_schema (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/too_deep (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/root_future (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/duplicate_schema (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/trailing (0.00s)\n    --- PASS: TestSharedPolicyFutureFieldsAndMalformedInputRemainUnchanged/groups/nested_future (0.00s)\n=== RUN   TestSharedPolicyFileReadRejectsOversizeSymlinkAndSpecialFiles\n--- PASS: TestSharedPolicyFileReadRejectsOversizeSymlinkAndSpecialFiles (0.00s)\n=== RUN   TestSharedPolicyCanonicalVersionStillIgnoresFileWhitespace\n--- PASS: TestSharedPolicyCanonicalVersionStillIgnoresFileWhitespace (0.00s)\nPASS\n"
+    },
+    {
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "root@192.168.3.117",
+        "sh -c 'for x in network dhcp wireless firewall quickstart; do if [ -f /etc/config/$x ]; then sha256sum /etc/config/$x; fi; done'"
+      ],
+      "returncode": 0,
+      "output": "5a2ee9944115caed9439079f8e4c2d936bb2119fed6e08b2af7a5f5656df684b  /etc/config/network\n336868af1a67c2de6f20b65863b6cca7a1daa2e5ff3b4cd33a3353c0a4bf5885  /etc/config/dhcp\n8ccccf620f6f2f2e2cfd19ecfbeff3462815b220c21f7bb6d8111dc5aeffc163  /etc/config/wireless\n800a5916e71dd128bd1fa223988a59f55b1256efbb889136e42ef85ee9591f10  /etc/config/firewall\nf68aca8e1b20f5171c02665f045eb9d06629770b56649431d81ca92578d72f88  /etc/config/quickstart\n"
+    }
+  ],
+  "passed": true,
+  "productionReplacement": false,
+  "topLevelEntries": 3,
+  "realConfigChanged": false,
+  "configBefore": "5a2ee9944115caed9439079f8e4c2d936bb2119fed6e08b2af7a5f5656df684b  /etc/config/network\n336868af1a67c2de6f20b65863b6cca7a1daa2e5ff3b4cd33a3353c0a4bf5885  /etc/config/dhcp\n8ccccf620f6f2f2e2cfd19ecfbeff3462815b220c21f7bb6d8111dc5aeffc163  /etc/config/wireless\n800a5916e71dd128bd1fa223988a59f55b1256efbb889136e42ef85ee9591f10  /etc/config/firewall\nf68aca8e1b20f5171c02665f045eb9d06629770b56649431d81ca92578d72f88  /etc/config/quickstart\n",
+  "configAfter": "5a2ee9944115caed9439079f8e4c2d936bb2119fed6e08b2af7a5f5656df684b  /etc/config/network\n336868af1a67c2de6f20b65863b6cca7a1daa2e5ff3b4cd33a3353c0a4bf5885  /etc/config/dhcp\n8ccccf620f6f2f2e2cfd19ecfbeff3462815b220c21f7bb6d8111dc5aeffc163  /etc/config/wireless\n800a5916e71dd128bd1fa223988a59f55b1256efbb889136e42ef85ee9591f10  /etc/config/firewall\nf68aca8e1b20f5171c02665f045eb9d06629770b56649431d81ca92578d72f88  /etc/config/quickstart\n",
+  "cleanupReturncode": 0
+}

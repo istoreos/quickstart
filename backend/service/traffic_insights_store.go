@@ -49,7 +49,7 @@ func newTrafficInsightsFileStore(path string) *trafficInsightsFileStore {
 }
 
 func (store *trafficInsightsFileStore) Load() (trafficInsightsDocument, int64, error) {
-	raw, err := os.ReadFile(store.path)
+	raw, err := readSharedPolicyFile(store.path)
 	if errors.Is(err, os.ErrNotExist) {
 		return emptyTrafficInsightsDocument(), 0, nil
 	}
@@ -57,7 +57,7 @@ func (store *trafficInsightsFileStore) Load() (trafficInsightsDocument, int64, e
 		return trafficInsightsDocument{}, 0, err
 	}
 	var document trafficInsightsDocument
-	if err := json.Unmarshal(raw, &document); err != nil || document.SchemaVersion != 1 {
+	if err := decodeSharedPolicyFile(raw, &document); err != nil || document.SchemaVersion != 1 {
 		return trafficInsightsDocument{}, 0, errors.New("invalid traffic insights file")
 	}
 	normalizeTrafficInsightsDocument(&document)

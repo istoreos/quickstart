@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t7.516s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.008s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.056s\n"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "-run",
+        "Test(SharedPolicy|TrafficInsights|DeviceGroup)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t4.516s\n"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "output": ""
+    }
+  ],
+  "sourceHashes": {
+    "service/policy_storage_decode.go": "6a3f70b89d3eeb6b1a705be88af613e405f85dd8cf0f01bfc4a196340279540e",
+    "service/policy_storage_decode_test.go": "5094c274ca25c7652a9e4f0b892a493199d12b5b3f07d360941b8f0f9cffdd73",
+    "service/traffic_insights_store.go": "8832da86ad8779ee8df7fd4d498ffa7c4e5af7a2525113f0e81165e121b16da0",
+    "service/device_groups_store.go": "a714cf8b92c0456b0a451061e88feda5be3807e4c0d2ec174a163e616be5660d"
+  }
+}

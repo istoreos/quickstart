@@ -216,7 +216,7 @@ func (store *jsonDeviceGroupStore) ReplaceGatewayTarget(targetID, replacementID,
 func (store *jsonDeviceGroupStore) snapshotRaw() ([]byte, bool, error) {
 	store.mu.Lock()
 	defer store.mu.Unlock()
-	raw, err := os.ReadFile(store.path)
+	raw, err := readSharedPolicyFile(store.path)
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, false, nil
 	}
@@ -236,7 +236,7 @@ func (store *jsonDeviceGroupStore) restoreRaw(raw []byte, existed bool) error {
 }
 
 func (store *jsonDeviceGroupStore) readDocument() (deviceGroupDocument, []byte, error) {
-	raw, err := os.ReadFile(store.path)
+	raw, err := readSharedPolicyFile(store.path)
 	if errors.Is(err, os.ErrNotExist) {
 		document := emptyDeviceGroupDocument()
 		raw, _ = json.Marshal(document)
@@ -246,7 +246,7 @@ func (store *jsonDeviceGroupStore) readDocument() (deviceGroupDocument, []byte, 
 		return deviceGroupDocument{}, nil, err
 	}
 	var document deviceGroupDocument
-	if err := json.Unmarshal(raw, &document); err != nil {
+	if err := decodeSharedPolicyFile(raw, &document); err != nil {
 		return deviceGroupDocument{}, nil, errors.New("invalid device group file")
 	}
 	if document.SchemaVersion != 1 || document.Groups == nil || document.DevicePolicies == nil {
