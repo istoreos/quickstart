@@ -1,0 +1,40 @@
+{
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t6.367s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.009s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.059s\n"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "-run",
+        "Test(RustPolicyCodec|SharedPolicy|TrafficInsights|DeviceGroup)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t4.607s\n"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "output": ""
+    }
+  ],
+  "passed": true
+}
