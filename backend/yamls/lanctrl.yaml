@@ -1137,18 +1137,32 @@ definitions:
           storageBudget: { type: integer, format: int64 }
           writeIntervalSeconds: { type: integer, format: int64 }
           error: { $ref: "#/definitions/DevicePolicyError" }
+  NetworkAuditEvent:
+    type: object
+    required: [id, at, resource, action, state]
+    properties:
+      networkId: { type: string }
+      id: { type: string }
+      at: { type: string }
+      deviceId: { type: string }
+      resource: { type: string }
+      action: { type: string }
+      state: { type: string }
+      reason: { type: string }
+  AdvancedNetworkResult:
+    type: object
+    required: [capabilities, events, eventLimit, webhook]
+    properties:
+      capabilities: { x-nullable: true }
+      events: { type: array, x-nullable: true, items: { $ref: "#/definitions/NetworkAuditEvent" } }
+      eventLimit: { type: integer }
+      webhook: { $ref: "#/definitions/WebhookConfig", x-nullable: true }
+      error: { $ref: "#/definitions/DevicePolicyError" }
   AdvancedNetworkResponse:
     type: object
     allOf: [{ $ref: "common.yaml#/definitions/JsonResponse" }]
     properties:
-      result:
-        type: object
-        properties:
-          capabilities: { type: object }
-          events: { type: array, maxItems: 512, items: { type: object } }
-          eventLimit: { type: integer }
-          webhook: { type: object }
-          error: { $ref: "#/definitions/DevicePolicyError" }
+      result: { $ref: "#/definitions/AdvancedNetworkResult" }
   ManagementProbeRequest:
     type: object
     required: [deviceId, address, scheme, port]
@@ -1164,11 +1178,12 @@ definitions:
       result: { type: object }
   WebhookConfig:
     type: object
-    required: [enabled]
+    required: [events]
     properties:
-      enabled: { type: boolean }
+      networkId: { type: string }
+      enabled: { type: boolean, x-omitempty: false }
       url: { type: string }
-      events: { type: array, items: { type: string, enum: [new_device, gateway_failover, policy_changed, quota_exceeded] } }
+      events: { type: array, x-nullable: true, items: { type: string, enum: [new_device, gateway_failover, policy_changed, quota_exceeded] } }
   PolicyBundle:
     type: object
     required: [schemaVersion, scope, groups, devicePolicies, quotas]

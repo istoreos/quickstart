@@ -1943,8 +1943,11 @@ paths:
           schema: { $ref: "lanctrl.yaml#/definitions/TrafficInsightsResponse" }
   /cgi-bin/luci/istore/lanctrl/v2/advanced-network/:
     get:
+      operationId: GetAdvancedNetworkV2
       tags: ["lanctrl"]
       parameters:
+        - { name: network, in: query, required: false, type: string }
+        - { name: lan, in: query, required: false, type: string }
         - { name: deviceId, in: query, required: false, type: string }
       responses:
         200:
@@ -1961,8 +1964,12 @@ paths:
           schema: { $ref: "lanctrl.yaml#/definitions/ManagementProbeResponse" }
   /cgi-bin/luci/istore/lanctrl/v2/network-webhook/:
     post:
+      operationId: PostNetworkWebhookV2
+      x-rust-body-limit: 16384
       tags: ["lanctrl"]
       parameters:
+        - { name: network, in: query, required: false, type: string }
+        - { name: lan, in: query, required: false, type: string }
         - { name: body, in: body, required: true, schema: { $ref: "lanctrl.yaml#/definitions/WebhookConfig" } }
       responses:
         200:

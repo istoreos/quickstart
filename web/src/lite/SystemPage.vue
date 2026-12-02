@@ -2,6 +2,7 @@
   <main class="system-page">
     <h1>Quickstart Rust</h1>
     <nav><a :href="base">{{english?'Home':'首页'}}</a> · <a v-if="allowed.has('downloads.status.read')" :href="base+'/downloads'">{{english?'Downloaders':'下载器'}}</a> · <a v-if="allowed.has('settings.read')" :href="base+'/settings'">{{english?'Network settings':'网络设置'}}</a> · <a v-if="systemSupported" :href="base+'/system'">{{english?'System operations':'系统操作'}}</a></nav>
+    <nav v-if="allowed.has('audit.events.read')"><a :href="base+'/audit'">{{english?'Audit and notifications':'审计与通知'}}</a></nav>
     <p>{{ english ? 'System overview' : '系统概览' }}</p>
     <p v-if="unsupported" role="status">{{ english ? 'This page is unavailable.' : '当前页面暂不支持。' }}</p>
     <template v-else>
@@ -9,9 +10,11 @@
       <p v-if="!Object.keys(records).length && !error" role="status">{{ english ? 'Loading…' : '正在加载…' }}</p>
       <p v-for="(reason,operation) in failures" :key="operation" role="status">{{ operation }}: {{ english ? 'Data unavailable' : '数据暂不可用' }}</p>
       <DownloaderCards v-if="downloadPage&&allowed.has('downloads.status.read')" :status="records['downloads.status.read']" :partitions="records['downloads.partitions.read']" :allowed="allowed" @reload="refresh"/>
+      <p v-if="auditPage&&!allowed.has('audit.events.read')" role="status">{{english?'Audit notifications are not enabled on this backend.':'当前后端未启用审计通知模块。'}}</p>
+      <AuditPanel v-if="auditPage&&allowed.has('audit.events.read')" :snapshot="records['audit.events.read']" :allowed="allowed" @reload="refresh"/>
       <SystemOperations v-if="systemPage&&systemSupported" :snapshot="records['system.modules.read']" :allowed="allowed" @reload="refresh"/>
       <SettingsEditor v-if="settingsPage&&allowed.has('settings.read')" :snapshot="records['settings.read']" :allowed="allowed" @reload="refresh"/>
-      <template v-if="!downloadPage&&!settingsPage&&!systemPage">
+      <template v-if="!downloadPage&&!settingsPage&&!systemPage&&!auditPage">
       <p v-if="homeLayout&&!homeLayout.value" role="status">{{english?'Saved layout is unavailable; showing a read-only overview.':'已保存布局暂不可用，当前仅展示只读概览。'}}</p>
       <section v-if="favorites.length"><h2>{{english?'Favorites':'收藏'}}</h2><ul><li v-for="item in favorites" :key="item.id"><a :href="item.href" target="_blank" rel="noopener noreferrer">{{item.name}}</a></li></ul></section>
       <div v-for="row in rows" :key="row.id" class="home-row" :style="{minHeight:row.height+'px',gridTemplateColumns:row.columns.map(col=>col.weight+'fr').join(' ')}">
@@ -44,6 +47,7 @@ import HomeEditor from './HomeEditor.vue'
 import DownloaderCards from './DownloaderCards.vue'
 import SettingsEditor from './SettingsEditor.vue'
 import SystemOperations from './SystemOperations.vue'
+import AuditPanel from './AuditPanel.vue'
 import {homeSnapshot,visibleRows,safeHomeURL,cardOperations} from './homeModel'
 import {applicationEntry} from './applicationEntry'
 const english=window.vue_lang==='en'
@@ -71,9 +75,10 @@ const path=window.location.pathname.replace(/\/$/,'')
 const base=(window.vue_base||'/cgi-bin/luci/admin/quickstart').replace(/\/$/,'')
 const downloadPage=path===base+'/downloads'
 const settingsPage=path===base+'/settings'
+const auditPage=path===base+'/audit'
 const systemPage=path===base+'/system'
 const systemSupported=computed(()=>['system.password.configure','system.reboot','system.poweroff','system.modules.configure','system.token.read'].some(op=>allowed.value.has(op as Operation)))
-const unsupported=path!==''&&path!==base&&!downloadPage&&!settingsPage&&!systemPage
+const unsupported=path!==''&&path!==base&&!downloadPage&&!settingsPage&&!systemPage&&!auditPage
 const labels: Record<string,string>=english?{}:{model:'设备型号',firmwareVersion:'固件版本',kernelVersion:'内核版本',quickstart:'Quickstart 版本',cpuUsage:'CPU 使用率 (%)',memTotal:'总内存',memAvailable:'可用内存',memAvailablePercentage:'可用内存 (%)',localtime:'UTC 时间',uptime:'运行时间 (秒)',uptimeHuman:'运行时间'}
 const reader=new SystemReader((operation,result)=>{
   delete failures[operation];records[operation]=result
@@ -86,6 +91,8 @@ const reader=new SystemReader((operation,result)=>{
   for(const key of Object.keys(records) as Operation[])if(!operations.has(key))delete records[key]
   for(const key of Object.keys(failures) as Operation[])if(!operations.has(key))delete failures[key]
 },operation=>{
+ if(auditPage)return operation==='audit.events.read'
+ if(operation==='audit.events.read')return false
  if(systemPage)return operation==='system.modules.read'
  if(settingsPage)return operation==='settings.read'
  if(downloadPage)return operation.startsWith('downloads.')

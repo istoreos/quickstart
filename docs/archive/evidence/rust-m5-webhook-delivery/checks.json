@@ -1,0 +1,43 @@
+{
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "seconds": 9.05,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t5.889s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.011s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.058s\n"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "-run",
+        "Test(RustWebhook|NetworkAudit)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "seconds": 22.44,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t15.077s\n"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "seconds": 0.51,
+      "output": ""
+    }
+  ],
+  "passed": true
+}
