@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "timestamp": 1796183446,
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/...",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t8.353s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.007s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.055s\n?   \tgithub.com/istoreos/quickstart/backend/cmd/conntrackStats\t[no test files]\n?   \tgithub.com/istoreos/quickstart/backend/cmd/snippets\t[no test files]\n?   \tgithub.com/istoreos/quickstart/backend/cmd/ubus-test\t[no test files]\n"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "-run",
+        "Test(TrafficInsights|TrafficQuota|DeviceTraffic|SharedPolicy|PolicyExecutionLease)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t5.577s\n"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/..."
+      ],
+      "returncode": 0,
+      "output": ""
+    }
+  ],
+  "fixtureSha256": "c9b2f723bfb91effac38709bdf100a34f8a70d60832a10a868d4c76755e52a8b"
+}
