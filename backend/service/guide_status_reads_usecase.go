@@ -50,6 +50,7 @@ func (service *GuideDdnstoConfigService) Get(ctx context.Context) (*models.Guide
 	return &models.GuideDdnstoConfigResponseResult{
 		NetAddr:  "127.0.0.1",
 		DeviceID: snapshot.DeviceID,
+		Runtime:  snapshot.Runtime,
 	}, nil
 }
 

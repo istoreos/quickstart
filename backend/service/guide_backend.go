@@ -252,7 +252,9 @@ func (backend *ServiceBackend) PostGuideDdnsto(ctx context.Context, r *http.Requ
 		return nil, errors.New("请求解析失败")
 	}
 	return guideDdnstoEnable(ctx, GuideDdnstoEnableInput{
-		Token: req.Token,
+		Token:           req.Token,
+		PreserveAccount: req.PreserveAccount,
+		VerifyOnly:      req.VerifyOnly,
 	})
 }
 

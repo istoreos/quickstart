@@ -11,7 +11,9 @@ import (
 
 func TestDefaultGuideStatusReadsReaderReadDdnstoConfig(t *testing.T) {
 	prevBatch := readGuideStatusReadsBatchOutErr
-	defer func() { readGuideStatusReadsBatchOutErr = prevBatch }()
+	prevRuntime := readDdnstoRuntime
+	readDdnstoRuntime = func(context.Context) (*models.DdnstoRuntime, error) { return &models.DdnstoRuntime{}, nil }
+	defer func() { readGuideStatusReadsBatchOutErr = prevBatch; readDdnstoRuntime = prevRuntime }()
 	readGuideStatusReadsBatchOutErr = func(ctx context.Context, cmds []string, timeout int) (string, string, error) {
 		if len(cmds) != 1 || cmds[0] != "/usr/sbin/ddnsto -w | awk '{print $2}'" {
 			t.Fatalf("unexpected ddnsto config commands: %#v", cmds)
@@ -81,7 +83,7 @@ func TestDefaultGuideStatusReadsReaderReadDDNSStatus(t *testing.T) {
 	}
 }
 
-func TestDefaultGuideStatusReadsReaderReadDDNSStatusBuildsDdnstoFallbackAddress(t *testing.T) {
+func TestDefaultGuideStatusReadsReaderReadDDNSStatusLeavesUnboundDeviceUnconfigured(t *testing.T) {
 	prevUbus := readGuideStatusReadsUbusCall
 	prevInstalled := readGuideStatusReadsCheckAppIsInstalled
 	prevBatch := readGuideStatusReadsBatchOutErr
@@ -100,26 +102,10 @@ func TestDefaultGuideStatusReadsReaderReadDDNSStatusBuildsDdnstoFallbackAddress(
 	call := 0
 	readGuideStatusReadsBatchOutErr = func(ctx context.Context, cmds []string, timeout int) (string, string, error) {
 		call++
-		switch call {
-		case 1:
-			if cmds[0] != "uci get ddnsto.@ddnsto[0].address" {
-				t.Fatalf("unexpected first ddnsto cmds: %#v", cmds)
-			}
-			return "", "", nil
-		case 2:
-			if cmds[0] != "/usr/sbin/ddnsto -w | awk '{print $2}'" {
-				t.Fatalf("unexpected second ddnsto cmds: %#v", cmds)
-			}
-			return "device-abc", "", nil
-		case 3:
-			if len(cmds) != 2 {
-				t.Fatalf("unexpected fallback update cmds: %#v", cmds)
-			}
-			return "", "", nil
-		default:
-			t.Fatalf("unexpected batch call count: %d", call)
-			return "", "", nil
+		if call != 1 || len(cmds) != 1 || cmds[0] != "uci get ddnsto.@ddnsto[0].address" {
+			t.Fatalf("status read must only read the saved address, got %#v", cmds)
 		}
+		return "", "", nil
 	}
 
 	reader := newDefaultGuideStatusReadsReader()
@@ -127,8 +113,8 @@ func TestDefaultGuideStatusReadsReaderReadDDNSStatusBuildsDdnstoFallbackAddress(
 	if err != nil {
 		t.Fatalf("unexpected ddns fallback error: %v", err)
 	}
-	if snapshot.DdnstoDomain == "" {
-		t.Fatalf("expected generated ddnsto domain, got %#v", snapshot)
+	if snapshot.DdnstoDomain != "" || call != 1 {
+		t.Fatalf("unbound device must stay unconfigured without writes, got %#v (%d reads)", snapshot, call)
 	}
 }
 

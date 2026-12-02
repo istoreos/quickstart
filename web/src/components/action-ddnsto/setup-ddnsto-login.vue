@@ -4,7 +4,7 @@
             <span>{{ $gettext("域名配置向导") }}</span>
         </div>
         <div class="actioner-container_body ddnsto-login">
-            <iframe src="https://www.kooldns.cn/bind/#/auth?send=1&source=openwrt&callback=*" />
+            <iframe src="https://web.ddnsto.com/bind/#/auth?send=1&source=openwrt&callback=*" />
         </div>
         <div class="actioner-container_footer">
             <div class="close" @click="onClose">{{ $gettext("取消") }}</div>

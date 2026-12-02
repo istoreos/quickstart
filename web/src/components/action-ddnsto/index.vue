@@ -1,7 +1,10 @@
 <template>
     <action-component :type="1">
-        <div class="action-main">
-            <template v-if="setup == 'ddnsto-install'">
+        <div class="action-main" :class="{ 'ddnsto-onboarding-main': setup === 'ddnsto-onboarding', 'ddnsto-table-main': wide && setup === 'ddnsto-onboarding' }">
+            <template v-if="setup == 'ddnsto-onboarding'">
+                <DdnstoOnboarding @wide="wide = $event" :onSetup="onSetup" :view="view" v-model:domain="ddnstConfig.domain" />
+            </template>
+            <template v-else-if="setup == 'ddnsto-install'">
                 <setup-ddnsto-install :onSetup="onSetup" />
             </template>
             <template v-else-if="setup == 'ddnsto-login'">
@@ -27,7 +30,8 @@
     </action-component>
 </template>
 <script setup lang="ts">
-import { reactive, ref } from "vue";
+import { defineAsyncComponent, reactive, ref } from "vue";
+const DdnstoOnboarding = defineAsyncComponent(() => import('./onboarding.vue'))
 import ActionComponent from "/@/components/action/modal.vue"
 import setupDdnstoLogin from "./setup-ddnsto-login.vue"
 import setupDdnstoBind from "./setup-ddnsto-bind.vue"
@@ -37,6 +41,7 @@ import SetupDdnstoInstall from "./setup-ddnsto-install.vue"
 import SetupDdnstoRun from "./setup-ddnsto-run.vue"
 import SetupDdnstoSave from "./setup-ddnsto-save.vue"
 const props = defineProps({
+    view: { type: String, default: "setup" },
     Close: {
         type: Function,
         required: true
@@ -46,7 +51,8 @@ const props = defineProps({
         required: true
     }
 })
-const setup = ref("ddnsto-install")
+const setup = ref("ddnsto-onboarding")
+const wide = ref(false)
 
 const onSetup = (v?: string) => {
     if (v != null) {
@@ -79,6 +85,8 @@ const onDdnstoLocalConfig = (netaddr: string, routerId: string) => {
 }
 </script>
 <style lang="scss" scoped>
+.ddnsto-onboarding-main { border-radius: 12px; }
+.action-main.ddnsto-table-main { width: min(960px, 94vw); }
 .action-main {
     width: 680px;
     background-color: #fff;

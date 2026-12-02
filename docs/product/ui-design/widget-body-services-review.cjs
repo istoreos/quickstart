@@ -18,7 +18,7 @@ run('widget-body-services',async({page,assert,report,visit,root})=>{
     const clipped=await page.locator('.native-downloads .content [class*="-item_name"],.native-downloads .content [class*="-item_value"],.native-remote .info .path>a').evaluateAll(ns=>ns.filter(n=>n.scrollWidth>n.clientWidth+2||getComputedStyle(n).whiteSpace==='nowrap').map(n=>({text:n.textContent,width:n.clientWidth,scroll:n.scrollWidth})));
     assert.deepEqual(clipped,[],'Necessary labels and revealed domains must wrap, not silently ellipsize');
     assert.equal(await remote.locator('.info .status').count(),1);assert.match(await remote.locator('.info .status').innerText(),/DDNSTO\s*正常/);
-    assert.equal(await remote.locator('a.item_btn').getAttribute('href'),'https://www.kooldns.cn/app/#/devices');
+    assert.equal(await remote.locator('a.item_btn').getAttribute('href'),'https://www.ddnsto.com/app/?utm_source=istoreos&utm_medium=router_plugin#/workbench');
     for(const id of ['docker','downloads','remote'])await page.locator('[data-layout-card='+id+']').screenshot({path:path.join(root,`${width}-${theme}-${id}.png`)});
     report.checks.push({name:'Three service cards, original status/tab/link roles and read-only path',width,theme,pathStyle});
   }

@@ -16,7 +16,7 @@
             </div>
             <div>
                 <span>{{ $gettext("可前往") }}</span>
-                <a href="https://www.ddnsto.com/app/#/devices" target="_blank">{{ $gettext("DDNSTO控制台") }}</a>
+                <a :href="DDNSTO_CONSOLE_URL" target="_blank">{{ $gettext("DDNSTO控制台") }}</a>
                 <span>{{ $gettext("查看更多详情") }}</span>
             </div>
         </div>
@@ -26,6 +26,7 @@
     </div>
 </template>
 <script setup lang="ts">
+import { DDNSTO_CONSOLE_URL } from './urls';
 import { computed, ref, PropType } from 'vue';
 import { useGettext,formatNumber } from '/@/plugins/i18n'
 const { $gettext,$ngettext } = useGettext()

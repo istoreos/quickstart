@@ -68,7 +68,7 @@ export default defineConfig({
 				// Async modules must never import the HTML bootstrap entry: LuCI adds
 				// its own ?v to index.js; a reverse import with Rollup’s different ?v would
 				// execute the app a second time. Keep shared app code in its own chunk.
-				manualChunks: (id) => id.includes('/node_modules/') ? 'vendor' : id.includes('/src/')&&!id.endsWith('/src/main.ts')&&!id.endsWith('/cards/installClient.ts')&&!id.includes('/cards/FastnetInstallDialog.vue') ? 'app' : undefined,
+				manualChunks: (id) => id.includes('/node_modules/') ? 'vendor' : id.includes('/src/')&&!id.endsWith('/src/main.ts')&&!id.endsWith('/cards/installClient.ts')&&!id.includes('/cards/FastnetInstallDialog.vue')&&!id.includes('/action-ddnsto/onboarding.vue')&&!id.includes('/action-ddnsto/services-frame.vue') ? 'app' : undefined,
 				entryFileNames: `luci-static/quickstart/[name].js`,
 				chunkFileNames: `luci-static/quickstart/[name].js?v=[hash]`,
 				assetFileNames: `luci-static/quickstart/[name].[ext]`

@@ -123,6 +123,7 @@ declare interface GuideDdns {
 declare interface GuideDdntoConfig {
     deviceId: string,
     netAddr: string
+ runtime?: { installedPluginIds?: string[]; discoveryError?: string; installed: boolean; enabled: boolean; running: boolean; target: string; draft: string; targets: {id: string; name: string; localAddress: string; running: boolean; warning?: string; separateRpc?: boolean; configUrl?: string}[] }
 }
 
 declare interface GuideDockerSwitchRequest {

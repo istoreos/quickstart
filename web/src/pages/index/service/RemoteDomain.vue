@@ -10,7 +10,7 @@
             <div class="tab">
                 <button type="button" :aria-pressed="activeIndex == 0" class="item cloud" :class="{ active: activeIndex == 0 }" @click="tabChange(0)">
                     <earthIcon color="#155dfc" class="icon2" /><div class="title">DDNSTO</div>
-                    <span :data-service-state="domainState(DdnsStatus?.ddnstoDomain)">{{ stateLabel(domainState(DdnsStatus?.ddnstoDomain), english) }}</span>
+                    <span>{{ ddnstoLabel }}</span>
                 </button>
                 <button type="button" :aria-pressed="activeIndex == 1" class="item memory" v-if="ipv4Domain" :class="{ active: activeIndex == 1 }" @click="tabChange(1)">
                     <topologyIcon color="#00a63e" class="icon2" /><div class="title">IPv4</div>
@@ -21,12 +21,7 @@
                     <span :data-service-state="domainState(DdnsStatus?.ipv6Domain)">{{ stateLabel(domainState(DdnsStatus?.ipv6Domain), english) }}</span>
                 </button>
             </div>
-            <div class="remote-details" v-if="activeIndex == 0">
-                <div class="remote-address-heading"><span>{{ t('访问地址','Access address') }}</span><a class="remote-console" href="https://www.kooldns.cn/app/#/devices" target="_blank" rel="noopener noreferrer">{{ $gettext("控制台") }}</a></div>
-                <a v-if="DdnsStatus?.ddnstoDomain" class="remote-address" :href="DdnsStatus?.ddnstoDomain" target="_blank" rel="noopener noreferrer" :title="DdnsStatus?.ddnstoDomain">{{ DdnsStatus?.ddnstoDomain }}</a>
-                <p v-else class="service-idle">{{ t('尚未配置访问地址。','No access address is configured.') }}</p>
-                <p class="remote-description">{{ $gettext("智能内网穿透服务") }}</p>
-            </div>
+            <DdnstoPanel v-show="activeIndex == 0" :domain="DdnsStatus?.ddnstoDomain" @state="ddnstoLabel = $event" />
             <div class="remote-details" v-if="activeIndex == 1">
                 <div class="remote-address-heading"><span>IPv4 {{ t('访问地址','Access address') }}</span><a v-if="ipv4Domain" class="remote-console" href="/cgi-bin/luci/admin/services/ddns" :aria-label="t('配置 IPv4 动态域名','Configure IPv4 DDNS')"><editIcon class="icon3" />{{ t('配置','Configure') }}</a></div>
                 <p v-if="ipv4Domain == 'Stopped' || ipv4Domain == 'Disabled'" class="service-idle">{{ t('尚无可用访问地址，请检查域名配置。','No access address is available. Check domain settings.') }}</p>
@@ -63,6 +58,8 @@ import ActionDomain from "/@/components/action-domain"
 
 const { $gettext } = useGettext()
 
+import DdnstoPanel from "./DdnstoPanel.vue"
+const ddnstoLabel = ref("读取中")
 const activeIndex = ref(0)
 const hasUserSelectedTab = ref(false)
 const tabChange = (index: number) => {

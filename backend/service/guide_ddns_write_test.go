@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"errors"
+	simplejson "github.com/bitly/go-simplejson"
 	"reflect"
 	"sync"
 	"testing"
@@ -114,4 +115,63 @@ func TestDefaultGuideDDNSWriterDelegatesDDNSStart(t *testing.T) {
 
 func ctxbgDDNS() context.Context {
 	return context.Background()
+}
+
+func TestDdnstoOnboardingPreservesAccountAndVerificationDoesNotWrite(t *testing.T) {
+	previousUbus := readGuideDDNSUbusCall
+	defer func() { readGuideDDNSUbusCall = previousUbus }()
+	readGuideDDNSUbusCall = func(context.Context, string) (*simplejson.Json, error) { return nil, errors.New("read failed") }
+	previousRead, previousWrite := readGuideDDNSUciGet, writeGuideDDNSBatchOutErr
+	defer func() { readGuideDDNSUciGet, writeGuideDDNSBatchOutErr = previousRead, previousWrite }()
+	readGuideDDNSUciGet = func(context.Context, string) (string, error) { return "original-account", nil }
+	writes := 0
+	writeGuideDDNSBatchOutErr = func(context.Context, []string, int) (string, string, error) { writes++; return "", "", nil }
+	writer := newDefaultGuideDDNSWriter()
+	if _, err := writer.EnableDdnsto(context.Background(), GuideDdnstoEnableInput{Token: "other-account", PreserveAccount: true}); err == nil || writes != 0 {
+		t.Fatal("must reject an account change without writing")
+	}
+	if _, err := writer.EnableDdnsto(context.Background(), GuideDdnstoEnableInput{Token: "original-account", VerifyOnly: true}); err != nil || writes != 0 {
+		t.Fatal("verification must not restart or write")
+	}
+	if _, err := writer.EnableDdnsto(context.Background(), GuideDdnstoEnableInput{Token: "original-account", PreserveAccount: true}); err != nil || writes != 1 {
+		t.Fatal("same-account authorization must still start the service")
+	}
+	readGuideDDNSUciGet = func(context.Context, string) (string, error) { return "", errors.New("read failed") }
+	if _, err := writer.EnableDdnsto(context.Background(), GuideDdnstoEnableInput{Token: "original-account", PreserveAccount: true}); err == nil || writes != 1 {
+		t.Fatal("read failures must not replace account credentials")
+	}
+}
+
+func TestDdnstoFirstBindingRequiresConfirmedMissingToken(t *testing.T) {
+	oldRead, oldUbus, oldWrite := readGuideDDNSUciGet, readGuideDDNSUbusCall, writeGuideDDNSBatchOutErr
+	defer func() {
+		readGuideDDNSUciGet, readGuideDDNSUbusCall, writeGuideDDNSBatchOutErr = oldRead, oldUbus, oldWrite
+	}()
+	readGuideDDNSUciGet = func(context.Context, string) (string, error) { return "", errors.New("option missing or unreadable") }
+	writes := 0
+	writeGuideDDNSBatchOutErr = func(context.Context, []string, int) (string, string, error) { writes++; return "", "", nil }
+	for _, fixture := range []struct {
+		name, data      string
+		verify, allowed bool
+	}{
+		{"first bind", `{"values":{".type":"ddnsto","enabled":"0"}}`, false, true},
+		{"verify unbound", `{"values":{".type":"ddnsto"}}`, true, false},
+		{"present token read failure", `{"values":{".type":"ddnsto","token":"existing"}}`, false, false},
+		{"missing section", `{"values":{}}`, false, false},
+		{"invalid response", `{}`, false, false},
+	} {
+		t.Run(fixture.name, func(t *testing.T) {
+			readGuideDDNSUbusCall = func(_ context.Context, arg string) (*simplejson.Json, error) {
+				if arg != `uci get {"config":"ddnsto","section":"@ddnsto[0]"}` {
+					t.Fatal("unexpected read")
+				}
+				return simplejson.NewJson([]byte(fixture.data))
+			}
+			before := writes
+			_, err := newDefaultGuideDDNSWriter().EnableDdnsto(context.Background(), GuideDdnstoEnableInput{Token: "new-account", PreserveAccount: true, VerifyOnly: fixture.verify})
+			if (err == nil) != fixture.allowed || (writes > before) != fixture.allowed {
+				t.Fatalf("allowed=%v writes=%d error=%v", fixture.allowed, writes-before, err)
+			}
+		})
+	}
 }

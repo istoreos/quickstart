@@ -2,6 +2,8 @@ import { createApp, Plugin } from 'vue'
 import compnonet from "./index.vue"
 declare type ActionDnsto = (props?: {
     url: string
+    view?: string
+    onClosed?: () => void
 }) => {
     Close: () => void
 }
@@ -15,9 +17,13 @@ const Action: ActionDnsto = (props) => {
         },
     })
     vm.mount(el)
+    let closed = false
     const Close = () => {
+        if (closed) return
+        closed = true
         vm.unmount()
         el.remove()
+        props?.onClosed?.()
     }
     return {
         Close

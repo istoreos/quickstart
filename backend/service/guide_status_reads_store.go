@@ -2,9 +2,6 @@ package service
 
 import (
 	"context"
-	"errors"
-	"fmt"
-	"math/rand"
 
 	simplejson "github.com/bitly/go-simplejson"
 	"github.com/digineo/go-uci"
@@ -43,7 +40,11 @@ func (reader *defaultGuideStatusReadsReader) ReadDdnstoConfig(ctx context.Contex
 	deviceID, _, _ := readGuideStatusReadsBatchOutErr(ctx, []string{
 		"/usr/sbin/ddnsto -w | awk '{print $2}'",
 	}, 0)
-	return &GuideDdnstoStatusSnapshot{DeviceID: deviceID}, nil
+	runtime, err := readDdnstoRuntime(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return &GuideDdnstoStatusSnapshot{DeviceID: deviceID, Runtime: runtime}, nil
 }
 
 func (reader *defaultGuideStatusReadsReader) ReadDDNSStatus(ctx context.Context) (*GuideDDNSStatusSnapshot, error) {
@@ -76,19 +77,8 @@ func (reader *defaultGuideStatusReadsReader) ReadDDNSStatus(ctx context.Context)
 		out, _, _ := readGuideStatusReadsBatchOutErr(ctx, []string{
 			"uci get ddnsto.@ddnsto[0].address",
 		}, 0)
-		if len(out) == 0 {
-			deviceID, _, _ := readGuideStatusReadsBatchOutErr(ctx, []string{
-				"/usr/sbin/ddnsto -w | awk '{print $2}'",
-			}, 0)
-			out = fmt.Sprintf("https://istore-%v-%v.kooldns.cn:443", deviceID, rand.Intn(100))
-			_, _, err = readGuideStatusReadsBatchOutErr(ctx, []string{
-				fmt.Sprintf("uci set ddnsto.@ddnsto[0].address=%v", out),
-				"uci commit ddnsto",
-			}, 0)
-			if err != nil {
-				return nil, errors.New("设置ddnsto地址失败" + out)
-			}
-		}
+		// Reading status must not create an unverified address or write UCI.
+
 		snapshot.DdnstoDomain = out
 	}
 

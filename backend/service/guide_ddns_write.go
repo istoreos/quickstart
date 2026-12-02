@@ -2,13 +2,17 @@ package service
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/istoreos/quickstart/backend/utils"
 )
 
 type GuideDdnstoEnableInput struct {
-	Token string
+	Token           string
+	PreserveAccount bool
+	VerifyOnly      bool
 }
 
 type GuideDdnstoAddressInput struct {
@@ -36,7 +40,34 @@ func newDefaultGuideDDNSWriter() *defaultGuideDDNSWriter {
 	return &defaultGuideDDNSWriter{}
 }
 
+// A missing option is not a read failure: confirm an existing DDNSTO section
+// and an absent token through the structured UCI API before allowing first bind.
+func ddnstoTokenIsAbsent(ctx context.Context) bool {
+	data, err := readGuideDDNSUbusCall(ctx, `uci get {"config":"ddnsto","section":"@ddnsto[0]"}`)
+	if err != nil || data == nil {
+		return false
+	}
+	values, err := data.Get("values").Map()
+	if err != nil || values[".type"] != "ddnsto" {
+		return false
+	}
+	_, exists := values["token"]
+	return !exists
+}
+
 func (writer *defaultGuideDDNSWriter) EnableDdnsto(ctx context.Context, input GuideDdnstoEnableInput) (string, error) {
+	if input.PreserveAccount || input.VerifyOnly {
+		token, err := readGuideDDNSUciGet(ctx, "ddnsto.@ddnsto[0].token")
+		if err != nil && (input.VerifyOnly || !ddnstoTokenIsAbsent(ctx)) {
+			return "", errors.New("无法确认设备绑定账号，请检查 DDNSTO 配置")
+		}
+		if strings.TrimSpace(input.Token) == "" || (input.VerifyOnly && strings.TrimSpace(token) == "") || (strings.TrimSpace(token) != "" && strings.TrimSpace(token) != strings.TrimSpace(input.Token)) {
+			return "", errors.New("扫码账号与本设备绑定账号不一致，请使用原账号重试")
+		}
+	}
+	if input.VerifyOnly {
+		return "", nil
+	}
 	cmds := []string{
 		"uci set ddnsto.@ddnsto[0].enabled=1",
 		fmt.Sprintf("uci set ddnsto.@ddnsto[0].token=%v", utils.ShellQuote(input.Token)),
