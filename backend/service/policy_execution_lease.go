@@ -68,8 +68,11 @@ func (lease *PolicyExecutionLease) Release() error {
 	if lease.file == nil {
 		return nil
 	}
-	// The descriptor is private and never duplicated. Closing its final handle
-	// releases flock, without a separate unlock that could precede owner cleanup.
+	// All actual work has joined before this call. Explicit unlock also covers
+	// short-lived fork/exec copies; CLOEXEC alone cannot release those before exec.
+	if err := unix.Flock(int(lease.file.Fd()), unix.LOCK_UN); err != nil {
+		return err
+	}
 	err := lease.file.Close()
 	lease.file = nil
 	return err

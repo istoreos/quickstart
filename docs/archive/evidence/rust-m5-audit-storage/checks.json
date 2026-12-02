@@ -1,0 +1,48 @@
+{
+  "timestamp": 1796171202,
+  "sourceSha256": {
+    "service/network_audit.go": "874e73825f6826d8ab265adb47e5943043b0aaef2c38d66440da3d7b824bfc3c",
+    "service/rust_audit_storage_fixture_test.go": "e83f946eb45e581b94ec5454eb8202fced5274118ac1fb529e4239b6a733f26c",
+    "service/policy_execution_lease.go": "3b2bf609a2b70d01ace22799607f211a4cdd6763adf77ac9c5fa054268fe25dd",
+    "service/policy_execution_lease_test.go": "ce17127111882bba7b9a923511c7d1cc697b7bf1f6544392c4a27651d762010d"
+  },
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/backend",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t13.572s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.059s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.128s\n"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "-run",
+        "^Test(RustAudit|NetworkAudit|Webhook|QuotaAudit|PolicyExecutionLease)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t20.177s\n"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/backend"
+      ],
+      "returncode": 0,
+      "output": ""
+    }
+  ],
+  "passed": true
+}

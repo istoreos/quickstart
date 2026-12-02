@@ -49,6 +49,38 @@ func TestPolicyExecutionLeasePrivateStableAndExclusive(t *testing.T) {
 	}
 }
 
+func TestPolicyExecutionLeaseReleaseWithInheritedDescription(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "policy.lock")
+	owner, err := AcquirePolicyExecutionLease(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer owner.Release()
+	inherited, err := unix.Dup(int(owner.file.Fd()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer unix.Close(inherited)
+	if err := owner.Release(); err != nil {
+		t.Fatal(err)
+	}
+	replacement, err := AcquirePolicyExecutionLease(path)
+	if err != nil {
+		t.Fatalf("inherited description delayed retirement: %v", err)
+	}
+	defer replacement.Release()
+	if err := owner.Release(); err != nil {
+		t.Fatal(err)
+	}
+	third, err := AcquirePolicyExecutionLease(path)
+	if third != nil {
+		_ = third.Release()
+	}
+	if !errors.Is(err, ErrPolicyExecutorBusy) {
+		t.Fatalf("old owner disturbed replacement: %v", err)
+	}
+}
+
 func TestPolicyExecutionLeaseRejectsUnsafeFiles(t *testing.T) {
 	for _, kind := range []string{"symlink", "fifo", "directory", "public", "hardlink"} {
 		t.Run(kind, func(t *testing.T) {

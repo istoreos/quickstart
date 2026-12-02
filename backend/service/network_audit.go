@@ -310,8 +310,13 @@ func (module *NetworkAuditModule) loadLocked() error {
 	if len(raw) > networkAuditByteLimit {
 		return errors.New("network audit file exceeds byte limit")
 	}
-	if err := json.Unmarshal(raw, &module.document); err != nil || module.document.SchemaVersion != 1 {
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&module.document); err != nil || module.document.SchemaVersion != 1 {
 		return errors.New("invalid network audit file")
+	}
+	if decoder.Decode(new(any)) != io.EOF {
+		return errors.New("invalid network audit trailing data")
 	}
 	if module.document.Events == nil {
 		module.document.Events = []*models.NetworkAuditEvent{}
