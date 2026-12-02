@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "timestamp": 1796181796,
+  "commands": [
+    {
+      "command": [
+        "gofmt",
+        "-w",
+        "service/rust_policy_store_fixture_test.go"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "./service",
+        "./server",
+        "./cmd/...",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t5.834s\nok  \tgithub.com/istoreos/quickstart/backend/server\t0.007s\nok  \tgithub.com/istoreos/quickstart/backend/cmd/backend\t0.057s\n?   \tgithub.com/istoreos/quickstart/backend/cmd/conntrackStats\t[no test files]\n?   \tgithub.com/istoreos/quickstart/backend/cmd/snippets\t[no test files]\n?   \tgithub.com/istoreos/quickstart/backend/cmd/ubus-test\t[no test files]\n"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./service",
+        "-run",
+        "Test(RustPolicyCodec|SharedPolicy|PolicyExecutionLease|RustAudit|NetworkAuditUnknown)",
+        "-count=1"
+      ],
+      "returncode": 0,
+      "output": "ok  \tgithub.com/istoreos/quickstart/backend/service\t2.083s\n"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./service",
+        "./server",
+        "./cmd/..."
+      ],
+      "returncode": 0,
+      "output": ""
+    }
+  ],
+  "fixtureSha256": "578e2d2d10f66a5886752e0269f8cf877e373a9816a83fff1a4d2cb83b1dd824"
+}
