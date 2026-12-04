@@ -14,32 +14,46 @@
             </section>
 
             <section v-if="mode === 'all' || mode === 'network'" class="policy-card">
-                <div class="policy-card__heading"><div><strong>{{ $gettext('地址与上网路线') }}</strong><small>{{ $gettext('固定设备地址，并选择它通过哪台路由器上网') }}</small></div>
-                    <label class="policy-toggle"><input v-model="staticForm.enabled" type="checkbox" :disabled="!available('static') || routeLocked" /><span>{{ $gettext('地址预留') }} · {{ staticForm.enabled ? $gettext('已启用') : $gettext('未启用') }}</span></label>
+                <div class="policy-card__heading"><div><strong>{{ $gettext('地址与上网路线') }}</strong><small>{{ $gettext('分别设置 IPv4 地址预留和设备上网路线') }}</small></div></div>
+
+                <div class="policy-subsection">
+                    <div class="policy-subsection__heading"><div><strong>{{ $gettext('IPv4 地址预留') }}</strong><small>{{ $gettext('为设备预留固定的 IPv4 地址') }}</small></div>
+                        <label class="policy-toggle"><input v-model="staticForm.enabled" type="checkbox" :disabled="!available('static') || routeLocked" /><span>{{ staticForm.enabled ? $gettext('已启用') : $gettext('未启用') }}</span></label>
+                    </div>
+                    <p v-if="ipv6Only" class="policy-guidance">{{ $gettext('当前仅检测到 IPv6。本功能仅配置 IPv4 DHCP；可先手动预留 IPv4，设备下次获取 IPv4 时生效，不会修改 IPv6 默认路由。') }}</p>
+                    <p v-if="reason('static')" class="policy-reason">{{ reason('static') }}</p>
+                    <template v-if="available('static') && staticForm.enabled">
+                        <label><span>{{ $gettext('要预留的 IPv4 地址') }}</span><input v-model.trim="staticForm.assignedIP" inputmode="decimal" placeholder="192.168.100.50" :disabled="routeLocked" /></label>
+                        <small v-if="addressMissing" class="field-error" role="alert">{{ $gettext('请输入要预留的 IPv4 地址') }}</small>
+                        <details>
+                            <summary>{{ $gettext('高级选项') }}</summary>
+                            <label><span>{{ $gettext('DHCP 主机名（可选）') }}</span><input v-model.trim="staticForm.hostname"
+                                maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" /></label>
+                            <small class="field-hint">{{ $gettext('用于局域网名称解析，仅支持英文、数字和中间连字符；与可使用中文的设备备注名分开保存') }}</small>
+                            <small v-if="hostnameInvalid" class="field-error" role="alert">{{ $gettext('请输入 1～63 位英文、数字或中间连字符，不能以连字符开头或结尾') }}</small>
+                            <label class="checkbox-line"><input v-model="staticForm.bindIP" type="checkbox" />{{ $gettext('绑定 MAC 与 IPv4') }}</label>
+                        </details>
+                    </template>
                 </div>
-                <p v-if="routeLocked" class="policy-reason">{{ routeLockGuidance }}</p>
-                <p v-if="reason('static')" class="policy-reason">{{ reason('static') }}</p>
-                <template v-else>
-                    <label><span>{{ $gettext('上网路线') }}</span>
-                        <select v-model="staticForm.targetId" :disabled="routeLocked || networkPolicy.targets.length === 0">
-                            <option v-for="target in networkPolicy.targets" :key="target.id" :value="target.id" :disabled="!target.supported">
-                                {{ gatewayTargetLabel(target) }}{{ target.gateway ? ` · ${target.gateway}` : '' }}{{ target.supported ? '' : $gettext('（不可用）') }}
-                            </option>
-                        </select>
-                    </label>
-                    <div class="effect-flow" :aria-label="$gettext('上网路线状态')"><span><small>{{ $gettext('想要的路线') }}</small>{{ desiredPathText }}</span><span><small>{{ $gettext('路由器配置') }}</small>{{ appliedPathText }}</span><span><small>{{ $gettext('实际生效情况') }}</small>{{ pathStateText }}</span></div>
-                    <small v-if="networkPolicy.path.effect.needsAttention" class="attention" role="status">{{ $gettext('设置已保存，但设备可能需要断开并重新连接后才会使用新路线。') }}</small>
-                    <label v-if="staticForm.enabled"><span>{{ $gettext('IPv4 地址') }}</span><input v-model.trim="staticForm.assignedIP" inputmode="decimal" placeholder="192.168.100.50" :disabled="routeLocked" /></label>
-                    <details>
-                        <summary>{{ $gettext('高级选项') }}</summary>
-                        <label><span>{{ $gettext('DHCP 主机名（可选）') }}</span><input v-model.trim="staticForm.hostname"
-                            maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false" /></label>
-                        <small class="field-hint">{{ $gettext('用于局域网名称解析，仅支持英文、数字和中间连字符；与可使用中文的设备备注名分开保存') }}</small>
-                        <small v-if="hostnameInvalid" class="field-error" role="alert">{{ $gettext('请输入 1～63 位英文、数字或中间连字符，不能以连字符开头或结尾') }}</small>
-                        <label class="checkbox-line"><input v-model="staticForm.bindIP" type="checkbox" />{{ $gettext('绑定 MAC 与 IPv4') }}</label>
-                    </details>
-                    <button type="button" :disabled="routeLocked || saving !== '' || hostnameInvalid || !staticForm.targetId" @click="saveNetworkPolicy">{{ saving === 'network-plan' ? $gettext('正在检查…') : $gettext('预览地址与上网路线') }}</button>
-                </template>
+
+                <div class="policy-subsection">
+                    <div class="policy-subsection__heading"><div><strong>{{ $gettext('上网路线') }}</strong><small>{{ $gettext('选择设备通过哪台路由器上网；当前仅通过 IPv4 DHCP 下发') }}</small></div></div>
+                    <p v-if="routeLocked" class="policy-reason">{{ routeLockGuidance }}</p>
+                    <p v-else-if="routeUnavailable" class="policy-reason">{{ routeUnavailableGuidance }}</p>
+                    <template v-else>
+                        <label><span>{{ $gettext('上网路线') }}</span>
+                            <select v-model="staticForm.targetId" :disabled="routeLocked || routeUnavailable || networkPolicy.targets.length === 0">
+                                <option v-for="target in networkPolicy.targets" :key="target.id" :value="target.id" :disabled="!target.supported">
+                                    {{ gatewayTargetLabel(target) }}{{ target.gateway ? ` · ${target.gateway}` : '' }}{{ target.supported ? '' : $gettext('（不可用）') }}
+                                </option>
+                            </select>
+                        </label>
+                        <small v-if="routeTargetGuidance" class="field-hint route-guidance">{{ routeTargetGuidance }}</small>
+                        <div class="effect-flow" :aria-label="$gettext('上网路线状态')"><span><small>{{ $gettext('想要的路线') }}</small>{{ desiredPathText }}</span><span><small>{{ $gettext('路由器配置') }}</small>{{ appliedPathText }}</span><span><small>{{ $gettext('实际生效情况') }}</small>{{ pathStateText }}</span></div>
+                        <small v-if="networkPolicy.path.effect.needsAttention" class="attention" role="status">{{ $gettext('配置已写入；设备重新获取 IPv4 地址或重新连接后才会使用新路线。') }}</small>
+                    </template>
+                </div>
+                <button type="button" :disabled="routeLocked || routeUnavailable || saving !== '' || hostnameInvalid || addressMissing || !staticForm.targetId" @click="saveNetworkPolicy">{{ saving === 'network-plan' ? $gettext('正在检查…') : $gettext('预览地址与上网路线') }}</button>
             </section>
 
             <section v-if="mode === 'all' || mode === 'restrictions'" class="policy-card">
@@ -106,7 +120,7 @@ const componentsOpen=ref(false)
 const translatePolicyMessage = (message: string): string => ({
     '已安装限速服务，但当前执行方式不可用；请到局域网设置选择并预览。': $gettext('已安装限速服务，但当前执行方式不可用；请到局域网设置选择并预览。'),
     '所需组件尚未安装': $gettext('所需组件尚未安装'),
-    '请先在全局设置中启用该能力': $gettext('请先在全局设置中启用该能力'),
+    '需要可识别的 MAC 地址': $gettext('需要可识别的 MAC 地址'),
     '当前暂不可用': $gettext('当前暂不可用'),
     '该设置与现有规则冲突': $gettext('该设置与现有规则冲突'),
     '请检查填写内容': $gettext('请检查填写内容'),
@@ -116,9 +130,9 @@ const translatePolicyMessage = (message: string): string => ({
     '暂时无法安全保存，请稍后重试': $gettext('暂时无法安全保存，请稍后重试'),
     '配置已写入，但状态记录需要恢复': $gettext('配置已写入，但状态记录需要恢复'),
     '保存失败': $gettext('保存失败'),
-    '等待设备重新获取地址': $gettext('等待设备重新获取地址'),
-    '已观察到新租约，终端网关与 DNS 无法验证': $gettext('已观察到新租约，终端网关与 DNS 无法验证'),
-    '服务器配置可读，终端效果无法验证': $gettext('服务器配置可读，终端效果无法验证'),
+    '配置已写入，等待设备重新获取 IPv4 地址': $gettext('配置已写入，等待设备重新获取 IPv4 地址'),
+    '已观察到新 IPv4 租约；路由器无法确认终端实际使用的网关与 DNS': $gettext('已观察到新 IPv4 租约；路由器无法确认终端实际使用的网关与 DNS'),
+    '配置已写入；路由器无法确认终端实际使用的网关与 DNS': $gettext('配置已写入；路由器无法确认终端实际使用的网关与 DNS'),
     '暂时无法读取续租状态': $gettext('暂时无法读取续租状态'),
     '配置应用失败': $gettext('配置应用失败'),
     '状态未知': $gettext('状态未知'),
@@ -155,7 +169,7 @@ const syncForms = () => {
     Object.assign(staticForm, {
         enabled: networkPolicy.value.static.enabled,
         assignedIP: networkPolicy.value.static.assignedIP || policy.value.currentIPv4 || '',
-        bindIP: networkPolicy.value.static.bindIP,
+        bindIP: networkPolicy.value.static.enabled ? networkPolicy.value.static.bindIP : true,
         hostname: networkPolicy.value.static.hostname || '',
         targetId: networkPolicy.value.path.targetId,
     })
@@ -192,7 +206,16 @@ const load = async () => {
 const available = (kind: 'static' | 'speed' | 'access') => policyAvailable(policy.value, kind)
 const reason = (kind: 'static' | 'speed' | 'access') => translatePolicyMessage(policyUnavailableReason(policy.value, kind))
 const hostnameInvalid = computed(() => !validDhcpHostname(staticForm.hostname))
+const addressMissing = computed(() => staticForm.enabled && staticForm.bindIP && !staticForm.assignedIP)
+const ipv6Only = computed(() => {
+    const addresses = props.device.addresses?.current || []
+    return addresses.some(item => item.family === 6) && !addresses.some(item => item.family === 4) && !policy.value?.currentIPv4
+})
 const routeLocked = computed(() => routerContext.value?.routeEditability?.editable === false)
+const routeUnavailable = computed(() => !policy.value?.mac || networkPolicy.value.targets.length === 0)
+const routeUnavailableGuidance = computed(() => !policy.value?.mac
+    ? $gettext('这台设备没有可识别的 MAC 地址，无法保存 IPv4 上网路线。')
+    : $gettext('当前没有可用的上网路线。'))
 const rateLimitStateLabel = computed(() => ({
     verified: $gettext('限速已生效'), loaded_unverified: $gettext('限速已加载，效果待验证'),
     configured_not_loaded: $gettext('限速已保存，服务尚未加载'), configured_unstable: $gettext('限速地址不稳定'),
@@ -227,6 +250,12 @@ const gatewayTargetLabel = (target: any) => {
     if (target.name === '自定义网关') return $gettext('自定义网关')
     return target.name
 }
+const routeTargetGuidance = computed(() => {
+    const target = networkPolicy.value.targets.find(item => item.id === staticForm.targetId)
+    if (target?.kind === 'default') return $gettext('默认路线会跟随局域网默认网关。如果默认网关是本机，将通过本机当前 PPPoE、DHCP 或静态 WAN 上网。')
+    if (target?.kind === 'self') return $gettext('本机路由会固定通过这台路由器；本机切换 PPPoE、DHCP 或静态 WAN 后仍保持此选择。')
+    return ''
+})
 const pathStateText = computed(() => translatePolicyMessage(internetPathStateLabel(networkPolicy.value.path.effect.observed.state)))
 const desiredPathText = computed(() => {
     const target = networkPolicy.value.targets.find(item => item.id === networkPolicy.value.path.effect.desired?.targetId)
@@ -238,7 +267,9 @@ const currentPolicyLabels = () => {
     if (networkPolicy.value.path.targetId && networkPolicy.value.path.targetId !== 'default' && !labels.includes('route')) labels.splice(policy.value.static.enabled ? 1 : 0, 0, 'route')
     return labels
 }
-const appliedPathText = computed(() => networkPolicy.value.path.effect.applied?.state === 'server_configuration_observed' ? $gettext('已写入') : $gettext('等待确认'))
+const appliedPathText = computed(() => networkPolicy.value.path.effect.applied?.state === 'apply_failed'
+    ? $gettext('写入失败')
+    : $gettext('已写入'))
 const draftKey = computed(() => `quickstart.device-policy-draft.${props.device.deviceId}`)
 const rememberDraft = () => sessionStorage.setItem(draftKey.value, JSON.stringify({ speed: { ...speedForm } }))
 const restoreDraft = () => { try { const draft = JSON.parse(sessionStorage.getItem(draftKey.value) || '{}'); if (draft.speed) Object.assign(speedForm, draft.speed) } catch (_) {} }
@@ -269,7 +300,7 @@ const planRestriction = async (kind: 'speed' | 'access', value: Record<string, u
     }
 }
 const saveNetworkPolicy = async () => {
-    if (hostnameInvalid.value) return
+    if (hostnameInvalid.value || addressMissing.value) return
     saving.value = 'network-plan'
     feedback.value = ''
     try {
@@ -306,7 +337,7 @@ const applyPlannedChange = async () => {
             if(!result?.policy)throw new Error($gettext('设备策略不可用'))
             networkPolicy.value=result.policy
             if(policy.value)Object.assign(policy.value.static,result.policy.static)
-            feedback.value=result.changed?$gettext('配置已保存，等待设备重新获取地址'):$gettext('设置没有变化')
+            feedback.value=result.changed?$gettext('配置已保存，等待设备重新获取 IPv4 地址'):$gettext('设置没有变化')
         }else{
             const result=(await request.DeviceMangement.deviceRestrictionsV2.APPLY(payload)).data?.result
             if(result?.error)throw Object.assign(new Error(result.error.message),{code:result.error.code})
@@ -352,11 +383,17 @@ watch(() => props.device.deviceId, load, { immediate: true })
 .policy-card__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .policy-card__heading > div { display: flex; flex-direction: column; gap: 3px; }
 .policy-card__heading small { opacity: .62; }
+.policy-subsection { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(127,127,127,.12); }
+.policy-subsection__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.policy-subsection__heading > div { display: grid; gap: 3px; }
+.policy-subsection__heading small { opacity: .62; }
+.policy-guidance { margin: 10px 0 0; padding: 9px 10px; color: #6b5100; background: #fff8e8; border-radius: 6px; font-size: 12px; line-height: 1.6; }
 .policy-toggle { display: flex !important; flex-direction: row !important; align-items: center; gap: 6px; white-space: nowrap; }
 .policy-card label { display: flex; flex-direction: column; gap: 5px; margin-top: 11px; font-size: 12px; }
 .policy-card input:not([type='checkbox']), .policy-card select { width: 100%; min-height: 34px; padding: 6px 9px; color: inherit; background: transparent; border: 1px solid rgba(127, 127, 127, .3); border-radius: 6px; }
 .field-hint, .field-error { display: block; margin-top: 5px; font-size: 11px; }
 .field-hint { opacity: .62; }
+.route-guidance { margin-top: 8px; line-height: 1.55; }
 .field-error { color: #b94343; }
 .policy-card button { width: 100%; min-height: 36px; margin-top: 12px; color: #fff; background: #553afe; border: 1px solid #553afe; border-radius: 6px; cursor: pointer; }
 .policy-card button:disabled { cursor: not-allowed; opacity: .55; }

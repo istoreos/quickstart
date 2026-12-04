@@ -35,6 +35,13 @@ type rateLimitPolicyBackup struct {
 	Policy models.DeviceSpeedPolicy
 }
 
+func staticPolicyCapability(mac string) *models.DevicePolicyCapability {
+	if strings.TrimSpace(mac) == "" {
+		return &models.DevicePolicyCapability{State: "disabled", Reason: "需要可识别的 MAC 地址"}
+	}
+	return &models.DevicePolicyCapability{State: "available"}
+}
+
 func newSystemDevicePolicyStore(inventory *DeviceInventoryModule, rateLimit ...*RateLimitModule) devicePolicyStore {
 	store := &systemDevicePolicyStore{inventory: inventory}
 	if len(rateLimit) > 0 {
@@ -76,7 +83,7 @@ func (store *systemDevicePolicyStore) Get(ctx context.Context, deviceID string) 
 		Static: &models.DeviceStaticPolicy{}, Speed: &models.DeviceSpeedPolicy{},
 		Access: &models.DeviceAccessPolicy{NetworkAccess: true},
 		Capabilities: map[string]*models.DevicePolicyCapability{
-			"static": {State: "available"}, "speed": {State: "not_installed", Reason: "限速组件未安装"},
+			"static": staticPolicyCapability(device.Mac), "speed": {State: "not_installed", Reason: "限速组件未安装"},
 			"access": {State: "available"},
 		},
 	}
@@ -85,10 +92,6 @@ func (store *systemDevicePolicyStore) Get(ctx context.Context, deviceID string) 
 	if accessCapability.State == "error" {
 		policy.Capabilities["access"].Actions = []*models.CapabilityAction{{Kind: "retry"}}
 	}
-	if device.Mac == "" || currentIPv4 == "" {
-		policy.Capabilities["static"] = &models.DevicePolicyCapability{State: "disabled", Reason: "需要当前 IPv4 地址和可识别的 MAC"}
-	}
-
 	global, globalErr := NewLanGlobalConfigService().GetGlobalConfigs(ctx)
 	if globalErr == nil && global.Result != nil && global.Result.Capabilities != nil && global.Result.Capabilities.SpeedLimit != nil {
 		capability := global.Result.Capabilities.SpeedLimit

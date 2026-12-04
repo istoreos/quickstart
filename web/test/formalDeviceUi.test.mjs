@@ -134,6 +134,9 @@ test('M30 detail policy shows desired applied observed states and locks route on
     const drawer = await readFile(new URL('../src/pages/device/components/featureComponentsDrawer.vue', import.meta.url), 'utf8')
     for(const label of ['查看并安装','查看并启用','确认安装','确认启用']) assert.match(drawer,new RegExp(label))
     assert.match(source, /routeLocked/)
+    assert.match(source, /routeUnavailable/)
+    assert.match(source, /ipv6Only/)
+    assert.doesNotMatch(source, /请先在全局设置中启用该能力/)
     assert.match(source, /sessionStorage/)
     assert.match(source, /currentPolicyLabels/)
     assert.match(source, /labels\.includes\('route'\)/)
@@ -262,7 +265,7 @@ test('M56 capability failures stay local and native service preparation preserve
         readFile(new URL('../src/pages/device/configure.vue', import.meta.url), 'utf8'),
     ])
     assert.match(panel, /const routeLocked = computed/)
-    assert.match(panel, /:disabled="routeLocked \|\| saving/)
+    assert.match(panel, /:disabled="routeLocked \|\| routeUnavailable \|\| saving/)
     assert.match(panel, /:disabled="!available\('speed'\)"/)
     assert.match(panel, /v-if="reason\('access'\)"/)
     assert.match(panel, /<button v-else[^>]+@click="toggleAccess"/)
