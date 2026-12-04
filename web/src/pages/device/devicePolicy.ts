@@ -80,7 +80,6 @@ export const policyUnavailableReason = (policy: DevicePolicy | null, kind: 'stat
     if (!capability || capability.state === 'available') return ''
     if (capability.reason === 'selected_provider_unavailable') return '已安装限速服务，但当前执行方式不可用；请到局域网设置选择并预览。'
     if (capability.reason === 'dependency_not_installed' || capability.state === 'not_installed') return '所需组件尚未安装'
-    if (capability.state === 'disabled') return '请先在全局设置中启用该能力'
     return capability.reason || '当前暂不可用'
 }
 
@@ -116,9 +115,9 @@ export const policyErrorLabel = (code: string, fallback = ''): string => ({
 }[code] || fallback || '保存失败')
 
 export const internetPathStateLabel = (state: string): string => ({
-    pending_renewal: '等待设备重新获取地址',
-    lease_observed_unverifiable: '已观察到新租约，终端网关与 DNS 无法验证',
-    unverifiable: '服务器配置可读，终端效果无法验证',
+    pending_renewal: '配置已写入，等待设备重新获取 IPv4 地址',
+    lease_observed_unverifiable: '已观察到新 IPv4 租约；路由器无法确认终端实际使用的网关与 DNS',
+    unverifiable: '配置已写入；路由器无法确认终端实际使用的网关与 DNS',
     observation_error: '暂时无法读取续租状态',
     failed: '配置应用失败',
 }[state] || '状态未知')

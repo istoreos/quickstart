@@ -7306,3 +7306,75 @@ msgstr "Read only"
 #: src/pages/device/deviceCenterList.vue
 msgid "查看全部设备"
 msgstr "View all devices"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "分别设置 IPv4 地址预留和设备上网路线"
+msgstr "Configure the IPv4 address reservation and Internet path separately"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "IPv4 地址预留"
+msgstr "IPv4 address reservation"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "为设备预留固定的 IPv4 地址"
+msgstr "Reserve a fixed IPv4 address for this device"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "当前仅检测到 IPv6。本功能仅配置 IPv4 DHCP；可先手动预留 IPv4，设备下次获取 IPv4 时生效，不会修改 IPv6 默认路由。"
+msgstr "Only IPv6 is currently detected. This feature configures IPv4 DHCP only. You can reserve an IPv4 address now; it takes effect when the device next obtains IPv4 and does not change its IPv6 default route."
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "要预留的 IPv4 地址"
+msgstr "IPv4 address to reserve"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "请输入要预留的 IPv4 地址"
+msgstr "Enter the IPv4 address to reserve"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "选择设备通过哪台路由器上网；当前仅通过 IPv4 DHCP 下发"
+msgstr "Choose which router this device uses; this setting is currently delivered through IPv4 DHCP only"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "配置已写入；设备重新获取 IPv4 地址或重新连接后才会使用新路线。"
+msgstr "The configuration was written. The device will use the new path after renewing its IPv4 address or reconnecting."
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "需要可识别的 MAC 地址"
+msgstr "A recognizable MAC address is required"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "配置已写入，等待设备重新获取 IPv4 地址"
+msgstr "Configuration written; waiting for the device to renew its IPv4 address"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "已观察到新 IPv4 租约；路由器无法确认终端实际使用的网关与 DNS"
+msgstr "A new IPv4 lease was observed; the router cannot confirm the gateway and DNS actually used by the device"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "配置已写入；路由器无法确认终端实际使用的网关与 DNS"
+msgstr "Configuration written; the router cannot confirm the gateway and DNS actually used by the device"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "这台设备没有可识别的 MAC 地址，无法保存 IPv4 上网路线。"
+msgstr "This device has no recognizable MAC address, so an IPv4 Internet path cannot be saved."
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "当前没有可用的上网路线。"
+msgstr "No Internet path is currently available."
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "默认路线会跟随局域网默认网关。如果默认网关是本机，将通过本机当前 PPPoE、DHCP 或静态 WAN 上网。"
+msgstr "The default path follows the LAN default gateway. If this router is the default gateway, traffic uses its current PPPoE, DHCP, or static WAN connection."
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "本机路由会固定通过这台路由器；本机切换 PPPoE、DHCP 或静态 WAN 后仍保持此选择。"
+msgstr "The local-router path always uses this router and remains selected if its WAN changes between PPPoE, DHCP, or static addressing."
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "写入失败"
+msgstr "Write failed"
+
+#: src/pages/device/components/devicePolicyPanel.vue
+msgid "配置已保存，等待设备重新获取 IPv4 地址"
+msgstr "Configuration saved; waiting for the device to renew its IPv4 address"

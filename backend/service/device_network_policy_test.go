@@ -99,6 +99,19 @@ func TestDeviceNetworkPolicyPlanIsReadOnlyAndExplainsImpact(t *testing.T) {
 	}
 }
 
+func TestDeviceNetworkPolicyPlansManualReservationWithoutCurrentIPv4(t *testing.T) {
+	module, writer, policyStore, _ := deviceNetworkPolicyTestModule(t)
+	policyStore.policy.CurrentIPv4 = ""
+	response, err := module.Plan(context.Background(), &models.DeviceNetworkPolicyApplyRequest{
+		DeviceID: policyStore.policy.DeviceID,
+		TargetID: "default",
+		Static:   &models.DeviceAddressPolicy{Enabled: true, AssignedIP: "192.168.100.60", BindIP: true},
+	})
+	if err != nil || response.Result.Error != nil || !response.Result.CanApply || !response.Result.RequiresRenewal || writer.calls != 0 {
+		t.Fatalf("plan=%#v calls=%d err=%v", response, writer.calls, err)
+	}
+}
+
 func TestDeviceNetworkPolicyRejectsApplyWhenDHCPIsDisabled(t *testing.T) {
 	module, writer, _, gatewayStore := deviceNetworkPolicyTestModule(t)
 	gatewayStore.state.DHCP.DhcpIgnore = true
