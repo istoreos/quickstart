@@ -1,0 +1,62 @@
+{
+  "status": "ordinary-reboot-receipt-persisted",
+  "beforeBootId": "c1461b34-b665-4946-9b89-85cbb1ab54e0",
+  "root": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "fdc219ea3ae67ccf9126033ad875ff6c552ffcf6971ce82fcdcc5dde97c1beba",
+    "beforeBootId": "08503133-a840-437e-8802-33ba8e633524",
+    "observedBootId": "c1461b34-b665-4946-9b89-85cbb1ab54e0",
+    "firmwareId": "c3a7446d199b4b744c0ffd38f5a31a1dae3e1bfb9d65864d0c4f8a1605266d82",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "8bd5ca999c83a48ec84413a3",
+      "source": {
+        "key": "serial:QS-M4-RESET-ROOT",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.8bd5ca999c83a48ec84413a3",
+      "vgName": "qs_8bd5ca999c83a48ec84413a3",
+      "poolName": "apps",
+      "pvUUID": "hc5S6W-Ptjp-gLVJ-hzfl-jeTW-xOJo-0P4leA",
+      "vgUUID": "gTcQJP-fEEw-Kzjm-djPi-CrY6-coEZ-M7vMTA",
+      "poolUUID": "KSeFyC-X3UN-Ak2Q-yhYu-SV89-AlOY-mui0eQ",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "dc0973a6f270c76da0f66915",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "KRCqyf-bWY5-53aF-S52I-ElO0-BIAM-fsZwlp",
+      "poolId": "8bd5ca999c83a48ec84413a3",
+      "name": "vol_dc0973a6f270c76da0f66915",
+      "purpose": "generic",
+      "fsUUID": "88eb1a6f-2af1-443d-81c6-82d9d50d9e07",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-01T17:19:29.995625721Z"
+  },
+  "resetTaskId": "35aff70d367d4bec363783be9435de52dcfb8968b06601640af8b1866b0280a4",
+  "originalResetBootId": "c1461b34-b665-4946-9b89-85cbb1ab54e0",
+  "controlProof": "4a2c2ecf3c1a81497a30752787c681aca75cd852eb747d7f8a2ea98a2c961ef8  /overlay/upper/etc/quickstart/storage/root-maintenance.json\n037b4ce584f151fbfc39745ba68d77428e9a238a3f91f74f3facba190e0db8a4  /overlay/upper/etc/quickstart/storage/tasks/35aff70d367d4bec363783be9435de52dcfb8968b06601640af8b1866b0280a4.json\ncab31ffb5188fdb665741d6dbaeddd41198c3a496e1e393f5962a155daf18776  /overlay/upper/etc/quickstart/storage/tasks/fdc219ea3ae67ccf9126033ad875ff6c552ffcf6971ce82fcdcc5dde97c1beba.json\n18943039b4f6a34400a2b90acb0f61e4448838f04eea27f595ebeb28aa28a61a  /overlay/upper/etc/quickstart/storage/root-points.json\n2e281cf5c1e5433b19a47aaabf97ba0ccf86bac2a83b4f10879cabb45fd1bc8c  /overlay/upper/etc/quickstart/storage/system-volumes.json\nbec5aaf96f8dccc42aaa28744597130a7b2bd0ce294d20aa43fd9d38edb5557e  /etc/config/fstab\n249e71e04bae76c0af1f20ed4e77ba882ea8d8317614e55685ec5ddbcd68d7f1  /ext_overlay/.quickstart-root.json\n815d6251532b9630175d59c19498b7e7e0d9c9c72fe2558b48f473ba2bdb315b  /rom/usr/share/quickstart/root-sandbox.json\n",
+  "proofCommand": "sha256sum /overlay/upper/etc/quickstart/storage/root-maintenance.json /overlay/upper/etc/quickstart/storage/tasks/35aff70d367d4bec363783be9435de52dcfb8968b06601640af8b1866b0280a4.json /overlay/upper/etc/quickstart/storage/tasks/fdc219ea3ae67ccf9126033ad875ff6c552ffcf6971ce82fcdcc5dde97c1beba.json /overlay/upper/etc/quickstart/storage/root-points.json /overlay/upper/etc/quickstart/storage/system-volumes.json /etc/config/fstab /ext_overlay/.quickstart-root.json /rom/usr/share/quickstart/root-sandbox.json",
+  "newFileProof": "ca4e6b223cd35d963f9ee5e27ef0135c90190b1fd640aebe393f5b9af111b650  /root/qs-f4c-after-reset\n131097:1:640:0:0\n",
+  "unmountedPeer": {
+    "volumeId": "af0323faebdddd5c2f5bcd72",
+    "lvUuid": "KKxe6h-DYW5-MYRj-uWYi-jROf-UVwg-LgAfwj",
+    "fsUuid": "3d7fed0c-aa69-4c70-8965-c93273baa612",
+    "configuredTargetBefore": "/mnt/f4c-new",
+    "actualMounts": [],
+    "readonlyCopySHA256": "987f40a280d501889a2bc21952d40cb2d6399096457487ede05ce13c5a6e6543",
+    "fileSHA256": "f0da08c5acc8731fbb9c4c7dcd2d90f4219f8492eec2d0cb67cff87191c6b205",
+    "debugfsStat": "Inode: 13   Type: regular    Mode:  0640   Flags: 0x80000\nGeneration: 3338075408    Version: 0x00000000:00000002\nUser:     0   Group:     0   Project:     0   Size: 22\nFile ACL: 0\nLinks: 1   Blockcount: 8\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6b0f0151:ddbab200 -- Tue Dec  1 17:18:09 2026\n atime: 0x6b0f0151:ddbab200 -- Tue Dec  1 17:18:09 2026\n mtime: 0x6b0f0151:ddbab200 -- Tue Dec  1 17:18:09 2026\ncrtime: 0x6b0f0151:ddbab200 -- Tue Dec  1 17:18:09 2026\nSize of extra inode fields: 32\nInode checksum: 0xb79b2247\nEXTENTS:\n(0):6208\n"
+  },
+  "checks": [
+    "only original reset already succeeded",
+    "sentinel created after reset on current root",
+    "original task/certificate/history/config/marker retained"
+  ],
+  "rebootRequests": 1,
+  "resetApplyCount": 0
+}

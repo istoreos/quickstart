@@ -1,0 +1,170 @@
+{
+  "milestone": "M10",
+  "status": "passed",
+  "date": "2026-11-23",
+  "scope": "M10 business lifecycle on registered VM fixtures; first single-disk Linux EXT4 VM directory backup scope confirmed by user",
+  "productionCodeCommits": [
+    "3102fec",
+    "aa8b00f"
+  ],
+  "criteria": {
+    "M10-01": {
+      "status": "passed",
+      "evidence": [
+        "recoveryUI",
+        "ownerLifecycle",
+        "systemBackupRestore",
+        "vmBackupRestore"
+      ],
+      "boundary": "ordinary direct EXT4 has no LVM points; snapshots are not independent backups"
+    },
+    "M10-02": {
+      "status": "passed",
+      "evidence": [
+        "ownerLifecycle",
+        "freezeTimeout",
+        "freezeCrashAndBoot"
+      ],
+      "additionalEvidence": [
+        "initial/system-restore-development.json",
+        "initial/system-restore-check-development.json",
+        "initial/system-reclaim-delete-round2.json"
+      ],
+      "boundary": "owner-managed lifecycle, original UUIDs preserved; measured held blocks/reclaim, no database/cross-volume consistency claim"
+    },
+    "M10-03": {
+      "status": "passed",
+      "evidence": [
+        "vmBackupRestore",
+        "vmCancel",
+        "vmBoot",
+        "backupCrashAndBoot",
+        "invalidView"
+      ],
+      "additionalEvidence": [
+        "vm-ext4/crash/summary.json",
+        "vm-ext4/api-v3/readonly-view-proof.json"
+      ],
+      "boundary": "single clean EXT4, bounded workspace; active readers hold inherited leases; no raw device directory interpretation"
+    },
+    "M10-04": {
+      "status": "passed",
+      "evidence": [
+        "systemBackupRestore",
+        "containerBackupRestore",
+        "restoredApplication",
+        "vmBackupRestore",
+        "missingRepository",
+        "fullRepository",
+        "invalidView",
+        "vmBoot"
+      ],
+      "boundary": "independent file readback and restored sample application; VM fixture is filesystem data, not a bootable OS"
+    }
+  },
+  "evidence": {
+    "ownerLifecycle": {
+      "path": "owner-diagnosis/optimization-1-recheck/summary.json",
+      "sha256": "38396d74176661f8870171308e73d83d7c06d6cb1cd820bf3969418075f91f47"
+    },
+    "systemBackupRestore": {
+      "path": "initial/api-system/summary.json",
+      "sha256": "cdeaa0f6204b2ee6c7e373e566ad76c77454506987a7e12204485d73be39cb25"
+    },
+    "containerBackupRestore": {
+      "path": "initial/api-lighthost/summary.json",
+      "sha256": "bfa841fd5fa3d6a96562b0d1d384d48b03203875c6febdb29f557a20bde00e01"
+    },
+    "restoredApplication": {
+      "path": "initial/api-lighthost/application.json",
+      "sha256": "a5059f554967ed8351b6bae7abf244ef510354387e013060fb87d48741542143"
+    },
+    "faultControl": {
+      "path": "faults/control-v2/summary.json",
+      "sha256": "68c95b96b7b2cc1e39989e834a805450a909ff750ae1753d58e7dee4ffba93d3"
+    },
+    "missingRepository": {
+      "path": "faults/missing-v2/summary.json",
+      "sha256": "5bd43679e9dca628eb48e5d0f3fdfc9e4826bb79b71fef656a47cb79c9a5beb8"
+    },
+    "fullRepository": {
+      "path": "faults/full-v3/summary.json",
+      "sha256": "07e8f5e5960a55768bcc4efbfb60070ee19af5fe1ac1dfb553aa69fa5408a4f4"
+    },
+    "invalidView": {
+      "path": "faults/view/summary.json",
+      "sha256": "dba333e8ebfd2a568d0125bd15c6216840a73acdd9897c60d6984d72255b88d6"
+    },
+    "cancelSystem": {
+      "path": "faults/cancel/summary.json",
+      "sha256": "1c4c349b28d5c245f892b5b0f85959d287c3ff90eead4eee68a00607b4c22b35"
+    },
+    "freezeTimeout": {
+      "path": "freeze/timeout/summary.json",
+      "sha256": "7d5ab2a36ce13173d2067dec12ad610d0de92523298a6af0b7cd698efec7273e"
+    },
+    "freezeCrashAndBoot": {
+      "path": "freeze/crash-v2/summary.json",
+      "sha256": "0d0b4782507c8b67690ddb9ddcd24aa678c4c8816d1f3abab2b0320259bd82e1"
+    },
+    "backupCrashAndBoot": {
+      "path": "boot/summary.json",
+      "sha256": "7c1d5c0c8c60eae5b59e60c44882a5b15c8d2a02827ca03b9135715efa2cb5ca"
+    },
+    "vmBackupRestore": {
+      "path": "vm-ext4/api-v3/summary.json",
+      "sha256": "0e172400d9dbad1321b8a4c54c4228ad3fb6e124f09c8f66c78a746c6e351a90"
+    },
+    "vmCancel": {
+      "path": "vm-ext4/cancel/summary.json",
+      "sha256": "44b36619ef2efb3204b04a530140bc7b8794eb0400a70f3388e6b1ad23f0e055"
+    },
+    "vmBoot": {
+      "path": "vm-ext4/boot/summary.json",
+      "sha256": "654410847c7cc41f342f3937316224affbbb59b351dc299b6448aa7d9d71ef99"
+    },
+    "vmCleanup": {
+      "path": "vm-ext4/cleanup/summary.json",
+      "sha256": "eb7af88a84cada55a4bc0c27693534657102e8e7a25639cc26cf524a9b1da668"
+    },
+    "recoveryUI": {
+      "path": "vm-ext4/browser-v2/review.json",
+      "sha256": "9943e1d33c7df03c54a9362100e0dc669629b5e10e66659e4432c6ebbc4834b8"
+    },
+    "raidUI": {
+      "path": "vm-ext4/raid-browser/review.json",
+      "sha256": "295579ee39c4c8027044272d5a41975449201c8e6d800feb3aabceff795bc83b"
+    }
+  },
+  "tests": "vm-ext4/tests.json",
+  "review": "vm-ext4/review/final.json",
+  "unsupportedTracking": {
+    "document": "docs/product/storage-vm-guest-filesystems.md",
+    "todoId": "ff79a9d4-2ce5-4b85-a913-716e6e0b2985",
+    "state": "todo-not-started"
+  },
+  "optimizationBudget": {
+    "authorized": 3,
+    "used": 3,
+    "rounds": [
+      "LightHost DM hotplug identity guard",
+      "VM snapshot private short-name COW export",
+      "VM dynamic loop private node; final v3 backup/restore passed"
+    ],
+    "harnessCorrections": "Unicode RawMessage serialization and expected interrupted state were qualification script corrections; original accepted tasks not replayed"
+  },
+  "preservation": {
+    "homepageBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+    "upstreamModified": false,
+    "RAIDProtocolUnchanged": true,
+    "physicalDisksFormatted": false
+  },
+  "limits": [
+    "default image processing budget 4 GiB plus actual workspace free capacity",
+    "native VM qualification only 512-byte sector GPT, single clean EXT4; other recognized layouts unit-tested",
+    "no VM guest OS boot or entire OS restoration claim",
+    "VM product workflow flag remains 0; test runtime composition explicitly recorded",
+    "NTFS/non-EXT4/encrypted/multidisk/BIOS/4Kn/large-image followups retained",
+    "M11 full LuCI/package/upgrade and physical hardware acceptance not executed"
+  ]
+}

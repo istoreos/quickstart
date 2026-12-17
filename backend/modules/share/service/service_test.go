@@ -118,6 +118,9 @@ func TestCreateValidatesInputAndDuplicateName(t *testing.T) {
 		{name: "long name", input: CreateInput{Name: strings.Repeat("a", 16), Path: "/mnt/data"}, wantErr: "name must be less than 15 characters"},
 		{name: "invalid regex", input: CreateInput{Name: "bad.name", Path: "/mnt/data"}, wantErr: "invalid name "},
 		{name: "uppercase first", input: CreateInput{Name: "Media", Path: "/mnt/data"}, wantErr: "invalid name "},
+		{name: "no protocol", input: CreateInput{Name: "media", Path: "/mnt/data"}, wantErr: "at least one sharing protocol is required"},
+		{name: "conflicting permission", input: CreateInput{Name: "media", Path: "/mnt/data", Samba: true, Users: []*models.ShareServiceUserPermission{{UserName: "alice", Ro: true, Rw: true}}}, wantErr: "conflicting share permission"},
+		{name: "duplicate user", input: CreateInput{Name: "media", Path: "/mnt/data", Samba: true, Users: []*models.ShareServiceUserPermission{{UserName: "alice"}, {UserName: "alice"}}}, wantErr: "duplicate share user"},
 	}
 
 	for _, tt := range tests {
@@ -131,7 +134,7 @@ func TestCreateValidatesInputAndDuplicateName(t *testing.T) {
 	}
 
 	svc := NewService(&fakeStore{shares: []*ShareRecord{{Name: "media"}}})
-	err := svc.Create(context.Background(), CreateInput{Name: "media", Path: "/mnt/media"})
+	err := svc.Create(context.Background(), CreateInput{Name: "media", Path: "/mnt/media", Samba: true})
 	if err == nil || err.Error() != "already exist" {
 		t.Fatalf("Create duplicate error = %v, want already exist", err)
 	}
@@ -211,6 +214,19 @@ func TestUpdateFindsExistingShareAndWritesSameIndex(t *testing.T) {
 	}
 }
 
+func TestUpdateUsesOriginalNameWhenRenamingShare(t *testing.T) {
+	store := &fakeStore{shares: []*ShareRecord{{Name: "media"}, {Name: "docs"}}}
+	svc := NewService(store)
+	input := UpdateInput{OriginalName: "docs", Name: "documents", Path: "/mnt/docs", Webdav: true}
+
+	if err := svc.Update(context.Background(), input); err != nil {
+		t.Fatalf("Update rename returned error: %v", err)
+	}
+	if store.updatedIndex != 1 || store.updatedInput.Name != "documents" {
+		t.Fatalf("renamed update = index %d, input %#v", store.updatedIndex, store.updatedInput)
+	}
+}
+
 func TestUpdateKeepsLegacyValidationAndNotFound(t *testing.T) {
 	svc := NewService(&fakeStore{})
 
@@ -224,7 +240,7 @@ func TestUpdateKeepsLegacyValidationAndNotFound(t *testing.T) {
 		{name: "long name", input: UpdateInput{Name: strings.Repeat("a", 16), Path: "/mnt/data"}, wantErr: "name must be less than 15 characters"},
 		{name: "invalid regex", input: UpdateInput{Name: "bad.name", Path: "/mnt/data"}, wantErr: "invalid name "},
 		{name: "uppercase first", input: UpdateInput{Name: "Media", Path: "/mnt/data"}, wantErr: "invalid name "},
-		{name: "not found", input: UpdateInput{Name: "media", Path: "/mnt/data"}, wantErr: "share not found"},
+		{name: "not found", input: UpdateInput{Name: "media", Path: "/mnt/data", Samba: true}, wantErr: "share not found"},
 	}
 
 	for _, tt := range tests {
@@ -267,15 +283,15 @@ func TestStoreErrorsArePropagated(t *testing.T) {
 	if _, err := svc.List(context.Background()); !errors.Is(err, readErr) {
 		t.Fatalf("List error = %v, want readErr", err)
 	}
-	if err := svc.Create(context.Background(), CreateInput{Name: "media", Path: "/mnt/media"}); !errors.Is(err, readErr) {
+	if err := svc.Create(context.Background(), CreateInput{Name: "media", Path: "/mnt/media", Samba: true}); !errors.Is(err, readErr) {
 		t.Fatalf("Create read error = %v, want readErr", err)
 	}
 
 	svc = NewService(&fakeStore{shares: []*ShareRecord{{Name: "media"}}, createErr: writeErr, updateErr: writeErr, deleteErr: writeErr})
-	if err := svc.Create(context.Background(), CreateInput{Name: "docs", Path: "/mnt/docs"}); !errors.Is(err, writeErr) {
+	if err := svc.Create(context.Background(), CreateInput{Name: "docs", Path: "/mnt/docs", Samba: true}); !errors.Is(err, writeErr) {
 		t.Fatalf("Create write error = %v, want writeErr", err)
 	}
-	if err := svc.Update(context.Background(), UpdateInput{Name: "media", Path: "/mnt/media"}); !errors.Is(err, writeErr) {
+	if err := svc.Update(context.Background(), UpdateInput{Name: "media", Path: "/mnt/media", Samba: true}); !errors.Is(err, writeErr) {
 		t.Fatalf("Update write error = %v, want writeErr", err)
 	}
 	if err := svc.Delete(context.Background(), DeleteInput{Name: "media"}); !errors.Is(err, writeErr) {

@@ -1,0 +1,22 @@
+{
+  "status": "passed-real-gateway-header-rejections-only",
+  "storageApplyCount": 0,
+  "SDKQualified": false,
+  "responses": [
+    {
+      "case": "existing-key-different-body",
+      "response": {
+        "error": "IDEMPOTENCY_CONFLICT",
+        "success": -1000
+      }
+    },
+    {
+      "case": "unissued-confirmation",
+      "response": {
+        "error": "CONFIRMATION_EXPIRED: \u8bf7\u91cd\u65b0\u6838\u5bf9\u64cd\u4f5c",
+        "success": -1000
+      }
+    }
+  ],
+  "taskAndConfigProofSHA256": "1897ea2144839a0b32aa4540d3e0a20fb0da0df1abf6a316d0aab622795b8392"
+}

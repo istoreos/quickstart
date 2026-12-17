@@ -1,0 +1,61 @@
+{
+  "status": "stopped-preserve-negative-fixture",
+  "checks": [
+    "same-config positive plan binds full digest",
+    "enabled capability closes with reason",
+    "enabled preflight refuses",
+    "enabled no task reboot root data or point change",
+    "enabled product leaves config as supplied",
+    "target capability closes with reason",
+    "target preflight refuses",
+    "target no task reboot root data or point change",
+    "target product leaves config as supplied",
+    "global capability closes with reason",
+    "global preflight refuses",
+    "global no task reboot root data or point change",
+    "global product leaves config as supplied",
+    "unknown-option capability closes with reason",
+    "unknown-option preflight refuses",
+    "unknown-option no task reboot root data or point change",
+    "unknown-option product leaves config as supplied",
+    "comment capability closes with reason",
+    "comment preflight refuses",
+    "comment no task reboot root data or point change",
+    "comment product leaves config as supplied"
+  ],
+  "cases": [
+    {
+      "case": "enabled",
+      "reason": "ROOT_RESET_MOUNT_CONFIG_CHANGED",
+      "preflightAccepted": false,
+      "tasksCreated": 0
+    },
+    {
+      "case": "target",
+      "reason": "ROOT_RESET_MOUNT_CONFIG_CHANGED",
+      "preflightAccepted": false,
+      "tasksCreated": 0
+    },
+    {
+      "case": "global",
+      "reason": "ROOT_RESET_MOUNT_CONFIG_CHANGED",
+      "preflightAccepted": false,
+      "tasksCreated": 0
+    },
+    {
+      "case": "unknown-option",
+      "reason": "ROOT_RESET_MOUNT_CONFIG_CHANGED",
+      "preflightAccepted": false,
+      "tasksCreated": 0
+    },
+    {
+      "case": "comment",
+      "reason": "ROOT_RESET_MOUNT_CONFIG_CHANGED",
+      "preflightAccepted": false,
+      "tasksCreated": 0
+    }
+  ],
+  "applyCount": 0,
+  "bootId": "0017af7f-4ae8-4dc9-8327-b9db1be558cd",
+  "error": "invalid-syntax capability closes with reason"
+}

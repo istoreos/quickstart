@@ -1,0 +1,420 @@
+{
+  "status": "passed-storage-route-schema-boundary-audit",
+  "operations": 59,
+  "schemas": 206,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/",
+      "request": null,
+      "response": "StorageAttentionResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/",
+      "request": null,
+      "response": "StorageBackupsResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/diagnostics/",
+      "request": null,
+      "response": "StorageDiagnosticsResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/docker/",
+      "request": null,
+      "response": "StorageDockerResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/inventory/",
+      "request": null,
+      "response": "StorageInventoryResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+      "request": null,
+      "response": "StorageLighthostResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/loops/",
+      "request": null,
+      "response": "StorageLoopsResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/",
+      "request": null,
+      "response": "StorageMaintenanceResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/discovery/",
+      "request": null,
+      "response": "StorageRAIDDiscoveryResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/replacement/",
+      "request": null,
+      "response": "StorageRaidReplacementResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/selected/",
+      "request": null,
+      "response": "StorageRaidSelectedResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/recovery/",
+      "request": null,
+      "response": "StorageRecoveryResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/",
+      "request": null,
+      "response": "StorageSandboxResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/points/",
+      "request": null,
+      "response": "StorageSandboxPointsResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/task-by-key/",
+      "request": null,
+      "response": "StorageTaskByKeyResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/task/",
+      "request": null,
+      "response": "StorageTaskResponse",
+      "effect": "read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/tasks/",
+      "request": null,
+      "response": "StorageTasksResponse",
+      "effect": "read"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/alias/",
+      "request": "StorageAttentionAlias",
+      "response": "StorageAttentionAliasResponse",
+      "effect": "control-write"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/channel/",
+      "request": "StorageAttentionChannelUpdate",
+      "response": "StorageAttentionChannelResponse",
+      "effect": "control-write"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/read/",
+      "request": "StorageIDRequest",
+      "response": "StorageAttentionReadResponse",
+      "effect": "control-write"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/retry/",
+      "request": "StorageIDRequest",
+      "response": "StorageAttentionRetryResponse",
+      "effect": "notify"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/test/",
+      "request": null,
+      "response": "StorageAttentionTestResponse",
+      "effect": "notify"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StorageBackupsApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/cancel/",
+      "request": "StorageIDRequest",
+      "response": "StorageBackupsCancelResponse",
+      "effect": "control-write"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/plans/",
+      "request": "StorageRecoveryBackupDraft",
+      "response": "StorageBackupsPlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/restore/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StorageBackupsRestoreApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/restore/plans/",
+      "request": "StorageRecoveryRestoreDraft",
+      "response": "StorageBackupsRestorePlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/docker/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StorageDockerApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/docker/plans/",
+      "request": "StorageDockerappDraft",
+      "response": "StorageDockerPlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "request": "StorageExt4EditorScope",
+      "response": "StorageEditorInspectResponse",
+      "effect": "inspect"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/mount-point/",
+      "request": "StorageResourceRequest",
+      "response": "StorageEditorMountPointResponse",
+      "effect": "inspect"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/plans/",
+      "request": "StorageEditorPlanRequest",
+      "response": "StorageEditorPlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/layout/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StorageLayoutApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/lighthost/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StorageLighthostApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/lighthost/plans/",
+      "request": "StorageHostappDraft",
+      "response": "StorageLighthostPlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/loops/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StorageLoopsApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/loops/plans/",
+      "request": "StorageLoopdiskDraft",
+      "response": "StorageLoopsPlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/lvm/plans/",
+      "request": "StorageLVMPlanRequest",
+      "response": "StorageLvmPlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/acknowledge/",
+      "request": "StorageAcknowledgeRequest",
+      "response": "StorageMaintenanceAcknowledgeResponse",
+      "effect": "control-write"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/apply/",
+      "request": "StorageMaintenanceApply",
+      "response": "StorageMaintenanceApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/plans/",
+      "request": "StorageMaintenanceRequest",
+      "response": "StorageMaintenancePlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/refresh/",
+      "request": "StorageIDRequest",
+      "response": "StorageMaintenanceRefreshResponse",
+      "effect": "probe"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/schedules/",
+      "request": "StorageMaintenanceSchedule",
+      "response": "StorageMaintenanceSchedulesResponse",
+      "effect": "control-write"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/",
+      "request": "StorageOrdinaryPlanRequest",
+      "response": "StoragePlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StoragePlansApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/purpose/plans/",
+      "request": "StoragePurposeDraft",
+      "response": "StoragePurposePlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/prepare/",
+      "request": "StorageRAIDPrepareRequest",
+      "response": "StorageRaidPrepareResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/selected/apply/",
+      "request": "StorageRAIDSelectedApplyRequest",
+      "response": "StorageRaidSelectedApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/selected/plans/",
+      "request": "StorageRAIDSelectedRequest",
+      "response": "StorageRaidSelectedPlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/recovery/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StorageRecoveryApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/recovery/plans/",
+      "request": "StorageRecoveryDraft",
+      "response": "StorageRecoveryPlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StorageSandboxApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StorageSandboxMaintenanceApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/",
+      "request": "StorageSandboxappMaintenanceDraft",
+      "response": "StorageSandboxMaintenancePlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/plans/",
+      "request": "StorageSandboxappDraft",
+      "response": "StorageSandboxPlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/points/apply/",
+      "request": "StorageApplyRequest",
+      "response": "StorageSandboxPointsApplyResponse",
+      "effect": "apply"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/points/plans/",
+      "request": "StorageRecoveryDraft",
+      "response": "StorageSandboxPointsPlansResponse",
+      "effect": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/submission/cancel/",
+      "request": "StorageKeyRequest",
+      "response": "StorageSubmissionCancelResponse",
+      "effect": "control-write"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/task/reconcile/",
+      "request": "StorageReconcileRequest",
+      "response": "StorageTaskReconcileResponse",
+      "effect": "reconcile"
+    }
+  ]
+}

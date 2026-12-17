@@ -1,0 +1,13 @@
+{
+  "url": "http://192.168.9.19:11000/storage?scenario=partition-scope&disk=sdd&part=sdd3&operation=adjust",
+  "checks": [
+    "sdd3 selection locks and preserves sdd1/sdd2 in this plan",
+    "releasing sdd3 keeps sibling preview cells locked and creates no implicit draft",
+    "two new drafts inside the released extent are editable",
+    "review lists preserved siblings and only sdd3 release plus new drafts",
+    "undo removes dependent drafts and restores the original sdd3 state"
+  ],
+  "errors": [],
+  "asset": "/assets/index-CnizOrgH.js",
+  "status": "passed"
+}

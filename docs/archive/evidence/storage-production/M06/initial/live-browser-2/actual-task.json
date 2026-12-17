@@ -1,0 +1,522 @@
+{
+  "id": "cbc975f07bc97e86c438ca285660ac006a74f8832f64da0a96c34955845425b1",
+  "digest": "94ce74c8b471ff9e940cc503c46dd4d9eba563aed18e9b64db6ee6127b5932a2",
+  "plan": {
+    "request": {
+      "action": "docker-migrate",
+      "targets": [
+        {
+          "id": "filesystem:969767b246ab41a70d24a72841425e1a",
+          "mode": "use"
+        }
+      ],
+      "capabilities": [],
+      "parameters": {
+        "kind": "migrate",
+        "source": {
+          "resourceId": "filesystem:3379796d6d6d6c07fb09a678bf5d953a",
+          "identity": "lv:iXY5bJ-c75Z-7vxV-Ii9x-8pUg-d2xV-lhx6uY",
+          "uuid": "e9be945c-7a07-47d0-a1d5-b05d71f3161d",
+          "ancestry": [
+            "disk:57b5f28927e2fef7b38e7143fa967a79|test-image:a11fd804721f8327f32dbdaa91342f97",
+            "filesystem:3379796d6d6d6c07fb09a678bf5d953a|lv:iXY5bJ-c75Z-7vxV-Ii9x-8pUg-d2xV-lhx6uY",
+            "lv:4QJUmf-3dE7-9uHF-xfkG-VcIn-apg5-6zQBYn|lv:4QJUmf-3dE7-9uHF-xfkG-VcIn-apg5-6zQBYn",
+            "lv:iXY5bJ-c75Z-7vxV-Ii9x-8pUg-d2xV-lhx6uY|lv:iXY5bJ-c75Z-7vxV-Ii9x-8pUg-d2xV-lhx6uY",
+            "partition:205f720c576c90fcd226c6275ecd306e|disk:57b5f28927e2fef7b38e7143fa967a79:a8b2df2f-d846-4cff-bd5c-e3e0c6274248",
+            "vg:uweNrn-3rz7-UZGj-e961-Zbg7-iYm3-emT3Nd|vg:uweNrn-3rz7-UZGj-e961-Zbg7-iYm3-emT3Nd"
+          ],
+          "mountPoint": "/mnt/quickstart-docker-e9be945c-7a07-47d0-a1d5-b05d71f3161d",
+          "mountRoot": "/",
+          "path": "/mnt/quickstart-docker-e9be945c-7a07-47d0-a1d5-b05d71f3161d/docker final O'Brien $literal",
+          "filesystemBytes": "67108864",
+          "inode": "258"
+        },
+        "target": {
+          "resourceId": "filesystem:969767b246ab41a70d24a72841425e1a",
+          "identity": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+          "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+          "ancestry": [
+            "disk:023c36d69b61ce40746d44dc807e0541|test-image:258e593a8523de5c853704ac0c1dadb5",
+            "filesystem:969767b246ab41a70d24a72841425e1a|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "partition:a2331a2bd417768d88a3b794667a44d9|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2"
+          ],
+          "mountPoint": "/mnt/m05-3d0a-purpose-free-4k",
+          "mountRoot": "/",
+          "path": "/mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+          "filesystemBytes": "67108864",
+          "inode": "0"
+        },
+        "runtime": {
+          "path": "/mnt/quickstart-docker-e9be945c-7a07-47d0-a1d5-b05d71f3161d/docker final O'Brien $literal",
+          "configDigest": "aa79737d6cff2649a5013b888ac73574467e2887ec3f136229f775c3cf854bee",
+          "running": true,
+          "liveRestore": false,
+          "driver": "overlay2",
+          "bytes": "19685434",
+          "containers": 1,
+          "containerIds": [
+            "edceadf71195e3191fae665ef3f32acec8ed51fb1e14ee359ce73a3c9483ccc7"
+          ]
+        },
+        "requiredBytes": "38431193",
+        "stateDigest": "7986edb306d1673384fec3193ffbfa7f9d16dcabb3558932e0981e2aa0236fa4"
+      }
+    },
+    "check": {
+      "fingerprint": "797b87cd8a2c2e28053261e412ec08a10d13cc6c31106e1e1833d08065d3c066",
+      "lockKeys": [
+        "disk:023c36d69b61ce40746d44dc807e0541",
+        "filesystem:969767b246ab41a70d24a72841425e1a",
+        "partition:a2331a2bd417768d88a3b794667a44d9"
+      ],
+      "resources": [
+        {
+          "id": "filesystem:969767b246ab41a70d24a72841425e1a",
+          "kind": "filesystem",
+          "name": "ext4",
+          "parents": [
+            "partition:a2331a2bd417768d88a3b794667a44d9"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/loop30p3",
+          "identity": {
+            "key": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "reliable": true,
+            "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b"
+          },
+          "revision": "78d16c125f51c14b9906a72b48dd37f1",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "67108864",
+            "filesystemBytes": "67108864",
+            "usedBytes": "155648",
+            "availableBytes": "53825536",
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk+ext4-superblock",
+            "sampledAt": "2026-11-22T20:27:05.582468136Z"
+          },
+          "extent": null,
+          "consumers": [
+            {
+              "id": "mount:/mnt/m05-3d0a-purpose-free-4k",
+              "purpose": "挂载于 /mnt/m05-3d0a-purpose-free-4k"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [
+            "/mnt/m05-3d0a-purpose-free-4k"
+          ],
+          "details": {
+            "ext4GeometrySampledAt": "2026-11-22T20:27:05.582468136Z",
+            "ext4GeometrySource": "ext4-superblock",
+            "ext4GeometryState": "fresh",
+            "ext4OfflineResizeReady": "false",
+            "ext4SuperblockState": "1",
+            "kernelName": "loop30p3",
+            "majorMinor": "259:43",
+            "mountState": "fresh"
+          }
+        }
+      ]
+    },
+    "expiresAt": "2026-11-22T20:32:09.104620131Z",
+    "signature": "0eec29772582252cf2a9d1f14a486afdc4dfdbd3bc2839ef547c9996d736a78e"
+  },
+  "state": "succeeded",
+  "createdAt": "2026-11-22T20:27:10.671512865Z",
+  "updatedAt": "2026-11-22T20:27:36.529685783Z",
+  "steps": [
+    {
+      "name": "登记迁移并阻止提前启动",
+      "state": "succeeded"
+    },
+    {
+      "name": "准备并核对目标UUID挂载",
+      "state": "succeeded"
+    },
+    {
+      "name": "停止Docker并确认所有写入停止",
+      "state": "succeeded"
+    },
+    {
+      "name": "复制Docker数据（保留原目录）",
+      "state": "succeeded"
+    },
+    {
+      "name": "校验内容、硬链接与文件属性",
+      "state": "succeeded"
+    },
+    {
+      "name": "原子切换单一data-root",
+      "state": "succeeded"
+    },
+    {
+      "name": "守卫核对并启动Docker",
+      "state": "succeeded"
+    },
+    {
+      "name": "核对Docker实际目录与容器记录",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "原子保存UUID开机挂载",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 3,
+      "name": "核对空间、复制或校验已绑定的Docker目录",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "原子切换Docker data-root",
+      "state": "succeeded"
+    }
+  ],
+  "observedResources": [
+    {
+      "id": "partition:a2331a2bd417768d88a3b794667a44d9",
+      "kind": "partition",
+      "name": "loop30p3",
+      "parents": [
+        "disk:023c36d69b61ce40746d44dc807e0541"
+      ],
+      "owner": "unknown",
+      "currentPath": "/dev/loop30p3",
+      "identity": {
+        "key": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+        "reliable": true,
+        "uuid": "b023a2e3-e155-4e76-85a6-8e3561851ed2"
+      },
+      "revision": "396f8b7880af13599c5373c4a5bbf33a",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-11-22T20:27:35.848089828Z"
+      },
+      "extent": {
+        "startSector": "16384",
+        "lengthSectors": "16384",
+        "logicalSectorBytes": "4096"
+      },
+      "consumers": [
+        {
+          "id": "mount:/mnt/m05-3d0a-purpose-free-4k",
+          "purpose": "挂载于 /mnt/m05-3d0a-purpose-free-4k"
+        },
+        {
+          "id": "app:dockerd:/mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+          "purpose": "dockerd 使用 /mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+          "destination": "/mnt/m05-3d0a-purpose-free-4k/docker ui handoff"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/m05-3d0a-purpose-free-4k"
+      ],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+        "holdersState": "fresh",
+        "kernelLength512": "131072",
+        "kernelName": "loop30p3",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "131072",
+        "logicalSectorBytes": "4096",
+        "majorMinor": "259:43",
+        "mountState": "fresh",
+        "partitionNumber": "3"
+      }
+    },
+    {
+      "id": "filesystem:969767b246ab41a70d24a72841425e1a",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "partition:a2331a2bd417768d88a3b794667a44d9"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/loop30p3",
+      "identity": {
+        "key": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+        "reliable": true,
+        "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b"
+      },
+      "revision": "78d16c125f51c14b9906a72b48dd37f1",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": "3375104",
+        "availableBytes": "50606080",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-22T20:27:35.848089828Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/m05-3d0a-purpose-free-4k",
+          "purpose": "挂载于 /mnt/m05-3d0a-purpose-free-4k"
+        },
+        {
+          "id": "app:dockerd:/mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+          "purpose": "dockerd 使用 /mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+          "destination": "/mnt/m05-3d0a-purpose-free-4k/docker ui handoff"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/m05-3d0a-purpose-free-4k"
+      ],
+      "details": {
+        "automaticMount": "true",
+        "configuredMount": "/mnt/m05-3d0a-purpose-free-4k",
+        "ext4GeometrySampledAt": "2026-11-22T20:27:35.848089828Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "false",
+        "ext4SuperblockState": "1",
+        "kernelName": "loop30p3",
+        "majorMinor": "259:43",
+        "mountState": "fresh"
+      }
+    }
+  ],
+  "observedReadState": "fresh",
+  "observedTopology": "375084fef5976c22ed37c5d2f71701ed"
+}

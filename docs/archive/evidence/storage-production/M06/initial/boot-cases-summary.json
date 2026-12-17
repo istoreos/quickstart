@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "normal",
+      "summary": "boot-normal-restored/summary.json",
+      "fixtureVerified": true
+    },
+    {
+      "case": "delayed",
+      "summary": "boot-delayed-development/summary.json",
+      "fixtureVerified": true
+    },
+    {
+      "case": "missing",
+      "summary": "boot-missing-development/summary.json",
+      "fixtureVerified": true
+    },
+    {
+      "case": "wrong-uuid",
+      "summary": "boot-wrong-uuid-development/summary.json",
+      "fixtureVerified": true
+    },
+    {
+      "case": "readonly",
+      "summary": "boot-readonly-development/summary.json",
+      "fixtureVerified": true
+    },
+    {
+      "case": "overlay-empty",
+      "summary": "boot-overlay-empty-development/summary.json",
+      "fixtureVerified": true
+    }
+  ],
+  "scope": "VM boot/guard checks, not physical hardware; delayed fixture explicitly performs storage arrival activation and native mount"
+}

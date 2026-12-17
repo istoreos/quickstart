@@ -1,0 +1,84 @@
+{
+  "scope": "build only; native boot not verified",
+  "results": [
+    {
+      "arch": "amd64",
+      "command": [
+        "/var/cache/build-cache/run.sh",
+        "--",
+        "env",
+        "-u",
+        "GOROOT",
+        "GOOS=linux",
+        "GOARCH=amd64",
+        "CGO_ENABLED=0",
+        "/config/.local/share/mise/installs/go/1.26.11/bin/go",
+        "build",
+        "-trimpath",
+        "-buildvcs=false",
+        "-ldflags=-s -w",
+        "-o",
+        "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/bin/m4/guard-root-restore-v2-amd64",
+        "./cmd/storage-guard"
+      ],
+      "exitCode": 0,
+      "diagnostic": "",
+      "bytes": 5439650,
+      "sha256": "526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa",
+      "path": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/bin/m4/guard-root-restore-v2-amd64"
+    },
+    {
+      "arch": "arm64",
+      "command": [
+        "/var/cache/build-cache/run.sh",
+        "--",
+        "env",
+        "-u",
+        "GOROOT",
+        "GOOS=linux",
+        "GOARCH=arm64",
+        "CGO_ENABLED=0",
+        "/config/.local/share/mise/installs/go/1.26.11/bin/go",
+        "build",
+        "-trimpath",
+        "-buildvcs=false",
+        "-ldflags=-s -w",
+        "-o",
+        "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/bin/m4/guard-root-restore-v2-arm64",
+        "./cmd/storage-guard"
+      ],
+      "exitCode": 0,
+      "diagnostic": "",
+      "bytes": 5046434,
+      "sha256": "636e07712cce2b78d5aa1d4c8f87c6580f8e4a011ad4f4814a545c2db697d412",
+      "path": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/bin/m4/guard-root-restore-v2-arm64"
+    },
+    {
+      "arch": "arm",
+      "command": [
+        "/var/cache/build-cache/run.sh",
+        "--",
+        "env",
+        "-u",
+        "GOROOT",
+        "GOOS=linux",
+        "GOARCH=arm",
+        "CGO_ENABLED=0",
+        "GOARM=7",
+        "/config/.local/share/mise/installs/go/1.26.11/bin/go",
+        "build",
+        "-trimpath",
+        "-buildvcs=false",
+        "-ldflags=-s -w",
+        "-o",
+        "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/bin/m4/guard-root-restore-v2-arm",
+        "./cmd/storage-guard"
+      ],
+      "exitCode": 0,
+      "diagnostic": "",
+      "bytes": 5308578,
+      "sha256": "b643e27237e7e8220c9353ed0db0acd685a62276010768eaa516d23fe3ebda74",
+      "path": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/bin/m4/guard-root-restore-v2-arm"
+    }
+  ]
+}

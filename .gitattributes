@@ -1,0 +1,5 @@
+# Preserve captured command output, including terminal padding and final lines.
+docs/product/storage-production-20261130/**/*.log -whitespace
+docs/product/storage-production-20261130/**/*.txt -whitespace
+# Unified patch context intentionally prefixes indented source with a space.
+scripts/firmware/native-dockerd/*.patch -whitespace

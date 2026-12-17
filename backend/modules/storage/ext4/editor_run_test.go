@@ -1,0 +1,529 @@
+package ext4
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+	"testing"
+
+	"github.com/istoreos/quickstart/backend/modules/storage/execution"
+	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
+)
+
+type layoutProvider struct {
+	*editorProvider
+	fail      string
+	wrongNode bool
+	residuals map[Bounds]EditorResidual
+}
+
+func (p *layoutProvider) EditorResiduals(_ context.Context, _ inventory.Resource, bounds []Bounds) ([]EditorResidual, error) {
+	result := []EditorResidual{}
+	for _, bound := range bounds {
+		if residual, ok := p.residuals[bound]; ok {
+			result = append(result, residual)
+		}
+	}
+	return result, nil
+}
+
+func (p *layoutProvider) BeginEditor(ctx context.Context, names []string) (context.Context, func(), error) {
+	return ctx, func() {}, nil
+}
+func (p *layoutProvider) RunBlock(ctx context.Context, phase, tool string, intent BlockIntent, args ...string) error {
+	call := tool + " " + strings.Join(args, " ")
+	p.calls = append(p.calls, call)
+	if p.fail != "" && strings.Contains(call, p.fail) {
+		return errors.New("injected " + p.fail)
+	}
+	r := p.reader
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if tool == "parted" {
+		if strings.Contains(call, " rm ") {
+			n, _ := strconv.ParseUint(args[len(args)-1], 10, 32)
+			delete(p.parts, uint32(n))
+			removed := ""
+			for _, r := range r.s.Resources {
+				if r.Kind == "partition" && r.Details["partitionNumber"] == fmt.Sprint(n) {
+					removed = r.ID
+				}
+			}
+			out := []inventory.Resource{}
+			for _, r := range r.s.Resources {
+				if r.ID != removed && !(len(r.Parents) == 1 && r.Parents[0] == removed) {
+					out = append(out, r)
+				}
+			}
+			r.s.Resources = out
+		} else if strings.Contains(call, " mkpart ") {
+			start, _ := integer(strings.TrimSuffix(args[len(args)-2], "s"))
+			end, _ := integer(strings.TrimSuffix(args[len(args)-1], "s"))
+			n := uint32(1)
+			for {
+				if _, ok := p.parts[n]; !ok {
+					break
+				}
+				n++
+			}
+			p.parts[n] = Bounds{start, end}
+			path := fmt.Sprint("/dev/testdisk", n)
+			if p.wrongNode {
+				path = "/dev/wrong"
+			}
+			bytes := fmt.Sprint((end - start + 1) * p.sector)
+			part := inventory.Resource{ID: fmt.Sprint("created-", n), Kind: "partition", Name: fmt.Sprint("testdisk", n), CurrentPath: path, Parents: []string{"disk"}, ReadState: inventory.Fresh, Revision: fmt.Sprint("created-v1-", n), Identity: inventory.Identity{Key: fmt.Sprint("part-", n), UUID: fmt.Sprintf("%08x-0000-0000-0000-000000000000", n), Reliable: true}, Capacity: inventory.Capacity{BlockBytes: &bytes}, Extent: ptrExtent(extent(Bounds{start, end}, p.sector)), Details: map[string]string{"majorMinor": fmt.Sprint("7:", n), "logicalSectorBytes": fmt.Sprint(p.sector), "partitionNumber": fmt.Sprint(n), "holdersState": "fresh", "kernelRangeState": "fresh", "kernelStart512": fmt.Sprint(start * p.sector / 512), "kernelLength512": fmt.Sprint((end - start + 1) * p.sector / 512)}}
+			r.s.Resources = append(r.s.Resources, part)
+			if residual, ok := p.residuals[Bounds{start, end}]; ok {
+				part.Filesystem = residual.Filesystem
+				part.Details["filesystemUUID"] = residual.UUID
+				r.s.Resources[len(r.s.Resources)-1] = part
+				r.s.Resources = append(r.s.Resources, inventory.Resource{ID: "residual-" + fmt.Sprint(n), Kind: "filesystem", Name: residual.Filesystem, Filesystem: residual.Filesystem, CurrentPath: path, Parents: []string{part.ID}, Identity: inventory.Identity{Key: part.Identity.Key, UUID: residual.UUID, Reliable: true}, ReadState: inventory.Fresh, Revision: residual.UUID})
+			}
+		} else if strings.Contains(call, "mklabel") {
+			r.s.Resources[0].PartitionTable = "gpt"
+			r.s.Resources[0].Revision = "disk-gpt"
+		}
+		p.freeRanges()
+	} else if tool == "mkfs.ext4" || tool == "mkfs.btrfs" {
+		path := args[len(args)-1]
+		uuid := ""
+		for i, arg := range args {
+			if arg == "-U" {
+				uuid = args[i+1]
+			}
+		}
+		filesystem := "ext4"
+		if tool == "mkfs.btrfs" {
+			filesystem = "btrfs"
+		}
+		var block inventory.Resource
+		for i := range r.s.Resources {
+			if r.s.Resources[i].Kind == "partition" && r.s.Resources[i].CurrentPath == path {
+				b := &r.s.Resources[i]
+				b.Filesystem = filesystem
+				b.Revision = "formatted-" + uuid
+				b.Details["filesystemUUID"] = uuid
+				block = *b
+			}
+		}
+		out := []inventory.Resource{}
+		for _, r := range r.s.Resources {
+			if !(r.Kind == "filesystem" && len(r.Parents) == 1 && r.Parents[0] == block.ID) {
+				out = append(out, r)
+			}
+		}
+		out = append(out, inventory.Resource{ID: "fs:" + uuid, Kind: "filesystem", Name: filesystem, Filesystem: filesystem, CurrentPath: path, Parents: []string{block.ID}, Identity: inventory.Identity{Key: block.Identity.Key, UUID: uuid, Reliable: true}, ReadState: inventory.Fresh, Revision: uuid})
+		r.s.Resources = out
+	}
+	return nil
+}
+func (p *layoutProvider) freeRanges() {
+	out := []inventory.Resource{}
+	for _, r := range p.reader.s.Resources {
+		if r.Kind != "unallocated-range" {
+			out = append(out, r)
+		}
+	}
+	bounds := []Bounds{}
+	for _, b := range p.parts {
+		bounds = append(bounds, b)
+	}
+	sort.Slice(bounds, func(i, j int) bool { return bounds[i].Start < bounds[j].Start })
+	cursor := uint64(34)
+	add := func(start, end uint64) {
+		if end < start {
+			return
+		}
+		bytes := fmt.Sprint((end - start + 1) * p.sector)
+		out = append(out, inventory.Resource{ID: fmt.Sprintf("free:%d:%d", start, end), Kind: "unallocated-range", Name: "未分配", CurrentPath: "/dev/testdisk", Parents: []string{"disk"}, Identity: p.reader.s.Resources[0].Identity, ReadState: inventory.Fresh, Revision: fmt.Sprint(start, end), Extent: ptrExtent(extent(Bounds{start, end}, p.sector)), Capacity: inventory.Capacity{BlockBytes: &bytes}})
+	}
+	for _, b := range bounds {
+		if b.Start > cursor {
+			add(cursor, b.Start-1)
+		}
+		cursor = b.End + 1
+	}
+	bytes, _ := integer(*p.reader.s.Resources[0].Capacity.BlockBytes)
+	add(cursor, bytes/p.sector-34)
+	p.reader.s.Resources = out
+}
+func (p *layoutProvider) Fstab(ctx context.Context, uuid, path string, enabled bool) error {
+	if err := p.fakeProvider.Fstab(ctx, uuid, path, enabled); err != nil {
+		return err
+	}
+	if enabled {
+		p.reader.mu.Lock()
+		defer p.reader.mu.Unlock()
+		p.reader.s.UsageFacts = append(p.reader.s.UsageFacts, inventory.UUIDMountUsage(uuid, path))
+		p.reader.s.UsageRevision = inventory.UsageRevision(p.reader.s.UsageFacts)
+	}
+	return nil
+}
+func runFixture(t *testing.T) (*fakeReader, *layoutProvider, *Service, *execution.Manager) {
+	r, p, _, tasks := editorFixture(t, false)
+	r.s.UsageRevision = usageHash()
+	lp := &layoutProvider{editorProvider: p}
+	lp.freeRanges()
+	s := New(r, tasks, lp)
+	s.SetMountNamer(func(_ context.Context, path string) (string, error) { return "/mnt/" + filepath.Base(path), nil })
+	return r, lp, s, tasks
+}
+func TestEditorExecutesAllTableChangesThenAllFormatsThenMountsOnce(t *testing.T) {
+	_, p, s, tasks := runFixture(t)
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), twoCreates(), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-composed-success", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	result := done(t, tasks, task.ID)
+	if result.State != "succeeded" {
+		t.Fatal(result, p.calls)
+	}
+	lastTable, firstFormat, lastFormat, firstMount := -1, -1, -1, -1
+	for i, call := range p.calls {
+		if strings.HasPrefix(call, "parted ") {
+			lastTable = i
+		}
+		if strings.HasPrefix(call, "mkfs.ext4 ") {
+			if firstFormat < 0 {
+				firstFormat = i
+			}
+			lastFormat = i
+		}
+		if call == "mount" && firstMount < 0 {
+			firstMount = i
+		}
+	}
+	if lastTable < 0 || firstFormat <= lastTable || firstMount <= lastFormat {
+		t.Fatal(p.calls)
+	}
+	count := len(p.calls)
+	retry, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-composed-success", preview.Confirmation, true, true, "")
+	if err != nil || retry.ID != task.ID || len(p.calls) != count {
+		t.Fatal("retry replayed", retry, err)
+	}
+}
+
+func TestEditorBindsDisabledExt4JournalToReviewedPlanAndFormatCommand(t *testing.T) {
+	p, s, tasks, drafts := blankTwoCreatesFixture(t)
+	drafts = drafts[:1]
+	drafts[0].Filesystem = "ext4"
+	drafts[0].Ext4Journal = boolPointer(false)
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(preview.Operations) != 1 || preview.Operations[0].Filesystem != "ext4" || preview.Operations[0].Ext4Journal {
+		t.Fatalf("review did not bind disabled EXT4 journal: %#v", preview.Operations)
+	}
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-ext4-no-journal", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result := done(t, tasks, task.ID); result.State != "succeeded" {
+		t.Fatal(result, p.calls)
+	}
+	for _, call := range p.calls {
+		if strings.HasPrefix(call, "mkfs.ext4 ") {
+			if !strings.Contains(call, " -O ^has_journal ") {
+				t.Fatalf("disabled journal was not applied: %q", call)
+			}
+			return
+		}
+	}
+	t.Fatal("format command missing", p.calls)
+}
+
+func TestEditorFormatsReviewedBtrfsOnlyWhenRuntimeCapabilityIsReady(t *testing.T) {
+	p, s, tasks, drafts := blankTwoCreatesFixture(t)
+	drafts = drafts[:1]
+	drafts[0].Filesystem = "btrfs"
+	drafts[0].Bytes = "125829120"
+	if _, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true); err == nil || !strings.Contains(err.Error(), "EDITOR_FILESYSTEM_UNAVAILABLE") {
+		t.Fatalf("missing Btrfs capability was accepted: %v", err)
+	}
+	p.reader.mu.Lock()
+	p.reader.s.Capabilities = append(p.reader.s.Capabilities, inventory.Capability{Feature: "format:btrfs", State: "ready"})
+	p.reader.mu.Unlock()
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(preview.Operations) != 1 || preview.Operations[0].Filesystem != "btrfs" || preview.Operations[0].FSUUID == "" {
+		t.Fatalf("review did not bind Btrfs identity: %#v", preview.Operations)
+	}
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-btrfs", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result := done(t, tasks, task.ID); result.State != "succeeded" {
+		t.Fatal(result, p.calls)
+	}
+	if p.configuredFilesystem != "btrfs" {
+		t.Fatalf("format-only Btrfs policy recorded the wrong filesystem: %q", p.configuredFilesystem)
+	}
+	for _, call := range p.calls {
+		if strings.HasPrefix(call, "mkfs.btrfs -f -K -U ") {
+			return
+		}
+	}
+	t.Fatal("Btrfs format command missing", p.calls)
+}
+
+func TestEditorMountsReviewedBtrfsAndPersistsItsUUIDPolicy(t *testing.T) {
+	p, s, tasks, drafts := blankTwoCreatesFixture(t)
+	drafts = drafts[:1]
+	drafts[0].Filesystem = "btrfs"
+	drafts[0].Bytes = "125829120"
+	drafts[0].NoMount = false
+	drafts[0].MountPoint = "/mnt/btrfs-files"
+	p.reader.mu.Lock()
+	p.reader.s.Capabilities = append(p.reader.s.Capabilities,
+		inventory.Capability{Feature: "format:btrfs", State: "ready"},
+		inventory.Capability{Feature: "mount:btrfs", State: "ready"})
+	p.reader.mu.Unlock()
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-btrfs-mount", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result := done(t, tasks, task.ID); result.State != "succeeded" {
+		t.Fatal(result, p.calls)
+	}
+	if !contains(p.calls, "mount") || !contains(p.calls, "fstab") {
+		t.Fatal("Btrfs mount or persistent policy missing", p.calls)
+	}
+}
+
+func boolPointer(value bool) *bool { return &value }
+
+func blankTwoCreatesFixture(t *testing.T) (*layoutProvider, *Service, *execution.Manager, []EditorDraft) {
+	t.Helper()
+	r, p, s, tasks := runFixture(t)
+	r.mu.Lock()
+	r.s.Resources = r.s.Resources[:1]
+	r.mu.Unlock()
+	for number := range p.parts {
+		delete(p.parts, number)
+	}
+	p.freeRanges()
+	return p, s, tasks, []EditorDraft{
+		{ID: "first", Kind: "create", StartSector: "8192", Bytes: "33554432", AlignmentMiB: 4, NoMount: true},
+		{ID: "second", Kind: "create", StartSector: "73728", Bytes: "16777216", AlignmentMiB: 4, NoMount: true},
+	}
+}
+
+func TestEditorReviewsOldExt4SignatureBeforeTwoPartitionWrite(t *testing.T) {
+	p, s, tasks, drafts := blankTwoCreatesFixture(t)
+	first := Bounds{8192, 73727}
+	p.residuals = map[Bounds]EditorResidual{first: {Bounds: first, Filesystem: "ext4", UUID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}}
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var reviewed *EditorResidual
+	for _, op := range preview.Operations {
+		if op.Bounds == first {
+			reviewed = op.Residual
+		}
+	}
+	if preview.Confirmation == "" || reviewed == nil || reviewed.UUID != p.residuals[first].UUID || len(p.calls) != 0 {
+		t.Fatal("old signature was not reviewed before writes", preview.Confirmation, preview.Operations, p.calls)
+	}
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-two-residual", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result := done(t, tasks, task.ID); result.State != "succeeded" {
+		t.Fatal(result, p.calls)
+	}
+	protected, firstWrite := -1, -1
+	for i, call := range p.calls {
+		if call == "policy false" && protected < 0 {
+			protected = i
+		}
+		if strings.HasPrefix(call, "parted ") && firstWrite < 0 {
+			firstWrite = i
+		}
+	}
+	if protected < 0 || firstWrite < 0 || protected >= firstWrite {
+		t.Fatal("old residual UUID was not protected before the first table write", p.calls)
+	}
+}
+
+func TestEditorRejectsNewResidualBeforeFirstWrite(t *testing.T) {
+	p, s, tasks, drafts := blankTwoCreatesFixture(t)
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := Bounds{8192, 73727}
+	p.residuals = map[Bounds]EditorResidual{first: {Bounds: first, Filesystem: "ext4", UUID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}}
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-residual-changed", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	result := done(t, tasks, task.ID)
+	wrote := false
+	for _, call := range p.calls {
+		if strings.HasPrefix(call, "parted ") || strings.HasPrefix(call, "mkfs.ext4 ") || strings.HasPrefix(call, "clear-header ") {
+			wrote = true
+		}
+	}
+	if result.State != "failed" || wrote || !strings.Contains(result.Steps[0].Error, "EDITOR_RESIDUAL_CHANGED") {
+		t.Fatal("changed residual was not rejected before writes", result, p.calls)
+	}
+}
+
+func TestEditorRejectsChangedReviewedResidualBeforeFstabOrDiskWrite(t *testing.T) {
+	p, s, tasks, drafts := blankTwoCreatesFixture(t)
+	first := Bounds{8192, 73727}
+	p.residuals = map[Bounds]EditorResidual{first: {Bounds: first, Filesystem: "ext4", UUID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}}
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	delete(p.residuals, first)
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-reviewed-residual-changed", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	result := done(t, tasks, task.ID)
+	for _, call := range p.calls {
+		if call == "policy false" || call == "fstab" || strings.HasPrefix(call, "parted ") || strings.HasPrefix(call, "mkfs.ext4 ") || strings.HasPrefix(call, "clear-header ") {
+			t.Fatalf("stale plan produced a side effect before residual rejection: %q; all calls: %#v", call, p.calls)
+		}
+	}
+	if result.State != "failed" || !strings.Contains(result.Steps[0].Error, "EDITOR_RESIDUAL_CHANGED") {
+		t.Fatal("changed reviewed residual was not rejected before every side effect", result, p.calls)
+	}
+}
+
+func TestEditorRejectsDuplicateResidualUUIDsBeforeCreatingTwoPartitions(t *testing.T) {
+	p, s, _, drafts := blankTwoCreatesFixture(t)
+	first := Bounds{8192, 73727}
+	second := Bounds{73728, 106495}
+	p.residuals = map[Bounds]EditorResidual{
+		first:  {Bounds: first, Filesystem: "ext4", UUID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"},
+		second: {Bounds: second, Filesystem: "ext4", UUID: "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"},
+	}
+	_, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err == nil || !strings.Contains(err.Error(), "EDITOR_RESIDUAL_UUID_DUPLICATE") || len(p.calls) != 0 {
+		t.Fatal("duplicate residual UUIDs were not rejected before writes", err, p.calls)
+	}
+}
+
+func TestEditorRejectsResidualUUIDCollisionWithPreservedFilesystem(t *testing.T) {
+	r, p, s, _ := runFixture(t)
+	bound := Bounds{204800, 237567}
+	p.residuals = map[Bounds]EditorResidual{
+		bound: {Bounds: bound, Filesystem: "ext4", UUID: strings.ToUpper(r.s.Resources[2].Identity.UUID)},
+	}
+	drafts := []EditorDraft{{ID: "new", Kind: "create", StartSector: "204800", Bytes: "16777216", AlignmentMiB: 4, NoMount: true}}
+	_, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err == nil || !strings.Contains(err.Error(), "EDITOR_RESIDUAL_UUID_CONFLICT") || len(p.calls) != 0 {
+		t.Fatal("residual UUID collision with a preserved filesystem was not rejected before writes", err, p.calls)
+	}
+}
+
+func TestEditorFailureStopsLaterWritesAndReportsActualPartialState(t *testing.T) {
+	for _, test := range []struct {
+		name, fail string
+		wrong      bool
+		forbid     string
+	}{
+		{"delete", " rm ", false, "mkpart"}, {"format", "mkfs.ext4", false, "mount"}, {"node", "", true, "mkfs.ext4"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			_, p, s, tasks := runFixture(t)
+			preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), twoCreates(), true)
+			if err != nil {
+				t.Fatal(err)
+			}
+			p.fail = test.fail
+			p.wrongNode = test.wrong
+			task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-failure-"+test.name, preview.Confirmation, true, true, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			result := done(t, tasks, task.ID)
+			if result.State != "failed" || len(result.ObservedResources) == 0 {
+				t.Fatal(result)
+			}
+			for _, call := range p.calls {
+				if strings.Contains(call, test.forbid) {
+					t.Fatal("later write after failure", p.calls)
+				}
+			}
+		})
+	}
+}
+
+func TestEditorPreservesExactNeighborEntryUUIDAndIdentity(t *testing.T) {
+	r, p, s, tasks := runFixture(t)
+	neighbor := r.s.Resources[1]
+	neighbor.ID = "neighbor"
+	neighbor.Name = "testdisk2"
+	neighbor.CurrentPath = "/dev/testdisk2"
+	neighbor.Filesystem = ""
+	neighbor.Identity = inventory.Identity{Key: "neighbor-key", UUID: "00000002-0000-0000-0000-000000000000", Reliable: true}
+	neighbor.Revision = "neighbor-original"
+	bytes := "20971520"
+	neighbor.Capacity.BlockBytes = &bytes
+	neighbor.Extent = ptrExtent(extent(Bounds{204800, 245759}, 512))
+	neighbor.Details = map[string]string{"majorMinor": "7:2", "logicalSectorBytes": "512", "partitionNumber": "2", "holdersState": "fresh", "kernelRangeState": "fresh", "kernelStart512": "204800", "kernelLength512": "40960"}
+	p.parts[2] = Bounds{204800, 245759}
+	r.s.Resources = append(r.s.Resources, neighbor)
+	p.freeRanges()
+	before, _ := p.GPT(context.Background(), r.s.Resources[0])
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), twoCreates(), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(preview.Preserved) != 1 || preview.Preserved[0].ID != neighbor.ID || preview.Operations[2].Number != 3 {
+		t.Fatal(preview)
+	}
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-neighbor-preserved", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	result := done(t, tasks, task.ID)
+	if result.State != "succeeded" {
+		t.Fatal(result)
+	}
+	after, _ := p.GPT(context.Background(), r.s.Resources[0])
+	if string(before.entry(2)) != string(after.entry(2)) {
+		t.Fatal("neighbor GPT changed")
+	}
+	actual, _ := r.s.Resource(neighbor.ID)
+	if editorFact(actual) != editorFact(neighbor) {
+		t.Fatal("neighbor identity changed")
+	}
+}
+
+func TestEditorLaterHandoffAcceptsOnlyItsPreviouslyVerifiedOwnerSubtree(t *testing.T) {
+	r, p, s, _ := runFixture(t)
+	r.s.Resources[1].Consumers = []inventory.Consumer{{ID: "holder:owned-pool", Purpose: "已由本方案交给系统池"}}
+	w := editorRun{m: s, p: EditorParameters{Parent: r.s.Resources[0]}, table: GPT{Sector: 512}}
+	if err := w.idle(context.Background(), r.s); err == nil {
+		t.Fatal("unknown holder accepted")
+	}
+	w.preparedOwners = map[string]bool{"part": true}
+	if err := w.idle(context.Background(), r.s); err != nil {
+		t.Fatal(err)
+	}
+	if len(p.calls) != 0 {
+		t.Fatal("idle check wrote")
+	}
+}

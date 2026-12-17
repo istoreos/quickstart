@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "schedules": [
+    {
+      "id": "352aba87f312c1f7a73ae8ffbb73ac7f",
+      "binding": {
+        "id": "md:bd4df286cba274455cbfd5766ab3b3a9",
+        "identity": "md:fc001faf-a704-d753-314b-657d4378f9da",
+        "physical": [
+          "disk:4502cab0f335b2d610cdd747f70ad530|test-image:106902959bc592066724bce7e85d1423",
+          "disk:da3f3cade88a3236a8fa0b9c997ad56d|test-image:b53a09bf998b7ebd1ba804fe813be7e0"
+        ]
+      },
+      "action": "check",
+      "intervalHours": 24,
+      "nextAt": "2026-11-22T23:54:54.260232Z",
+      "enabled": true,
+      "deferred": "MAINTENANCE_DEFERRED: 同物理来源采样I/O超过64MiB/s，稍后重试"
+    }
+  ],
+  "active": [],
+  "samples": [
+    {
+      "binding": {
+        "id": "md:bd4df286cba274455cbfd5766ab3b3a9",
+        "identity": "md:fc001faf-a704-d753-314b-657d4378f9da",
+        "physical": [
+          "disk:4502cab0f335b2d610cdd747f70ad530|test-image:106902959bc592066724bce7e85d1423",
+          "disk:da3f3cade88a3236a8fa0b9c997ad56d|test-image:b53a09bf998b7ebd1ba804fe813be7e0"
+        ]
+      },
+      "report": {
+        "state": "unknown",
+        "message": "已核实设备当前无维护并结束跟踪；原维护结果仍未知，未改判成功",
+        "sampledAt": "2026-11-22T23:54:03.502692481Z",
+        "action": "idle",
+        "mismatchSectors": "0",
+        "degraded": "0"
+      }
+    },
+    {
+      "binding": {
+        "id": "md:9599cb2d80e7231d51c8075009ad2c94",
+        "identity": "md:6d42f25c-ab75-dc8e-137a-0fc8725a88a3",
+        "physical": [
+          "disk:0b7eabc54d572fae8a8b59b6cd32050e|test-image:e55dd4474acf44bb66e6e2f5095b54d1",
+          "disk:805fa87ec501249ac1734cd42a080c08|test-image:cf5021bb408cba2269b275a8f13b55be"
+        ]
+      },
+      "report": {
+        "evidenceCursor": "1322",
+        "evidenceBoot": "e973f92a-3b9b-4988-ba4c-01da4160c679",
+        "requestedAction": "check",
+        "state": "completed",
+        "message": "本次MD维护内核结果：completed",
+        "sampledAt": "2026-11-22T23:06:51.322694976Z",
+        "action": "idle",
+        "mismatchSectors": "0",
+        "degraded": "0"
+      }
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-22T22:38:28.951486864Z",
+      "resourceId": "md:bd4df286cba274455cbfd5766ab3b3a9",
+      "state": "submitted",
+      "message": "维护意图已持久保存"
+    },
+    {
+      "at": "2026-11-22T22:38:38.524639744Z",
+      "resourceId": "md:bd4df286cba274455cbfd5766ab3b3a9",
+      "state": "completed",
+      "message": "本次MD维护内核结果：completed"
+    },
+    {
+      "at": "2026-11-22T22:39:22.326793146Z",
+      "resourceId": "md:bd4df286cba274455cbfd5766ab3b3a9",
+      "state": "submitted",
+      "message": "维护意图已持久保存"
+    },
+    {
+      "at": "2026-11-22T22:39:31.75441195Z",
+      "resourceId": "md:bd4df286cba274455cbfd5766ab3b3a9",
+      "state": "completed",
+      "message": "本次MD维护内核结果：completed"
+    },
+    {
+      "at": "2026-11-22T23:06:41.545032019Z",
+      "resourceId": "md:9599cb2d80e7231d51c8075009ad2c94",
+      "state": "submitted",
+      "message": "维护意图已持久保存",
+      "taskId": "d61835e40ea36996b5a2c50b1dd5a152fa562ee2eb50082acd9b1fe8255d12c8"
+    },
+    {
+      "at": "2026-11-22T23:06:51.32278822Z",
+      "resourceId": "md:9599cb2d80e7231d51c8075009ad2c94",
+      "state": "completed",
+      "message": "本次MD维护内核结果：completed",
+      "taskId": "d61835e40ea36996b5a2c50b1dd5a152fa562ee2eb50082acd9b1fe8255d12c8"
+    },
+    {
+      "at": "2026-11-22T23:53:39.031071607Z",
+      "resourceId": "md:bd4df286cba274455cbfd5766ab3b3a9",
+      "state": "submitted",
+      "message": "维护意图已持久保存",
+      "taskId": "40a4747c6452a938bbb2f44bffd5f82176085471ac94838feb7282be8a7cd6c7"
+    },
+    {
+      "at": "2026-11-22T23:54:01.282224031Z",
+      "resourceId": "md:bd4df286cba274455cbfd5766ab3b3a9",
+      "state": "unknown",
+      "message": "维护跨重启，当前空闲但原完成结果未核实",
+      "taskId": "40a4747c6452a938bbb2f44bffd5f82176085471ac94838feb7282be8a7cd6c7"
+    },
+    {
+      "at": "2026-11-22T23:54:03.502874648Z",
+      "resourceId": "md:bd4df286cba274455cbfd5766ab3b3a9",
+      "state": "unknown",
+      "message": "已核实设备当前无维护并结束跟踪；原维护结果仍未知，未改判成功"
+    },
+    {
+      "at": "2026-11-22T23:55:29.729977018Z",
+      "resourceId": "md:bd4df286cba274455cbfd5766ab3b3a9",
+      "state": "deferred",
+      "message": "MAINTENANCE_DEFERRED: 同物理来源采样I/O超过64MiB/s，稍后重试"
+    }
+  ]
+}

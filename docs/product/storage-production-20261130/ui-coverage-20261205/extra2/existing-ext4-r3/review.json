@@ -1,0 +1,92 @@
+{
+  "status": "passed-synthetic-readonly-quick-flow",
+  "scope": "synthetic read-only state replay in actual LuCI shell; NOT native storage verification",
+  "checks": [
+    "1440-light healthy unmounted EXT4 offers mount only and no destructive or recovery shortcut",
+    "1440-light existing EXT4 mount explicitly retains original files and UUID without capacity or format fields",
+    "1440-light mount review binds disabled boot policy to original retained filesystem",
+    "1440-light existing-ext4-mount no overflow",
+    "1440-light mount review back retains disabled boot policy",
+    "1440-light mount back restores original mount action focus",
+    "1440-light mount cancel never submits a storage write",
+    "1440-dark healthy unmounted EXT4 offers mount only and no destructive or recovery shortcut",
+    "1440-dark existing EXT4 mount explicitly retains original files and UUID without capacity or format fields",
+    "1440-dark mount review binds disabled boot policy to original retained filesystem",
+    "1440-dark existing-ext4-mount no overflow",
+    "1440-dark mount review back retains disabled boot policy",
+    "1440-dark mount back restores original mount action focus",
+    "1440-dark mount cancel never submits a storage write",
+    "390-light healthy unmounted EXT4 offers mount only and no destructive or recovery shortcut",
+    "390-light existing EXT4 mount explicitly retains original files and UUID without capacity or format fields",
+    "390-light mount review binds disabled boot policy to original retained filesystem",
+    "390-light existing-ext4-mount no overflow",
+    "390-light mount review back retains disabled boot policy",
+    "390-light mount back restores original mount action focus",
+    "390-light mount cancel never submits a storage write",
+    "390-dark healthy unmounted EXT4 offers mount only and no destructive or recovery shortcut",
+    "390-dark existing EXT4 mount explicitly retains original files and UUID without capacity or format fields",
+    "390-dark mount review binds disabled boot policy to original retained filesystem",
+    "390-dark existing-ext4-mount no overflow",
+    "390-dark mount review back retains disabled boot policy",
+    "390-dark mount back restores original mount action focus",
+    "390-dark mount cancel never submits a storage write"
+  ],
+  "screens": [
+    "1440-light-existing-ext4-mount.png",
+    "1440-dark-existing-ext4-mount.png",
+    "390-light-existing-ext4-mount.png",
+    "390-dark-existing-ext4-mount.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "simulatedPlans": [
+    {
+      "tag": "1440-light",
+      "operations": [
+        {
+          "kind": "mount-existing-ext4",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "mountPoint": "/mnt/replay-files",
+          "autoMount": false
+        }
+      ]
+    },
+    {
+      "tag": "1440-dark",
+      "operations": [
+        {
+          "kind": "mount-existing-ext4",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "mountPoint": "/mnt/replay-files",
+          "autoMount": false
+        }
+      ]
+    },
+    {
+      "tag": "390-light",
+      "operations": [
+        {
+          "kind": "mount-existing-ext4",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "mountPoint": "/mnt/replay-files",
+          "autoMount": false
+        }
+      ]
+    },
+    {
+      "tag": "390-dark",
+      "operations": [
+        {
+          "kind": "mount-existing-ext4",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "mountPoint": "/mnt/replay-files",
+          "autoMount": false
+        }
+      ]
+    }
+  ],
+  "simulatedApplies": 0,
+  "forwardedStoragePosts": 0,
+  "lookupEvidence": [],
+  "submissions": []
+}

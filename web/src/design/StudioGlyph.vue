@@ -16,6 +16,7 @@ const paths:Record<string,string[]>={
   terminal:['m5 7 5 5-5 5 M13 17h6'],
   download:['M12 3v12 M7 10l5 5 5-5 M3 16v5h18v-5'],
   folder:['M3 6h7l2 3h9v11H3z'],
+  search:['m21 21-4.35-4.35 M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z'],
   check:['m5 12 4 4L19 6'],
 }
 </script>

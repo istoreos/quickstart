@@ -1,0 +1,33 @@
+{
+  "status": "failed-preserve-original-task-and-readonly-consumer",
+  "checks": [
+    "same dedicated source with actual new boot"
+  ],
+  "restoreApplyPosts": 0,
+  "cleanupApplyPosts": 0,
+  "rebootRequests": 0,
+  "bootId": "789347b9-1a34-4e98-bd2d-c9e5e1ba3fa2",
+  "taskId": "ca61ad6ef373a6c5e64c44ea7c61ab36cbd63b29a54c88b3647ad68f524d384c",
+  "taskState": "succeeded",
+  "response": {
+    "pointId": "577c6fb880db8c8107efb0269c673553",
+    "bootId": "789347b9-1a34-4e98-bd2d-c9e5e1ba3fa2",
+    "restoreState": "verified",
+    "cleanupState": "done",
+    "observation": {
+      "bootId": "789347b9-1a34-4e98-bd2d-c9e5e1ba3fa2",
+      "lvUuid": "syuK1e-E38R-fQkE-FldB-7P34-5vYv-p5A9O2",
+      "vgUuid": "kcg5sp-v5iC-n4t8-9cAz-lgvu-IC5e-FlDF3b",
+      "fsUuid": "f535d239-e012-42f5-9c50-a857fba6bc1f",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "253:4",
+        "filesystem": "ext4"
+      }
+    }
+  },
+  "error": "original restore failed only after actual root verified"
+}

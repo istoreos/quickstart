@@ -1,0 +1,31 @@
+{
+  "status": "passed-readonly-original-MBR-files-and-volume-bytes",
+  "label": "ui",
+  "storageApplyCount": 0,
+  "formatCount": 0,
+  "fsckCount": 0,
+  "checks": [
+    "original ext4 file and hardlink/inode/mode/owner retained; full raw filesystem bytes unchanged by readonly probe",
+    "original ext4 file and hardlink/inode/mode/owner retained; full raw filesystem bytes unchanged by readonly probe",
+    "all selected filesystems returned to unmounted; complete configuration unchanged"
+  ],
+  "volumes": [
+    {
+      "partId": "partition:8f03e0aef8b31eb2de5156f6c989f792",
+      "uuid": "3f9b69e6-ada2-4c11-b23b-2a3fffbdb4d1",
+      "fileSHA256": "40471c7a095854638c6e0f1090fdfd4cd852e151df16e8b82729560a355aa8bd",
+      "rawFilesystemSHA256Before": "cb0733246bffb2affcf0cafe70a7eb15b7ff30431838e89cdd944e8bfa98fc2d",
+      "rawFilesystemSHA256After": "cb0733246bffb2affcf0cafe70a7eb15b7ff30431838e89cdd944e8bfa98fc2d",
+      "readOnlyMountOptions": "ro,noload,noatime"
+    },
+    {
+      "partId": "partition:0e2ec876c70eacab30c56dcc50a70e51",
+      "uuid": "34538b2f-c767-4695-8dc9-5d0aca5483b6",
+      "fileSHA256": "1e97107bad24c4cc62c99eabb878e96655ebf2e310c321e28166f4c823256453",
+      "rawFilesystemSHA256Before": "0e655846343116f6764facc46d524ee2eb874b4e45600d0021d1c2923df13a03",
+      "rawFilesystemSHA256After": "0e655846343116f6764facc46d524ee2eb874b4e45600d0021d1c2923df13a03",
+      "readOnlyMountOptions": "ro,noload,noatime"
+    }
+  ],
+  "beforeConfiguration": "ee74e858e0780fb65ed5473022ae0481e5551ebab6c00f55bc884f8ff876f486  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json"
+}

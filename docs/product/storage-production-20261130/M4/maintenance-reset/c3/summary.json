@@ -1,0 +1,107 @@
+{
+  "status": "passed-limited-C3-production-reset",
+  "prototype": "unchanged previously confirmed A; previous design counts are not rerun or production checks",
+  "frontendTests": 180,
+  "backend": "unchanged 95d7edd6 source and config-v4-r2 binary; prior full backend/race evidence reused, not rerun or recounted",
+  "candidate": {
+    "backend": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/bin/m4/config-v4-r2/quickstart.amd64",
+    "guard": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/bin/m4/config-v4-r2/quickstart-storage-guard.amd64",
+    "web": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/c3-web-r4/quickstart_web.zip",
+    "backendSHA256": "6abfee19cf07413f6fda949af28bfd4795e5a835fc31f1b6930e7d5a268bab38",
+    "guardSHA256": "6dada79a704b7527650aa9cf73c9a674832c40b03f27419e3cf848067dbabd23",
+    "webSHA256": "40507c7a5ba47b95fb89890af5943f40ada1ba5a47a8e53cf5560b5d502771dc",
+    "indexSHA256": "8abaef34829a2bc32447b7255aea56e23f49ce33539f74c0f7cc8074fd3b51a8",
+    "scope": "C3 final retained-count correction; unchanged v4 backend/guard; separate new normal v4 VM required before points",
+    "webZIP": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/c3-web-r4/quickstart_web.zip",
+    "webZIP_SHA256": "40507c7a5ba47b95fb89890af5943f40ada1ba5a47a8e53cf5560b5d502771dc",
+    "appSHA256": "400e11d939dc8585a15ce6a21917cb558f4565dbbce30819d062be8130efd084"
+  },
+  "finalDeployment": {
+    "release": "storage-m4-c3-20261202-r2",
+    "sshPort": 25372,
+    "webPort": 25380,
+    "firmwareId": "7d4712972fe5a6cceb28adb623867de3f0b4bf964f31c4a28f7345c8bd56339d"
+  },
+  "finalRealReset": {
+    "uiChecks": 3,
+    "screens": 3,
+    "applyCount": 1,
+    "taskId": "3c755c6b88e569a935c67d427b4836cd4c9e79ca872e2f8ced360c5e316bcb22",
+    "bootId": "95a45a38-2123-4b81-b050-9d6fe70e58f6",
+    "lvUuid": "4IlMV6-l3Ce-hK9R-fz3f-iVUF-ewmS-YdjLfZ",
+    "fsUuid": "57391f3c-3fc8-4a48-951b-bfbf852d1641",
+    "nativeChecks": 15,
+    "configurationPreserved": true,
+    "independentData": [
+      {
+        "volumeId": "e82b56083f444d2cc1811a6f",
+        "lvUuid": "UMHcg9-PuIF-7Rks-ucXz-Sa72-C2a8-Xn3Jre",
+        "fsUuid": "7c5b6617-081f-4e9f-853c-e49f9495cb81",
+        "configuredTargetBefore": "/mnt/f4c-before",
+        "actualMounts": [
+          "/mnt/f4c-before"
+        ],
+        "fileSHA256": "8baeaa42d9cf51f8639e2a62405a16c5d4d3624cb5815ed0feba6a180bfce0ff",
+        "fileStat": "13:1:640:0:0"
+      },
+      {
+        "volumeId": "5b5a1e9d0312034048f2c6e6",
+        "lvUuid": "kHHoQV-wqTj-0Mzb-333X-4tRy-2YyB-4bgnrK",
+        "fsUuid": "1f881183-55e5-4a17-a42e-2e9803b637c0",
+        "configuredTargetBefore": "/mnt/f4c-new",
+        "actualMounts": [
+          "/mnt/f4c-new"
+        ],
+        "fileSHA256": "f0da08c5acc8731fbb9c4c7dcd2d90f4219f8492eec2d0cb67cff87191c6b205",
+        "fileStat": "13:1:640:0:0"
+      }
+    ]
+  },
+  "readOnlyBrowsers": {
+    "browser-normal-r2": {
+      "status": "passed-production-maintenance-reset-readonly-browser",
+      "checks": 10,
+      "screens": 16,
+      "storagePosts": 0
+    },
+    "browser-different-r2": {
+      "status": "passed-production-maintenance-reset-ROOT_RESET_MOUNT_CONFIG_CHANGED-readonly-browser",
+      "checks": 10,
+      "screens": 16,
+      "storagePosts": 0
+    },
+    "browser-unknown-r2": {
+      "status": "passed-production-maintenance-reset-FSTAB_PENDING_UNKNOWN-readonly-browser",
+      "checks": 10,
+      "screens": 16,
+      "storagePosts": 0
+    },
+    "browser-final-normal-r1": {
+      "status": "passed-production-maintenance-reset-readonly-browser",
+      "checks": 10,
+      "screens": 16,
+      "storagePosts": 0
+    },
+    "fault-after-arm-r3": {
+      "status": "passed-built-production-reset-fault-real-api-readonly-proxy",
+      "checks": 10,
+      "screens": 8,
+      "storagePosts": 0
+    },
+    "fault-partial-r1": {
+      "status": "passed-built-production-reset-fault-real-api-readonly-proxy",
+      "checks": 10,
+      "screens": 8,
+      "storagePosts": 0
+    }
+  },
+  "faultProxyScope": "r4 built production bundle + real failed-VM read API and explicitly listed LuCI read RPCs; no failed-VM deployment or storage write",
+  "limits": [
+    "F4d base commit unsupported and button closed",
+    "complete A/M5 not passed",
+    "Docker/LightHost continuity across reset remains unverified",
+    "formal native Docker package integration remains unverified",
+    "physical power loss, physical disks, ARM and loss/corruption of both canonical task+intent not covered",
+    "outer VM and retained old roots/points/images unchanged; no outer deployment"
+  ]
+}

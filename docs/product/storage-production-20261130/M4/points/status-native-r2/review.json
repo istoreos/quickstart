@@ -1,0 +1,136 @@
+{
+  "status": "failed",
+  "checks": [
+    "exact owned points guest and boot",
+    "five actual registered points before read"
+  ],
+  "reads": [
+    {
+      "seconds": 1.310477145947516,
+      "readState": "stale",
+      "sampledAt": null,
+      "ids": [
+        "59c05fc474a7dd734110e44caade4adc",
+        "f7bd0c181eebfb802965a860f99f9bb0",
+        "0fc89cf38ce5e5d86ba136b86c0655f0",
+        "8ef6af654245ac35aba2db9f78b24dae",
+        "7694a04a7f11e86852b94bf9a2c3f9a6"
+      ]
+    },
+    {
+      "seconds": 0.05506451893597841,
+      "readState": "stale",
+      "sampledAt": null,
+      "ids": [
+        "59c05fc474a7dd734110e44caade4adc",
+        "f7bd0c181eebfb802965a860f99f9bb0",
+        "0fc89cf38ce5e5d86ba136b86c0655f0",
+        "8ef6af654245ac35aba2db9f78b24dae",
+        "7694a04a7f11e86852b94bf9a2c3f9a6"
+      ]
+    },
+    {
+      "seconds": 2.1154159079305828,
+      "readState": "stale",
+      "sampledAt": null,
+      "ids": [
+        "59c05fc474a7dd734110e44caade4adc",
+        "f7bd0c181eebfb802965a860f99f9bb0",
+        "0fc89cf38ce5e5d86ba136b86c0655f0",
+        "8ef6af654245ac35aba2db9f78b24dae",
+        "7694a04a7f11e86852b94bf9a2c3f9a6"
+      ]
+    }
+  ],
+  "storagePostCount": 0,
+  "proofBefore": "c314b144-f2e3-4fcf-ac96-df266564d191\n52986dcd0d9304ed4c15df5ff96f47048cb58dfc08e61e80452366f3efb102f1  /overlay/upper/etc/quickstart/sandbox/root.json\n74f48f98b934e6a4741499f5c8f511363b52e0bfdcdd8452ea5955a9e8331264  /overlay/upper/etc/quickstart/storage/root-points.json\nec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved\n36dd1faa3318600cfe4364198fd260e3600ce5f5aab5af06f8b7d0b4a7d3f07c  /mnt/m4f-points-data/m4c-sentinel\n640:0:0\n640:0:0",
+  "first": {
+    "sources": [
+      {
+        "owner": "system",
+        "id": "419e0beb65c70cd1f323772d",
+        "resourceId": "lv:1Cdxaq-otNg-GPDy-kMbp-pfEo-av2S-ZvTvk3",
+        "name": "系统沙箱",
+        "kind": "root_overlay",
+        "generation": 1,
+        "consistency": "filesystem",
+        "coverage": [
+          "当前系统沙箱根可写层"
+        ],
+        "exclusions": [
+          "基础区与外部启动控制",
+          "独立挂载的数据和应用卷",
+          "跨卷数据库一致性"
+        ],
+        "reason": "ROOT_POINTS_CHECKING: 保留原记录，等待后台核实",
+        "blockedActions": {
+          "clone": "ROOT_RECOVERY_CLONE_UNSUPPORTED",
+          "delete": "ROOT_RECOVERY_DELETE_UNVERIFIED: 根恢复点删除尚未通过验收",
+          "restore": "ROOT_RECOVERY_OFFLINE_RESTORE_UNVERIFIED: 离线恢复尚未通过验收"
+        }
+      }
+    ],
+    "points": [
+      {
+        "id": "59c05fc474a7dd734110e44caade4adc",
+        "sourceId": "419e0beb65c70cd1f323772d",
+        "owner": "system",
+        "name": "F1b 根快照",
+        "state": "unknown",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T00:16:46.914418239Z",
+        "reason": "ROOT_POINTS_CHECKING: 上次记录待后台核实"
+      },
+      {
+        "id": "f7bd0c181eebfb802965a860f99f9bb0",
+        "sourceId": "419e0beb65c70cd1f323772d",
+        "owner": "system",
+        "name": "F1b 根快照",
+        "state": "unknown",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T00:39:47.383464253Z",
+        "reason": "ROOT_POINTS_CHECKING: 上次记录待后台核实"
+      },
+      {
+        "id": "0fc89cf38ce5e5d86ba136b86c0655f0",
+        "sourceId": "419e0beb65c70cd1f323772d",
+        "owner": "system",
+        "name": "F1b 根快照",
+        "state": "unknown",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T00:45:46.576071827Z",
+        "reason": "ROOT_POINTS_CHECKING: 上次记录待后台核实"
+      },
+      {
+        "id": "8ef6af654245ac35aba2db9f78b24dae",
+        "sourceId": "419e0beb65c70cd1f323772d",
+        "owner": "system",
+        "name": "F1b 根快照",
+        "state": "unverified",
+        "consistency": "unknown",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T02:10:06.637390165Z",
+        "reason": "冻结保护未完整确认，一致性未知；请核对原恢复点"
+      },
+      {
+        "id": "7694a04a7f11e86852b94bf9a2c3f9a6",
+        "sourceId": "419e0beb65c70cd1f323772d",
+        "owner": "system",
+        "name": "F1b 根快照",
+        "state": "unknown",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T02:24:47.012175794Z",
+        "reason": "ROOT_POINTS_CHECKING: 上次记录待后台核实"
+      }
+    ],
+    "partial": true,
+    "reason": "ROOT_POINTS_CHECKING: 保留原记录，等待后台核实",
+    "retention": "手动保留，按所属模块限制；不会自动删除旧恢复点。快照仍依赖原存储，不能代替独立备份。",
+    "readState": "stale"
+  },
+  "error": "display GET blocked on native root observation"
+}

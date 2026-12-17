@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "nativeProcessTree": [],
+  "startup": [
+    "",
+    "Mon Nov 30 20:51:24 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:24.910873277Z\" level=info msg=\"loading plugin \\\"io.containerd.grpc.v1.healthcheck\\\"...\" type=io.containerd.grpc.v1",
+    "Mon Nov 30 20:51:24 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:24.910907559Z\" level=info msg=\"loading plugin \\\"io.containerd.nri.v1.nri\\\"...\" type=io.containerd.nri.v1",
+    "Mon Nov 30 20:51:24 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:24.926712718Z\" level=info msg=\"NRI interface is disabled by configuration.\"",
+    "Mon Nov 30 20:51:25 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:25.024979937Z\" level=info msg=serving... address=/var/run/docker/containerd/containerd-debug.sock",
+    "Mon Nov 30 20:51:25 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:25.080720178Z\" level=info msg=serving... address=/var/run/docker/containerd/containerd.sock.ttrpc",
+    "Mon Nov 30 20:51:25 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:25.080888770Z\" level=info msg=serving... address=/var/run/docker/containerd/containerd.sock",
+    "Mon Nov 30 20:51:25 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:25.081003353Z\" level=debug msg=\"sd notification\" notified=false state=\"READY=1\"",
+    "Mon Nov 30 20:51:25 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:25.081024989Z\" level=info msg=\"containerd successfully booted in 7.634411s\"",
+    "Mon Nov 30 20:51:25 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:25.934023893Z\" level=debug msg=\"daemon is not responding\" binary=containerd error=\"DeadlineExceeded: latest balancer error: connection error: desc = \\\"transport: Error while dialing: dial unix /var/run/docker/containerd/containerd.sock: connect: no such file or directory\\\"\" module=libcontainerd",
+    "Mon Nov 30 20:51:28 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:28.385456681Z\" level=debug msg=\"daemon is not responding\" binary=containerd error=\"Canceled: latest balancer error: connection error: desc = \\\"transport: Error while dialing: dial unix /var/run/docker/containerd/containerd.sock: connect: no such file or directory\\\"\" module=libcontainerd",
+    "Mon Nov 30 20:51:28 2026 daemon.err dockerd[9617]: time=\"2026-11-30T12:51:28.697685441Z\" level=info msg=\"stopping healthcheck following graceful shutdown\" module=libcontainerd",
+    "Mon Nov 30 20:51:29 2026 daemon.err dockerd[9617]: failed to start containerd: timeout waiting for containerd to start"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "passed-independent-native-MBR-GPT-EXT4-readback",
+  "label": "ui",
+  "bootId": "e5f1dc9e-987c-4600-a136-e2c476d3f37a",
+  "diskId": "disk:82b6a8b6908e04b449659ea6eaef7bbe",
+  "storageApplyCount": 0,
+  "rebootCount": 0,
+  "checks": [
+    "same reliable physical source now reports actual GPT",
+    "raw MBR is protective GPT only",
+    "independent primary backup GPT headers and entry CRCs agree",
+    "all expected native ranges names PARTUUIDs and raw EXT4 UUIDs match and remain unmounted",
+    "old UUID disable retains real fstype manual directory options and custom fields",
+    "every new UUID has an actual disabled EXT4 policy with backend-selected mount directory",
+    "original keys resolve succeeded bounded durable tasks with two MBR deletes then one GPT effect",
+    "configuration matches browser outcome and Docker registry generation remain unchanged",
+    "no root sandbox association introduced",
+    "previous disk result UUIDs and original task bytes untouched"
+  ],
+  "tasks": [
+    {
+      "kind": "unmount",
+      "id": "44b43a064a6e353627899e38360f23893c67240bbe6c5dc7a2b465a9b8d369de",
+      "state": "succeeded",
+      "bytes": 22899,
+      "sha256": "38caef30476e357787210425993da2cec199f8bd62142d2b337ea6a2e6f8a329",
+      "journalRecords": 8,
+      "applyBytes": 13987
+    },
+    {
+      "kind": "layout",
+      "id": "e7c324d74eec11650fb357ba49f1940f90d4c070ba7f91f86f5bdbc3c5a5b3d9",
+      "state": "succeeded",
+      "bytes": 24244,
+      "sha256": "0c5b27c27ad81b1632f02db3f4dd7b01e5046696172aba6eaef5a3e374206915",
+      "journalRecords": 11,
+      "applyBytes": 13767
+    }
+  ],
+  "configurationProof": "e468289e68bab482d961ce77032bcd7ae643713253d2516133e2c46198927bd8  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json",
+  "filesystems": [
+    {
+      "partId": "partition:b031a179b32a4f910a3d3571e815c939",
+      "partUUID": "dd971000-9054-442d-8dae-53bf3c798f82",
+      "path": "/dev/nvme1n1p1",
+      "uuid": "a02d24e0-b4e7-49a3-98cd-dae166d35d41",
+      "fsId": "filesystem:fe450db16bb5201690ca3fbf21447859",
+      "bytes": "2134900736",
+      "extent": {
+        "startSector": "1024",
+        "lengthSectors": "521216",
+        "logicalSectorBytes": "4096"
+      },
+      "name": "4K \u539f\u751f"
+    }
+  ],
+  "gptEntriesSHA256": "eb52e51ddd986fe6e39513b59a6897778f5372187ac925c15cab82b79501f3ef"
+}

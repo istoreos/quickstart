@@ -1,0 +1,5 @@
+export {workbench,resetWorkbench} from '../../../../web/src/design/storageWorkbenchPrototype'
+export {createDiskEditor} from '../../../../web/src/design/storageDiskEditorPrototype'
+export {alignedExtent,alignedSize,alignedValue} from '../../../../web/src/design/storageAllocationPrototype'
+export {freePartitionIssue} from '../../../../web/src/design/storageFreePartitionPrototype'
+export {setCapabilityProfile} from '../../../../web/src/design/storageCapabilitiesPrototype'

@@ -1,0 +1,13 @@
+{
+  "mode": "inspect",
+  "status": "previewed-native-blank-create",
+  "blocked": [],
+  "errors": [],
+  "checks": [
+    "real blank GPT disk automatically reaches an editable partition draft"
+  ],
+  "applies": [],
+  "bootId": "0e03965d-1dca-4af9-a5f5-1e1228fbcefd",
+  "before": "{\n   \"blockdevices\": [\n      {\n         \"name\": \"sda\",\n         \"path\": \"/dev/sda\",\n         \"type\": \"disk\",\n         \"size\": 17179869184,\n         \"fstype\": null,\n         \"uuid\": null,\n         \"mountpoint\": null\n      }\n   ]\n}\n",
+  "reviewText": "核对完整调整方案\n\nSDA · 16 GiB · QEMU HARDDISK ·\n\n保留\n\n无原分区保留；下面列出全部修改。\n\n将执行\n新建 /dev/sda1 · 15.99 GiB · 普通文件存储 · 覆盖已确认的旧 EXT4 签名 · EXT4 · 日志开启，未挂载\n\n本次先完成全部分区变更，再完成文件系统准备；新建普通文件保持未挂载，不保存启用的开机挂载配置。原未分配范围的新建不会删除邻分区。\n\n所选未分配范围检测到旧 EXT4 文件系统签名；确认后会覆盖该旧文件系统。请先确认其中没有需要保留的数据。执行失败不承诺自动回滚。\n\n输入 sda 确认硬盘\n我已备份所需文件，确认上述删除、格式化或旧签名覆盖范围。\n返回修改\n确认覆盖并应用 1 项修改"
+}

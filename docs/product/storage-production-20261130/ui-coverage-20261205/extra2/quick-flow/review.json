@@ -1,0 +1,480 @@
+{
+  "status": "passed-synthetic-readonly-quick-flow",
+  "scope": "synthetic read-only state replay in actual LuCI shell; NOT native storage verification",
+  "checks": [
+    "1440-light fixed free target has one slider, backend directory and independent boot checkbox",
+    "1440-light create-all no overflow",
+    "1440-light half is aligned to 4 MiB",
+    "1440-light all uses 60 MiB inward-aligned capacity",
+    "1440-light invalid precise input stops review",
+    "1440-light manual path outside mnt is rejected",
+    "1440-light review pins 32 MiB path and signed disabled boot policy",
+    "1440-light create-review no overflow",
+    "1440-light back retains directory, boot policy and capacity",
+    "1440-light replayed task result waits for exact partition FS UUID mount policy facts",
+    "1440-light create-result no overflow",
+    "1440-light result returns same popup and focuses actual result row",
+    "1440-light whole flow close restores opener",
+    "1440-light existing partition formatting fixes target and has no capacity control",
+    "1440-light format-fixed-part no overflow",
+    "1440-light format review preserves operation and default boot behavior",
+    "1440-light cancel format returns info without an apply",
+    "1440-dark fixed free target has one slider, backend directory and independent boot checkbox",
+    "1440-dark create-all no overflow",
+    "1440-dark half is aligned to 4 MiB",
+    "1440-dark all uses 60 MiB inward-aligned capacity",
+    "1440-dark invalid precise input stops review",
+    "1440-dark manual path outside mnt is rejected",
+    "1440-dark review pins 32 MiB path and signed disabled boot policy",
+    "1440-dark create-review no overflow",
+    "1440-dark back retains directory, boot policy and capacity",
+    "1440-dark replayed task result waits for exact partition FS UUID mount policy facts",
+    "1440-dark create-result no overflow",
+    "1440-dark result returns same popup and focuses actual result row",
+    "1440-dark whole flow close restores opener",
+    "1440-dark existing partition formatting fixes target and has no capacity control",
+    "1440-dark format-fixed-part no overflow",
+    "1440-dark format review preserves operation and default boot behavior",
+    "1440-dark cancel format returns info without an apply",
+    "390-light fixed free target has one slider, backend directory and independent boot checkbox",
+    "390-light create-all no overflow",
+    "390-light half is aligned to 4 MiB",
+    "390-light all uses 60 MiB inward-aligned capacity",
+    "390-light invalid precise input stops review",
+    "390-light manual path outside mnt is rejected",
+    "390-light natural refresh preserves node focus selection form and scroll",
+    "390-light review pins 32 MiB path and signed disabled boot policy",
+    "390-light create-review no overflow",
+    "390-light back retains directory, boot policy and capacity",
+    "390-light replayed task result waits for exact partition FS UUID mount policy facts",
+    "390-light create-result no overflow",
+    "390-light result returns same popup and focuses actual result row",
+    "390-light whole flow close restores opener",
+    "390-light existing partition formatting fixes target and has no capacity control",
+    "390-light format-fixed-part no overflow",
+    "390-light format review preserves operation and default boot behavior",
+    "390-light cancel format returns info without an apply",
+    "390-dark fixed free target has one slider, backend directory and independent boot checkbox",
+    "390-dark create-all no overflow",
+    "390-dark half is aligned to 4 MiB",
+    "390-dark all uses 60 MiB inward-aligned capacity",
+    "390-dark invalid precise input stops review",
+    "390-dark manual path outside mnt is rejected",
+    "390-dark review pins 32 MiB path and signed disabled boot policy",
+    "390-dark create-review no overflow",
+    "390-dark back retains directory, boot policy and capacity",
+    "390-dark replayed task result waits for exact partition FS UUID mount policy facts",
+    "390-dark create-result no overflow",
+    "390-dark result returns same popup and focuses actual result row",
+    "390-dark whole flow close restores opener",
+    "390-dark existing partition formatting fixes target and has no capacity control",
+    "390-dark format-fixed-part no overflow",
+    "390-dark format review preserves operation and default boot behavior",
+    "390-dark cancel format returns info without an apply",
+    "390-dark unknown acceptance preserves one key and queries without another apply",
+    "390-dark unknown-original-submission no overflow",
+    "390-dark closing unknown request preserves receipt",
+    "390-dark partial failure keeps original task and offers no blind format retry",
+    "390-dark partial-failure no overflow"
+  ],
+  "screens": [
+    "1440-light-create-all.png",
+    "1440-light-create-review.png",
+    "1440-light-create-result.png",
+    "1440-light-format-fixed-part.png",
+    "1440-dark-create-all.png",
+    "1440-dark-create-review.png",
+    "1440-dark-create-result.png",
+    "1440-dark-format-fixed-part.png",
+    "390-light-create-all.png",
+    "390-light-create-review.png",
+    "390-light-create-result.png",
+    "390-light-format-fixed-part.png",
+    "390-dark-create-all.png",
+    "390-dark-create-review.png",
+    "390-dark-create-result.png",
+    "390-dark-format-fixed-part.png",
+    "390-dark-unknown-original-submission.png",
+    "390-dark-partial-failure.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "simulatedPlans": [
+    {
+      "tag": "1440-light",
+      "operations": [
+        {
+          "id": "93bfe40ea889b8e8feb2394ef017ed00",
+          "kind": "create",
+          "startSector": "8192",
+          "bytes": "33554432",
+          "alignmentMiB": 4,
+          "purpose": "files",
+          "mountPoint": "/mnt/files",
+          "autoMount": false,
+          "number": 2,
+          "bounds": {
+            "start": "8192",
+            "end": "73727"
+          },
+          "expectedPath": "/dev/sdb2",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "1440-light",
+      "operations": [
+        {
+          "id": "93bfe40ea889b8e8feb2394ef017ed00",
+          "kind": "create",
+          "startSector": "8192",
+          "bytes": "33554432",
+          "alignmentMiB": 4,
+          "purpose": "files",
+          "mountPoint": "/mnt/files",
+          "autoMount": false,
+          "number": 2,
+          "bounds": {
+            "start": "8192",
+            "end": "73727"
+          },
+          "expectedPath": "/dev/sdb2",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "1440-light",
+      "operations": [
+        {
+          "id": "2a65175f3c5c114967ccc5a3589d6fa7",
+          "kind": "format",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "purpose": "files",
+          "mountPoint": "/mnt/replay-files",
+          "number": 1,
+          "bounds": {
+            "start": "131072",
+            "end": "33552383"
+          },
+          "bytes": "17111711744",
+          "expectedPath": "/dev/sdb1",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "1440-dark",
+      "operations": [
+        {
+          "id": "aa5ab51d9f173feac2ab1dcc6f66861a",
+          "kind": "create",
+          "startSector": "8192",
+          "bytes": "33554432",
+          "alignmentMiB": 4,
+          "purpose": "files",
+          "mountPoint": "/mnt/files",
+          "autoMount": false,
+          "number": 2,
+          "bounds": {
+            "start": "8192",
+            "end": "73727"
+          },
+          "expectedPath": "/dev/sdb2",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "1440-dark",
+      "operations": [
+        {
+          "id": "aa5ab51d9f173feac2ab1dcc6f66861a",
+          "kind": "create",
+          "startSector": "8192",
+          "bytes": "33554432",
+          "alignmentMiB": 4,
+          "purpose": "files",
+          "mountPoint": "/mnt/files",
+          "autoMount": false,
+          "number": 2,
+          "bounds": {
+            "start": "8192",
+            "end": "73727"
+          },
+          "expectedPath": "/dev/sdb2",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "1440-dark",
+      "operations": [
+        {
+          "id": "ef48821fd45c60c03336ea9a6489480a",
+          "kind": "format",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "purpose": "files",
+          "mountPoint": "/mnt/replay-files",
+          "number": 1,
+          "bounds": {
+            "start": "131072",
+            "end": "33552383"
+          },
+          "bytes": "17111711744",
+          "expectedPath": "/dev/sdb1",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "390-light",
+      "operations": [
+        {
+          "id": "d87a963e3db02e876d11671f2de8e715",
+          "kind": "create",
+          "startSector": "8192",
+          "bytes": "33554432",
+          "alignmentMiB": 4,
+          "purpose": "files",
+          "mountPoint": "/mnt/files",
+          "autoMount": false,
+          "number": 2,
+          "bounds": {
+            "start": "8192",
+            "end": "73727"
+          },
+          "expectedPath": "/dev/sdb2",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "390-light",
+      "operations": [
+        {
+          "id": "d87a963e3db02e876d11671f2de8e715",
+          "kind": "create",
+          "startSector": "8192",
+          "bytes": "33554432",
+          "alignmentMiB": 4,
+          "purpose": "files",
+          "mountPoint": "/mnt/files",
+          "autoMount": false,
+          "number": 2,
+          "bounds": {
+            "start": "8192",
+            "end": "73727"
+          },
+          "expectedPath": "/dev/sdb2",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "390-light",
+      "operations": [
+        {
+          "id": "4aa320c4f0e246c8a5fe3bda4b2ba2a7",
+          "kind": "format",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "purpose": "files",
+          "mountPoint": "/mnt/replay-files",
+          "number": 1,
+          "bounds": {
+            "start": "131072",
+            "end": "33552383"
+          },
+          "bytes": "17111711744",
+          "expectedPath": "/dev/sdb1",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "390-dark",
+      "operations": [
+        {
+          "id": "156e1257281619d545cb5951328af265",
+          "kind": "create",
+          "startSector": "8192",
+          "bytes": "33554432",
+          "alignmentMiB": 4,
+          "purpose": "files",
+          "mountPoint": "/mnt/files",
+          "autoMount": false,
+          "number": 2,
+          "bounds": {
+            "start": "8192",
+            "end": "73727"
+          },
+          "expectedPath": "/dev/sdb2",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "390-dark",
+      "operations": [
+        {
+          "id": "156e1257281619d545cb5951328af265",
+          "kind": "create",
+          "startSector": "8192",
+          "bytes": "33554432",
+          "alignmentMiB": 4,
+          "purpose": "files",
+          "mountPoint": "/mnt/files",
+          "autoMount": false,
+          "number": 2,
+          "bounds": {
+            "start": "8192",
+            "end": "73727"
+          },
+          "expectedPath": "/dev/sdb2",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "390-dark",
+      "operations": [
+        {
+          "id": "5320113b039dd34ad32d6c281a179d02",
+          "kind": "format",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "purpose": "files",
+          "mountPoint": "/mnt/replay-files",
+          "number": 1,
+          "bounds": {
+            "start": "131072",
+            "end": "33552383"
+          },
+          "bytes": "17111711744",
+          "expectedPath": "/dev/sdb1",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "390-dark",
+      "operations": [
+        {
+          "id": "55e36871bbfc24644a16d691fc0ea1f8",
+          "kind": "format",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "purpose": "files",
+          "mountPoint": "/mnt/replay-files",
+          "number": 1,
+          "bounds": {
+            "start": "131072",
+            "end": "33552383"
+          },
+          "bytes": "17111711744",
+          "expectedPath": "/dev/sdb1",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "390-dark",
+      "operations": [
+        {
+          "id": "df2fff4ba1cb21f6a288149703d78d34",
+          "kind": "format",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "purpose": "files",
+          "mountPoint": "/mnt/replay-files",
+          "number": 1,
+          "bounds": {
+            "start": "131072",
+            "end": "33552383"
+          },
+          "bytes": "17111711744",
+          "expectedPath": "/dev/sdb1",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "simulatedApplies": 6,
+  "forwardedStoragePosts": 0,
+  "lookupEvidence": [
+    {
+      "tag": "390-dark",
+      "key": "8bf9bc5ef93f9b30002c051d9411b3a0",
+      "submittedKey": "8bf9bc5ef93f9b30002c051d9411b3a0",
+      "boundary": 1,
+      "previousKeys": [
+        "c44d043a2442a496d117c757b6d35d45"
+      ],
+      "currentKeys": [
+        "8bf9bc5ef93f9b30002c051d9411b3a0",
+        "8bf9bc5ef93f9b30002c051d9411b3a0"
+      ],
+      "appliesBefore": 4,
+      "appliesAfter": 5,
+      "responseState": "not-found"
+    }
+  ],
+  "submissions": [
+    {
+      "tag": "1440-light",
+      "key": "18a988f05448570cefbf898d20ef87df",
+      "phase": "succeeded"
+    },
+    {
+      "tag": "1440-dark",
+      "key": "b31e56aee73d38f33a92ee6997dbe780",
+      "phase": "succeeded"
+    },
+    {
+      "tag": "390-light",
+      "key": "4637564a3fe0e1589a70602832a45985",
+      "phase": "succeeded"
+    },
+    {
+      "tag": "390-dark",
+      "key": "c44d043a2442a496d117c757b6d35d45",
+      "phase": "succeeded"
+    },
+    {
+      "tag": "390-dark",
+      "key": "8bf9bc5ef93f9b30002c051d9411b3a0",
+      "phase": "unknown"
+    },
+    {
+      "tag": "390-dark",
+      "key": "b5cba3408385fe551bb78b894f32d67e",
+      "phase": "partial-failure"
+    }
+  ]
+}

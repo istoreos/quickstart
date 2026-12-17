@@ -3,6 +3,9 @@ package models
 // swagger:model shareServiceCreateRequest
 type ShareServiceCreateRequest struct {
 
+	// 修改前的共享名；仅更新时使用
+	OriginalName string `json:"originalName,omitempty"`
+
 	// 用户名
 	Name string `json:"name,omitempty"`
 

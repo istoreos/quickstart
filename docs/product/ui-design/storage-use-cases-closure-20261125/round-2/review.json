@@ -1,0 +1,74 @@
+{
+  "status": "passed-design-only",
+  "round": 2,
+  "cases": {
+    "uc4": {
+      "customPath": "/mnt/new/disk",
+      "resultMatchesResource": true,
+      "policySavedInMemory": true
+    },
+    "uc3": {
+      "unmountConfirmation": true,
+      "savedPolicyRetained": true,
+      "globalCustomPath": true,
+      "fileUsePreservedGiB": 24
+    },
+    "uc5": {
+      "homeAndGlobalMount": true,
+      "preserveFiles": true
+    },
+    "uc1": {
+      "spareFormatOnly": true,
+      "systemAndSiblingPreserved": true,
+      "wholeDiskResetBlocked": true
+    },
+    "uc2": {
+      "unmountDeleteApplyCreateFormatMount": true,
+      "mount": "/mnt/rebuilt",
+      "wholeDiskReset": true
+    },
+    "partialFree": {
+      "customMount": true,
+      "siblingFilesPreserved": true,
+      "invalidAndOverlappingPathsBlocked": true
+    },
+    "capabilityIndependence": {
+      "existingMountWithoutFormatTool": true
+    },
+    "executionFailure": {
+      "noFalseSuccess": true
+    }
+  },
+  "visual": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "mountAndAdjustAndLayout": true,
+      "resetFieldsSeparated": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "mountAndAdjustAndLayout": true,
+      "resetFieldsSeparated": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "mountAndAdjustAndLayout": true,
+      "resetFieldsSeparated": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "mountAndAdjustAndLayout": true,
+      "resetFieldsSeparated": true,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "errors": [],
+  "realRequests": []
+}

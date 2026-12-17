@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/istoreos/quickstart/backend/modules/storage/lease"
 	"regexp"
 	"strings"
 
-	"github.com/istoreos/quickstart/backend/modules/raid/inventory"
 	"github.com/istoreos/quickstart/backend/modules/raid/writecommands"
 	"github.com/istoreos/quickstart/backend/utils"
 )
@@ -49,21 +49,22 @@ type Store interface {
 	ReadDisk(ctx context.Context, name string) (*Disk, error)
 	Unmount(ctx context.Context, mountPoint string) error
 	Erase(ctx context.Context, path string) error
-	MakeRaidPart(ctx context.Context, path string) error
+	MakeRaidPart(ctx context.Context, path string) (string, error)
 	WaitAfterPartition(ctx context.Context)
 	WaitAfterCreate(ctx context.Context)
 	FindFreeMd(min int) int
-	RunCreate(ctx context.Context, command string) error
-	CleanupCreatedDevice(ctx context.Context, path string)
-	GenerateMdadmConfig(ctx context.Context) error
+	CheckCreateDestination(context.Context, string) error
+	RunCreate(ctx context.Context, path, level string, members []string) error
+	ArrayUUID(ctx context.Context, path string) (string, error)
+	GenerateMdadmConfig(ctx context.Context, removedUUID string) error
 	UnmountMountPath(ctx context.Context, mountPath string) error
-	RunDelete(ctx context.Context, commands []string) error
+	RunDelete(ctx context.Context, path string, members []string) error
 	RemoveDeletedDevice(ctx context.Context, path string)
-	ActiveDeviceCount(ctx context.Context, path string) uint64
-	RunAdd(ctx context.Context, command string) (string, error)
-	Grow(ctx context.Context, command string)
-	RunRemove(ctx context.Context, commands []string) error
-	RunRecover(ctx context.Context, commands []string) error
+	ActiveDeviceCount(ctx context.Context, path string) (uint64, error)
+	RunAdd(ctx context.Context, path, member string) (string, error)
+	Grow(ctx context.Context, path string, count uint64) error
+	RunRemove(ctx context.Context, path, member string) error
+	RunRecover(ctx context.Context, path, member string) error
 }
 
 type Service struct {
@@ -107,6 +108,10 @@ func (svc *Service) Create(ctx context.Context, input CreateInput) (string, erro
 	if idx == -1 {
 		return "", errors.New("生成raid路径失败")
 	}
+	path := fmt.Sprintf("/dev/md%v", idx)
+	if err := svc.store.CheckCreateDestination(ctx, path); err != nil {
+		return "", err
+	}
 	// Validate every member and finish all unmounts before erasing any disk.
 	for _, disk := range disks {
 		for _, part := range disk.Partitions {
@@ -121,20 +126,18 @@ func (svc *Service) Create(ctx context.Context, input CreateInput) (string, erro
 		if err := svc.store.Erase(ctx, disk.Path); err != nil {
 			return "", err
 		}
-		if err := svc.store.MakeRaidPart(ctx, disk.Path); err != nil {
+		partPath, err := svc.store.MakeRaidPart(ctx, disk.Path)
+		if err != nil {
 			return "", err
 		}
-		diskPartPaths = append(diskPartPaths, inventory.DiskToPart(disk.Path, "1"))
+		diskPartPaths = append(diskPartPaths, partPath)
 	}
 	svc.store.WaitAfterPartition(ctx)
 
-	path := fmt.Sprintf("/dev/md%v", idx)
-	command := writecommands.BuildCreateCommand(path, level, diskPartPaths)
-	if err := svc.store.RunCreate(ctx, command); err != nil {
-		svc.store.CleanupCreatedDevice(ctx, path)
-		return "", errors.New("raid创建失败,请重试" + " " + command)
+	if err := svc.store.RunCreate(ctx, path, level, diskPartPaths); err != nil {
+		return "", fmt.Errorf("raid创建失败；请先核对当前阵列与任务，不要重复清盘: %w", err)
 	}
-	if err := svc.store.GenerateMdadmConfig(ctx); err != nil {
+	if err := svc.store.GenerateMdadmConfig(ctx, ""); err != nil {
 		return "", err
 	}
 
@@ -143,45 +146,55 @@ func (svc *Service) Create(ctx context.Context, input CreateInput) (string, erro
 }
 
 func (svc *Service) Delete(ctx context.Context, input DeleteInput) error {
+	uuid, err := svc.store.ArrayUUID(ctx, input.Path)
+	if err != nil || uuid == "" {
+		return fmt.Errorf("删除前无法核实阵列UUID: %v", err)
+	}
 	if input.MountPath != "" {
 		if err := svc.store.UnmountMountPath(ctx, input.MountPath); err != nil {
 			return errors.New("卸载磁盘失败" + err.Error())
 		}
 	}
 
-	commands := writecommands.BuildDeleteCommands(input.Path, input.Members)
-	if err := svc.store.RunDelete(ctx, commands); err != nil {
+	if err := svc.store.RunDelete(ctx, input.Path, input.Members); err != nil {
 		return errors.New("raid删除失败" + err.Error())
 	}
 
 	svc.store.RemoveDeletedDevice(ctx, input.Path)
-	return svc.store.GenerateMdadmConfig(ctx)
+	return svc.store.GenerateMdadmConfig(ctx, uuid)
 }
 
 func (svc *Service) Add(ctx context.Context, input MemberInput) error {
+	count, err := svc.store.ActiveDeviceCount(ctx, input.Path)
+	if err != nil {
+		return fmt.Errorf("读取当前阵列成员数失败: %w", err)
+	}
+	if count == 0 || count == ^uint64(0) {
+		return errors.New("当前阵列成员数未核实，尚未修改新成员")
+	}
 	if err := svc.store.Erase(ctx, input.MemberPath); err != nil {
 		return err
 	}
-	if err := svc.store.MakeRaidPart(ctx, input.MemberPath); err != nil {
+	partPath, err := svc.store.MakeRaidPart(ctx, input.MemberPath)
+	if err != nil {
 		return err
 	}
 	svc.store.WaitAfterPartition(ctx)
 
-	count := svc.store.ActiveDeviceCount(ctx, input.Path)
 	count += 1
-	command := writecommands.BuildAddCommand(input.Path, inventory.DiskToPart(input.MemberPath, "1"))
-	stderr, err := svc.store.RunAdd(ctx, command)
+	stderr, err := svc.store.RunAdd(ctx, input.Path, partPath)
 	if err != nil {
 		return errors.New("扩充成员失败 " + stderr)
 	}
-	svc.store.Grow(ctx, writecommands.BuildGrowCommand(input.Path, count))
+	if err := svc.store.Grow(ctx, input.Path, count); err != nil {
+		return fmt.Errorf("PARTIAL_RAID_ADD: 成员已加入，但阵列扩展失败；请核对当前状态，不要重新清空成员: %w", err)
+	}
 	return nil
 }
 
 func (svc *Service) Remove(ctx context.Context, input MemberInput) error {
-	commands := writecommands.BuildRemoveCommands(input.Path, input.MemberPath)
-	if err := svc.store.RunRemove(ctx, commands); err != nil {
-		return errors.New("删除成员失败")
+	if err := svc.store.RunRemove(ctx, input.Path, input.MemberPath); err != nil {
+		return fmt.Errorf("移除成员失败；请核对已完成步骤和当前成员状态: %w", err)
 	}
 	return nil
 }
@@ -200,21 +213,24 @@ func (svc *Service) Recover(ctx context.Context, input RecoverInput) error {
 		}
 	}
 
+	if confirmed, required := lease.ExistingRaidMember(ctx); required && (!checkRaidPart || confirmed != input.MemberPath) {
+		return errors.New("RAID_MEMBER_CHANGED: 已有成员信息变化，拒绝退回清盘分支")
+	}
 	if !checkRaidPart {
 		if err := svc.store.Erase(ctx, input.MemberPath); err != nil {
 			return err
 		}
-		if err := svc.store.MakeRaidPart(ctx, input.MemberPath); err != nil {
+		partPath, err := svc.store.MakeRaidPart(ctx, input.MemberPath)
+		if err != nil {
 			return err
 		}
-		memberPath = inventory.DiskToPart(input.MemberPath, "1")
+		memberPath = partPath
 	}
 
 	svc.store.WaitAfterPartition(ctx)
 
-	commands := writecommands.BuildRecoverCommands(input.Path, memberPath)
-	if err := svc.store.RunRecover(ctx, commands); err != nil {
-		return errors.New("恢复失败 " + commands[0])
+	if err := svc.store.RunRecover(ctx, input.Path, memberPath); err != nil {
+		return fmt.Errorf("恢复失败；请核对当前成员状态: %w", err)
 	}
 	return nil
 }

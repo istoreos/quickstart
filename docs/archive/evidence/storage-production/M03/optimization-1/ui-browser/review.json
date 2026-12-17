@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "scope": "production Vue; replayed actual VM inventory and read-only preflight; Apply/transport-loss/cancel mocked, no device writes",
+  "checks": [
+    "加入格式化计划与关闭抽屉不发送执行请求",
+    "最终确认包含身份范围，错误名称与取消均不执行",
+    "响应丢失后保留提交标识，刷新只查询，不自动重放",
+    "不完整预检响应不可确认应用"
+  ],
+  "errors": [],
+  "posts": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/apply/",
+      "idempotencyKey": "8671f2572be97323aa5166c1aea9206c"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/submission/cancel/"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/"
+    }
+  ],
+  "lookups": [
+    "8671f2572be97323aa5166c1aea9206c",
+    "8671f2572be97323aa5166c1aea9206c"
+  ]
+}

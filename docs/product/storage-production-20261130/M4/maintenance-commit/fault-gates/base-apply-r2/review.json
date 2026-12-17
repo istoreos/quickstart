@@ -1,0 +1,77 @@
+{
+  "status": "accepted-awaiting-new-boot-and-actual-interruption-proof",
+  "mode": "base",
+  "action": "commit",
+  "root": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "9f237c202701001973e5541b2cc536c1581d215a9964e112cb52e9aa8ae5a775",
+    "beforeBootId": "3388226e-4d5b-4814-aa1e-d14b0346ec8d",
+    "observedBootId": "4f6f3363-c85e-4358-b0fd-d8d1e4dd6c29",
+    "firmwareId": "b772ada34e8a3de391a8292defdde4b0d4181fbc4302ace53ba914db46861b86",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "ba7db794c5225d293986fbf4",
+      "source": {
+        "key": "serial:QS-M4-COMMIT-ROOT",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.ba7db794c5225d293986fbf4",
+      "vgName": "qs_ba7db794c5225d293986fbf4",
+      "poolName": "apps",
+      "pvUUID": "7CJ9o6-DLaw-nJX6-njsp-eavj-tML9-dSeIz0",
+      "vgUUID": "mDwtJn-twYA-32PY-k8fV-72VV-sk81-Mjo1go",
+      "poolUUID": "zFpfR5-blqN-Qmzu-3o3P-rfFK-gzXn-sVNMG3",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "ce09ae6903306fe57f06c043",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "4dAPqh-NEiJ-I9vv-Ufax-3daN-4ID6-hPMxQX",
+      "poolId": "ba7db794c5225d293986fbf4",
+      "name": "vol_ce09ae6903306fe57f06c043",
+      "purpose": "generic",
+      "fsUUID": "3499c378-9da1-4f86-bc55-d15b8ff3fb90",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-02T08:04:00.01186758Z"
+  },
+  "beforeBootId": "4f6f3363-c85e-4358-b0fd-d8d1e4dd6c29",
+  "key": "f4d-commit-fault-base-20261202-r2",
+  "expectedTaskId": "458bf30c8e5455709e7cb02f7459bb21ddcf2d615acbf813ad2dfc7bded78655",
+  "dataEvidence": "docs/product/storage-production-20261130/M4/maintenance-commit/fault-gates/base-core-running-data-r2/review.json",
+  "sentinelEvidence": "docs/product/storage-production-20261130/M4/maintenance-commit/fault-gates/base-running-sentinels-r2/review.json",
+  "applyCount": 1,
+  "fixtureArmedCount": 1,
+  "checks": [
+    "fresh original managed root and candidate commit capability",
+    "original root and two point records untouched",
+    "signed scope binds original root exact new boot boundary and only maintenance target",
+    "actual base runtime and complete current fstab qualified before effect",
+    "review causes zero root control or task changes",
+    "exact original LV kernel identity for child interruption fence",
+    "test setup does not alter business control or acceptance"
+  ],
+  "commitBinding": {
+    "base": {
+      "version": 1,
+      "firmwareId": "b772ada34e8a3de391a8292defdde4b0d4181fbc4302ace53ba914db46861b86",
+      "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "digest": "f2f9864cff43095dfc0bdedaedcf6943ec86bc0f3a07f2e57c92e2544091b3ab",
+      "objects": 866,
+      "bytes": "72041689"
+    },
+    "runtime": {
+      "protocol": "quickstart-root-runtime-v1",
+      "backendSHA256": "0f5322b4d7b999e8ace82a55c8b6a380ff47b0b99d8cdc33a5d8191c728cc27b",
+      "guardSHA256": "1c48011552e8bf7795aaf6781d984015bd497fcfa3a55bac784897ab0e09595e",
+      "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+      "webSHA256": "f85d27ac8d457e6d376806c48e283ad2db55d9621a47536ea3c27bf4910d70cf"
+    },
+    "currentFstabSHA256": "4039f5d0b75285a25d912d21fb6c42284010a671a38b883c19f6f3a4109731b8"
+  },
+  "rootDmUuid": "LVM-mDwtJntwYA32PYk8fV72VVsk81Mjo1go4dAPqhNEiJI9vvUfax3daN4ID6hPMxQX",
+  "acceptedState": "queued"
+}

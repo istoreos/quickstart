@@ -64,35 +64,45 @@ func (reader *defaultNasDiskSnapshotReader) ReadDiskIncludeFree(ctx context.Cont
 	return &snapshots[0], nil
 }
 
-type defaultNasDiskCommandStore struct{}
+type defaultNasDiskCommandStore struct{ ctx context.Context }
+
+func (store *defaultNasDiskCommandStore) WithContext(ctx context.Context) NasDiskCommandStore {
+	return &defaultNasDiskCommandStore{ctx: ctx}
+}
+func (store *defaultNasDiskCommandStore) context() context.Context {
+	if store.ctx != nil {
+		return store.ctx
+	}
+	return context.Background()
+}
 
 func newDefaultNasDiskCommandStore() NasDiskCommandStore {
 	return &defaultNasDiskCommandStore{}
 }
 
 func (store *defaultNasDiskCommandStore) Mount(devicePath string, mountPoint string) error {
-	return Mount(devicePath, mountPoint)
+	return newNasDiskCommandService().Mount(store.context(), devicePath, mountPoint)
 }
 
 func (store *defaultNasDiskCommandStore) UnMount(devicePath string) error {
-	return UnMount(devicePath)
+	return newNasDiskCommandService().UnMount(store.context(), devicePath)
 }
 
 func (store *defaultNasDiskCommandStore) Unmount(mountPoint string) error {
-	return Unmount(mountPoint)
+	return newNasDiskCommandService().Unmount(store.context(), mountPoint)
 }
 
 func (store *defaultNasDiskCommandStore) Erase(devicePath string) error {
-	return Erase(devicePath)
+	return newNasDiskCommandService().Erase(store.context(), devicePath)
 }
 
 func (store *defaultNasDiskCommandStore) MakePart(devicePath string) error {
-	return MakePart(devicePath)
+	return newNasDiskCommandService().MakePart(store.context(), devicePath)
 }
 
 func (store *defaultNasDiskCommandStore) FixGPTTable(devicePath string) error {
 	cmdStr := fmt.Sprintf(`printf "ok\nfix\n" | parted ---pretend-input-tty %v print`, utils.ShellQuote(devicePath))
-	err := utils.BatchRun(context.Background(), []string{cmdStr}, 0)
+	err := utils.StorageRun(store.context(), []string{cmdStr}, 0)
 	if err != nil {
 		return errors.New("fix gpt table 报错" + cmdStr)
 	}
@@ -101,7 +111,7 @@ func (store *defaultNasDiskCommandStore) FixGPTTable(devicePath string) error {
 
 func (store *defaultNasDiskCommandStore) MakePartRange(devicePath string, typeOrName string, alignedStart uint64, alignedEnd uint64) error {
 	cmdStr := fmt.Sprintf("parted -a optimal %v mkpart %v ext4 %vs %vs", utils.ShellQuote(devicePath), utils.ShellQuote(typeOrName), alignedStart, alignedEnd)
-	stdout, stderr, err := utils.BatchOutErr(context.Background(), []string{cmdStr}, 0)
+	stdout, stderr, err := utils.StorageOutErr(store.context(), []string{cmdStr}, 0)
 	if err != nil {
 		return errors.New(stderr + stdout + "创建分区失败 " + cmdStr)
 	}
@@ -109,19 +119,19 @@ func (store *defaultNasDiskCommandStore) MakePartRange(devicePath string, typeOr
 }
 
 func (store *defaultNasDiskCommandStore) Ext4Partition(devicePath string) error {
-	return Ext4Partition(devicePath)
+	return newNasDiskCommandService().Ext4Partition(store.context(), devicePath)
 }
 
 func (store *defaultNasDiskCommandStore) AddFstab(uuid string, path string, skipExisted bool) (string, error) {
-	return AddFstab(uuid, path, skipExisted)
+	return newNasDiskCommandService().AddFstab(store.context(), uuid, path, skipExisted, loadFstabMounts())
 }
 
 func (store *defaultNasDiskCommandStore) CommitFstab() error {
-	return commitFstab()
+	return newNasDiskCommandService().CommitFstab(store.context())
 }
 
 func (store *defaultNasDiskCommandStore) CommitFstabAndBlockMount() error {
-	return commitFstabAndBlockMount()
+	return newNasDiskCommandService().CommitFstabAndBlockMount(store.context())
 }
 
 type defaultNasDiskMountPointGenerator struct{}

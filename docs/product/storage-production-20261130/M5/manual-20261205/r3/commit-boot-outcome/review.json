@@ -1,0 +1,68 @@
+{
+  "deploymentKind": "manual-payload",
+  "SDKQualified": false,
+  "status": "passed-native-SDK-post-commit-ordinary-boot-only",
+  "phase": "observe-boot",
+  "checks": [
+    "actual new kernel boot belongs to original dedicated resources",
+    "same active original root owner LV FS and base UUID remain",
+    "actual complete managed filesystem remains root upper and work",
+    "controls registry all point histories fstab and original marker remain",
+    "all original task states and bytes remain without replacement",
+    "same LV identities thin IDs snapshot origins and sizes remain",
+    "original upper and work identities and attributes remain",
+    "current view and actual base retain committed content hardlinks modes and symlink",
+    "committed fixture was cleaned from original upper without following peer symlink",
+    "independent post-point file bytes owner and mode remain",
+    "original independent container and image start natively on unchanged target",
+    "independent container bytes hardlinks symlink and xattr remain",
+    "all installed SDK program Web hook and Docker bytes remain",
+    "production current root and completed commit reflect actual new boot"
+  ],
+  "bootId": "f74a0060-2bc1-4705-83de-d9714f9e9cbf",
+  "rootAssociation": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "f324678db2bf2bf8b503e465608d73c39bfa738c123ddbfe04cbf159c39b7560",
+    "beforeBootId": "f58745b7-987d-4682-8201-84013d24f503",
+    "observedBootId": "f74a0060-2bc1-4705-83de-d9714f9e9cbf",
+    "firmwareId": "621901e15ae1361f92476f6a91098ebf09b38587de3d5af36b96b7c8905ae294",
+    "baseUuid": "66879fc9-ff3f-4011-a1b3-aa519e5979a3",
+    "pool": {
+      "id": "b476fd551ae54289b01e93aa",
+      "source": {
+        "key": "serial:QS-M5-MANUAL-BATCH",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.b476fd551ae54289b01e93aa",
+      "vgName": "qs_b476fd551ae54289b01e93aa",
+      "poolName": "apps",
+      "pvUUID": "AwPbZz-nujY-1JV9-bM2C-8fKs-fkxP-jzxU0W",
+      "vgUUID": "dwR1RY-OJ7w-Aj0u-W1Vs-pEsF-0EUx-ErubJA",
+      "poolUUID": "YNRieE-UJOA-jSBq-6C73-r5m5-dmvZ-3LP5z3",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "32ab736b0eb895c1cc3e4617",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA",
+      "poolId": "b476fd551ae54289b01e93aa",
+      "name": "vol_32ab736b0eb895c1cc3e4617",
+      "purpose": "generic",
+      "fsUUID": "9117c421-ce6d-4700-9866-22052d741e3a",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-05T03:09:31.106370001Z"
+  },
+  "applyCount": 0,
+  "manualRebootRequests": 0,
+  "manualServiceStarts": 0,
+  "committedFileProof": {
+    "sha256": "5a6e124f2108d2af2568bbdf130d65f8af61beb3b67ebf734156e0fa910b316b",
+    "attributes": "2:640:0:0",
+    "symlink": "/mnt/volume-361643bffe6bfd9e304df5fd/docker/qs-rootqual-postpoint"
+  },
+  "resourcesAfter": "MemAvailable:     651592 kB\noom_kill 0\n"
+}

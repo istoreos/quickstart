@@ -1,0 +1,100 @@
+{
+  "status": "passed-offline-native-SDK-v5-artifact-only",
+  "artifactPath": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m5-native-root-fw-r3-20261203",
+  "buildAttempt": 3,
+  "checks": [
+    "reviewed immutable toolbox provides its original metadata-size entry",
+    "immutable v5 manifest and exact seven dependencies read back",
+    "native SDK runtime bytes and console character node preserved",
+    "all four package control scripts lists metadata and installed status read back",
+    "new ROM fits original partition without GPT or boot layout changes",
+    "fresh private base and initial generation provisioned without old authority",
+    "exact original GPT and bytes outside new ROM and fresh base remain unchanged",
+    "all original source images and private source remain unchanged"
+  ],
+  "packageInstallProofSHA256": "a9b64cde307d6b680c6efb4da01a7b7879bb92cca34e1fe5bb29f32f3621c1a7",
+  "sourceSHA256": "485eedb3e9dd47b29a4cccc9b323856028ebe3e041d352c1badf81c6911992c7",
+  "sourceROMSHA256": "5cc7accd2513819f716a99d6d8972eff72a7c7689dd798feb2db3514ad79a46d",
+  "privateFixtureSourceUnchanged": true,
+  "existingFilesystemFormatCount": 0,
+  "newEmptyFilesystemFormatCount": 1,
+  "livePackageInstallRequests": 0,
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "rootRuntimeQualified": false,
+  "thinMetadataEstimateBytes": 5316608,
+  "thinMetadataEntry": {
+    "target": "thin_check",
+    "toolSHA256": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e"
+  },
+  "manifest": {
+    "files": {
+      "/lib/preinit/80_lvm2": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240",
+      "/sbin/dmsetup": "6d727a658c2efa7f4e45fd94faed70f326d19e63d1178df1b3a0c7708a47b2fd",
+      "/sbin/lvm": "328d05e41d77c91cab41ffb52cd20642174b09d39eb24a025c375d40a54b3d67",
+      "/usr/bin/lsblk": "7bb631e26617c2686b8a47e9d776b0e900414ff1e58c4dd9b89f7b06cf91343b",
+      "/usr/libexec/quickstart-storage-guard": "646ca2f2eed21a1cbd220893f6c72ec79f1189646fcb254f2efd53bf5585d863",
+      "/usr/sbin/mount_root": "c3500741834e06612de5a32743d37598e4540b37af79078984ca093df5bb2911",
+      "/usr/sbin/thin_check": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e"
+    },
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1",
+    "version": 5
+  },
+  "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+  "packageControlHashes": {
+    "usr/lib/opkg/info/quickstart.conffiles": "9c379c0225315c7bcf3e2f1fa4da3ba190eb83943bc92a8a489c41a66138d3d8",
+    "usr/lib/opkg/info/quickstart.control": "a4be2b3f11b8e99943d5dc305bfc944d1305b977e6c5caebf0bf4f3344891cb7",
+    "usr/lib/opkg/info/quickstart.list": "7116320aed44863fe52ad7cda6e6097da8d008d799dbab78bf47b5a7a5d5b6e9",
+    "usr/lib/opkg/info/quickstart.postinst": "61511dd6dcc9e5ae9038f7ea8b0ecdf3bdd17612af012c3d9536e9aca03691df",
+    "usr/lib/opkg/info/quickstart.postinst-pkg": "6855ad1ff9f802faac6a400ddb78018f9db409753e3922c23647349d2accb09a",
+    "usr/lib/opkg/info/quickstart.prerm": "41e62438f65308026184be1d4d931ae9100923e5ae97b146fb678e5b6cd0fc6c",
+    "usr/lib/opkg/info/luci-app-quickstart.control": "2650e5e4be61a99e6b062864557e98774cb7a05ad39fc53cd6fb25f784a35400",
+    "usr/lib/opkg/info/luci-app-quickstart.list": "11336ee8eb264562f8b14b556d650cc8b9ef3483f9ef27782ac834ce2505f7b9",
+    "usr/lib/opkg/info/luci-app-quickstart.postinst": "61511dd6dcc9e5ae9038f7ea8b0ecdf3bdd17612af012c3d9536e9aca03691df",
+    "usr/lib/opkg/info/luci-app-quickstart.postinst-pkg": "c87c812f63cc85e0387b6127f76c99cc2e816ce86e00a0f93ae37587c46fd312",
+    "usr/lib/opkg/info/luci-app-quickstart.prerm": "41e62438f65308026184be1d4d931ae9100923e5ae97b146fb678e5b6cd0fc6c",
+    "usr/lib/opkg/info/block-mount.control": "0b0ce39dadb7971e78ad59880960c7d3b09e75149bf3cec666bfb516c768ad24",
+    "usr/lib/opkg/info/block-mount.list": "eb04d39ea5f99650a4e3e8a97b5d19021f59e16d8df8d4773046823574ca0849",
+    "usr/lib/opkg/info/block-mount.postinst": "61511dd6dcc9e5ae9038f7ea8b0ecdf3bdd17612af012c3d9536e9aca03691df",
+    "usr/lib/opkg/info/block-mount.prerm": "41e62438f65308026184be1d4d931ae9100923e5ae97b146fb678e5b6cd0fc6c",
+    "usr/lib/opkg/info/dockerd.conffiles": "8035c45bbadea7d3a8dd76768bfad8e30e7ddb3ebd96ec33ec3e48b30e3c1590",
+    "usr/lib/opkg/info/dockerd.control": "c318b6f8ea4610d196203d5418e0093240112d684f9f64ae006ca7fed89304f6",
+    "usr/lib/opkg/info/dockerd.list": "e0af801282045fc97104515bc96e74bd1231eea6e962cc2757173a15cac4da4d",
+    "usr/lib/opkg/info/dockerd.postinst": "61511dd6dcc9e5ae9038f7ea8b0ecdf3bdd17612af012c3d9536e9aca03691df",
+    "usr/lib/opkg/info/dockerd.postinst-pkg": "f97e41003b3d0c86ecb3bd06475578597a6a351e7e9f695ce3ed5b0752155123",
+    "usr/lib/opkg/info/dockerd.prerm": "41e62438f65308026184be1d4d931ae9100923e5ae97b146fb678e5b6cd0fc6c",
+    "usr/lib/opkg/info/dockerd.prerm-pkg": "eb941f72fbdc1084ae860310485b4bd954c17f599d11df25adf8bff66bc6e8e0"
+  },
+  "squashfsBlockBytes": 1048576,
+  "romBytes": 255332352,
+  "romSHA256": "4b060b4d8b6786930fd621cf4ad5afad287bb9b5d0504e6e9d467b353d80a446",
+  "baseUuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+  "initialGeneration": {
+    "version": 1,
+    "kind": "initial",
+    "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+    "baseUuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+    "taskId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff"
+  },
+  "composeBeforeFreshBase": {
+    "kind": "owned-offline-firmware-artifact",
+    "bytes": 2554331136,
+    "sourceSHA256": "485eedb3e9dd47b29a4cccc9b323856028ebe3e041d352c1badf81c6911992c7",
+    "basePayloadSHA256": "cef43ad78b9aba773803ebbbabe257957837bbc9c2039fb8659cec843bc625e5",
+    "romSHA256": "4b060b4d8b6786930fd621cf4ad5afad287bb9b5d0504e6e9d467b353d80a446",
+    "bootPayloadSHA256": {
+      "1": "ca5cb46a1038227087b8f177855dffddccc0e68d3c6057b9186528ff0682f499",
+      "128": "94f8ab68a0cb31eed95d1a3b75428de3f3ba6437ebb4bd78dbcd7a38ffb8bac0"
+    },
+    "outsideROMUnchanged": true,
+    "sourcePreserved": true,
+    "coldBootVerified": false
+  },
+  "baseArtifactSHA256": "096abd6d806dce0ea8380796b9122c775057172cf985e8228dbefafa4955cb82",
+  "basePayloadSHA256": "88366f96c2513291ee65348577b4b29ad88803fcb22855ffedd7ec705e977695",
+  "imagePath": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m5-native-root-fw-r3-20261203/b3/base-native-v5.raw",
+  "kernelSHA256": "e03249ea5a1e04578db57b953cf07552e6cb0e442c5583abe726c8b16a78ad91",
+  "coldBootVerified": false,
+  "outsideROMAndBaseUnchanged": true
+}

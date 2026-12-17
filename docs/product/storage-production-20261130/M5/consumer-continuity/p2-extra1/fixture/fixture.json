@@ -1,0 +1,170 @@
+{
+  "status": "passed-new-consumer-fixture-ready-not-migration-acceptance",
+  "bootId": "d695ac55-8e3a-4ea0-8ddf-267c70ce1ad2",
+  "runID": "m5-consumer-generic-6eced3cec565d3b9",
+  "tasks": [
+    {
+      "id": "50d93f40d83ee7b0c88434c44d20f2a7a8a7ee0a5cdcc1cfa650d1bccc2b390d",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "创建系统应用池并逐阶段核实",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建专属PV",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建系统应用VG",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建系统thin-pool",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "设置满池停止分配策略",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "id": "f53ab2901f083b875a21c8caebbc79f2b1c50bd3edc2a83cf6e615a4082317c5",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ],
+      "error": ""
+    }
+  ],
+  "storageApplyCount": 2,
+  "sourceID": "disk:1c3bbaf39ac943320d0942670b40fd86",
+  "sourceIdentity": "serial:QS-M5-CONSUMER-BATCH",
+  "fixtureLayoutRequests": 1,
+  "fixtureFormatRequests": 1,
+  "serviceStopped": false,
+  "copiedHistoricalRegistrationSHA256": "d72d31bc39d47347158fb5dd7b9fbc98971b277bbd0f0dbb37070e30edca04f2",
+  "copiedHistoricalRegistrationMode": "0:600:regular file",
+  "submission": {
+    "key": "25e2ea20ca819f25d76bcb04fcb3bf65",
+    "kind": "create-system-volume",
+    "state": "accepted",
+    "taskID": "f53ab2901f083b875a21c8caebbc79f2b1c50bd3edc2a83cf6e615a4082317c5"
+  },
+  "pool": {
+    "id": "4b6b42baae2a12b5a8153329",
+    "source": {
+      "key": "serial:QS-M5-CONSUMER-BATCH",
+      "bytes": "8589934592",
+      "sector": "512"
+    },
+    "tag": "quickstart.4b6b42baae2a12b5a8153329",
+    "vgName": "qs_4b6b42baae2a12b5a8153329",
+    "poolName": "apps",
+    "pvUUID": "g2nD8I-fn0a-nrv7-o8Qj-xFnA-xEFZ-G7vA1E",
+    "vgUUID": "dDXeFm-6xfP-OmIt-IpEG-20sB-xvMr-bJmdRl",
+    "poolUUID": "Qkqogg-r6vi-Tp1o-8CxZ-1gBw-0YnJ-OQhqHY",
+    "state": "ready"
+  },
+  "dockerConfigBefore": "6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\n36573a8260be9392a9adc1e19a5874480a133681bcfcf08b41a214d2ffbad49b  /etc/init.d/dockerd\n",
+  "dockerSourcePath": "/mnt/qs-m5-consumer-source-r4/docker",
+  "nativeSecurityOptions": [
+    "name=seccomp,profile=builtin",
+    "name=cgroupns"
+  ],
+  "containerID": "79517dcc0d1321002eda848b92df456cc914d5fb906a65501e92d719604b3799",
+  "continuousContainer": true,
+  "containerVerification": "QS_M3_DOCKER_FIXTURE_OK 9c910023631f10076af99348ea1811a83529cec7600e2578f6c003faea70d76b\n",
+  "historicalRegistrationRejectedBeforeFixtureInitialization": "DOCKER_REGISTRATION_INVALID: 配置已变化或旧登记缺少配置校验依据，停止继续旧任务；保留当前配置、全部数据和任务记录，不自动回退。请核对原生 Docker 设置",
+  "copiedHistoricalRegistrationArchive": "/etc/quickstart/storage/m5-consumer-fixture-r4/docker.before.json",
+  "dockerSourceUUID": "9eaa05f3-8afb-414c-893c-8885d756b45d",
+  "dockerSourcePartition": "/dev/nvme1n1p1",
+  "dockerSourceFilesystemID": "filesystem:ef42ad8c8834c8aca401f2477e5fe441"
+}

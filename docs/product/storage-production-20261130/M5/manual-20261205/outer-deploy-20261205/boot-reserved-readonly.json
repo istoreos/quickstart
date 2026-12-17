@@ -1,0 +1,88 @@
+{
+  "path": "/dev/sda128",
+  "protected": false,
+  "operations": [
+    {
+      "name": "mount",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "OPERATION_UNAVAILABLE",
+          "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+        }
+      ]
+    },
+    {
+      "name": "unmount",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "OPERATION_UNAVAILABLE",
+          "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+        }
+      ]
+    },
+    {
+      "name": "format",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "IDENTITY_UNRELIABLE",
+          "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+        }
+      ]
+    },
+    {
+      "name": "prepare",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "OPERATION_UNAVAILABLE",
+          "message": "WHOLE_DISK_REQUIRED"
+        }
+      ]
+    },
+    {
+      "name": "create-range",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "OPERATION_UNAVAILABLE",
+          "message": "UNALLOCATED_RANGE_REQUIRED"
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "IDENTITY_UNRELIABLE",
+          "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+        }
+      ]
+    },
+    {
+      "name": "create-system-pool",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "LVM_UNAVAILABLE",
+          "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+        }
+      ]
+    },
+    {
+      "name": "prepare-purpose-layout",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "IDENTITY_UNRELIABLE",
+          "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+        }
+      ]
+    }
+  ],
+  "scope": "read-only inventory; no format/delete plan or write requested",
+  "remainingUIIssue": "home legacy popup still exposes shortcut links although backend qualification refuses; not counted as complete A"
+}

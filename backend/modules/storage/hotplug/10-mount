@@ -1,0 +1,9 @@
+# Installed by the block-mount integration in /etc/hotplug.d/block/10-mount.
+# Keep native hotplug when QuickStart is absent; a failed guard never falls back.
+[ "$ACTION" = add -o "$ACTION" = remove ] || return 0
+guard=/usr/libexec/quickstart-storage-guard
+if [ -e "$guard" ] || [ -L "$guard" ]; then
+    "$guard" block-hotplug
+else
+    /sbin/block hotplug
+fi

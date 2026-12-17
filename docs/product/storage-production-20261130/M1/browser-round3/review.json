@@ -1,0 +1,46 @@
+{
+  "status": "failed",
+  "checks": [
+    "new dedicated image created; no existing disk selected",
+    "1440-light default one, plus splits into two",
+    "1440-light custom removal confirmation, Escape and undo retain draft",
+    "1440-light exact real preview; back retains name; no layout writes before confirmation",
+    "1440-dark default one, plus splits into two",
+    "1440-dark custom removal confirmation, Escape and undo retain draft",
+    "1440-dark exact real preview; back retains name; no layout writes before confirmation",
+    "390-light default one, plus splits into two",
+    "390-light custom removal confirmation, Escape and undo retain draft"
+  ],
+  "screens": [
+    "planning-1440-light.png",
+    "review-1440-light.png",
+    "planning-1440-dark.png",
+    "review-1440-dark.png",
+    "planning-390-light.png"
+  ],
+  "errors": [],
+  "tasks": [
+    {
+      "id": "6b1ab1bc9a0aa04a83dfa216c57c467b16baa47ca2443d5c77ef91fbdc167674",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "新建镜像并关联",
+          "state": "succeeded"
+        },
+        {
+          "name": "核对镜像与内核最终状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "新建镜像并关联",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "imageID": "361d18f6439990ad6bb2692e7fb245ff",
+  "imagePath": "/mnt/quickstart-m07-3d0a-files/quickstart-images/361d18f6439990ad6bb2692e7fb245ff.img",
+  "failure": "locator.waitFor: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-disk-manager]').locator('.de-review') to be visible\u001b[22m\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-a-gpt-live.cjs:33:128"
+}

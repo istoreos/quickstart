@@ -26,18 +26,28 @@ type SessionLookup func(context.Context, string) (Session, error)
 // prolong an expired session or mix two browsers sharing the root account.
 func RootAuthorizer(lookup SessionLookup) Authorize {
 	return func(r *http.Request) (Access, error) {
-		sid, token := r.Header.Get("X-Forwarded-Sid"), r.Header.Get("X-Forwarded-Token")
-		if lookup == nil || !sessionIDPattern.MatchString(sid) || sid == "00000000000000000000000000000000" || len(token) < 1 || len(token) > 256 {
-			return Access{}, errSession
-		}
-		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
-		defer cancel()
-		session, err := lookup(ctx, sid)
-		if err != nil || session.Username != "root" || session.Token == "" || subtle.ConstantTimeCompare([]byte(session.Token), []byte(token)) != 1 {
+		session, err := VerifySession(r, lookup)
+		if err != nil || session.Username != "root" {
 			return Access{}, errSession
 		}
 		return Access{Read: true, Write: true}, nil
 	}
+}
+
+// VerifySession proves the forwarded session/token pair, without granting any
+// application rights. Non-root readers still need an explicit server-side ACL.
+func VerifySession(r *http.Request, lookup SessionLookup) (Session, error) {
+	sid, token := r.Header.Get("X-Forwarded-Sid"), r.Header.Get("X-Forwarded-Token")
+	if lookup == nil || !sessionIDPattern.MatchString(sid) || sid == "00000000000000000000000000000000" || len(token) < 1 || len(token) > 256 {
+		return Session{}, errSession
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+	defer cancel()
+	session, err := lookup(ctx, sid)
+	if err != nil || session.Username == "" || session.Token == "" || subtle.ConstantTimeCompare([]byte(session.Token), []byte(token)) != 1 {
+		return Session{}, errSession
+	}
+	return session, nil
 }
 
 type boundedOutput struct {

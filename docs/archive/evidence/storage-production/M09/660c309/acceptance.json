@@ -1,0 +1,79 @@
+{
+  "milestone": "M09",
+  "status": "passed",
+  "optimizationRounds": 0,
+  "productionSource": "0ab16bf",
+  "validationSource": "660c309 + 00647d3 theme verifier",
+  "backend": {
+    "packages": 43,
+    "passedTests": 1648,
+    "failed": 0
+  },
+  "web": {
+    "passed": 242,
+    "skipped": 1,
+    "failed": 0
+  },
+  "checks": {
+    "M09-01": [
+      "checks/backend.jsonl",
+      "../initial/native-development-3/degraded-rejected.json",
+      "../initial/native-development-3/recovered.json",
+      "../initial/registration-unknown-native.json"
+    ],
+    "M09-02": [
+      "../initial/native-development-3/receiver.json",
+      "../initial/native-development-3/summary.json",
+      "checks/backend.jsonl"
+    ],
+    "M09-03": [
+      "../initial/native-development-3/alias.json",
+      "../initial/boot-final/summary.json",
+      "../initial/browser-final-3/review.json",
+      "checks/backend.jsonl",
+      "checks/web.tap"
+    ],
+    "M09-04": [
+      "../initial/browser-live-2/actual-diagnostics.json",
+      "../initial/browser-live-2/review.json",
+      "checks/backend.jsonl"
+    ],
+    "M09-05": [
+      "../initial/boot-final/summary.json",
+      "../initial/boot-final/attention-before.json",
+      "../initial/boot-final/attention-after.json",
+      "checks/backend.jsonl"
+    ]
+  },
+  "reviews": [
+    "review-final-spec.md",
+    "review-final-standards.md"
+  ],
+  "raidContinuity": [
+    "checks/backend.jsonl",
+    "checks/web.tap",
+    "../initial/browser-raid/review.json",
+    "../initial/md-file-after-native.json"
+  ],
+  "boot": {
+    "status": "passed",
+    "bootBefore": "392660fc-9bd7-407d-91b5-ab478dcddcca",
+    "bootAfter": "8ebe0f03-3bce-4dd0-a84b-e7d29317c6ed",
+    "md512And4KnNativeAssembly": true,
+    "persistedHistoryAndConfigUnchanged": true,
+    "noTaskReplay": true,
+    "sameDockerAndIncusFiles": true,
+    "scope": "real VM reboot, native observer/receiver loop and actual MD/Docker/Incus; existing alert identities/read states and deliveries retained; actual sampled transitions may update state; not full LuCI integration",
+    "attentionRecordsAndAliasesPreserved": true,
+    "channelAndPrivateIdentityPreserved": true,
+    "disabledChannelNotReplayed": true
+  },
+  "limits": [
+    "LAN receiver is an explicit test channel, not a claim that user external notification service is configured",
+    "HTTP 2xx means receiver accepted; delivery is at least once with stable delivery IDs, not proof of final delivery",
+    "backend permission tests plus loopback read-role fixture do not replace full LuCI integration in M11",
+    "thin/backup/mount ambiguity and identity faults have direct unit/controlled-source coverage; real backup lifecycle remains M10",
+    "no physical disk hardware claim; only enrolled task images were faulted"
+  ],
+  "preservedHomePrototypeBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1"
+}

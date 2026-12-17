@@ -1,0 +1,77 @@
+{
+  "poolID": "e4d890138f651e00cbb57aa1",
+  "volume": {
+    "id": "07b9189ed1abf9128c0fb390",
+    "name": "M3 Docker 迁移目标",
+    "initialization": "mount",
+    "mountPoint": "/mnt/volume-07b9189ed1abf9128c0fb390",
+    "autoMount": true,
+    "bytes": "536870912",
+    "filesystemReady": false,
+    "fsUUID": "f1d085ff-21fc-4ff5-b695-3883315d9edc"
+  },
+  "submissionKey": "m2-generic-4e272682d10fe112-m3-target-js",
+  "task": {
+    "id": "9cb4176dac8909537b636ce6a49ab5dcc7a858d9727d18f4a1496ed9101d810b",
+    "state": "succeeded",
+    "steps": [
+      {
+        "name": "系统卷操作：create-system-volume",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "创建未接入的系统应用卷",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "保存存储名称与提醒登记",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "格式化新建卷为EXT4",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "挂载已核实的EXT4文件系统",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      }
+    ]
+  },
+  "status": "passed",
+  "resourceID": "lv:pbdXFY-t2DK-RlXk-sX06-XJwk-EeEF-7M7iZ7",
+  "filesystemID": "filesystem:450a50d1a4ad1998f7a4e2b4df8fe5fb",
+  "actualLVUUID": "pbdXFY-t2DK-RlXk-sX06-XJwk-EeEF-7M7iZ7"
+}

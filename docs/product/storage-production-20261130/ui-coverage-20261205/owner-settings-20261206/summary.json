@@ -1,0 +1,77 @@
+{
+  "status": "passed-L3-added-readonly-round-native-refusal-and-explicit-fixtures",
+  "codeLocal": {
+    "backend": "full and storage/RAID/server race passed",
+    "contracts": {
+      "operations": 60,
+      "schemas": 213,
+      "generatedModels": "verified"
+    },
+    "quickstartWebTests": 220,
+    "ownerWebTests": 189,
+    "typecheck": "passed",
+    "build": "QuickStart and owner standalone/Desktop passed"
+  },
+  "browser": {
+    "r1": "settings hidden behind host guard; 0 checks",
+    "r2": "empty card suppressed but independent host guard remained; 0 checks",
+    "r3": "settings visible, Failed to fetch without HTTP response; wait for specific missing-interface error timed out; 0 checks",
+    "r4": {
+      "checks": 195,
+      "screens": 45,
+      "combos": [
+        "1440-light",
+        "1440-dark",
+        "390-light",
+        "390-dark"
+      ],
+      "remoteDesktopChecks": 2,
+      "naturalRefresh": "30 seconds, mobile light",
+      "fixtureAppliesIntercepted": 4,
+      "nativeNetworkFailures": 0,
+      "scope": "Candidate UI: native old-version refusal plus synthetic positive journeys; not a production deployment or real intake"
+    }
+  },
+  "native": {
+    "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+    "quickstartStatus": {
+      "state": null,
+      "ready": false,
+      "canPlan": false,
+      "reason": "LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先完成LightHost配套运行时安装",
+      "ownerURL": "/apps/lighthost/",
+      "returnTo": "/storage?tab=pools"
+    },
+    "ownerReads": [
+      {
+        "path": "/apps/lighthost/api/v1/setup",
+        "status": 502
+      },
+      {
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/locations/",
+        "status": 404
+      }
+    ],
+    "writes": 0
+  },
+  "preservation": "r4 passed-exact-readonly-preservation; before/after retained",
+  "sourceHashes": {
+    "frontend/src/services/quickstartStorage.ts": "eff891748844ce9d736a36433a53bbf6c83d64169f48b0245f218b2a58c9436c",
+    "frontend/src/features/lighthost/storage-settings/useStorageSettings.ts": "b7a454dcbf159adfc208b61b0588ec47929b1d8cdd9d34e48baaa37f13b2f59d",
+    "frontend/src/features/lighthost/storage-settings/StorageSettingsPanel.tsx": "bcab31bdfb9e2274c1ead025e10f22a9c6f87221ef56a7b56e5bfff78a324255",
+    "frontend/src/features/lighthost/LightHostWorkbench.tsx": "bc73da7cd6f0a2a7dcc0bc423db5dbe510d64b4ca90b0f05f0316596a905c048"
+  },
+  "deployed": false,
+  "storageApplyCount": 0,
+  "runtimeInstalls": 0,
+  "reboots": 0,
+  "next": "Paired deployment and real owner/runtime intake remain separate, not authorized or executed in this read-only round",
+  "ownerSource": "181f8223e6ea85bd011149027442f462ad915871",
+  "ownerWorktree": "../linkease-lighthost",
+  "ownerBranch": "af/3d0a-lighthost-storage",
+  "diagnosis": {
+    "cause": "Chromium InsecurePrivateNetwork for a fulfilled top-level document with no native address space",
+    "control": "Network document then setContent retains actual same-origin address space; all redirect modes return 200/404 without redirection",
+    "fix": "Harness only; no product redirect/auth/capability or browser security policy change"
+  }
+}

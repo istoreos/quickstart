@@ -1,0 +1,17 @@
+{
+  "status": "passed-c1-no-vm-deployment-or-storage-mutation",
+  "identity": [
+    "QS-M4-MAINT-20261201",
+    "QS-M4-MAINT-ROOT    ",
+    "6670c250-8370-4961-8d24-f2abf3e8f35f"
+  ],
+  "proof": "6670c250-8370-4961-8d24-f2abf3e8f35f\ncf228b92984e02afe38826691dbbb8fe90a31ab183f358600c26f943dbe83fc6  /overlay/upper/etc/quickstart/storage/root-maintenance.json\n0223eb8b8b05d9e9cd6b264bcb1f36523ce0a4b5537c70f0cfff1be321709153  /overlay/upper/etc/quickstart/storage/root-points.json\nbf265695a115c017f7d4db11b8a89b8064d580021b48527042f7fadeb6274c2f  /overlay/upper/etc/quickstart/storage/system-volumes.json\n8fa980c73d4284c6606cc3358806df137418935d979b73c04f1a4dbc7ff8ae8e  /overlay/upper/etc/quickstart/storage/tasks/a4800d62f52a44c24653134da667e51f2140102b388b3b898922587dec21f6ea.json\n817d1f8b11e30e7d76c08cceac57dd9c444b3b2021e895a85daf4558d27a3576  /overlay/upper/etc/quickstart/storage/tasks/626cddbf00210e7b5fd1cee1512752398a2071213d00ebd3dd9e3d5fb39a79c3.json\n3d1b69dc0ac746e1a3ab63703520df564813008d61426375dcb3ec37eca4b244  /etc/config/fstab\n529f367105c14aa623eded2964ea9332c165d4783c0c57242c85c0bb5b3dcc66  /mnt/f4b-released-root/upper/root/qs-f4a-root-data\n529f367105c14aa623eded2964ea9332c165d4783c0c57242c85c0bb5b3dcc66  /mnt/f4b-released-root/upper/root/qs-f4a-root-link\ne4fc3f2744fda4d944e9b76572e55017c14e2c4fe58418f759afc171ac2008d0  /mnt/f4a-independent/f4a-peer\n",
+  "runtimeProof": "4db0d1b05d28a6177d7985323ad69503a800e17952ca3d667b2688dd593beade  /usr/sbin/quickstart\n16cb09c1e669cffaa13c9f13640c8cc4a78689c9e586d994769f39ab132e8283  /usr/libexec/quickstart-storage-guard\n72c061bc35052fa2f0d2650c1d48c93b3b44ca3f98b38ac1fef16be4f8cce592  /www/luci-static/quickstart/index.js\n",
+  "checks": [
+    "exact existing maintenance source and same boot",
+    "original release/mount tasks, histories, registry, fstab, root files and peer data unchanged",
+    "installed F4b-2 candidate unchanged; reset code not deployed"
+  ],
+  "storageApplyCount": 0,
+  "rebootRequests": 0
+}

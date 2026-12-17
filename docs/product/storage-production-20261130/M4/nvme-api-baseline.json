@@ -1,0 +1,394 @@
+{
+  "resource": {
+    "id": "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+    "kind": "disk",
+    "name": "nvme0n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme0n1",
+    "identity": {
+      "key": "serial:QS-M4-ROOT-20261130",
+      "reliable": true,
+      "serial": "QS-M4-ROOT-20261130"
+    },
+    "revision": "02b11e1109845263e0bb37f855a19854",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "8589934592",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "02f1a888-39c0-4a20-988f-c286bb453008",
+      "diskSequence": "9",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme0n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:0",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "sources": [
+    {
+      "id": "blocks",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "mounts",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "swap",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "ranges:disk:f42810e0bf51a8d433d74b68b8ab84f5",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "incus",
+      "readState": "unavailable",
+      "lastError": "exit status 1",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "ownership",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "system-ownership",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "lvm",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "applications",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "maintenance",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "ext4-geometry:filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "ext4-geometry:filesystem:1a0e9fbb6626c91836ff7eb2610bf3f2",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "system-volumes",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "system-recovery",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "id": "file-images",
+      "readState": "fresh",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z",
+      "lastSuccessfulAt": "2026-11-30T08:06:37.291807828Z"
+    }
+  ],
+  "capabilities": [
+    {
+      "feature": "partition",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "ext4",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "ext4grow",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "mount",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "persistent-mount",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "lvm",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "raid",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "smart",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "smart-monitor",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "sandbox",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "lighthost",
+      "state": "unknown",
+      "reasonCode": "OWNER_NOT_READY",
+      "message": "LightHost \u5df2\u5b89\u88c5\uff0c\u6240\u6709\u8005\u670d\u52a1\u5c1a\u672a\u5c31\u7eea",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "lvm-file-lock",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u672c\u673aVG\u6587\u4ef6\u9501\u5df2\u6838\u5b9e\uff1bLV\u6269\u5bb9\u5728\u540c\u4e00VG\u9501\u5185\u6838\u5bf9UUID\u5e76\u6267\u884c",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "ext4-mount",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5185\u6838\u5df2\u62a5\u544aEXT4\u6587\u4ef6\u7cfb\u7edf",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "ext4-online-grow",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5185\u6838\u5df2\u62a5\u544aEXT4\u5728\u7ebf\u6269\u5bb9\u80fd\u529b\uff1b\u64cd\u4f5c\u524d\u4ecd\u6838\u5b9e\u6587\u4ef6\u7cfb\u7edf\u548c\u6743\u9650",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "files-ui",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "sharing-ui",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "thin",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5185\u6838\u5df2\u62a5\u544a thin-pool target",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "thin-check",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u6838\u5b9eLVM\u914d\u7f6e\u7684thin\u5143\u6570\u636e\u68c0\u67e5\u5de5\u5177",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "thin-size",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5df2\u68c0\u6d4b\u5230\u6240\u9700\u5de5\u5177\u6216\u8fd0\u884c\u80fd\u529b",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "thin-monitor",
+      "state": "missing",
+      "reasonCode": "THIN_MONITOR_MISSING",
+      "message": "\u672a\u68c0\u6d4b\u5230thin-pool\u4e8b\u4ef6\u76d1\u63a7\u8fdb\u7a0b\uff1b\u4e0d\u80fd\u627f\u8bfa\u81ea\u52a8\u6269\u5c55",
+      "nextAction": "\u6838\u5bf9\u76ee\u6807\u56fa\u4ef6\u7684LVM\u76d1\u63a7\u7ec4\u4ef6",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "raid:linear",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5185\u6838\u5df2\u52a0\u8f7d\u8be5 RAID personality",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "raid:raid0",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5185\u6838\u5df2\u52a0\u8f7d\u8be5 RAID personality",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "raid:raid1",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5185\u6838\u5df2\u52a0\u8f7d\u8be5 RAID personality",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "raid:raid5",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5185\u6838\u5df2\u52a0\u8f7d\u8be5 RAID personality",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "raid:raid6",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5185\u6838\u5df2\u52a0\u8f7d\u8be5 RAID personality",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "raid:raid10",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5185\u6838\u5df2\u52a0\u8f7d\u8be5 RAID personality",
+      "sampledAt": "2026-11-30T08:06:37.291807828Z"
+    },
+    {
+      "feature": "authorization",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "\u5f53\u524d\u4f1a\u8bdd\u83b7\u51c6\u7ba1\u7406\u5b58\u50a8",
+      "sampledAt": "2026-11-30T08:06:37.725976231Z"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "status": "passed-design-only-awaiting-human-review",
+  "optimizationCount": 1,
+  "cycles": 2,
+  "scope": "5180 A memory prototype, no production deployment or disk writes",
+  "browser": {
+    "main": {
+      "status": "passed-design-only",
+      "checks": 268,
+      "screens": 28,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "round-2/review.json"
+    },
+    "compaction": {
+      "status": "passed-design-only",
+      "checks": 160,
+      "screens": 16,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "compaction-regression/review.json"
+    },
+    "exit": {
+      "status": "passed-design-only",
+      "checks": 184,
+      "screens": 16,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "exit-regression/review.json"
+    },
+    "home": {
+      "status": "passed-design-only",
+      "checks": 164,
+      "screens": 20,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "home-regression/review.json"
+    },
+    "preserve": {
+      "status": "passed-design-only",
+      "checks": 64,
+      "screens": 8,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "preserve-regression/review.json"
+    },
+    "finalSmoke": {
+      "status": "passed-design-only",
+      "checks": 24,
+      "screens": 4,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "final-smoke/review.json"
+    }
+  },
+  "models": {
+    "names": {
+      "checks": 8,
+      "failures": [],
+      "evidence": "round-1/model.json"
+    },
+    "compaction": {
+      "checks": 13,
+      "failures": [],
+      "evidence": "compaction-model/model.json"
+    }
+  },
+  "totalBrowserChecks": 864,
+  "totalScreens": 92,
+  "totalModelGroups": 21,
+  "typecheck": "passed",
+  "designBuild": "passed",
+  "diffWhitespaceCheck": "passed",
+  "protectedHomeGitBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "sourceSha256": {
+    "StorageDiskManagerPrototype.vue": "0a4c5537dcfca0b4c55c49884409c62e17366a90413287ef5b097b9231d988d3",
+    "storageDiskEditorPrototype.ts": "16b12a4ab026e45cd4931c4b8770c7c09624e0f97a62c961b8f34bbb8f24a491",
+    "StorageCapacityControlPrototype.vue": "45da5233effe535000e3b5614ce3cf2f75f389eecca9c1a2459928ee13227bd0",
+    "StorageDiskFlowPrototype.vue": "1613f588bb641a78e90ba426323d1fbb41bfea031284c765369a54e844173a39",
+    "storageWorkbenchPrototype.ts": "168d179d1fcd64d2a76169878c71840b2b86328826b2fcbec52def836cb7d1fa",
+    "StorageDiskMapPrototype.vue": "c14068f1ae179bc124eba679c7b27096a6a613ce3fc9e3c235d96f5d5f0d5a15",
+    "StorageDiskOverviewPrototype.vue": "dd05ef42ad0907fb1a044eed8aa71ced9cec32b77dffdd76ade8f9b8e1657131",
+    "StorageResourceOverviewPrototype.vue": "e8d95561ce3165f8c0bba147a93676b1a94add30bfe7e9bdb7d9c38f5e649be1",
+    "StorageHomeSummaryPrototype.vue": "b291daacbf51f29aaeacc8f56ff76122a790ae7da933d42aaa648d3430e9b5d7"
+  },
+  "manualVisualReview": [
+    "round-2/simple-quantity-1440-light.png",
+    "round-2/partition-name-390-dark.png",
+    "round-2/remove-confirmation-390-light.png"
+  ],
+  "notes": [
+    "The first matrix failed only because the test read recommended mount path while its existing asynchronous generation was still pending. Failed artifacts are retained.",
+    "One optimization added an explicit test wait, increased name-input height to 44px and unified the stepper border.",
+    "Regression suites and model checks ran before the final cosmetic adjustment; no business logic changed afterward.",
+    "Removed an equivalent duplicate header condition after round-2; rebuilt/typechecked and verified the final built preview across four viewport/theme combinations.",
+    "GPT name is separate from purpose, filesystem volume label, alias, VG and mount directory. Production protocol and real tool readback remain out of scope."
+  ]
+}

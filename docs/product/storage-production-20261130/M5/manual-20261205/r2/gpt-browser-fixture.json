@@ -1,0 +1,139 @@
+{
+  "status": "started-new-owned-manual-vm-cold-verification-pending",
+  "round": 2,
+  "pid": 27153,
+  "labPath": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-manual-20261205/vm-r2",
+  "sshPort": 29172,
+  "webPort": 29180,
+  "dmi": "QS-M5-MANUAL-20261205",
+  "batchSerial": "QS-M5-MANUAL-BATCH",
+  "uiSerial": "QS-M5-MANUAL-UI",
+  "baseArtifactSHA256": "437da159ed23b1e886ae2a139836d9782968e090dfdba99c90cf0acca4d60b9d",
+  "firmwareId": "2904ccf4796c5b59f248d8aab29b1e37b4639d2655ea2099f06d596aa03e85a4",
+  "kernelSHA256": "e03249ea5a1e04578db57b953cf07552e6cb0e442c5583abe726c8b16a78ad91",
+  "sourceUnchanged": true,
+  "storageApplyCount": 0,
+  "purpose": "manual backend guard Web on isolated native OS; no new SDK package claim",
+  "uiLogicalSectorBytes": 512,
+  "milestone": "M5.3 E3 native maintenance round 2",
+  "authorization": "user-manual-functional-validation-20261205",
+  "packageReviewSHA256": "5c2a49287de359142294b5bf0948036938150389ff114c82ad4d3f2f6aa491ef",
+  "firmwareReviewSHA256": "ac7baccd113089f6a2eca7d13bd06cae1e47c92408a65b14c4c805673a067326",
+  "baseUuid": "bd5069b2-9b9b-4dce-9d03-0d0a11c3e218",
+  "rootRuntimeQualified": false,
+  "memoryMiB": 1024,
+  "vCPUs": 2,
+  "deploymentKind": "manual-payload",
+  "SDKQualified": false,
+  "manualPayloadProofSHA256": "fab0e2256c8c3939557bcf2bd6ab542f296ff007004c4749b4aad295b6a74656",
+  "serialSocket": "/tmp/qs-storage-manual-20261205-r2/s",
+  "uiDisk": {
+    "id": "disk:347e2a9aec1031ef77a7987b08bde9fb",
+    "kind": "disk",
+    "name": "nvme1n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme1n1",
+    "identity": {
+      "key": "serial:QS-M5-MANUAL-UI",
+      "reliable": true,
+      "serial": "QS-M5-MANUAL-UI"
+    },
+    "revision": "eab3c56ab8b4ddc52cff115742a16662",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "2147483648",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-05T01:16:58.818976685Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "3f817217-9549-4f6c-8d52-66123836cf22",
+      "diskSequence": "10",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme1n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:1",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "bootId": "3f817217-9549-4f6c-8d52-66123836cf22"
+}

@@ -1,0 +1,78 @@
+{
+  "milestone": "M08",
+  "status": "passed",
+  "optimizationRounds": 0,
+  "productionSource": "7489826",
+  "validationSource": "0f30202",
+  "backend": {
+    "packages": 42,
+    "passedTests": 1629,
+    "failed": 0
+  },
+  "web": {
+    "passed": 240,
+    "skipped": 1,
+    "failed": 0
+  },
+  "checks": {
+    "M08-01": [
+      "checks/backend.jsonl",
+      "browser-production-3/review.json",
+      "native/smart-unsupported.json"
+    ],
+    "M08-02": [
+      "browser-production-3/review.json",
+      "native/boot-final/summary.json"
+    ],
+    "M08-03": [
+      "../initial/vm-check-development.json",
+      "../initial/vm-repair-development.json",
+      "../initial/vm-check-4kn-development.json",
+      "native/crash-window.json"
+    ],
+    "M08-04": [
+      "native/scheduler-2/summary.json",
+      "native/crash-window.json",
+      "checks/backend.jsonl"
+    ],
+    "M08-05": [
+      "checks/backend.jsonl",
+      "native/raid-member-raid5.json"
+    ],
+    "M08-06": [
+      "../initial/vm-selected-config-fault-development-2.json",
+      "../initial/vm-selected-resume-development.json",
+      "../initial/vm-selected-4kn-development.json",
+      "native/boot-final/summary.json",
+      "checks/backend.jsonl"
+    ]
+  },
+  "raidContinuity": [
+    "native/raid-facade-matrix.json",
+    "native/raid-member-raid5.json",
+    "browser-raid/review.json",
+    "checks/backend.jsonl",
+    "checks/web.tap"
+  ],
+  "reviews": [
+    "review-final-spec.md",
+    "review-final-standards.md"
+  ],
+  "boot": {
+    "status": "passed",
+    "bootBefore": "b41f4c46-8358-4a21-8fa1-9375040fc034",
+    "bootAfter": "392660fc-9bd7-407d-91b5-ab478dcddcca",
+    "md512And4KnNativeAssembly": true,
+    "persistedHistoryAndConfigUnchanged": true,
+    "noTaskReplay": true,
+    "sameDockerAndIncusFiles": true,
+    "scope": "real VM reboot, enrolled loop arrival fixtures and loopback care service; production guard, mdadm boot, scheduler/state and real owners; no physical media or whole QuickStart host integration claim"
+  },
+  "limits": [
+    "SMART actual target reports unsupported; physical SMART firmware states are decoder/provider tests, no physical hardware claim",
+    "USB identity and conflict/size qualification matrix uses explicit fixtures; older RAID member metadata keeps original driver compatibility with unit tests",
+    "full LuCI session and host packaging integration belongs to M11; loopback fixture substitutes authentication, exact read/write authorization is tested separately",
+    "selected UUID new assembly supports verified complete clean 1.2 metadata only; original RAID protocols remain"
+  ],
+  "preservedHomePrototypeBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1"
+}

@@ -61,6 +61,22 @@ func TestParseMountPointExtractsMountedPath(t *testing.T) {
 	}
 }
 
+func TestParseMountInfoPointUsesBlockIdentityInsteadOfDisplayedSource(t *testing.T) {
+	t.Parallel()
+
+	mountInfo := "41 29 8:17 / /mnt/data\\040one rw,relatime - ext4 /proc/self/fd/9 rw\n" +
+		"42 29 8:18 / /mnt/other rw - ext4 /dev/sdb2 rw\n"
+	if got := ParseMountInfoPoint(mountInfo, "8:17"); got != "/mnt/data one" {
+		t.Fatalf("unexpected fd-backed mount point: %q", got)
+	}
+	if got := ParseMountInfoPoint(mountInfo, "8:19"); got != "" {
+		t.Fatalf("unrelated device reported as mounted: %q", got)
+	}
+	if got := ParseMountInfoPoint("41 29 8:17 / /forged rw,relatime optional fields only\n", "8:17"); got != "" {
+		t.Fatalf("malformed mountinfo reported as mounted: %q", got)
+	}
+}
+
 func TestParseRaidMemberPreservesLegacyMDStatMatching(t *testing.T) {
 	t.Parallel()
 

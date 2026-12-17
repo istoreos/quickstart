@@ -1,0 +1,50 @@
+{
+  "status": "review-pending",
+  "sourceCommit": "919dbf4",
+  "baseline": "e69591d",
+  "backendPackages": 29,
+  "backendPassTestResults": 1353,
+  "webPassed": 215,
+  "webSkipped": 1,
+  "race": "passed storage and server",
+  "typecheck": "passed",
+  "productionBuild": "passed (existing Sass import deprecation warnings)",
+  "browser": {
+    "productionChecks": 8,
+    "liveLoopChecks": 3,
+    "mockedFailureChecks": 4
+  },
+  "deviceScope": "iStoreOS VM; enrolled task-created loop images only; no existing physical disk writes",
+  "acceptance": {
+    "M03-01": [
+      "vm-preserve.json",
+      "live-browser/review.json"
+    ],
+    "M03-02": [
+      "vm-reboot.json",
+      "boot-before.txt",
+      "boot-attachment-after.txt"
+    ],
+    "M03-03": [
+      "vm-range-512-final.json",
+      "vm-range-4096-final.json"
+    ],
+    "M03-04": [
+      "vm-fault-mkfs.json",
+      "vm-fault-mount.json",
+      "ui-browser/review.json"
+    ],
+    "M03-05": [
+      "production Vue component capability/links; missing component fallback; requires final review"
+    ]
+  },
+  "limitations": [
+    "physical SATA/USB bridge/NVMe/mmc testing deferred by user",
+    "MBR table edits/extended overlapping layouts not supported; existing qualified EXT4 retained",
+    "new >=16TiB filesystems not qualified",
+    "protection flags and absent LVM/LightHost capability rows simulated only in identified lab cases"
+  ],
+  "reviewFindings": [
+    "Spec initial: same-plan duplicate or nested mount destinations not rejected before first write; awaiting full two-axis review"
+  ]
+}

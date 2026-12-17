@@ -1,0 +1,40 @@
+{
+  "status": "passed-base-write-interruption-qualified-only",
+  "actualEffect": {
+    "round": 3,
+    "checks": 21,
+    "evidence": "docs/product/storage-production-20261130/M4/maintenance-commit/fault-gates/base-observe-r3/review.json"
+  },
+  "laterOrdinaryBoot": {
+    "checks": 17,
+    "evidence": "docs/product/storage-production-20261130/M4/maintenance-commit/fault-gates/base-later-observe-r3/review.json"
+  },
+  "productionFailureBrowser": {
+    "scopes": 8,
+    "screens": 8,
+    "checks": 10,
+    "storagePosts": 0,
+    "evidence": "docs/product/storage-production-20261130/M4/maintenance-commit/fault-gates/base-ui-r1/review.json",
+    "method": "same production bundle with unchanged failed-VM GET through storage-POST-denying loopback proxy; not deployment"
+  },
+  "rootMountsByVerifier": 0,
+  "fsckWriteCount": 0,
+  "baseSentinels": {
+    "new": 5,
+    "old": 507
+  },
+  "retainedRootLeaves": 4096,
+  "failedRoundsPreserved": [
+    1,
+    2
+  ],
+  "notVerified": [
+    "physical power loss",
+    "root cleanup interruption",
+    "Docker embedded layers",
+    "formal platform packages",
+    "full A",
+    "outer deployment",
+    "physical disks"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "status": "passed-native-consumer-capability-readonly-audit",
+  "scope": "installed native Docker/LightHost unavailable-state audit; NOT positive migration or full A acceptance",
+  "checks": [
+    "1440-light docker shows actual unavailable reason without claiming readiness",
+    "1440-light docker original planning remains disabled",
+    "1440-light docker offers no final write confirmation",
+    "1440-light docker close releases the original page scroll",
+    "1440-light host shows actual unavailable reason without claiming readiness",
+    "1440-light host original planning remains disabled",
+    "1440-light host offers no final write confirmation",
+    "1440-light LightHost retains owner link and does not operate internal Incus volumes",
+    "1440-light host close releases the original page scroll",
+    "1440-dark docker shows actual unavailable reason without claiming readiness",
+    "1440-dark docker original planning remains disabled",
+    "1440-dark docker offers no final write confirmation",
+    "1440-dark docker close releases the original page scroll",
+    "1440-dark host shows actual unavailable reason without claiming readiness",
+    "1440-dark host original planning remains disabled",
+    "1440-dark host offers no final write confirmation",
+    "1440-dark LightHost retains owner link and does not operate internal Incus volumes",
+    "1440-dark host close releases the original page scroll",
+    "390-light docker shows actual unavailable reason without claiming readiness",
+    "390-light docker original planning remains disabled",
+    "390-light docker offers no final write confirmation",
+    "390-light docker close releases the original page scroll",
+    "390-light host shows actual unavailable reason without claiming readiness",
+    "390-light host original planning remains disabled",
+    "390-light host offers no final write confirmation",
+    "390-light LightHost retains owner link and does not operate internal Incus volumes",
+    "390-light host close releases the original page scroll",
+    "390-dark docker shows actual unavailable reason without claiming readiness",
+    "390-dark docker original planning remains disabled",
+    "390-dark docker offers no final write confirmation",
+    "390-dark docker close releases the original page scroll",
+    "390-dark host shows actual unavailable reason without claiming readiness",
+    "390-dark host original planning remains disabled",
+    "390-dark host offers no final write confirmation",
+    "390-dark LightHost retains owner link and does not operate internal Incus volumes",
+    "390-dark host close releases the original page scroll"
+  ],
+  "screens": [
+    "1440-light-docker-unavailable.png",
+    "1440-light-host-unavailable.png",
+    "1440-dark-docker-unavailable.png",
+    "1440-dark-host-unavailable.png",
+    "390-light-docker-unavailable.png",
+    "390-light-host-unavailable.png",
+    "390-dark-docker-unavailable.png",
+    "390-dark-host-unavailable.png"
+  ],
+  "visualObservations": [
+    {
+      "tag": "1440-light",
+      "kind": "docker",
+      "headingBackground": "rgba(0, 0, 0, 0)",
+      "buttons": [
+        {
+          "text": "重新读取 Docker 状态",
+          "height": 38.390625
+        },
+        {
+          "text": "核对迁移计划",
+          "height": 38.390625
+        }
+      ],
+      "hasPageOverflow": false
+    },
+    {
+      "tag": "1440-light",
+      "kind": "host",
+      "headingBackground": "rgba(0, 0, 0, 0)",
+      "buttons": [
+        {
+          "text": "重新读取 LightHost 状态",
+          "height": 38.390625
+        },
+        {
+          "text": "核对接收计划",
+          "height": 38.390625
+        }
+      ],
+      "hasPageOverflow": false
+    },
+    {
+      "tag": "1440-dark",
+      "kind": "docker",
+      "headingBackground": "rgba(0, 0, 0, 0)",
+      "buttons": [
+        {
+          "text": "重新读取 Docker 状态",
+          "height": 38.390625
+        },
+        {
+          "text": "核对迁移计划",
+          "height": 38.390625
+        }
+      ],
+      "hasPageOverflow": false
+    },
+    {
+      "tag": "1440-dark",
+      "kind": "host",
+      "headingBackground": "rgba(0, 0, 0, 0)",
+      "buttons": [
+        {
+          "text": "重新读取 LightHost 状态",
+          "height": 38.390625
+        },
+        {
+          "text": "核对接收计划",
+          "height": 38.390625
+        }
+      ],
+      "hasPageOverflow": false
+    },
+    {
+      "tag": "390-light",
+      "kind": "docker",
+      "headingBackground": "rgba(0, 0, 0, 0)",
+      "buttons": [
+        {
+          "text": "重新读取 Docker 状态",
+          "height": 44
+        },
+        {
+          "text": "核对迁移计划",
+          "height": 44
+        }
+      ],
+      "hasPageOverflow": false
+    },
+    {
+      "tag": "390-light",
+      "kind": "host",
+      "headingBackground": "rgba(0, 0, 0, 0)",
+      "buttons": [
+        {
+          "text": "重新读取 LightHost 状态",
+          "height": 44
+        },
+        {
+          "text": "核对接收计划",
+          "height": 44
+        }
+      ],
+      "hasPageOverflow": false
+    },
+    {
+      "tag": "390-dark",
+      "kind": "docker",
+      "headingBackground": "rgba(0, 0, 0, 0)",
+      "buttons": [
+        {
+          "text": "重新读取 Docker 状态",
+          "height": 44
+        },
+        {
+          "text": "核对迁移计划",
+          "height": 44
+        }
+      ],
+      "hasPageOverflow": false
+    },
+    {
+      "tag": "390-dark",
+      "kind": "host",
+      "headingBackground": "rgba(0, 0, 0, 0)",
+      "buttons": [
+        {
+          "text": "重新读取 LightHost 状态",
+          "height": 44
+        },
+        {
+          "text": "核对接收计划",
+          "height": 44
+        }
+      ],
+      "hasPageOverflow": false
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "storageApplyCount": 0
+}

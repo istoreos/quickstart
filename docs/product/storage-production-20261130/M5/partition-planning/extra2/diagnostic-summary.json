@@ -1,0 +1,414 @@
+{
+  "historicalFactTimeoutCauseFullyProven": false,
+  "scenarios": {
+    "quiescent": {
+      "commands": 64,
+      "maxCommandMs": 1152,
+      "maxSnapshotMs": 1475,
+      "nonFreshBlocks": 0,
+      "blocksProbeFailures": 0,
+      "terminal": [
+        {
+          "at": "2026-12-02T14:23:15.818414178Z",
+          "error": "",
+          "event": "terminal",
+          "id": "ade5dec6514101cacf9b6303f58fa82aae82b036c5a907a90d1a51f0ac539243",
+          "state": "succeeded",
+          "steps": [
+            {
+              "name": "应用已确认的整份硬盘调整方案",
+              "state": "succeeded"
+            },
+            {
+              "name": "读取执行后实际状态",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 64,
+              "name": "原子保存UUID开机挂载",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "完成全部分区变更并核对实际范围",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 64,
+              "name": "应用已确认分区表变更",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "完成全部文件系统准备",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "交接所选应用与主机用途",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "核对文件系统与所选挂载结果",
+              "state": "succeeded"
+            }
+          ]
+        }
+      ]
+    },
+    "concurrent": {
+      "commands": 64,
+      "maxCommandMs": 784,
+      "maxSnapshotMs": 1698,
+      "nonFreshBlocks": 0,
+      "blocksProbeFailures": 0,
+      "terminal": [
+        {
+          "at": "2026-12-02T14:28:49.02781138Z",
+          "error": "",
+          "event": "terminal",
+          "id": "844e0cc908af3bd7c2bcacfd5883e11c8a7034bfe07347427cdadef1fef261e9",
+          "state": "succeeded",
+          "steps": [
+            {
+              "name": "应用已确认的整份硬盘调整方案",
+              "state": "succeeded"
+            },
+            {
+              "name": "读取执行后实际状态",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 64,
+              "name": "原子保存UUID开机挂载",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "完成全部分区变更并核对实际范围",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 64,
+              "name": "应用已确认分区表变更",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "完成全部文件系统准备",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "交接所选应用与主机用途",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "核对文件系统与所选挂载结果",
+              "state": "succeeded"
+            }
+          ]
+        }
+      ]
+    },
+    "control": {
+      "status": "native-loop-probe-red-preserve-fixture-and-task",
+      "binarySHA256": "821ca55f14fad7aa65a921ca4e22d29376d737e84548f66554cfb862a761a2c8",
+      "exitCode": 1,
+      "commands": [],
+      "nodeAfterCommand": [],
+      "terminal": [],
+      "limitation": "fixture selected free range instead of disk; DISK_REQUIRED before acceptance, preserved"
+    },
+    "control2": {
+      "status": "native-loop-probe-completed",
+      "binarySHA256": "b9d3ce3e4d8313dcda906b2598fae949455a018918ebff03ecc3a3e73649a944",
+      "exitCode": 0,
+      "commands": [
+        {
+          "args": [
+            "--script",
+            "/dev/loop1",
+            "rm",
+            "1"
+          ],
+          "at": "2026-12-02T14:30:04.478782967Z",
+          "error": "",
+          "event": "command",
+          "ms": 415,
+          "tool": "parted"
+        }
+      ],
+      "nodeAfterCommand": [
+        {
+          "at": "2026-12-02T14:30:04.478926665Z",
+          "event": "node-after-command",
+          "exists": false,
+          "path": "/dev/loop1p1"
+        }
+      ],
+      "terminal": [
+        {
+          "at": "2026-12-02T14:30:06.572103449Z",
+          "error": "",
+          "event": "terminal",
+          "id": "177c2776a23b837ed0bd8ccbb12f1e2dc77d6819192bd1c5d0b5de653df6e3ba",
+          "state": "succeeded",
+          "steps": [
+            {
+              "name": "应用已确认的整份硬盘调整方案",
+              "state": "succeeded"
+            },
+            {
+              "name": "读取执行后实际状态",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "原子保存UUID开机挂载",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "完成全部分区变更并核对实际范围",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "应用已确认分区表变更",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "完成全部文件系统准备",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "交接所选应用与主机用途",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "核对文件系统与所选挂载结果",
+              "state": "succeeded"
+            }
+          ]
+        }
+      ]
+    },
+    "held": {
+      "status": "native-loop-probe-red-preserve-fixture-and-task",
+      "binarySHA256": "b9d3ce3e4d8313dcda906b2598fae949455a018918ebff03ecc3a3e73649a944",
+      "exitCode": 1,
+      "commands": [
+        {
+          "args": [
+            "--script",
+            "/dev/loop2",
+            "rm",
+            "1"
+          ],
+          "at": "2026-12-02T14:30:24.692389978Z",
+          "error": "应用已确认分区表变更: exit status 1; Error: Partition(s) 1 on /dev/loop2 have been written, but we have been unable to inform the kernel of the change, probably because it/they are in use.  As a result, the old partition(s) will remain in use.  You should reboot now before making further changes.",
+          "event": "command",
+          "ms": 1457,
+          "tool": "parted"
+        }
+      ],
+      "nodeAfterCommand": [
+        {
+          "at": "2026-12-02T14:30:24.692419767Z",
+          "event": "node-after-command",
+          "exists": true,
+          "path": "/dev/loop2p1"
+        }
+      ],
+      "terminal": [
+        {
+          "at": "2026-12-02T14:30:25.320660536Z",
+          "error": "执行失败；已完成步骤不会自动回滚",
+          "event": "terminal",
+          "id": "c9f2016f6928bbe62524af4e10cfe6288e93976707e5c9e5ac288f0f18e1b5cd",
+          "state": "failed",
+          "steps": [
+            {
+              "name": "应用已确认的整份硬盘调整方案",
+              "state": "failed",
+              "error": "应用已确认分区表变更: exit status 1; Error: Partition(s) 1 on /dev/loop2 have been written, but we have been unable to inform the kernel of the change, probably because it/they are in use.  As a result, the old partition(s) will remain in use.  You should reboot now before making further changes."
+            },
+            {
+              "name": "读取执行后实际状态",
+              "state": "not-run"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "原子保存UUID开机挂载",
+              "state": "succeeded"
+            },
+            {
+              "name": "完成全部分区变更并核对实际范围",
+              "state": "failed",
+              "error": "应用已确认分区表变更: exit status 1; Error: Partition(s) 1 on /dev/loop2 have been written, but we have been unable to inform the kernel of the change, probably because it/they are in use.  As a result, the old partition(s) will remain in use.  You should reboot now before making further changes."
+            },
+            {
+              "name": "应用已确认分区表变更",
+              "state": "failed",
+              "error": "应用已确认分区表变更: exit status 1; Error: Partition(s) 1 on /dev/loop2 have been written, but we have been unable to inform the kernel of the change, probably because it/they are in use.  As a result, the old partition(s) will remain in use.  You should reboot now before making further changes."
+            }
+          ]
+        }
+      ]
+    },
+    "fixed": {
+      "status": "native-loop-probe-red-preserve-fixture-and-task",
+      "binarySHA256": "b9d3ce3e4d8313dcda906b2598fae949455a018918ebff03ecc3a3e73649a944",
+      "exitCode": 1,
+      "commands": [
+        {
+          "args": [
+            "--script",
+            "/dev/loop3",
+            "rm",
+            "1"
+          ],
+          "at": "2026-12-02T14:33:29.687185041Z",
+          "error": "应用已确认分区表变更: exit status 1; Error: Partition(s) 1 on /dev/loop3 have been written, but we have been unable to inform the kernel of the change, probably because it/they are in use.  As a result, the old partition(s) will remain in use.  You should reboot now before making further changes.",
+          "event": "command",
+          "ms": 1363,
+          "tool": "parted"
+        }
+      ],
+      "nodeAfterCommand": [
+        {
+          "at": "2026-12-02T14:33:29.687296127Z",
+          "event": "node-after-command",
+          "exists": true,
+          "path": "/dev/loop3p1"
+        }
+      ],
+      "terminal": [
+        {
+          "at": "2026-12-02T14:33:30.199385789Z",
+          "error": "执行失败；已完成步骤不会自动回滚",
+          "event": "terminal",
+          "id": "1c79e466ff6731dc0c8af85500c0d7718b05a4a3e64ad08f30c442883a294e50",
+          "state": "failed",
+          "steps": [
+            {
+              "name": "应用已确认的整份硬盘调整方案",
+              "state": "failed",
+              "error": "应用已确认分区表变更: exit status 1; Error: Partition(s) 1 on /dev/loop3 have been written, but we have been unable to inform the kernel of the change, probably because it/they are in use.  As a result, the old partition(s) will remain in use.  You should reboot now before making further changes."
+            },
+            {
+              "name": "读取执行后实际状态",
+              "state": "not-run"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "原子保存UUID开机挂载",
+              "state": "succeeded"
+            },
+            {
+              "name": "完成全部分区变更并核对实际范围",
+              "state": "failed",
+              "error": "应用已确认分区表变更: exit status 1; Error: Partition(s) 1 on /dev/loop3 have been written, but we have been unable to inform the kernel of the change, probably because it/they are in use.  As a result, the old partition(s) will remain in use.  You should reboot now before making further changes."
+            },
+            {
+              "name": "应用已确认分区表变更",
+              "state": "failed",
+              "error": "应用已确认分区表变更: exit status 1; Error: Partition(s) 1 on /dev/loop3 have been written, but we have been unable to inform the kernel of the change, probably because it/they are in use.  As a result, the old partition(s) will remain in use.  You should reboot now before making further changes."
+            }
+          ]
+        }
+      ],
+      "limitation": "invalid fix verification: launched before build completed; SHA equals old held binary, differs from completed fix build; preserved"
+    },
+    "fixed2": {
+      "status": "native-loop-probe-completed",
+      "binarySHA256": "0c2024cb3feb4036f648438b0ce30dc7d99431031c1dc65b8988053d3007e96f",
+      "exitCode": 0,
+      "commands": [
+        {
+          "args": [
+            "--script",
+            "/dev/loop4",
+            "rm",
+            "1"
+          ],
+          "at": "2026-12-02T14:34:26.764812921Z",
+          "error": "",
+          "event": "command",
+          "ms": 3019,
+          "tool": "parted"
+        }
+      ],
+      "nodeAfterCommand": [
+        {
+          "at": "2026-12-02T14:34:26.764838349Z",
+          "event": "node-after-command",
+          "exists": false,
+          "path": "/dev/loop4p1"
+        }
+      ],
+      "terminal": [
+        {
+          "at": "2026-12-02T14:34:28.772477247Z",
+          "error": "",
+          "event": "terminal",
+          "id": "d9bd2bf7fa7f97e290d81ecd9dd280c126708a081df5b6abd857706495670e8f",
+          "state": "succeeded",
+          "steps": [
+            {
+              "name": "应用已确认的整份硬盘调整方案",
+              "state": "succeeded"
+            },
+            {
+              "name": "读取执行后实际状态",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "原子保存UUID开机挂载",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "完成全部分区变更并核对实际范围",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "应用已确认分区表变更",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "完成全部文件系统准备",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "交接所选应用与主机用途",
+              "state": "succeeded"
+            },
+            {
+              "commandsSucceeded": 1,
+              "name": "核对文件系统与所选挂载结果",
+              "state": "succeeded"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "checks": [
+    "no increase to fact timeout",
+    "no replay of old partial deletion",
+    "native loop held reader exposes a real post-idle read/write race",
+    "fixed loop waits for reader close before successful node removal",
+    "historical successful-command FACT_TIMEOUT not reproduced by the two 64-delete diagnostics"
+  ]
+}

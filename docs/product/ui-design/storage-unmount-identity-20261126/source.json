@@ -1,0 +1,266 @@
+{
+  "readState": "fresh",
+  "resources": [
+    {
+      "id": "disk:d40df4259cca31161ae74a49f959aff7",
+      "kind": "disk",
+      "name": "sdc",
+      "parents": [],
+      "owner": "unknown",
+      "currentPath": "/dev/sdc",
+      "identity": {
+        "key": "/dev/sdc",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "revision": "8dd0aab4fe6e035e0d995919e664ecfe",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "17179869184",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-11-26T07:23:52.202527669Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/vio4-0",
+          "purpose": "挂载于 /mnt/vio4-0"
+        },
+        {
+          "id": "app:samba4:/mnt/vio4-0",
+          "purpose": "samba4 使用 /mnt/vio4-0",
+          "destination": "/mnt/vio4-0"
+        }
+      ],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "IDENTITY_UNRELIABLE",
+              "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "IDENTITY_UNRELIABLE",
+              "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "LVM_UNAVAILABLE",
+              "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+            }
+          ]
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "IDENTITY_UNRELIABLE",
+              "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "model": "QEMU HARDDISK",
+      "mounts": [
+        "/mnt/vio4-0"
+      ],
+      "details": {
+        "blockType": "disk",
+        "filesystemUUID": "e11d1614-8475-4674-9f21-9174c2085d5d",
+        "holdersState": "fresh",
+        "kernelName": "sdc",
+        "logicalSectorBytes": "512",
+        "majorMinor": "8:32",
+        "mountState": "fresh",
+        "physicalSectorBytes": "512"
+      }
+    },
+    {
+      "id": "filesystem:62f358c612dfbf7e2d1f98a6520d1989",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "disk:d40df4259cca31161ae74a49f959aff7"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/sdc",
+      "identity": {
+        "key": "/dev/sdc",
+        "reliable": false,
+        "uuid": "e11d1614-8475-4674-9f21-9174c2085d5d",
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "revision": "d82303019ba01e1fe8e5f5d3e23239a5",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "17179869184",
+        "filesystemBytes": "17179869184",
+        "usedBytes": "13964075008",
+        "availableBytes": "1890050048",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-26T07:23:52.202527669Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/vio4-0",
+          "purpose": "挂载于 /mnt/vio4-0"
+        },
+        {
+          "id": "app:samba4:/mnt/vio4-0",
+          "purpose": "samba4 使用 /mnt/vio4-0",
+          "destination": "/mnt/vio4-0"
+        }
+      ],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "IDENTITY_UNRELIABLE",
+              "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "IDENTITY_UNRELIABLE",
+              "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/vio4-0"
+      ],
+      "details": {
+        "ext4GeometrySampledAt": "2026-11-26T07:23:52.202527669Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "false",
+        "ext4SuperblockState": "1",
+        "kernelName": "sdc",
+        "label": "LH_S4_BACKUP",
+        "majorMinor": "8:32",
+        "mountState": "fresh"
+      }
+    }
+  ],
+  "preflight": {
+    "error": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID",
+    "success": -1000
+  }
+}

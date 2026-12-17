@@ -1,16 +1,17 @@
 <template>
  <div ref="surface" class="native-business-surface" :class="['native-'+id,{unbounded,'native-compact':compact}]" :data-business-surface="id" @click.capture="capture">
   <div v-if="failed" class="native-read-state" role="status">{{title}} · {{t('读取失败，其他组件仍可使用','Unavailable; other widgets remain usable')}}<button @click="$emit('retry')">{{t('重试','Retry')}}</button></div>
-  <template v-else><p v-if="partial" class="native-partial" role="status">{{t('部分磁盘信息读取失败，以下仅显示已取得的数据','Some disk information is unavailable; showing available data')}} <button @click="$emit('retry')">{{t('重试','Retry')}}</button></p><SystemOverview v-if="ready&&visible&&id==='system'&&compact" @details="$emit('details')"/><component v-else-if="ready&&visible" :is="component" :key="instanceKey"/><div v-else class="native-read-state" role="status">{{title}} · {{t('读取中…','Loading…')}}</div></template>
+  <template v-else><p v-if="partial" class="native-partial" role="status">{{t('部分磁盘信息读取失败，以下仅显示已取得的数据','Some disk information is unavailable; showing available data')}} <button @click="$emit('retry')">{{t('重试','Retry')}}</button></p><SystemOverview v-if="ready&&visible&&id==='system'&&compact" @details="$emit('details')"/><component v-else-if="ready&&visible" :is="component" :key="instanceKey" v-bind="componentProps"/><div v-else class="native-read-state" role="status">{{title}} · {{t('读取中…','Loading…')}}</div></template>
   <p v-if="ready&&!unbounded&&projectionWarning" class="native-partial" role="status" data-projection-warning>{{projectionWarning}} <button @click="$emit('details')" data-projection-warning-open>{{t('查看异常','View warnings')}}</button></p>
  </div>
 </template>
 <script setup lang="ts">
 import {computed,onMounted,onUnmounted,provide,ref} from 'vue'
+import {useRoute} from 'vue-router'
 import {nativePreviewScope} from './nativePreviewScope'
 import {widgetContext} from '../home/widgetContext'
-import Disk from '../pages/index/info/DiskInfo.vue'
-import Sharing from '../pages/index/Storage/index.vue'
+import Disk from './HomeStorageConfirmedPreview.vue'
+import Sharing from './UnifiedSharingCard.vue'
 import Docker from '../pages/index/info/Docker.vue'
 import Download from '../pages/index/service/DownloadService.vue'
 import Remote from '../pages/index/service/RemoteDomain.vue'
@@ -18,12 +19,14 @@ import System from '../pages/index/info/SystemInfo.vue'
 import SystemOverview from './SystemOverview.vue'
 import type {WidgetId} from './rowLayout'
 const props=defineProps<{id:WidgetId;data:Record<string,any>;errors:Record<string,string>;unbounded?:boolean;compact?:boolean}>()
+const route=useRoute()
 const emit=defineEmits<{(e:'retry'):void;(e:'details'):void}>()
 const surface=ref<HTMLElement|null>(null)
 provide(widgetContext,{data:props.data,bounded:()=>!props.unbounded,details:()=>emit('details'),invalidate:()=>emit('retry')})
 provide(nativePreviewScope,{id:props.id,get preview(){return !props.unbounded},get compact(){return !!props.compact},surface:()=>surface.value,data:()=>props.data,errors:()=>props.errors,details:()=>emit('details')})
 const english=window.vue_lang==='en',t=(zh:string,en:string)=>english?en:zh,visible=ref(!document.hidden),visibility=()=>visible.value=!document.hidden
 const components:Record<string,any>={storage:Disk,sharing:Sharing,docker:Docker,downloads:Download,remote:Remote,system:System},component=computed(()=>components[props.id])
+const componentProps=computed(()=>props.id==='sharing'?{sharing:props.data.sharing,live:route.query.live==='1'}:{})
 const channels:Record<string,string[]>={storage:['disks','raid'],sharing:['sharing'],docker:['docker'],downloads:['download'],remote:['remote'],system:['system','version']},keys=computed(()=>channels[props.id])
 const titles:Record<string,string>={storage:t('磁盘信息','Disk information'),sharing:t('存储服务','Storage services'),docker:'Docker',downloads:t('下载服务','Download services'),remote:t('远程域名','Remote domains'),system:t('系统信息','System information')},title=computed(()=>titles[props.id])
 const failed=computed(()=>props.id==='storage'?keys.value.every(k=>props.errors[k]):keys.value.some(k=>props.errors[k]))

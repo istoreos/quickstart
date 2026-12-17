@@ -1,0 +1,185 @@
+{
+  "status": "passed",
+  "scope": "actual production Vue with explicit mocked responses; no real device mutations",
+  "checks": [
+    "维护计划、身份与影响共同确认；取消不写",
+    "无效历史保留旧结果，无渲染崩溃",
+    "定时保存与停用明确反馈",
+    "响应丢失保留原提交键，刷新查询且不重放",
+    "只读与缺工具仍可读历史，维护入口禁用",
+    "选定UUID独立确认、手机全宽、取消后无遗留锁",
+    "SMART首次设备设置、温度回填及失败保留输入",
+    "SMART弹窗反复卸载，关闭后无残余轮询或滚动锁"
+  ],
+  "errors": [],
+  "posts": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/plans/",
+      "body": {
+        "id": "md:bd4df286cba274455cbfd5766ab3b3a9",
+        "action": "check"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/plans/",
+      "body": {
+        "id": "md:bd4df286cba274455cbfd5766ab3b3a9",
+        "action": "repair"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/schedules/",
+      "body": {
+        "id": "",
+        "binding": {
+          "id": "md:bd4df286cba274455cbfd5766ab3b3a9",
+          "identity": "md:fc001faf-a704-d753-314b-657d4378f9da",
+          "physical": []
+        },
+        "action": "repair",
+        "intervalHours": 168,
+        "nextAt": "2026-11-23T00:59:00.000Z",
+        "enabled": true
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/schedules/",
+      "body": {
+        "id": "fixture-schedule",
+        "binding": {
+          "id": "md:bd4df286cba274455cbfd5766ab3b3a9",
+          "identity": "md:fc001faf-a704-d753-314b-657d4378f9da",
+          "physical": [
+            "fixture-source|stable"
+          ]
+        },
+        "action": "repair",
+        "intervalHours": 168,
+        "nextAt": "2026-11-23T00:59:00.000Z",
+        "enabled": false
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/plans/",
+      "body": {
+        "id": "md:bd4df286cba274455cbfd5766ab3b3a9",
+        "action": "repair"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/apply/",
+      "body": {
+        "preview": {
+          "binding": {
+            "id": "md:bd4df286cba274455cbfd5766ab3b3a9",
+            "identity": "md:fc001faf-a704-d753-314b-657d4378f9da",
+            "physical": [
+              "fixture-source|stable"
+            ]
+          },
+          "action": "repair",
+          "impact": "repair 会写冗余，不承诺文件内容自修复",
+          "plan": {
+            "signature": "fixture",
+            "expiresAt": "2026-11-23T00:00:08.161Z"
+          }
+        },
+        "key": "427c2d7a-a52d-4a70-946b-49a607360adf",
+        "confirm": "md:fc001faf-a704-d753-314b-657d4378f9da"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/submission/cancel/",
+      "body": {
+        "key": "427c2d7a-a52d-4a70-946b-49a607360adf"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/selected/plans/",
+      "body": {
+        "uuid": "fc001faf:a704d753:314b657d:4378f9da"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/smart/config/",
+      "body": {
+        "tasks": [
+          {
+            "devicePath": "/dev/test-smart",
+            "type": "short",
+            "month": "*",
+            "day": "*",
+            "week": "*",
+            "hour": "3"
+          }
+        ],
+        "global": {
+          "enable": true,
+          "powermode": "never",
+          "tmpDiff": 5,
+          "tmpMax": 50
+        },
+        "devices": [
+          {
+            "tmpDiff": 10,
+            "tmpMax": 65,
+            "devicePath": "/dev/test-smart"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/smart/config/",
+      "body": {
+        "tasks": [
+          {
+            "devicePath": "/dev/test-smart",
+            "type": "short",
+            "month": "*",
+            "day": "*",
+            "week": "*",
+            "hour": "3"
+          }
+        ],
+        "global": {
+          "enable": true,
+          "powermode": "never",
+          "tmpDiff": 5,
+          "tmpMax": 50
+        },
+        "devices": [
+          {
+            "tmpDiff": 10,
+            "tmpMax": 65,
+            "devicePath": "/dev/test-smart"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/smart/test/result/",
+      "body": {
+        "type": "selftest",
+        "devicePath": "/dev/test-smart"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/smart/test/result/",
+      "body": {
+        "type": "selftest",
+        "devicePath": "/dev/test-smart"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/smart/test/result/",
+      "body": {
+        "type": "selftest",
+        "devicePath": "/dev/test-smart"
+      }
+    }
+  ],
+  "lookups": [
+    "427c2d7a-a52d-4a70-946b-49a607360adf",
+    "427c2d7a-a52d-4a70-946b-49a607360adf"
+  ]
+}

@@ -1,0 +1,1628 @@
+{
+  "inventory/?refresh=1": {
+    "schemaVersion": 1,
+    "sampledAt": "2026-12-05T03:27:50.845103517Z",
+    "topologyRevision": "eb54d7bbd5b07d5d99f77ec5cdec127d",
+    "capabilityRevision": "dd298ba115cfa82c690a1f8c80d94d03",
+    "readState": "fresh",
+    "sources": [
+      {
+        "id": "blocks",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "mounts",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "swap",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "ranges:disk:f42810e0bf51a8d433d74b68b8ab84f5",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "incus",
+        "readState": "unavailable",
+        "lastError": "exit status 1",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "lvm",
+        "readState": "unavailable",
+        "lastError": "LVM tools unavailable; detected signatures remain protected",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "applications",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "root-maintenance",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "root-restore",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "root-sandbox",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "maintenance",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "ext4-geometry:filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "system-volumes",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "system-recovery",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "root-recovery",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "id": "file-images",
+        "readState": "fresh",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z",
+        "lastSuccessfulAt": "2026-12-05T03:27:50.845103517Z"
+      }
+    ],
+    "capabilities": [
+      {
+        "feature": "partition",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "ext4",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "ext4grow",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "mount",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "persistent-mount",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "lvm",
+        "state": "missing",
+        "reasonCode": "TOOL_MISSING",
+        "message": "未检测到 lvm",
+        "nextAction": "核对固件兼容组件后重新检测",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "raid",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "smart",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "smart-monitor",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "sandbox",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "lighthost",
+        "state": "unknown",
+        "reasonCode": "OWNER_NOT_READY",
+        "message": "LightHost 已安装，所有者服务尚未就绪",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "lvm-file-lock",
+        "state": "missing",
+        "reasonCode": "TOOL_MISSING",
+        "message": "缺少lvmconfig，不能核实扩容锁",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "ext4-mount",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "内核已报告EXT4文件系统",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "ext4-online-grow",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "内核已报告EXT4在线扩容能力；操作前仍核实文件系统和权限",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "files-ui",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "sharing-ui",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "已检测到所需工具或运行能力",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "thin",
+        "state": "missing",
+        "reasonCode": "TOOL_MISSING",
+        "message": "无法读取 device-mapper thin target；检测失败不代表系统不支持",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "thin-check",
+        "state": "missing",
+        "reasonCode": "TOOL_MISSING",
+        "message": "缺少lvmconfig，无法核实thin元数据检查配置",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "thin-size",
+        "state": "missing",
+        "reasonCode": "THIN_ESTIMATOR_MISSING",
+        "message": "缺少thin元数据容量估算工具",
+        "nextAction": "核对固件兼容的thin-provisioning-tools",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "thin-monitor",
+        "state": "missing",
+        "reasonCode": "THIN_MONITOR_MISSING",
+        "message": "未检测到thin-pool事件监控进程；不能承诺自动扩展",
+        "nextAction": "核对目标固件的LVM监控组件",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "raid:linear",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "内核已加载该 RAID personality",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "raid:raid0",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "内核已加载该 RAID personality",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "raid:raid1",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "内核已加载该 RAID personality",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "raid:raid5",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "内核已加载该 RAID personality",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "raid:raid6",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "内核已加载该 RAID personality",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "raid:raid10",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "内核已加载该 RAID personality",
+        "sampledAt": "2026-12-05T03:27:50.845103517Z"
+      },
+      {
+        "feature": "authorization",
+        "state": "ready",
+        "reasonCode": "",
+        "message": "当前会话获准管理存储",
+        "sampledAt": "2026-12-05T03:27:50.886710847Z"
+      }
+    ],
+    "resources": [
+      {
+        "id": "disk:f42810e0bf51a8d433d74b68b8ab84f5",
+        "kind": "disk",
+        "name": "sda",
+        "parents": [],
+        "owner": "system",
+        "currentPath": "/dev/sda",
+        "identity": {
+          "key": "/dev/sda",
+          "reliable": false,
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "d4c38453299bdbf7fe1e95319d1903d1",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "2554331136",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-12-05T03:27:50.845103517Z"
+        },
+        "extent": null,
+        "consumers": [],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "WHOLE_DISK_LAYOUT_REQUIRED: 重新规划整盘需明确整盘清空与分区表影响"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 子文件系统UUID未核实"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "RANGE_UNKNOWN: 实际扇区范围尚未核实"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "RANGE_UNKNOWN: 实际扇区范围尚未核实"
+              }
+            ]
+          },
+          {
+            "name": "create-system-pool",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "LVM_UNAVAILABLE",
+                "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+              }
+            ]
+          },
+          {
+            "name": "prepare-purpose-layout",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          }
+        ],
+        "protected": true,
+        "readOnly": false,
+        "partitionTable": "gpt",
+        "model": "QEMU HARDDISK",
+        "mounts": [],
+        "details": {
+          "blockType": "disk",
+          "bootID": "4045bf90-0a4d-4342-a301-223638a361f5",
+          "diskSequence": "9",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelName": "sda",
+          "logicalSectorBytes": "512",
+          "majorMinor": "8:0",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "physicalSectorBytes": "512"
+        }
+      },
+      {
+        "id": "partition:36274ecaa11678a10a2945b81b2ff40f",
+        "kind": "partition",
+        "name": "sda1",
+        "parents": [
+          "disk:f42810e0bf51a8d433d74b68b8ab84f5"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/sda1",
+        "identity": {
+          "key": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0301",
+          "reliable": false,
+          "uuid": "fe638594-e6b3-fa9f-3a56-4d4f9cfc0301",
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "15fa62ab213d357dc2e70331e0bf896e",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "134217728",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-12-05T03:27:50.845103517Z"
+        },
+        "extent": {
+          "startSector": "512",
+          "lengthSectors": "262144",
+          "logicalSectorBytes": "512"
+        },
+        "consumers": [
+          {
+            "id": "mount:/boot",
+            "purpose": "挂载于 /boot"
+          }
+        ],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "WHOLE_DISK_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "UNALLOCATED_RANGE_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          },
+          {
+            "name": "create-system-pool",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "LVM_UNAVAILABLE",
+                "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+              }
+            ]
+          },
+          {
+            "name": "prepare-purpose-layout",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          }
+        ],
+        "protected": true,
+        "readOnly": false,
+        "filesystem": "vfat",
+        "mounts": [
+          "/boot"
+        ],
+        "details": {
+          "blockType": "part",
+          "filesystemUUID": "1234-ABCD",
+          "holdersState": "fresh",
+          "kernelLength512": "262144",
+          "kernelName": "sda1",
+          "kernelRangeState": "fresh",
+          "kernelStart512": "512",
+          "logicalSectorBytes": "512",
+          "majorMinor": "8:1",
+          "mountRecords": "28 26 8:1 / /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro\n29 28 8:1 /boot /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro",
+          "mountState": "fresh",
+          "partitionName": "",
+          "partitionNumber": "1"
+        }
+      },
+      {
+        "id": "filesystem:c6c7c659e4cef0d554d5245cd6fb333c",
+        "kind": "filesystem",
+        "name": "vfat",
+        "parents": [
+          "partition:36274ecaa11678a10a2945b81b2ff40f"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/sda1",
+        "identity": {
+          "key": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0301",
+          "reliable": false,
+          "uuid": "1234-ABCD",
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "0a2badd3f9a0735ca3fd991471581dda",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "134217728",
+          "filesystemBytes": "133937152",
+          "usedBytes": "9060352",
+          "availableBytes": "124876800",
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk-filesystem",
+          "sampledAt": "2026-12-05T03:27:50.845103517Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "mount:/boot",
+            "purpose": "挂载于 /boot"
+          }
+        ],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "WHOLE_DISK_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "UNALLOCATED_RANGE_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          }
+        ],
+        "protected": true,
+        "readOnly": false,
+        "filesystem": "vfat",
+        "mounts": [
+          "/boot"
+        ],
+        "details": {
+          "kernelName": "sda1",
+          "label": "kernel",
+          "majorMinor": "8:1",
+          "mountRecords": "28 26 8:1 / /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro\n29 28 8:1 /boot /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro",
+          "mountState": "fresh"
+        }
+      },
+      {
+        "id": "partition:f3b5363ac1687d5276a0e6f113894b15",
+        "kind": "partition",
+        "name": "sda2",
+        "parents": [
+          "disk:f42810e0bf51a8d433d74b68b8ab84f5"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/sda2",
+        "identity": {
+          "key": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0302",
+          "reliable": false,
+          "uuid": "fe638594-e6b3-fa9f-3a56-4d4f9cfc0302",
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "6b54540cff91b6c9afa6ad6b078470b3",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "268435456",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-12-05T03:27:50.845103517Z"
+        },
+        "extent": {
+          "startSector": "262656",
+          "lengthSectors": "524288",
+          "logicalSectorBytes": "512"
+        },
+        "consumers": [
+          {
+            "id": "mount:/rom",
+            "purpose": "挂载于 /rom"
+          }
+        ],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "create-system-pool",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "LVM_UNAVAILABLE",
+                "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+              }
+            ]
+          },
+          {
+            "name": "prepare-purpose-layout",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          }
+        ],
+        "protected": true,
+        "readOnly": true,
+        "filesystem": "squashfs",
+        "mounts": [
+          "/rom"
+        ],
+        "details": {
+          "blockType": "part",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelLength512": "524288",
+          "kernelName": "sda2",
+          "kernelRangeState": "fresh",
+          "kernelStart512": "262656",
+          "logicalSectorBytes": "512",
+          "majorMinor": "8:2",
+          "mountRecords": "15 26 8:2 / /rom ro,relatime - squashfs /dev/root ro,errors=continue",
+          "mountState": "fresh",
+          "partitionName": "",
+          "partitionNumber": "2",
+          "readOnlyMounts": "[\"/rom\"]"
+        }
+      },
+      {
+        "id": "filesystem:2e60f30b0537a75e5d13cbc11d8c2085",
+        "kind": "filesystem",
+        "name": "squashfs",
+        "parents": [
+          "partition:f3b5363ac1687d5276a0e6f113894b15"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/sda2",
+        "identity": {
+          "key": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0302",
+          "reliable": false,
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "d11dca3e168a8d21b6a72b89455ca9c0",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "268435456",
+          "filesystemBytes": "265289728",
+          "usedBytes": "265289728",
+          "availableBytes": "0",
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk-filesystem",
+          "sampledAt": "2026-12-05T03:27:50.845103517Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "mount:/rom",
+            "purpose": "挂载于 /rom"
+          }
+        ],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FILESYSTEM_IDENTITY_UNKNOWN: 现有文件系统UUID未核实，无法核对应用与开机引用"
+              }
+            ]
+          }
+        ],
+        "protected": true,
+        "readOnly": true,
+        "filesystem": "squashfs",
+        "mounts": [
+          "/rom"
+        ],
+        "details": {
+          "kernelName": "sda2",
+          "majorMinor": "8:2",
+          "mountRecords": "15 26 8:2 / /rom ro,relatime - squashfs /dev/root ro,errors=continue",
+          "mountState": "fresh",
+          "readOnlyMounts": "[\"/rom\"]"
+        }
+      },
+      {
+        "id": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+        "kind": "partition",
+        "name": "sda3",
+        "parents": [
+          "disk:f42810e0bf51a8d433d74b68b8ab84f5"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/sda3",
+        "identity": {
+          "key": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0303",
+          "reliable": false,
+          "uuid": "fe638594-e6b3-fa9f-3a56-4d4f9cfc0303",
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "6ff42cb490da3093e1416004e1dcc7b2",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "2147483648",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-12-05T03:27:50.845103517Z"
+        },
+        "extent": {
+          "startSector": "786944",
+          "lengthSectors": "4194304",
+          "logicalSectorBytes": "512"
+        },
+        "consumers": [
+          {
+            "id": "mount:/overlay",
+            "purpose": "挂载于 /overlay"
+          },
+          {
+            "id": "mount:/overlay/upper/opt/docker",
+            "purpose": "挂载于 /overlay/upper/opt/docker"
+          },
+          {
+            "id": "app:dockerd:/overlay/upper/opt/docker",
+            "purpose": "dockerd 使用 /overlay/upper/opt/docker",
+            "destination": "/overlay/upper/opt/docker"
+          }
+        ],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "MOUNT_SCOPE_UNSUPPORTED: 存在多重挂载"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "MOUNT_SCOPE_UNSUPPORTED: 存在多重挂载"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "WHOLE_DISK_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "UNALLOCATED_RANGE_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          },
+          {
+            "name": "create-system-pool",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "LVM_UNAVAILABLE",
+                "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+              }
+            ]
+          },
+          {
+            "name": "prepare-purpose-layout",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          }
+        ],
+        "protected": true,
+        "readOnly": false,
+        "filesystem": "ext4",
+        "mounts": [
+          "/overlay",
+          "/overlay/upper/opt/docker"
+        ],
+        "details": {
+          "blockType": "part",
+          "filesystemUUID": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+          "holdersState": "fresh",
+          "kernelLength512": "4194304",
+          "kernelName": "sda3",
+          "kernelRangeState": "fresh",
+          "kernelStart512": "786944",
+          "logicalSectorBytes": "512",
+          "majorMinor": "8:3",
+          "mountRecords": "23 26 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw\n36 23 8:3 /upper/opt/docker /overlay/upper/opt/docker rw,relatime shared:2 - ext4 /dev/sda3 rw",
+          "mountState": "fresh",
+          "partitionName": "",
+          "partitionNumber": "3"
+        }
+      },
+      {
+        "id": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+        "kind": "filesystem",
+        "name": "ext4",
+        "parents": [
+          "partition:800dbbe89cb2d87eb4daffa5b9ac3d80"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/sda3",
+        "identity": {
+          "key": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0303",
+          "reliable": false,
+          "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "747ceb1a30c8068a45432aa548923271",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "2147483648",
+          "filesystemBytes": "2147483648",
+          "usedBytes": "46116864",
+          "availableBytes": "1973284864",
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk+ext4-superblock",
+          "sampledAt": "2026-12-05T03:27:50.845103517Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "mount:/overlay",
+            "purpose": "挂载于 /overlay"
+          },
+          {
+            "id": "mount:/overlay/upper/opt/docker",
+            "purpose": "挂载于 /overlay/upper/opt/docker"
+          },
+          {
+            "id": "app:dockerd:/overlay/upper/opt/docker",
+            "purpose": "dockerd 使用 /overlay/upper/opt/docker",
+            "destination": "/overlay/upper/opt/docker"
+          }
+        ],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "MOUNT_SCOPE_UNSUPPORTED: 存在多重挂载"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "MOUNT_SCOPE_UNSUPPORTED: 存在多重挂载"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "WHOLE_DISK_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "UNALLOCATED_RANGE_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "SYSTEM_PROTECTED",
+                "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+              }
+            ]
+          }
+        ],
+        "protected": true,
+        "readOnly": false,
+        "filesystem": "ext4",
+        "mounts": [
+          "/overlay",
+          "/overlay/upper/opt/docker"
+        ],
+        "details": {
+          "automaticMount": "false",
+          "configuredMount": "/overlay",
+          "ext4GeometrySampledAt": "2026-12-05T03:27:50.845103517Z",
+          "ext4GeometrySource": "ext4-superblock",
+          "ext4GeometryState": "fresh",
+          "ext4OfflineResizeReady": "false",
+          "ext4SuperblockState": "1",
+          "kernelName": "sda3",
+          "label": "etc",
+          "majorMinor": "8:3",
+          "mountRecords": "23 26 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw\n36 23 8:3 /upper/opt/docker /overlay/upper/opt/docker rw,relatime shared:2 - ext4 /dev/sda3 rw",
+          "mountState": "fresh"
+        }
+      },
+      {
+        "id": "partition:52b07816a7cfbd335788f9bc18191890",
+        "kind": "partition",
+        "name": "sda128",
+        "parents": [
+          "disk:f42810e0bf51a8d433d74b68b8ab84f5"
+        ],
+        "owner": "unknown",
+        "currentPath": "/dev/sda128",
+        "identity": {
+          "key": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0380",
+          "reliable": false,
+          "uuid": "fe638594-e6b3-fa9f-3a56-4d4f9cfc0380",
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "83a2301beeeb298b300793eaa40b143e",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "244736",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-12-05T03:27:50.845103517Z"
+        },
+        "extent": {
+          "startSector": "34",
+          "lengthSectors": "478",
+          "logicalSectorBytes": "512"
+        },
+        "consumers": [],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "IDENTITY_UNRELIABLE",
+                "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "WHOLE_DISK_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "UNALLOCATED_RANGE_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "IDENTITY_UNRELIABLE",
+                "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+              }
+            ]
+          },
+          {
+            "name": "create-system-pool",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "LVM_UNAVAILABLE",
+                "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+              }
+            ]
+          },
+          {
+            "name": "prepare-purpose-layout",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "IDENTITY_UNRELIABLE",
+                "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "mounts": [],
+        "details": {
+          "blockType": "part",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelLength512": "478",
+          "kernelName": "sda128",
+          "kernelRangeState": "fresh",
+          "kernelStart512": "34",
+          "logicalSectorBytes": "512",
+          "majorMinor": "259:0",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "partitionName": "",
+          "partitionNumber": "128"
+        }
+      },
+      {
+        "id": "disk:1c63315ffab47b0e0a9133af875939a1",
+        "kind": "disk",
+        "name": "sdb",
+        "parents": [],
+        "owner": "unknown",
+        "currentPath": "/dev/sdb",
+        "identity": {
+          "key": "/dev/sdb",
+          "reliable": false,
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "b346070d11ef940116701d6a52ad5c69",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "17179869184",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-12-05T03:27:50.845103517Z"
+        },
+        "extent": null,
+        "consumers": [],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "IDENTITY_UNRELIABLE",
+                "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "IDENTITY_UNRELIABLE",
+                "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+              }
+            ]
+          },
+          {
+            "name": "create-system-pool",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "LVM_UNAVAILABLE",
+                "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+              }
+            ]
+          },
+          {
+            "name": "prepare-purpose-layout",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "IDENTITY_UNRELIABLE",
+                "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "model": "QEMU HARDDISK",
+        "mounts": [],
+        "details": {
+          "blockType": "disk",
+          "bootID": "4045bf90-0a4d-4342-a301-223638a361f5",
+          "diskSequence": "10",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelName": "sdb",
+          "logicalSectorBytes": "512",
+          "majorMinor": "8:16",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "physicalSectorBytes": "512"
+        }
+      },
+      {
+        "id": "range:81074759bff979312023ad6a80664e21",
+        "kind": "unallocated-range",
+        "name": "未分配空间",
+        "parents": [
+          "disk:f42810e0bf51a8d433d74b68b8ab84f5"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/sda",
+        "identity": {
+          "key": "/dev/sda",
+          "reliable": false,
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "4f4ec64bbe2368c0bbad5dccc260e825",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "3915264",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "parted",
+          "sampledAt": "2026-12-05T03:27:50.845103517Z"
+        },
+        "extent": {
+          "startSector": "4981248",
+          "lengthSectors": "7647",
+          "logicalSectorBytes": "512"
+        },
+        "consumers": [],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "FORMAT_SOURCE_UNSUPPORTED"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "WHOLE_DISK_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "RANGE_TOO_SMALL: 对齐后空间不足16 MiB"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "PARTITION_REQUIRED"
+              }
+            ]
+          },
+          {
+            "name": "prepare-purpose-layout",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "IDENTITY_UNRELIABLE",
+                "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "mounts": []
+      }
+    ],
+    "usageRevision": "b1f41b516bc2a21d8c517be590cf3bcd"
+  },
+  "tasks/": [],
+  "sandbox/": {
+    "state": "unknown",
+    "association": null,
+    "readState": "unavailable",
+    "bootId": "4045bf90-0a4d-4342-a301-223638a361f5",
+    "sampledAt": "2026-12-05T03:27:50.845103517Z",
+    "current": null,
+    "candidates": [],
+    "reason": "SANDBOX_ROOT_FILESYSTEM_UNKNOWN",
+    "enableReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+    "resumeReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+    "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_REVIEW_REQUIRED: 每项维护需单独核对原卷与影响范围",
+    "exitReason": "SANDBOX_EXIT_UNAVAILABLE: 当前后端或固件尚未核实退出能力",
+    "reenterReason": "SANDBOX_REENTER_UNAVAILABLE: 当前后端或固件尚未核实重新开启能力",
+    "releaseReason": "SANDBOX_RELEASE_UNAVAILABLE: 当前后端尚未核实解除关联能力",
+    "resetReason": "SANDBOX_RESET_UNAVAILABLE: 当前后端或固件尚未核实离线重置能力",
+    "commitReason": "ROOT_COMMIT_UNAVAILABLE: 当前后端或固件尚未核实基础回写能力"
+  },
+  "docker/": {
+    "canPlan": false,
+    "runtime": null,
+    "handoff": null,
+    "ready": false,
+    "reason": "APP_PATH_UNTRUSTED: config (uid=0 mode=40775)",
+    "recovery": ""
+  },
+  "lighthost/": {
+    "state": null,
+    "ready": false,
+    "canPlan": false,
+    "reason": "LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先完成LightHost配套运行时安装",
+    "ownerURL": "/apps/lighthost/",
+    "returnTo": "/storage?tab=pools"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "passed-original-confirmation-task-readonly",
+  "checks": {
+    "sameOwnedBoot": true,
+    "originalTaskFailedAtConfigCheck": true,
+    "armAndRebootNotRun": true,
+    "maintenanceAbsent": true,
+    "originalRootHeld": true,
+    "controlBytesHeld": true,
+    "pointsAndRegistryHeld": true,
+    "filesHeld": true
+  },
+  "taskId": "fee5807eabd5d1440f9f87f6a7793505f70bdaae13f7d88c24cbbf9b84876384",
+  "taskSummaryError": "执行失败；已完成步骤不会自动回滚",
+  "failedStepError": "ROOT_RESET_MOUNT_CONFIG_CHANGED: 独立存储的挂载配置与基础系统不同，重置后可能无法自动挂载；当前不执行重置",
+  "controlProof": "3e042ea0dacba051990dade06e0abef78df74ad0fa5eb936fd3ce50c6be611b9  /overlay/upper/etc/quickstart/storage/root-points.json\n499b3e1dd63f45ab3e6b697e954dcf8ea59db5c2a5fb7b9a0470af2a659b0aa2  /overlay/upper/etc/quickstart/storage/system-volumes.json\n1d3d737f79d8fa2aac9176d473ac1b1440c740e121fe597cb2963b3e92a90381  /overlay/upper/etc/quickstart/storage/tasks/073292e7708fbd9c56ca5c96b67667b62116cf8141a5618d7689662fb8bb50a5.json\nf856ace62177f1c77efafc971a217c729365c8949c79ebd1969e71109e3ed7a2  /rom/usr/share/quickstart/root-sandbox.json\n6dada79a704b7527650aa9cf73c9a674832c40b03f27419e3cf848067dbabd23  /rom/usr/libexec/quickstart-storage-guard\n2fa8c4441f65de84c5e8aa431ed655990bfd4cbe5983c64c6919ad75dee3a9c1  /ext_overlay/.quickstart-root.json\n",
+  "fileProof": "f26a91a0285ebf92c53040f9a9eb1f0e0728ed17cf31ee6a4201e384ce5a6dd2  /root/qs-f4c-root-change\nf26a91a0285ebf92c53040f9a9eb1f0e0728ed17cf31ee6a4201e384ce5a6dd2  /root/qs-f4c-root-link\n8baeaa42d9cf51f8639e2a62405a16c5d4d3624cb5815ed0feba6a180bfce0ff  /mnt/f4c-before/f4c-peer\nf0da08c5acc8731fbb9c4c7dcd2d90f4219f8492eec2d0cb67cff87191c6b205  /mnt/f4c-new/f4c-new-peer\n",
+  "configurationHashes": "f44c0caf9ad49160ea2432a62775a9fec9e10f4fac4b561f84f15d927c85cfd0  /etc/config/fstab\ndd4af2c6e75dcb3959af6ef24228ce6ec5aa12bde966098bcedb0480a82217c5  /overlay/upper/etc/config/fstab\n",
+  "queryApplyCount": 0,
+  "rebootRequests": 0,
+  "scope": "original accepted failed task only; no code fix or replay of failed confirmation; detailed error is stored on step, not generic task summary"
+}

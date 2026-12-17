@@ -1,0 +1,163 @@
+{
+  "status": "failed",
+  "SDKQualified": false,
+  "checks": [
+    "read-only continuation resolves the one original accepted key to terminal success",
+    "native MD identity, exact two members, actual EXT4 UUID and backend mount verified"
+  ],
+  "screens": [],
+  "previews": [],
+  "errors": [],
+  "deniedWrites": [],
+  "createRequests": 0,
+  "bootId": "f58745b7-987d-4682-8201-84013d24f503",
+  "otherProofBefore": "2c6767bd5b89aa383fbd6ee0598d5ca5f4c8b646492bd2d2acc483fb92cacfd7  /etc/config/dockerd\nd608b5ff970386d4c36d6ceff47e248929d550a5bc6da4a927aaca0934d7602c  /etc/quickstart/storage/system-volumes.json\n202f7ab55e80f1339f855e94c03ac4c609767542563ea494a4d31a11162a5e52  /etc/quickstart/storage/docker.json\n57e4e070d2917de43ee5d198d9cc4b953c8d63cd232634c1cc6b50565decdaf5  /etc/quickstart/storage/tasks/2c89970e9cfbef6bee9f17c036ab62e44d827805bb1ebea1a61950d1eaedf812.json\n211651d9336313d8d9203e237b800f7a16163b9d77fff0aac6e201036c19096b  /etc/quickstart/storage/tasks/8f43bbb7fd515a88ce689ca2ac97d6e057ce5f8b2ef90d11d1b30c1951b71a5b.json\n95ab0af29d79a71517eaf50230f067b71c40659fb1da9cd9722c66942ef04d21  /etc/quickstart/storage/tasks/273b79f88d6600c26af1f12e3e6e49b8788d4cb704765de6f4af8679b8badb3e.json\n30d09575e5e48cd94325af3f38d7d2114275f7a223b63e37ba4be19db88dfc93  /etc/quickstart/storage/tasks/ea4acd902be048424bd5b26a9e27ac9d720a00637f444c238952540733657719.json\n44476780b01dc158980d131da7a567f36ec5c939c5046182031b9377ba366656  /etc/quickstart/storage/tasks/ee2cd7f08b60ff2c19d4dd69f8921677ea8d8929afca940911968f11b8d03a6c.json\n",
+  "baseUUIDBefore": "66879fc9-ff3f-4011-a1b3-aa519e5979a3\n",
+  "members": [
+    {
+      "id": "disk:d4c0ab47d0836559604ef86b9a4d5103",
+      "key": "serial:QS-M5-MANUAL-RAIDA",
+      "path": "/dev/nvme2n1",
+      "bytes": "1073741824"
+    },
+    {
+      "id": "disk:62664ce76347d26084c383cb2555e668",
+      "key": "serial:QS-M5-MANUAL-RAIDB",
+      "path": "/dev/nvme3n1",
+      "bytes": "1073741824"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\\/mnt\\/data_md1/. Input:\n\n'文件存储\\n尚未挂载\\n去挂载 ›'\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-manual-raid-ui.cjs:40:344",
+  "failureBody": "iStoreOS\n首页\n网络向导\n系统\niStore\n服务\n网络存储\n网络\n未设置密码！\n\n尚未设置密码。请设置管理员密码以保护此设备。\n\n转到密码配置…\n首页\n›\n硬盘与存储\n硬盘与存储\n\n看清每块硬盘上的空间，保留现有文件，再按需创建分区、存储池或阵列。\n\n硬盘与分区\n存储池与卷\nRAID 阵列\n任务记录\n更多\n⌄\nRAID 阵列\n\n查看阵列的状态、硬盘成员和文件存储。\n\n刷新阵列\n创建阵列\n▤\nmd1\nRAID1\n\n/dev/md1\n\n当前同步已完成\n阵列容量\n1006.0 MiB\n\n挂载后可查看文件占用\n\n硬盘成员 2 块\nnvme3n1p1\n查看硬盘位置 ›\nnvme2n1p1\n查看硬盘位置 ›\n文件存储\n尚未挂载\n去挂载 ›\nRAID 不能代替独立备份。\n管理阵列 ›\n已有阵列未显示？识别、恢复与维护\n部分来源尚未读取\nPowered by LuCI istoreos-24.10 branch (26.225.08225~b28d7f1) / ArgonTheme v2.2.12.4-r20260813 / iStoreOS 24.10.8 2026101823",
+  "continuationCreateRequests": 0,
+  "originalSubmissionTaskID": "aa1abe4359b3133aa217181abcf70a9d777664741136e2bc5917f79654aecbae",
+  "task": {
+    "id": "aa1abe4359b3133aa217181abcf70a9d777664741136e2bc5917f79654aecbae",
+    "state": "succeeded",
+    "steps": [
+      {
+        "name": "raid/create",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "清除已确认来源前32MiB签名区域",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "建立已确认空GPT",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "建立已确认的单一RAID成员分区",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "清除已确认来源前32MiB签名区域",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "建立已确认空GPT",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "建立已确认的单一RAID成员分区",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "准备本次新阵列内核位置",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "按正常初始化策略建立阵列",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子保存阵列配置",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "准备存储或更新服务",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "核实阵列开机启用",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "格式化本次新阵列EXT4",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "挂载已核实的EXT4文件系统",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      }
+    ]
+  },
+  "array": {
+    "active": "active",
+    "childrens": [
+      {
+        "filesystem": "ext4",
+        "name": "md1",
+        "path": "/dev/md1",
+        "sizeInt": "1054867456",
+        "total": "1006.0 MiB",
+        "uuid": "23e58913-5e2d-44af-af08-3d3c7276fa02"
+      }
+    ],
+    "level": "raid1",
+    "members": [
+      "/dev/nvme3n1p1",
+      "/dev/nvme2n1p1"
+    ],
+    "name": "md1",
+    "partLabelType": "LOOP",
+    "path": "/dev/md1",
+    "size": "1006.0 MiB",
+    "sizeInt": "1054867456",
+    "status": "clean ",
+    "tranName": "md",
+    "venderModel": "Linux Software RAID Array"
+  },
+  "md": {
+    "id": "md:125724ef36261c82bef2935fc6d64fe6",
+    "identity": {
+      "key": "md:0d1a4ea9-90d7-cb3a-7bb4-69ddafbee2ea",
+      "reliable": true,
+      "uuid": "0d1a4ea9-90d7-cb3a-7bb4-69ddafbee2ea"
+    },
+    "path": "/dev/md1",
+    "parents": [
+      "partition:3b864063bc82e7166ac53dfdd05d3a83",
+      "partition:d40fd0a090089a738d6c3d5f18aafec8"
+    ]
+  },
+  "filesystem": {
+    "path": "/dev/md1",
+    "uuid": "23e58913-5e2d-44af-af08-3d3c7276fa02",
+    "mount": "/mnt/data_md1"
+  },
+  "nativeMD": "MD_LEVEL=raid1\nMD_DEVICES=2\nMD_METADATA=1.2\nMD_UUID=0d1a4ea9:90d7cb3a:7bb469dd:afbee2ea\nMD_NAME=any:1\nMD_DEVICE_dev_nvme2n1p1_ROLE=0\nMD_DEVICE_dev_nvme2n1p1_DEV=/dev/nvme2n1p1\nMD_DEVICE_dev_nvme3n1p1_ROLE=1\nMD_DEVICE_dev_nvme3n1p1_DEV=/dev/nvme3n1p1\n"
+}

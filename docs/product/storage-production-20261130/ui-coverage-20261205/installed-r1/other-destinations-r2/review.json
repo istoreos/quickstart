@@ -1,0 +1,19 @@
+{
+  "status": "failed",
+  "scope": "installed native menu navigation only",
+  "checks": [
+    "1440-light RAID menu enters existing RAID workspace without implicit editor",
+    "1440-light raid browser back returns original home without a dialog",
+    "1440-light SMART menu enters existing maintenance page",
+    "1440-light smart browser back returns original home without a dialog"
+  ],
+  "screens": [
+    "1440-light-raid.png",
+    "1440-light-smart.png"
+  ],
+  "blocked": [],
+  "errors": [],
+  "storageApplyCount": 0,
+  "failure": "page.waitForFunction: Timeout 15000ms exceeded.\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-ui-home-destinations-readonly.cjs:23:121",
+  "failureBody": ""
+}

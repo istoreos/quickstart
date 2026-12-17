@@ -1,0 +1,146 @@
+15 25 8:2 / /rom ro,relatime - squashfs /dev/root ro,errors=continue
+16 25 0:16 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw
+17 25 0:17 / /sys rw,nosuid,nodev,noexec,relatime - sysfs sysfs rw
+18 17 0:18 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup2 rw,nsdelegate
+21 25 0:21 / /tmp rw,nosuid,nodev,noatime - tmpfs tmpfs rw
+22 25 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw
+25 1 0:22 / / rw,noatime - overlay overlayfs:/overlay rw,lowerdir=/,upperdir=/overlay/upper,workdir=/overlay/work,redirect_dir=nofollow,xino=off
+26 25 0:25 / /mnt rw,relatime shared:1 - tmpfs tmpfs rw,size=4096k
+27 25 8:1 / /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+28 27 8:1 /boot /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+20 25 0:20 / /dev rw,nosuid,noexec,noatime - tmpfs tmpfs rw,size=512k,mode=755
+29 20 0:26 / /dev/pts rw,nosuid,noexec,noatime - devpts devpts rw,mode=600,ptmxmode=000
+19 17 0:5 / /sys/kernel/debug rw,nosuid,nodev,noexec,noatime - debugfs debugfs rw
+30 17 0:19 / /sys/fs/bpf rw,nosuid,nodev,noexec,noatime - bpf bpffs rw,mode=700
+31 26 259:42 / /mnt/nvme0n1-41 rw,relatime shared:2 - ext4 /dev/nvme0n1p41 rw
+32 26 259:2 / /mnt/nvme0n1-1 rw,relatime shared:3 - ext4 /dev/nvme0n1p1 rw
+33 26 259:11 / /mnt/nvme0n1-10 rw,relatime shared:4 - ext4 /dev/nvme0n1p10 rw
+34 26 259:101 / /mnt/nvme0n1-100 rw,relatime shared:5 - ext4 /dev/nvme0n1p100 rw
+35 26 259:102 / /mnt/nvme0n1-101 rw,relatime shared:6 - ext4 /dev/nvme0n1p101 rw
+36 26 259:103 / /mnt/nvme0n1-102 rw,relatime shared:7 - ext4 /dev/nvme0n1p102 rw
+37 26 259:104 / /mnt/nvme0n1-103 rw,relatime shared:8 - ext4 /dev/nvme0n1p103 rw
+38 26 259:105 / /mnt/nvme0n1-104 rw,relatime shared:9 - ext4 /dev/nvme0n1p104 rw
+39 26 259:106 / /mnt/nvme0n1-105 rw,relatime shared:10 - ext4 /dev/nvme0n1p105 rw
+40 26 259:107 / /mnt/nvme0n1-106 rw,relatime shared:11 - ext4 /dev/nvme0n1p106 rw
+41 26 259:108 / /mnt/nvme0n1-107 rw,relatime shared:12 - ext4 /dev/nvme0n1p107 rw
+42 26 259:109 / /mnt/nvme0n1-108 rw,relatime shared:13 - ext4 /dev/nvme0n1p108 rw
+43 26 259:110 / /mnt/nvme0n1-109 rw,relatime shared:14 - ext4 /dev/nvme0n1p109 rw
+44 26 259:12 / /mnt/nvme0n1-11 rw,relatime shared:15 - ext4 /dev/nvme0n1p11 rw
+45 26 259:111 / /mnt/nvme0n1-110 rw,relatime shared:16 - ext4 /dev/nvme0n1p110 rw
+46 26 259:112 / /mnt/nvme0n1-111 rw,relatime shared:17 - ext4 /dev/nvme0n1p111 rw
+47 26 259:113 / /mnt/nvme0n1-112 rw,relatime shared:18 - ext4 /dev/nvme0n1p112 rw
+48 26 259:114 / /mnt/nvme0n1-113 rw,relatime shared:19 - ext4 /dev/nvme0n1p113 rw
+49 26 259:115 / /mnt/nvme0n1-114 rw,relatime shared:20 - ext4 /dev/nvme0n1p114 rw
+50 26 259:116 / /mnt/nvme0n1-115 rw,relatime shared:21 - ext4 /dev/nvme0n1p115 rw
+51 26 259:117 / /mnt/nvme0n1-116 rw,relatime shared:22 - ext4 /dev/nvme0n1p116 rw
+52 26 259:118 / /mnt/nvme0n1-117 rw,relatime shared:23 - ext4 /dev/nvme0n1p117 rw
+53 26 259:119 / /mnt/nvme0n1-118 rw,relatime shared:24 - ext4 /dev/nvme0n1p118 rw
+54 26 259:120 / /mnt/nvme0n1-119 rw,relatime shared:25 - ext4 /dev/nvme0n1p119 rw
+55 26 259:13 / /mnt/nvme0n1-12 rw,relatime shared:26 - ext4 /dev/nvme0n1p12 rw
+56 26 259:121 / /mnt/nvme0n1-120 rw,relatime shared:27 - ext4 /dev/nvme0n1p120 rw
+57 26 259:122 / /mnt/nvme0n1-121 rw,relatime shared:28 - ext4 /dev/nvme0n1p121 rw
+58 26 259:123 / /mnt/nvme0n1-122 rw,relatime shared:29 - ext4 /dev/nvme0n1p122 rw
+59 26 259:124 / /mnt/nvme0n1-123 rw,relatime shared:30 - ext4 /dev/nvme0n1p123 rw
+60 26 259:125 / /mnt/nvme0n1-124 rw,relatime shared:31 - ext4 /dev/nvme0n1p124 rw
+61 26 259:126 / /mnt/nvme0n1-125 rw,relatime shared:32 - ext4 /dev/nvme0n1p125 rw
+62 26 259:127 / /mnt/nvme0n1-126 rw,relatime shared:33 - ext4 /dev/nvme0n1p126 rw
+63 26 259:128 / /mnt/nvme0n1-127 rw,relatime shared:34 - ext4 /dev/nvme0n1p127 rw
+64 26 259:129 / /mnt/nvme0n1-128 rw,relatime shared:35 - ext4 /dev/nvme0n1p128 rw
+65 26 259:14 / /mnt/nvme0n1-13 rw,relatime shared:36 - ext4 /dev/nvme0n1p13 rw
+66 26 259:15 / /mnt/nvme0n1-14 rw,relatime shared:37 - ext4 /dev/nvme0n1p14 rw
+67 26 259:16 / /mnt/nvme0n1-15 rw,relatime shared:38 - ext4 /dev/nvme0n1p15 rw
+68 26 259:17 / /mnt/nvme0n1-16 rw,relatime shared:39 - ext4 /dev/nvme0n1p16 rw
+69 26 259:18 / /mnt/nvme0n1-17 rw,relatime shared:40 - ext4 /dev/nvme0n1p17 rw
+70 26 259:19 / /mnt/nvme0n1-18 rw,relatime shared:41 - ext4 /dev/nvme0n1p18 rw
+71 26 259:20 / /mnt/nvme0n1-19 rw,relatime shared:42 - ext4 /dev/nvme0n1p19 rw
+72 26 259:3 / /mnt/nvme0n1-2 rw,relatime shared:43 - ext4 /dev/nvme0n1p2 rw
+73 26 259:21 / /mnt/nvme0n1-20 rw,relatime shared:44 - ext4 /dev/nvme0n1p20 rw
+74 26 259:22 / /mnt/nvme0n1-21 rw,relatime shared:45 - ext4 /dev/nvme0n1p21 rw
+75 26 259:23 / /mnt/nvme0n1-22 rw,relatime shared:46 - ext4 /dev/nvme0n1p22 rw
+76 26 259:24 / /mnt/nvme0n1-23 rw,relatime shared:47 - ext4 /dev/nvme0n1p23 rw
+77 26 259:25 / /mnt/nvme0n1-24 rw,relatime shared:48 - ext4 /dev/nvme0n1p24 rw
+78 26 259:26 / /mnt/nvme0n1-25 rw,relatime shared:49 - ext4 /dev/nvme0n1p25 rw
+79 26 259:27 / /mnt/nvme0n1-26 rw,relatime shared:50 - ext4 /dev/nvme0n1p26 rw
+80 26 259:28 / /mnt/nvme0n1-27 rw,relatime shared:51 - ext4 /dev/nvme0n1p27 rw
+81 26 259:29 / /mnt/nvme0n1-28 rw,relatime shared:52 - ext4 /dev/nvme0n1p28 rw
+82 26 259:30 / /mnt/nvme0n1-29 rw,relatime shared:53 - ext4 /dev/nvme0n1p29 rw
+83 26 259:4 / /mnt/nvme0n1-3 rw,relatime shared:54 - ext4 /dev/nvme0n1p3 rw
+84 26 259:31 / /mnt/nvme0n1-30 rw,relatime shared:55 - ext4 /dev/nvme0n1p30 rw
+85 26 259:32 / /mnt/nvme0n1-31 rw,relatime shared:56 - ext4 /dev/nvme0n1p31 rw
+86 26 259:33 / /mnt/nvme0n1-32 rw,relatime shared:57 - ext4 /dev/nvme0n1p32 rw
+87 26 259:34 / /mnt/nvme0n1-33 rw,relatime shared:58 - ext4 /dev/nvme0n1p33 rw
+88 26 259:35 / /mnt/nvme0n1-34 rw,relatime shared:59 - ext4 /dev/nvme0n1p34 rw
+89 26 259:36 / /mnt/nvme0n1-35 rw,relatime shared:60 - ext4 /dev/nvme0n1p35 rw
+90 26 259:37 / /mnt/nvme0n1-36 rw,relatime shared:61 - ext4 /dev/nvme0n1p36 rw
+91 26 259:38 / /mnt/nvme0n1-37 rw,relatime shared:62 - ext4 /dev/nvme0n1p37 rw
+92 26 259:39 / /mnt/nvme0n1-38 rw,relatime shared:63 - ext4 /dev/nvme0n1p38 rw
+93 26 259:40 / /mnt/nvme0n1-39 rw,relatime shared:64 - ext4 /dev/nvme0n1p39 rw
+94 26 259:5 / /mnt/nvme0n1-4 rw,relatime shared:65 - ext4 /dev/nvme0n1p4 rw
+95 26 259:41 / /mnt/nvme0n1-40 rw,relatime shared:66 - ext4 /dev/nvme0n1p40 rw
+96 26 259:43 / /mnt/nvme0n1-42 rw,relatime shared:67 - ext4 /dev/nvme0n1p42 rw
+97 26 259:44 / /mnt/nvme0n1-43 rw,relatime shared:68 - ext4 /dev/nvme0n1p43 rw
+98 26 259:45 / /mnt/nvme0n1-44 rw,relatime shared:69 - ext4 /dev/nvme0n1p44 rw
+99 26 259:46 / /mnt/nvme0n1-45 rw,relatime shared:70 - ext4 /dev/nvme0n1p45 rw
+100 26 259:47 / /mnt/nvme0n1-46 rw,relatime shared:71 - ext4 /dev/nvme0n1p46 rw
+101 26 259:48 / /mnt/nvme0n1-47 rw,relatime shared:72 - ext4 /dev/nvme0n1p47 rw
+102 26 259:49 / /mnt/nvme0n1-48 rw,relatime shared:73 - ext4 /dev/nvme0n1p48 rw
+103 26 259:50 / /mnt/nvme0n1-49 rw,relatime shared:74 - ext4 /dev/nvme0n1p49 rw
+104 26 259:6 / /mnt/nvme0n1-5 rw,relatime shared:75 - ext4 /dev/nvme0n1p5 rw
+105 26 259:51 / /mnt/nvme0n1-50 rw,relatime shared:76 - ext4 /dev/nvme0n1p50 rw
+106 26 259:52 / /mnt/nvme0n1-51 rw,relatime shared:77 - ext4 /dev/nvme0n1p51 rw
+107 26 259:53 / /mnt/nvme0n1-52 rw,relatime shared:78 - ext4 /dev/nvme0n1p52 rw
+108 26 259:54 / /mnt/nvme0n1-53 rw,relatime shared:79 - ext4 /dev/nvme0n1p53 rw
+109 26 259:55 / /mnt/nvme0n1-54 rw,relatime shared:80 - ext4 /dev/nvme0n1p54 rw
+110 26 259:56 / /mnt/nvme0n1-55 rw,relatime shared:81 - ext4 /dev/nvme0n1p55 rw
+111 26 259:57 / /mnt/nvme0n1-56 rw,relatime shared:82 - ext4 /dev/nvme0n1p56 rw
+112 26 259:58 / /mnt/nvme0n1-57 rw,relatime shared:83 - ext4 /dev/nvme0n1p57 rw
+113 26 259:59 / /mnt/nvme0n1-58 rw,relatime shared:84 - ext4 /dev/nvme0n1p58 rw
+114 26 259:60 / /mnt/nvme0n1-59 rw,relatime shared:85 - ext4 /dev/nvme0n1p59 rw
+115 26 259:7 / /mnt/nvme0n1-6 rw,relatime shared:86 - ext4 /dev/nvme0n1p6 rw
+116 26 259:61 / /mnt/nvme0n1-60 rw,relatime shared:87 - ext4 /dev/nvme0n1p60 rw
+117 26 259:62 / /mnt/nvme0n1-61 rw,relatime shared:88 - ext4 /dev/nvme0n1p61 rw
+118 26 259:63 / /mnt/nvme0n1-62 rw,relatime shared:89 - ext4 /dev/nvme0n1p62 rw
+119 26 259:64 / /mnt/nvme0n1-63 rw,relatime shared:90 - ext4 /dev/nvme0n1p63 rw
+120 26 259:65 / /mnt/nvme0n1-64 rw,relatime shared:91 - ext4 /dev/nvme0n1p64 rw
+121 26 259:66 / /mnt/nvme0n1-65 rw,relatime shared:92 - ext4 /dev/nvme0n1p65 rw
+122 26 259:67 / /mnt/nvme0n1-66 rw,relatime shared:93 - ext4 /dev/nvme0n1p66 rw
+123 26 259:68 / /mnt/nvme0n1-67 rw,relatime shared:94 - ext4 /dev/nvme0n1p67 rw
+124 26 259:69 / /mnt/nvme0n1-68 rw,relatime shared:95 - ext4 /dev/nvme0n1p68 rw
+125 26 259:70 / /mnt/nvme0n1-69 rw,relatime shared:96 - ext4 /dev/nvme0n1p69 rw
+126 26 259:8 / /mnt/nvme0n1-7 rw,relatime shared:97 - ext4 /dev/nvme0n1p7 rw
+127 26 259:71 / /mnt/nvme0n1-70 rw,relatime shared:98 - ext4 /dev/nvme0n1p70 rw
+128 26 259:72 / /mnt/nvme0n1-71 rw,relatime shared:99 - ext4 /dev/nvme0n1p71 rw
+129 26 259:73 / /mnt/nvme0n1-72 rw,relatime shared:100 - ext4 /dev/nvme0n1p72 rw
+130 26 259:74 / /mnt/nvme0n1-73 rw,relatime shared:101 - ext4 /dev/nvme0n1p73 rw
+131 26 259:75 / /mnt/nvme0n1-74 rw,relatime shared:102 - ext4 /dev/nvme0n1p74 rw
+132 26 259:76 / /mnt/nvme0n1-75 rw,relatime shared:103 - ext4 /dev/nvme0n1p75 rw
+133 26 259:77 / /mnt/nvme0n1-76 rw,relatime shared:104 - ext4 /dev/nvme0n1p76 rw
+134 26 259:78 / /mnt/nvme0n1-77 rw,relatime shared:105 - ext4 /dev/nvme0n1p77 rw
+135 26 259:79 / /mnt/nvme0n1-78 rw,relatime shared:106 - ext4 /dev/nvme0n1p78 rw
+136 26 259:80 / /mnt/nvme0n1-79 rw,relatime shared:107 - ext4 /dev/nvme0n1p79 rw
+137 26 259:9 / /mnt/nvme0n1-8 rw,relatime shared:108 - ext4 /dev/nvme0n1p8 rw
+138 26 259:81 / /mnt/nvme0n1-80 rw,relatime shared:109 - ext4 /dev/nvme0n1p80 rw
+139 26 259:82 / /mnt/nvme0n1-81 rw,relatime shared:110 - ext4 /dev/nvme0n1p81 rw
+140 26 259:83 / /mnt/nvme0n1-82 rw,relatime shared:111 - ext4 /dev/nvme0n1p82 rw
+141 26 259:84 / /mnt/nvme0n1-83 rw,relatime shared:112 - ext4 /dev/nvme0n1p83 rw
+142 26 259:85 / /mnt/nvme0n1-84 rw,relatime shared:113 - ext4 /dev/nvme0n1p84 rw
+143 26 259:86 / /mnt/nvme0n1-85 rw,relatime shared:114 - ext4 /dev/nvme0n1p85 rw
+144 26 259:87 / /mnt/nvme0n1-86 rw,relatime shared:115 - ext4 /dev/nvme0n1p86 rw
+145 26 259:88 / /mnt/nvme0n1-87 rw,relatime shared:116 - ext4 /dev/nvme0n1p87 rw
+146 26 259:89 / /mnt/nvme0n1-88 rw,relatime shared:117 - ext4 /dev/nvme0n1p88 rw
+147 26 259:90 / /mnt/nvme0n1-89 rw,relatime shared:118 - ext4 /dev/nvme0n1p89 rw
+148 26 259:10 / /mnt/nvme0n1-9 rw,relatime shared:119 - ext4 /dev/nvme0n1p9 rw
+149 26 259:91 / /mnt/nvme0n1-90 rw,relatime shared:120 - ext4 /dev/nvme0n1p90 rw
+150 26 259:92 / /mnt/nvme0n1-91 rw,relatime shared:121 - ext4 /dev/nvme0n1p91 rw
+151 26 259:93 / /mnt/nvme0n1-92 rw,relatime shared:122 - ext4 /dev/nvme0n1p92 rw
+152 26 259:94 / /mnt/nvme0n1-93 rw,relatime shared:123 - ext4 /dev/nvme0n1p93 rw
+153 26 259:95 / /mnt/nvme0n1-94 rw,relatime shared:124 - ext4 /dev/nvme0n1p94 rw
+154 26 259:96 / /mnt/nvme0n1-95 rw,relatime shared:125 - ext4 /dev/nvme0n1p95 rw
+155 26 259:97 / /mnt/nvme0n1-96 rw,relatime shared:126 - ext4 /dev/nvme0n1p96 rw
+156 26 259:98 / /mnt/nvme0n1-97 rw,relatime shared:127 - ext4 /dev/nvme0n1p97 rw
+157 26 259:99 / /mnt/nvme0n1-98 rw,relatime shared:128 - ext4 /dev/nvme0n1p98 rw
+158 26 259:100 / /mnt/nvme0n1-99 rw,relatime shared:129 - ext4 /dev/nvme0n1p99 rw
+160 21 0:31 / /tmp/lib/lxcfs rw,nosuid,nodev,relatime - fuse.lxcfs lxcfs rw,user_id=0,group_id=0,allow_other
+162 16 0:36 / /proc/fs/nfsd rw,relatime - nfsd nfsd rw
+163 21 0:21 /run/netns /tmp/run/netns rw,nosuid,nodev,noatime shared:130 - tmpfs tmpfs rw
+164 163 0:4 net:[4026533469] /tmp/run/netns/dhns rw shared:131 - nsfs nsfs rw

@@ -1,0 +1,1456 @@
+{
+  "originalMount": {
+    "id": "94ec54bbab5cad88c5e814df5f4321d586848d6e93dc23bfed437c4721c55390",
+    "digest": "30a40abe32795c1f967410accfcd689b43a00a97e3abf2eed53604c954413f84",
+    "plan": {
+      "request": {
+        "mountBindings": {
+          "disk:0bee1bc93edcb5bb34274fe00c0c8ffa": {
+            "BlockID": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+            "FilesystemID": "filesystem:523b5ede7a42d1cfe3dd855e019573d5",
+            "DiskID": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+            "UUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+            "Path": "/dev/loop39",
+            "DiskPath": "/dev/loop39",
+            "MajorMinor": "7:39",
+            "DiskMajorMinor": "7:39",
+            "DiskSequence": "150",
+            "BootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+            "DiskKey": "/dev/loop39",
+            "BlockKey": "/dev/loop39",
+            "Bytes": "33554432",
+            "DiskBytes": "33554432",
+            "Sector": "512",
+            "Extent": "null",
+            "MountRecords": ""
+          }
+        },
+        "action": "ordinary-ext4",
+        "targets": [
+          {
+            "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+            "mode": "mount"
+          }
+        ],
+        "capabilities": [
+          "mount",
+          "ext4-mount",
+          "persistent-mount"
+        ],
+        "parameters": {
+          "operations": [
+            {
+              "filesystemBinding": {
+                "BlockID": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+                "FilesystemID": "filesystem:523b5ede7a42d1cfe3dd855e019573d5",
+                "DiskID": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+                "UUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+                "Path": "/dev/loop39",
+                "DiskPath": "/dev/loop39",
+                "MajorMinor": "7:39",
+                "DiskMajorMinor": "7:39",
+                "DiskSequence": "150",
+                "BootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+                "DiskKey": "/dev/loop39",
+                "BlockKey": "/dev/loop39",
+                "Bytes": "33554432",
+                "DiskBytes": "33554432",
+                "Sector": "512",
+                "Extent": "null",
+                "MountRecords": ""
+              },
+              "scopeFingerprint": "d02030c06f937c73cb48eb81c04360bb6bdc482d860c9bd00713da5b651d7067",
+              "fsUUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+              "kind": "mount-existing-ext4",
+              "resource": {
+                "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+                "kind": "disk",
+                "name": "loop39",
+                "parents": [],
+                "owner": "unknown",
+                "currentPath": "/dev/loop39",
+                "identity": {
+                  "key": "/dev/loop39",
+                  "reliable": false,
+                  "reasonCode": "IDENTITY_UNRELIABLE"
+                },
+                "revision": "61da0aca273dd91f84cb85075dd06603",
+                "readState": "fresh",
+                "capacity": {
+                  "blockBytes": "33554432",
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "lsblk",
+                  "sampledAt": "2026-11-26T08:01:07.757176892Z"
+                },
+                "extent": null,
+                "consumers": [],
+                "operations": [
+                  {
+                    "name": "prepare",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "format",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "delete",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "mount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "unmount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "grow",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "create-volume",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  }
+                ],
+                "protected": false,
+                "readOnly": false,
+                "filesystem": "ext4",
+                "mounts": [],
+                "details": {
+                  "blockType": "loop",
+                  "bootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+                  "diskSequence": "150",
+                  "filesystemUUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+                  "holdersState": "fresh",
+                  "kernelName": "loop39",
+                  "logicalSectorBytes": "512",
+                  "majorMinor": "7:39",
+                  "mountRecords": "",
+                  "mountState": "fresh",
+                  "physicalSectorBytes": "512"
+                }
+              },
+              "parent": {
+                "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+                "kind": "disk",
+                "name": "loop39",
+                "parents": [],
+                "owner": "unknown",
+                "currentPath": "/dev/loop39",
+                "identity": {
+                  "key": "/dev/loop39",
+                  "reliable": false,
+                  "reasonCode": "IDENTITY_UNRELIABLE"
+                },
+                "revision": "61da0aca273dd91f84cb85075dd06603",
+                "readState": "fresh",
+                "capacity": {
+                  "blockBytes": "33554432",
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "lsblk",
+                  "sampledAt": "2026-11-26T08:01:07.757176892Z"
+                },
+                "extent": null,
+                "consumers": [],
+                "operations": [
+                  {
+                    "name": "prepare",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "format",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "delete",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "mount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "unmount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "grow",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "create-volume",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  }
+                ],
+                "protected": false,
+                "readOnly": false,
+                "filesystem": "ext4",
+                "mounts": [],
+                "details": {
+                  "blockType": "loop",
+                  "bootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+                  "diskSequence": "150",
+                  "filesystemUUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+                  "holdersState": "fresh",
+                  "kernelName": "loop39",
+                  "logicalSectorBytes": "512",
+                  "majorMinor": "7:39",
+                  "mountRecords": "",
+                  "mountState": "fresh",
+                  "physicalSectorBytes": "512"
+                }
+              },
+              "mountPoint": "/mnt/qs-uuid-16f41a4bbbd6",
+              "bounds": {
+                "start": "0",
+                "end": "65535"
+              },
+              "sector": "512",
+              "oldUUIDs": [
+                "f30f5665-aa6e-41b7-816e-c6f8015923a7"
+              ]
+            }
+          ]
+        }
+      },
+      "check": {
+        "fingerprint": "1a9a977e68b3ed61ce46a01c1ac23388873785a1cdd1aeefe3a9e1d6235e6322",
+        "lockKeys": [
+          "disk:0bee1bc93edcb5bb34274fe00c0c8ffa"
+        ],
+        "resources": [
+          {
+            "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+            "kind": "disk",
+            "name": "loop39",
+            "parents": [],
+            "owner": "unknown",
+            "currentPath": "/dev/loop39",
+            "identity": {
+              "key": "/dev/loop39",
+              "reliable": false,
+              "reasonCode": "IDENTITY_UNRELIABLE"
+            },
+            "revision": "61da0aca273dd91f84cb85075dd06603",
+            "readState": "fresh",
+            "capacity": {
+              "blockBytes": "33554432",
+              "filesystemBytes": null,
+              "usedBytes": null,
+              "availableBytes": null,
+              "metadataUsedPercent": null,
+              "dataUsedPercent": null,
+              "vgFreeBytes": null,
+              "source": "lsblk",
+              "sampledAt": "2026-11-26T08:01:07.757176892Z"
+            },
+            "extent": null,
+            "consumers": [],
+            "operations": [
+              {
+                "name": "prepare",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "format",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "delete",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "mount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "unmount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "grow",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "create-volume",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              }
+            ],
+            "protected": false,
+            "readOnly": false,
+            "filesystem": "ext4",
+            "mounts": [],
+            "details": {
+              "blockType": "loop",
+              "bootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+              "diskSequence": "150",
+              "filesystemUUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+              "holdersState": "fresh",
+              "kernelName": "loop39",
+              "logicalSectorBytes": "512",
+              "majorMinor": "7:39",
+              "mountRecords": "",
+              "mountState": "fresh",
+              "physicalSectorBytes": "512"
+            }
+          }
+        ]
+      },
+      "expiresAt": "2026-11-26T08:06:08.53575253Z",
+      "signature": "6f5d9a4966e9f9e65c4628064dca0a0891b5cb1def630e5b57365759b59c50bd"
+    },
+    "state": "succeeded",
+    "createdAt": "2026-11-26T08:01:09.486045573Z",
+    "updatedAt": "2026-11-26T08:01:19.1219661Z",
+    "steps": [
+      {
+        "name": "重新核对整份计划、来源及挂载位置",
+        "state": "succeeded"
+      },
+      {
+        "name": "loop39 · 核实EXT4类型与预期UUID",
+        "state": "succeeded"
+      },
+      {
+        "name": "loop39 · 挂载并验证真实文件系统",
+        "state": "succeeded"
+      },
+      {
+        "name": "loop39 · 按UUID保存并核对开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "挂载已核实的EXT4文件系统",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      }
+    ],
+    "observedResources": [
+      {
+        "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+        "kind": "disk",
+        "name": "loop39",
+        "parents": [],
+        "owner": "unknown",
+        "currentPath": "/dev/loop39",
+        "identity": {
+          "key": "/dev/loop39",
+          "reliable": false,
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "61da0aca273dd91f84cb85075dd06603",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "33554432",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-11-26T08:01:18.212207943Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "mount:/mnt/qs-uuid-16f41a4bbbd6",
+            "purpose": "挂载于 /mnt/qs-uuid-16f41a4bbbd6"
+          }
+        ],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "filesystem": "ext4",
+        "mounts": [
+          "/mnt/qs-uuid-16f41a4bbbd6"
+        ],
+        "details": {
+          "blockType": "loop",
+          "bootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+          "diskSequence": "150",
+          "filesystemUUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+          "holdersState": "fresh",
+          "kernelName": "loop39",
+          "logicalSectorBytes": "512",
+          "majorMinor": "7:39",
+          "mountRecords": "252 29 7:39 / /mnt/qs-uuid-16f41a4bbbd6 rw,noatime shared:88 - ext4 /proc/self/fd/10 rw",
+          "mountState": "fresh",
+          "physicalSectorBytes": "512"
+        }
+      },
+      {
+        "id": "filesystem:523b5ede7a42d1cfe3dd855e019573d5",
+        "kind": "filesystem",
+        "name": "ext4",
+        "parents": [
+          "disk:0bee1bc93edcb5bb34274fe00c0c8ffa"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/loop39",
+        "identity": {
+          "key": "/dev/loop39",
+          "reliable": false,
+          "uuid": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "072fdf24e5b03fff2c4e6f3966053dd2",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "33554432",
+          "filesystemBytes": "33554432",
+          "usedBytes": "47104",
+          "availableBytes": "24069120",
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk+ext4-superblock",
+          "sampledAt": "2026-11-26T08:01:18.212207943Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "mount:/mnt/qs-uuid-16f41a4bbbd6",
+            "purpose": "挂载于 /mnt/qs-uuid-16f41a4bbbd6"
+          }
+        ],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "filesystem": "ext4",
+        "mounts": [
+          "/mnt/qs-uuid-16f41a4bbbd6"
+        ],
+        "details": {
+          "ext4GeometrySampledAt": "2026-11-26T08:01:18.212207943Z",
+          "ext4GeometrySource": "ext4-superblock",
+          "ext4GeometryState": "fresh",
+          "ext4OfflineResizeReady": "false",
+          "ext4SuperblockState": "1",
+          "kernelName": "loop39",
+          "label": "QS_UUID_CASE",
+          "majorMinor": "7:39",
+          "mountRecords": "252 29 7:39 / /mnt/qs-uuid-16f41a4bbbd6 rw,noatime shared:88 - ext4 /proc/self/fd/10 rw",
+          "mountState": "fresh"
+        }
+      }
+    ],
+    "observedReadState": "fresh",
+    "observedTopology": "be288e1b73fbc24078489210d8d054b5"
+  },
+  "cleanupUnmount": {
+    "id": "3a05375d890596cbb990a3c4e8d3e09dac1e0b4940a80a6868a1df87115c14f7",
+    "digest": "e66c4edde74d7c27ddb4b99c119b727ad2a08af310d3979cf338a694b89ec2b9",
+    "plan": {
+      "request": {
+        "mountBindings": {
+          "disk:0bee1bc93edcb5bb34274fe00c0c8ffa": {
+            "BlockID": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+            "FilesystemID": "filesystem:523b5ede7a42d1cfe3dd855e019573d5",
+            "DiskID": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+            "UUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+            "Path": "/dev/loop39",
+            "DiskPath": "/dev/loop39",
+            "MajorMinor": "7:39",
+            "DiskMajorMinor": "7:39",
+            "DiskSequence": "150",
+            "BootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+            "DiskKey": "/dev/loop39",
+            "BlockKey": "/dev/loop39",
+            "Bytes": "33554432",
+            "DiskBytes": "33554432",
+            "Sector": "512",
+            "Extent": "null",
+            "MountRecords": "252 29 7:39 / /mnt/qs-uuid-16f41a4bbbd6 rw,noatime shared:88 - ext4 /proc/self/fd/10 rw"
+          }
+        },
+        "action": "ordinary-ext4",
+        "targets": [
+          {
+            "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+            "mode": "unmount"
+          }
+        ],
+        "capabilities": [
+          "mount",
+          "ext4-mount"
+        ],
+        "parameters": {
+          "operations": [
+            {
+              "filesystemBinding": {
+                "BlockID": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+                "FilesystemID": "filesystem:523b5ede7a42d1cfe3dd855e019573d5",
+                "DiskID": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+                "UUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+                "Path": "/dev/loop39",
+                "DiskPath": "/dev/loop39",
+                "MajorMinor": "7:39",
+                "DiskMajorMinor": "7:39",
+                "DiskSequence": "150",
+                "BootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+                "DiskKey": "/dev/loop39",
+                "BlockKey": "/dev/loop39",
+                "Bytes": "33554432",
+                "DiskBytes": "33554432",
+                "Sector": "512",
+                "Extent": "null",
+                "MountRecords": "252 29 7:39 / /mnt/qs-uuid-16f41a4bbbd6 rw,noatime shared:88 - ext4 /proc/self/fd/10 rw"
+              },
+              "scopeFingerprint": "e56e2af606091d10d3f3b0d71d0dfc97db6511889f21c43afc4ed75e1f4a706a",
+              "fsUUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+              "kind": "unmount",
+              "resource": {
+                "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+                "kind": "disk",
+                "name": "loop39",
+                "parents": [],
+                "owner": "unknown",
+                "currentPath": "/dev/loop39",
+                "identity": {
+                  "key": "/dev/loop39",
+                  "reliable": false,
+                  "reasonCode": "IDENTITY_UNRELIABLE"
+                },
+                "revision": "61da0aca273dd91f84cb85075dd06603",
+                "readState": "fresh",
+                "capacity": {
+                  "blockBytes": "33554432",
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "lsblk",
+                  "sampledAt": "2026-11-26T08:03:32.833699873Z"
+                },
+                "extent": null,
+                "consumers": [
+                  {
+                    "id": "mount:/mnt/qs-uuid-16f41a4bbbd6",
+                    "purpose": "挂载于 /mnt/qs-uuid-16f41a4bbbd6"
+                  }
+                ],
+                "operations": [
+                  {
+                    "name": "prepare",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "format",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "delete",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "mount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "unmount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "grow",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "create-volume",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  }
+                ],
+                "protected": false,
+                "readOnly": false,
+                "filesystem": "ext4",
+                "mounts": [
+                  "/mnt/qs-uuid-16f41a4bbbd6"
+                ],
+                "details": {
+                  "blockType": "loop",
+                  "bootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+                  "diskSequence": "150",
+                  "filesystemUUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+                  "holdersState": "fresh",
+                  "kernelName": "loop39",
+                  "logicalSectorBytes": "512",
+                  "majorMinor": "7:39",
+                  "mountRecords": "252 29 7:39 / /mnt/qs-uuid-16f41a4bbbd6 rw,noatime shared:88 - ext4 /proc/self/fd/10 rw",
+                  "mountState": "fresh",
+                  "physicalSectorBytes": "512"
+                }
+              },
+              "parent": {
+                "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+                "kind": "disk",
+                "name": "loop39",
+                "parents": [],
+                "owner": "unknown",
+                "currentPath": "/dev/loop39",
+                "identity": {
+                  "key": "/dev/loop39",
+                  "reliable": false,
+                  "reasonCode": "IDENTITY_UNRELIABLE"
+                },
+                "revision": "61da0aca273dd91f84cb85075dd06603",
+                "readState": "fresh",
+                "capacity": {
+                  "blockBytes": "33554432",
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "lsblk",
+                  "sampledAt": "2026-11-26T08:03:32.833699873Z"
+                },
+                "extent": null,
+                "consumers": [
+                  {
+                    "id": "mount:/mnt/qs-uuid-16f41a4bbbd6",
+                    "purpose": "挂载于 /mnt/qs-uuid-16f41a4bbbd6"
+                  }
+                ],
+                "operations": [
+                  {
+                    "name": "prepare",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "format",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "delete",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "mount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "unmount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "grow",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "create-volume",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  }
+                ],
+                "protected": false,
+                "readOnly": false,
+                "filesystem": "ext4",
+                "mounts": [
+                  "/mnt/qs-uuid-16f41a4bbbd6"
+                ],
+                "details": {
+                  "blockType": "loop",
+                  "bootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+                  "diskSequence": "150",
+                  "filesystemUUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+                  "holdersState": "fresh",
+                  "kernelName": "loop39",
+                  "logicalSectorBytes": "512",
+                  "majorMinor": "7:39",
+                  "mountRecords": "252 29 7:39 / /mnt/qs-uuid-16f41a4bbbd6 rw,noatime shared:88 - ext4 /proc/self/fd/10 rw",
+                  "mountState": "fresh",
+                  "physicalSectorBytes": "512"
+                }
+              },
+              "mountPoint": "/mnt/qs-uuid-16f41a4bbbd6",
+              "bounds": {
+                "start": "0",
+                "end": "65535"
+              },
+              "sector": "512",
+              "oldUUIDs": [
+                "f30f5665-aa6e-41b7-816e-c6f8015923a7"
+              ]
+            }
+          ]
+        }
+      },
+      "check": {
+        "fingerprint": "85b0121ef34f7ef4efd20cd10747224e81001f5bbe4543cc322956fb3d0be6fc",
+        "lockKeys": [
+          "disk:0bee1bc93edcb5bb34274fe00c0c8ffa"
+        ],
+        "resources": [
+          {
+            "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+            "kind": "disk",
+            "name": "loop39",
+            "parents": [],
+            "owner": "unknown",
+            "currentPath": "/dev/loop39",
+            "identity": {
+              "key": "/dev/loop39",
+              "reliable": false,
+              "reasonCode": "IDENTITY_UNRELIABLE"
+            },
+            "revision": "61da0aca273dd91f84cb85075dd06603",
+            "readState": "fresh",
+            "capacity": {
+              "blockBytes": "33554432",
+              "filesystemBytes": null,
+              "usedBytes": null,
+              "availableBytes": null,
+              "metadataUsedPercent": null,
+              "dataUsedPercent": null,
+              "vgFreeBytes": null,
+              "source": "lsblk",
+              "sampledAt": "2026-11-26T08:03:32.833699873Z"
+            },
+            "extent": null,
+            "consumers": [
+              {
+                "id": "mount:/mnt/qs-uuid-16f41a4bbbd6",
+                "purpose": "挂载于 /mnt/qs-uuid-16f41a4bbbd6"
+              }
+            ],
+            "operations": [
+              {
+                "name": "prepare",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "format",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "delete",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "mount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "unmount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "grow",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "create-volume",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              }
+            ],
+            "protected": false,
+            "readOnly": false,
+            "filesystem": "ext4",
+            "mounts": [
+              "/mnt/qs-uuid-16f41a4bbbd6"
+            ],
+            "details": {
+              "blockType": "loop",
+              "bootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+              "diskSequence": "150",
+              "filesystemUUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+              "holdersState": "fresh",
+              "kernelName": "loop39",
+              "logicalSectorBytes": "512",
+              "majorMinor": "7:39",
+              "mountRecords": "252 29 7:39 / /mnt/qs-uuid-16f41a4bbbd6 rw,noatime shared:88 - ext4 /proc/self/fd/10 rw",
+              "mountState": "fresh",
+              "physicalSectorBytes": "512"
+            }
+          }
+        ]
+      },
+      "expiresAt": "2026-11-26T08:08:33.605400078Z",
+      "signature": "c0220e46af90e0b8604a06dd7e8502f2ee97d75c69c4a5f5c11f00d5847bcb39"
+    },
+    "state": "succeeded",
+    "createdAt": "2026-11-26T08:03:35.305227753Z",
+    "updatedAt": "2026-11-26T08:03:39.814304306Z",
+    "steps": [
+      {
+        "name": "重新核对整份计划、来源及挂载位置",
+        "state": "succeeded"
+      },
+      {
+        "name": "loop39 · 卸载文件系统（保留开机配置）",
+        "state": "succeeded"
+      },
+      {
+        "name": "loop39 · 核实实际卸载结果",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "卸载实际文件系统",
+        "state": "succeeded"
+      }
+    ],
+    "observedResources": [
+      {
+        "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+        "kind": "disk",
+        "name": "loop39",
+        "parents": [],
+        "owner": "unknown",
+        "currentPath": "/dev/loop39",
+        "identity": {
+          "key": "/dev/loop39",
+          "reliable": false,
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "61da0aca273dd91f84cb85075dd06603",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "33554432",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-11-26T08:03:38.87380786Z"
+        },
+        "extent": null,
+        "consumers": [],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "filesystem": "ext4",
+        "mounts": [],
+        "details": {
+          "blockType": "loop",
+          "bootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+          "diskSequence": "150",
+          "filesystemUUID": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+          "holdersState": "fresh",
+          "kernelName": "loop39",
+          "logicalSectorBytes": "512",
+          "majorMinor": "7:39",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "physicalSectorBytes": "512"
+        }
+      },
+      {
+        "id": "filesystem:523b5ede7a42d1cfe3dd855e019573d5",
+        "kind": "filesystem",
+        "name": "ext4",
+        "parents": [
+          "disk:0bee1bc93edcb5bb34274fe00c0c8ffa"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/loop39",
+        "identity": {
+          "key": "/dev/loop39",
+          "reliable": false,
+          "uuid": "f30f5665-aa6e-41b7-816e-c6f8015923a7",
+          "reasonCode": "IDENTITY_UNRELIABLE"
+        },
+        "revision": "072fdf24e5b03fff2c4e6f3966053dd2",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "33554432",
+          "filesystemBytes": "33554432",
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk+ext4-superblock",
+          "sampledAt": "2026-11-26T08:03:38.87380786Z"
+        },
+        "extent": null,
+        "consumers": [],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "filesystem": "ext4",
+        "mounts": [],
+        "details": {
+          "ext4GeometrySampledAt": "2026-11-26T08:03:38.87380786Z",
+          "ext4GeometrySource": "ext4-superblock",
+          "ext4GeometryState": "fresh",
+          "ext4OfflineResizeReady": "false",
+          "ext4SuperblockState": "1",
+          "kernelName": "loop39",
+          "label": "QS_UUID_CASE",
+          "majorMinor": "7:39",
+          "mountRecords": "",
+          "mountState": "fresh"
+        }
+      }
+    ],
+    "observedReadState": "fresh",
+    "observedTopology": "be288e1b73fbc24078489210d8d054b5"
+  },
+  "cleanup": "only owned image/loop/UUID config removed"
+}

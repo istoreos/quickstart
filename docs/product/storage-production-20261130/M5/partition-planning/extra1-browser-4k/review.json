@@ -1,0 +1,451 @@
+{
+  "status": "passed",
+  "checks": [
+    "new owned native UI disk and exact boot fenced; no loop fixture or existing disk reused",
+    "1440-light default one, plus splits into two",
+    "1440-light count crosses superseded 12-operation limit and returns without writes",
+    "1440-light custom removal confirmation, Escape and undo retain draft",
+    "1440-light exact real preview; back retains name; no layout writes before confirmation",
+    "1440-dark default one, plus splits into two",
+    "1440-dark custom removal confirmation, Escape and undo retain draft",
+    "1440-dark exact real preview; back retains name; no layout writes before confirmation",
+    "390-light default one, plus splits into two",
+    "390-light custom removal confirmation, Escape and undo retain draft",
+    "390-light exact real preview; back retains name; no layout writes before confirmation",
+    "390-dark default one, plus splits into two",
+    "390-dark custom removal confirmation, Escape and undo retain draft",
+    "390-dark real 30s background poll keeps DOM, focus, input and scroll",
+    "390-dark exact real preview; back retains name; no layout writes before confirmation",
+    "mobile accepted response discarded, durable original key queried without another apply",
+    "actual mobile one apply creates 13 exact aligned EXT4 partitions with names, verified UUIDs and no mounts",
+    "result action enters shared real preserve-file mount flow",
+    "actual existing EXT4 unmount/remount preserves UUID and file hash; unmount preserves boot configuration"
+  ],
+  "screens": [
+    "planning-1440-light.png",
+    "review-1440-light.png",
+    "planning-1440-dark.png",
+    "review-1440-dark.png",
+    "preflight-denial-390-light.png",
+    "planning-390-light.png",
+    "review-390-light.png",
+    "planning-390-dark.png",
+    "review-390-dark.png",
+    "actual-result-mobile-dark.png"
+  ],
+  "errors": [],
+  "tasks": [
+    {
+      "id": "9d08ca7d733c9a2e3a8afa11862eb34d5257982bc5450252c1e435aa387bd530",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 16,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部文件系统准备",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "a919b1b3b3e520066077866eb020d880b5be5630dc45ddef0c2e4c3c59194753",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme1n1p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme1n1p1 · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme1n1p1 · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "289b6549e2d1af55dc559a12979f372e7062a80ee2f52bad3ca1882d91f34148",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme1n1p1 · 卸载文件系统（保留开机配置）",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme1n1p1 · 核实实际卸载结果",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "d1a73b032b145676e9b8dba4bb85a1255b2c132cfc12f0a9b1fae9d8a645acf2",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme1n1p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme1n1p1 · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme1n1p1 · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "preflights": [
+    {
+      "status": 200,
+      "at": 1796215336095,
+      "success": 0
+    },
+    {
+      "status": 200,
+      "at": 1796215351941,
+      "success": 0
+    },
+    {
+      "status": 200,
+      "at": 1796215362827,
+      "success": -1,
+      "error": "PROCESS_BUSY: 验收故障注入，目标仍有软件占用"
+    },
+    {
+      "status": 200,
+      "at": 1796215367236,
+      "success": 0
+    },
+    {
+      "status": 200,
+      "at": 1796215413777,
+      "success": 0
+    },
+    {
+      "status": 200,
+      "at": 1796215430914,
+      "success": 0
+    }
+  ],
+  "faultChecks": [
+    "injected denial is visible, focused, preserves drafts, makes no layout writes"
+  ],
+  "nativeDisk": true,
+  "vmSSHPort": 26572,
+  "logicalSectorBytes": "4096",
+  "imageID": "disk:82b6a8b6908e04b449659ea6eaef7bbe",
+  "imagePath": "/dev/nvme1n1",
+  "originalSubmissionKey": "ccb484aa9e7d361f1a488d5fa414c769",
+  "finalLayoutApplyCount": 1,
+  "appliedPartitionCount": 13,
+  "filesystems": [
+    {
+      "partID": "partition:dbdcb406ca9c54421a607cc408d0a8fb",
+      "path": "/dev/nvme1n1p1",
+      "uuid": "d777eb80-d20f-41a4-aee6-046a5684f00b",
+      "name": "照片 与下载 \"A\"",
+      "bytes": "33554432"
+    },
+    {
+      "partID": "partition:6817693db11df2cb27bf3e26e9ce850e",
+      "path": "/dev/nvme1n1p2",
+      "uuid": "8ba3e088-3a93-48b2-bf66-3389768b1e98",
+      "name": "归档资料",
+      "bytes": "16777216"
+    },
+    {
+      "partID": "partition:63bb053cac1c283add01ea66c908d7a6",
+      "path": "/dev/nvme1n1p3",
+      "uuid": "7c216e85-1aa3-404b-913f-95b1f2ac0e21",
+      "name": "quickstart",
+      "bytes": "440401920"
+    },
+    {
+      "partID": "partition:a6f2cd9de50abd71a878e2137aa09e5f",
+      "path": "/dev/nvme1n1p4",
+      "uuid": "1ab9bd2e-80f1-43d9-b7da-bd49be34a1cd",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:d292420b6d37764962e56efa25230ff6",
+      "path": "/dev/nvme1n1p5",
+      "uuid": "3037139c-2c5a-49d2-96c6-c463c6c2da96",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:229866075c9e5962d324553021a5a9f7",
+      "path": "/dev/nvme1n1p6",
+      "uuid": "76459d8f-f471-49ea-9f18-959798a18d08",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:b7fd8616052e6f8bf3dd4edf44367637",
+      "path": "/dev/nvme1n1p7",
+      "uuid": "8761331f-e7ec-4fbf-b6f0-356efd7389e1",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:79da09b246bfd75145343b2ce664f993",
+      "path": "/dev/nvme1n1p8",
+      "uuid": "dc31bdd5-0876-4362-a22b-e3c1eb717b89",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:77c53b2e1a50ab02c016b2aac9657761",
+      "path": "/dev/nvme1n1p9",
+      "uuid": "2ae5cd30-e57a-49b4-b8f7-2e25b9f36c91",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:3c7e28413fe08811828d4e0a3d5c8425",
+      "path": "/dev/nvme1n1p10",
+      "uuid": "375e10d6-98d6-4916-b71b-fa123891b73c",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:96b1bf2bbc01eabe308dd8cda1326656",
+      "path": "/dev/nvme1n1p11",
+      "uuid": "5c5c713a-b5c1-4ed5-9873-a585df098e2c",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:221364b24bbe4d690ba7548e3ac1b14d",
+      "path": "/dev/nvme1n1p12",
+      "uuid": "97c8d3bc-4dfd-4e70-9798-55b95c1e0ad5",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:4faaa33ba8ade2e9174a5307de9476c6",
+      "path": "/dev/nvme1n1p13",
+      "uuid": "cc77d517-d48c-437d-b020-c51c2ef41db9",
+      "name": "quickstart",
+      "bytes": "176160768"
+    }
+  ],
+  "mount": "/mnt/qs-m5-ui-native",
+  "retainedFile": {
+    "uuid": "d777eb80-d20f-41a4-aee6-046a5684f00b",
+    "sha256": "9407cbcbad708d960ac05f1349edf8660314d8e6b14e38892f64aad6b9ec92a9",
+    "mount": "/mnt/qs-m5-ui-native-manual",
+    "unmountFstabSHA256": "4665e196be81f5c39bf6c4b080c1391f07af9f537c293cfce4340de665b37a88"
+  }
+}

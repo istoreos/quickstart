@@ -1,0 +1,7 @@
+13247
+/boot:
+grub
+vmlinuz
+6a6f7699-8cb6-4dfd-9c8a-aff3bddf5807
+/dev/sdc1 /ext_overlay ext4 rw,relatime 0 0
+overlayfs:/overlay / overlay rw,noatime,lowerdir=/overlay/upper:/,upperdir=/ext_overlay/upper,workdir=/ext_overlay/work,xino=off 0 0

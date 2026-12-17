@@ -1,0 +1,118 @@
+{
+  "bootId": "f3429b87-f81b-4f98-92fa-38b52981b6de",
+  "lsblk": {
+    "blockdevices": [
+      {
+        "name": "sda",
+        "path": "/dev/sda",
+        "type": "disk",
+        "size": 2554331136,
+        "fstype": null,
+        "uuid": null,
+        "label": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null,
+        "children": [
+          {
+            "name": "sda1",
+            "path": "/dev/sda1",
+            "type": "part",
+            "size": 134217728,
+            "fstype": "vfat",
+            "uuid": "1234-ABCD",
+            "label": "kernel",
+            "mountpoint": "/boot",
+            "serial": null,
+            "wwn": null
+          },
+          {
+            "name": "sda2",
+            "path": "/dev/sda2",
+            "type": "part",
+            "size": 268435456,
+            "fstype": "squashfs",
+            "uuid": null,
+            "label": null,
+            "mountpoint": "/rom",
+            "serial": null,
+            "wwn": null
+          },
+          {
+            "name": "sda3",
+            "path": "/dev/sda3",
+            "type": "part",
+            "size": 2147483648,
+            "fstype": "ext4",
+            "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+            "label": "etc",
+            "mountpoint": "/overlay",
+            "serial": null,
+            "wwn": null
+          },
+          {
+            "name": "sda128",
+            "path": "/dev/sda128",
+            "type": "part",
+            "size": 244736,
+            "fstype": null,
+            "uuid": null,
+            "label": null,
+            "mountpoint": null,
+            "serial": null,
+            "wwn": null
+          }
+        ]
+      },
+      {
+        "name": "sdb",
+        "path": "/dev/sdb",
+        "type": "disk",
+        "size": 17179869184,
+        "fstype": "ext4",
+        "uuid": "e11d1614-8475-4674-9f21-9174c2085d5d",
+        "label": "LH_S4_BACKUP",
+        "mountpoint": "/mnt/vio4-0",
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "sdc",
+        "path": "/dev/sdc",
+        "type": "disk",
+        "size": 17179869184,
+        "fstype": null,
+        "uuid": null,
+        "label": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "sdd",
+        "path": "/dev/sdd",
+        "type": "disk",
+        "size": 68719476736,
+        "fstype": "ext4",
+        "uuid": "f371c867-d169-436f-b560-58dc3f4f482d",
+        "label": "mise-runtime",
+        "mountpoint": "/mnt/vio5-0",
+        "serial": null,
+        "wwn": null
+      }
+    ]
+  },
+  "resources": "MemTotal:        2009332 kB\nMemFree:         1203928 kB\nMemAvailable:    1685436 kB\n0.22 0.25 0.27 1/238 2066\nFilesystem           1K-blocks      Used Available Use% Mounted on\noverlayfs:/overlay     1992552     99828   1872244   5% /\n/proc/self/fd/9       16337788  13487232   1995312  87% /mnt/vio4-0\n/dev/sdd              65478188  33789604  31001112  52% /mnt/vio5-0\n",
+  "oomRecords": "0",
+  "backendVersion": "0.18.1-test20261204a af3fa98e3d1126516f0ddca62020c3da56c816a9 .20261205.051926",
+  "userAuthorization": "non-system disks in this VM may be deleted/formatted repeatedly for functional acceptance; sdb/sdc selected first, sdd runtime retained",
+  "actualActions": {
+    "newStorageTasks": 3,
+    "expectedBusyFailure": 1,
+    "successfulUnmount": 1,
+    "successfulRemount": 1,
+    "format": 0,
+    "partitionWrite": 0,
+    "systemReboot": 0
+  }
+}

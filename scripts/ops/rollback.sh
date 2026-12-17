@@ -43,6 +43,13 @@ if [ -d \"\${backup}\" ]; then
     elif [ -f \"\${backup}/quickstart-state.keep.absent\" ]; then
         rm -f /lib/upgrade/keep.d/quickstart-state
     fi
+    for item in guard hook; do
+        case \"\$item\" in guard) dest=/usr/libexec/quickstart-storage-guard ;; hook) dest=/etc/hotplug.d/block/10-mount ;; esac
+        if [ -f \"\${backup}/\$item\" ]; then
+            cp -p \"\${backup}/\$item\" \"\${dest}.quickstart-restore\"
+            mv \"\${dest}.quickstart-restore\" \"\$dest\"
+        elif [ -f \"\${backup}/\$item.absent\" ]; then rm -f \"\$dest\"; fi
+    done
     '${REMOTE_SERVICE}' start
 else
     test -f \"\${backup}\"

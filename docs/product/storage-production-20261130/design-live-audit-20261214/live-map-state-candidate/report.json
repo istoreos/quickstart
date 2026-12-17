@@ -1,0 +1,92 @@
+{
+  "checks": [
+    "real sda3 scope locks and preserves sda1/sda2 in the candidate UI",
+    "real sibling ranges remain locked after sda3 is staged for deletion",
+    "two new drafts are editable only in the selected extent",
+    "native preflight review preserves both siblings and changes sda3 only"
+  ],
+  "blocked": [],
+  "errors": [],
+  "allowedPreflights": [
+    "inspect",
+    "inspect",
+    "inspect",
+    "plans"
+  ],
+  "storageApplyCount": 0,
+  "mapMetrics": [
+    {
+      "text": "sda1\n🔒 锁定",
+      "box": {
+        "x": 853.875,
+        "y": 290.03125,
+        "width": 228.9375,
+        "height": 26,
+        "top": 290.03125,
+        "right": 1082.8125,
+        "bottom": 316.03125,
+        "left": 853.875
+      },
+      "state": {
+        "x": 855.875,
+        "y": 313.46875,
+        "width": 224.9375,
+        "height": 9.890625,
+        "top": 313.46875,
+        "right": 1080.8125,
+        "bottom": 323.359375,
+        "left": 855.875
+      },
+      "overflow": "hidden"
+    },
+    {
+      "text": "sda2\n🔒 锁定",
+      "box": {
+        "x": 1089,
+        "y": 290.03125,
+        "width": 135.421875,
+        "height": 26,
+        "top": 290.03125,
+        "right": 1224.421875,
+        "bottom": 316.03125,
+        "left": 1089
+      },
+      "state": {
+        "x": 1091,
+        "y": 313.46875,
+        "width": 131.421875,
+        "height": 9.890625,
+        "top": 313.46875,
+        "right": 1222.421875,
+        "bottom": 323.359375,
+        "left": 1091
+      },
+      "overflow": "hidden"
+    },
+    {
+      "text": "sda3\n✓ 已选中",
+      "box": {
+        "x": 1230.609375,
+        "y": 290.03125,
+        "width": 135.515625,
+        "height": 26,
+        "top": 290.03125,
+        "right": 1366.125,
+        "bottom": 316.03125,
+        "left": 1230.609375
+      },
+      "state": {
+        "x": 1232.609375,
+        "y": 313.46875,
+        "width": 131.515625,
+        "height": 9.890625,
+        "top": 313.46875,
+        "right": 1364.125,
+        "bottom": 323.359375,
+        "left": 1232.609375
+      },
+      "overflow": "hidden"
+    }
+  ],
+  "status": "passed"
+}

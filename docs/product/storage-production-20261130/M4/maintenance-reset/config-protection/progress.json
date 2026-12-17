@@ -1,0 +1,36 @@
+{
+  "status": "P1-P2-normal-config-after-arm-and-process-interruption-passed-C3-closed",
+  "design": {
+    "commit": "f11cc787",
+    "checks": 822,
+    "screenshots": 84,
+    "scope": "prototype only; user explicitly confirmed stop on config difference/unknown"
+  },
+  "backend": {
+    "domainRaceLog": "domain-r3.log",
+    "fullRegressionLog": "backend-full-r2.log",
+    "stageLog": "firmware-stage-r1.log",
+    "buildLog": "build-r2.log",
+    "passed": true
+  },
+  "productionBrowser": {
+    "passed": false,
+    "resetEntryOpen": false
+  },
+  "vm": {
+    "round1": "stopped local plan-file fence before apply; fixed unique lab path",
+    "round2": "actual same-config preflight UNKNOWN; raw layer vs merged-kernel semantics; reset apply 0, original VM preserved off",
+    "round3": "same-config signed plan and five differences passed (21 checks); invalid syntax safely closed via existing FSTAB_PENDING_UNKNOWN; narrower reason assertion stopped; no reset apply/reboot",
+    "maximumFailedRounds": 3,
+    "stopEvidence": "third-round-stop-readonly.json",
+    "authorizedExtraRound": "extra1/summary.json"
+  },
+  "unverified": [
+    "C3 production A reset frontend/schema/receipt/browser",
+    "Docker/Incus continuity after reset",
+    "F4d/full A/M5",
+    "physical power loss/media/ARM/outer deployment",
+    "simultaneous loss/corruption of canonical task and maintenance journals"
+  ],
+  "faultGateEvidence": "../fault-gates/partial-summary.json"
+}

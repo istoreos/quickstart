@@ -1,0 +1,70 @@
+{
+  "id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+  "displayName": "QuickStart M07 local sample",
+  "kind": "system_container",
+  "imageId": "00000000-0000-7000-8000-000000000707",
+  "createSource": "image",
+  "generation": 1,
+  "desiredState": "running",
+  "actualState": "running",
+  "health": {
+    "status": "degraded",
+    "reasons": [
+      "dhcp_address_pending"
+    ]
+  },
+  "autostart": true,
+  "shutdownTimeoutSeconds": 30,
+  "bootOrder": "disk",
+  "secureBoot": false,
+  "usbDevices": [],
+  "resources": {
+    "cpu": {
+      "requested": 1,
+      "effective": 1,
+      "capability": {
+        "status": "supported",
+        "reason": "incus_config_observed"
+      }
+    },
+    "memoryBytes": {
+      "requested": 268435456,
+      "effective": 268435456,
+      "capability": {
+        "status": "supported",
+        "reason": "incus_config_observed"
+      }
+    },
+    "swapBytes": {
+      "requested": 0,
+      "effective": null,
+      "capability": {
+        "status": "unknown",
+        "reason": "host_swap_accounting_unavailable"
+      }
+    },
+    "rootDiskBytes": {
+      "requested": null,
+      "effective": null,
+      "capability": {
+        "status": "unsupported",
+        "reason": "ext4_dir_quota_unsupported"
+      }
+    }
+  },
+  "capabilities": {
+    "environment.system_container": {
+      "status": "supported",
+      "reason": "runtime_configured"
+    }
+  },
+  "lanIdentity": {
+    "macAddress": "6a:5d:69:c0:8d:7c",
+    "ipAddresses": [],
+    "hostname": "lh-01a20529bd297ff0a52e2ee036c1812b",
+    "observedAt": "2026-11-22T21:29:18.651201705Z"
+  },
+  "createdAt": "2026-11-22T21:29:11.209132782Z",
+  "updatedAt": "2026-11-22T21:29:18.651201705Z",
+  "observedAt": "2026-11-22T21:29:18.651201705Z"
+}

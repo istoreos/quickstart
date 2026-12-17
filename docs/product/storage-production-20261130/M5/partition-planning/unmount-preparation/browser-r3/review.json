@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "checks": [
+    "exact new VM boot, 128 mounted EXT4 UUIDs and selected disk fenced",
+    "1440-light background refresh retains all target rows, checkbox focus, DOM and scroll",
+    "1440-light explicit confirmation can be canceled with no unmount or layout writes",
+    "1440-dark background refresh retains all target rows, checkbox focus, DOM and scroll",
+    "1440-dark explicit confirmation can be canceled with no unmount or layout writes",
+    "390-light background refresh retains all target rows, checkbox focus, DOM and scroll",
+    "390-light explicit confirmation can be canceled with no unmount or layout writes",
+    "390-dark background refresh retains all target rows, checkbox focus, DOM and scroll",
+    "390-dark explicit confirmation can be canceled with no unmount or layout writes",
+    "mobile discarded acceptance response resolves original key with no second apply",
+    "single native task actually unmounts 128 filesystems with every partition and EXT4 UUID retained",
+    "exit after preparation does not replay, format, write GPT or automatically remount"
+  ],
+  "screens": [
+    "preparation-1440-light.png",
+    "confirmed-before-cancel-1440-light.png",
+    "preparation-1440-dark.png",
+    "confirmed-before-cancel-1440-dark.png",
+    "preparation-390-light.png",
+    "confirmed-before-cancel-390-light.png",
+    "preparation-390-dark.png",
+    "confirmed-before-cancel-390-dark.png",
+    "prepared-mobile-dark.png"
+  ],
+  "errors": [],
+  "inspectTargets": [
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "rangeId": ""
+    },
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "rangeId": ""
+    },
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "rangeId": ""
+    },
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "rangeId": ""
+    },
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "rangeId": ""
+    },
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "rangeId": ""
+    },
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "rangeId": ""
+    }
+  ],
+  "submissions": [
+    {
+      "key": "616b405c6087d27bea084b4a5e93b63e",
+      "operations": 128,
+      "bytes": 388838,
+      "kind": "unmount"
+    }
+  ],
+  "layoutApplyCount": 0,
+  "otherWriteCount": 0,
+  "taskId": "3f8ab51c4386a34d2f5a76bdaff613085a803ab544fd5c0c6c88339bc50fe46d",
+  "task": {
+    "id": "3f8ab51c4386a34d2f5a76bdaff613085a803ab544fd5c0c6c88339bc50fe46d",
+    "state": "succeeded",
+    "steps": [
+      {
+        "name": "核对整盘卸载准备范围",
+        "state": "succeeded"
+      },
+      {
+        "name": "卸载第 1–16 项并核实结果",
+        "state": "succeeded"
+      },
+      {
+        "name": "卸载第 17–32 项并核实结果",
+        "state": "succeeded"
+      },
+      {
+        "name": "卸载第 33–48 项并核实结果",
+        "state": "succeeded"
+      },
+      {
+        "name": "卸载第 49–64 项并核实结果",
+        "state": "succeeded"
+      },
+      {
+        "name": "卸载第 65–80 项并核实结果",
+        "state": "succeeded"
+      },
+      {
+        "name": "卸载第 81–96 项并核实结果",
+        "state": "succeeded"
+      },
+      {
+        "name": "卸载第 97–112 项并核实结果",
+        "state": "succeeded"
+      },
+      {
+        "name": "卸载第 113–128 项并核实结果",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 128,
+        "name": "卸载实际文件系统",
+        "state": "succeeded"
+      }
+    ]
+  }
+}

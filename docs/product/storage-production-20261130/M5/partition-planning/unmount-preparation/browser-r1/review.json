@@ -1,0 +1,22 @@
+{
+  "status": "stopped-preserve-original-preparation-and-fixture",
+  "checks": [
+    "exact new VM boot, 128 mounted EXT4 UUIDs and selected disk fenced",
+    "1440-light background refresh retains all target rows, checkbox focus, DOM and scroll"
+  ],
+  "screens": [
+    "preparation-1440-light.png",
+    "confirmed-before-cancel-1440-light.png"
+  ],
+  "errors": [],
+  "inspectTargets": [
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "rangeId": ""
+    }
+  ],
+  "submissions": [],
+  "layoutApplyCount": 0,
+  "otherWriteCount": 0,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ null\n- 'disk:de73a1bcba588ae95e5036de15e14135'\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-editor-unmount-live.cjs:26:219"
+}

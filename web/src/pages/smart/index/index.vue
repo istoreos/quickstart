@@ -177,12 +177,10 @@ onBeforeUnmount(() => {
 })
 // 保存全局配置
 const onSubimtSave = async () => {
-    await props.saveData({
-        global: config.global,
-        devices: props.config.devices,
-        tasks: props.config.tasks,
-    })
-    setConfig()
+    try {
+        await props.saveData({global: config.global,devices: props.config.devices,tasks: props.config.tasks})
+        setConfig()
+    } catch { /* The parent shows the save error and retains the edited values. */ }
 }
 // 查询设备详情
 const onDiskInfo = (item: SmartDiskInfo) => {
@@ -222,6 +220,8 @@ const onEditDisk = async (info: SmartDiskInfo, index: number) => {
             // 如果找到设备
             if (tmpIndex >= 0) {
                 tmpDevices[tmpIndex] = device
+            } else {
+                tmpDevices.push(device)
             }
             const tmpDeviceMap = new Map<string, null>()
             tmpDevices.forEach((item) => {

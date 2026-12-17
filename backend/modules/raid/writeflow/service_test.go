@@ -4,13 +4,17 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/istoreos/quickstart/backend/modules/raid/inventory"
+	"github.com/istoreos/quickstart/backend/modules/raid/writecommands"
+	"github.com/istoreos/quickstart/backend/modules/storage/lease"
 	"reflect"
 	"strings"
 	"testing"
 )
 
 type fakeStore struct {
-	disks map[string]*Disk
+	disks     map[string]*Disk
+	partPaths map[string]string
 
 	freeMd int
 
@@ -24,6 +28,10 @@ type fakeStore struct {
 	runRemoveErr  error
 	runRecoverErr error
 	genConfigErr  error
+	uuidErr       error
+	removedUUID   string
+	growErr       error
+	countErr      error
 	rawUnmountErr error
 	addStderr     string
 	activeDevices uint64
@@ -73,9 +81,12 @@ func (store *fakeStore) Erase(ctx context.Context, path string) error {
 	return store.eraseErr
 }
 
-func (store *fakeStore) MakeRaidPart(ctx context.Context, path string) error {
+func (store *fakeStore) MakeRaidPart(ctx context.Context, path string) (string, error) {
 	store.events = append(store.events, "make-part:"+path)
-	return store.makePartErr
+	if resolved := store.partPaths[path]; resolved != "" {
+		return resolved, store.makePartErr
+	}
+	return inventory.DiskToPart(path, "1"), store.makePartErr
 }
 
 func (store *fakeStore) WaitAfterPartition(ctx context.Context) {
@@ -86,23 +97,28 @@ func (store *fakeStore) WaitAfterCreate(ctx context.Context) {
 	store.events = append(store.events, "wait-create")
 }
 
+func (store *fakeStore) CheckCreateDestination(context.Context, string) error { return nil }
+
 func (store *fakeStore) FindFreeMd(min int) int {
 	store.events = append(store.events, "find-md")
 	return store.freeMd
 }
 
-func (store *fakeStore) RunCreate(ctx context.Context, command string) error {
+func (store *fakeStore) RunCreate(ctx context.Context, path, level string, members []string) error {
+	command := writecommands.BuildCreateCommand(path, level, members)
 	store.events = append(store.events, "create:"+command)
 	return store.runCreateErr
 }
 
-func (store *fakeStore) CleanupCreatedDevice(ctx context.Context, path string) {
-	store.events = append(store.events, "cleanup:"+path)
-}
-
-func (store *fakeStore) GenerateMdadmConfig(ctx context.Context) error {
+func (store *fakeStore) GenerateMdadmConfig(ctx context.Context, removedUUID string) error {
+	store.removedUUID = removedUUID
 	store.events = append(store.events, "gen-config")
 	return store.genConfigErr
+}
+
+func (store *fakeStore) ArrayUUID(ctx context.Context, path string) (string, error) {
+	store.events = append(store.events, "array-uuid:"+path)
+	return "11111111:22222222:33333333:44444444", store.uuidErr
 }
 
 func (store *fakeStore) UnmountMountPath(ctx context.Context, mountPath string) error {
@@ -110,7 +126,8 @@ func (store *fakeStore) UnmountMountPath(ctx context.Context, mountPath string) 
 	return store.rawUnmountErr
 }
 
-func (store *fakeStore) RunDelete(ctx context.Context, commands []string) error {
+func (store *fakeStore) RunDelete(ctx context.Context, path string, members []string) error {
+	commands := writecommands.BuildDeleteCommands(path, members)
 	store.events = append(store.events, "delete:"+fmt.Sprint(commands))
 	return store.runDeleteErr
 }
@@ -119,26 +136,31 @@ func (store *fakeStore) RemoveDeletedDevice(ctx context.Context, path string) {
 	store.events = append(store.events, "remove:"+path)
 }
 
-func (store *fakeStore) ActiveDeviceCount(ctx context.Context, path string) uint64 {
+func (store *fakeStore) ActiveDeviceCount(ctx context.Context, path string) (uint64, error) {
 	store.events = append(store.events, "active-count:"+path)
-	return store.activeDevices
+	return store.activeDevices, store.countErr
 }
 
-func (store *fakeStore) RunAdd(ctx context.Context, command string) (string, error) {
+func (store *fakeStore) RunAdd(ctx context.Context, path, member string) (string, error) {
+	command := writecommands.BuildAddCommand(path, member)
 	store.events = append(store.events, "add:"+command)
 	return store.addStderr, store.runAddErr
 }
 
-func (store *fakeStore) Grow(ctx context.Context, command string) {
+func (store *fakeStore) Grow(ctx context.Context, path string, count uint64) error {
+	command := writecommands.BuildGrowCommand(path, count)
 	store.events = append(store.events, "grow:"+command)
+	return store.growErr
 }
 
-func (store *fakeStore) RunRemove(ctx context.Context, commands []string) error {
+func (store *fakeStore) RunRemove(ctx context.Context, path, member string) error {
+	commands := writecommands.BuildRemoveCommands(path, member)
 	store.events = append(store.events, "remove-member:"+fmt.Sprint(commands))
 	return store.runRemoveErr
 }
 
-func (store *fakeStore) RunRecover(ctx context.Context, commands []string) error {
+func (store *fakeStore) RunRecover(ctx context.Context, path, member string) error {
+	commands := writecommands.BuildRecoverCommands(path, member)
 	store.events = append(store.events, "recover:"+fmt.Sprint(commands))
 	return store.runRecoverErr
 }
@@ -175,7 +197,7 @@ func TestCreatePreparesDisksCreatesArrayAndGeneratesConfig(t *testing.T) {
 		"erase:/dev/sdb",
 		"make-part:/dev/sdb",
 		"wait-partition",
-		"create:mdadm -C /dev/md1 --run --quiet --assume-clean --homehost=any -n 2 -l 1 /dev/sda1 /dev/sdb1",
+		"create:mdadm -C /dev/md1 --run --quiet --homehost=any -n 2 -l 1 /dev/sda1 /dev/sdb1",
 		"gen-config",
 		"wait-create",
 	}
@@ -239,7 +261,7 @@ func TestCreateRejectsExistingRaidMember(t *testing.T) {
 	}
 }
 
-func TestCreateCleansUpDeviceWhenMdadmCreateFails(t *testing.T) {
+func TestCreateFailurePreservesCauseAndDoesNotGuessCleanupOrRetry(t *testing.T) {
 	t.Parallel()
 
 	store := &fakeStore{
@@ -255,12 +277,11 @@ func TestCreateCleansUpDeviceWhenMdadmCreateFails(t *testing.T) {
 		Level:       "raid1",
 		DevicePaths: []string{"/dev/sda", "/dev/sdb"},
 	})
-	wantErr := "raid创建失败,请重试 mdadm -C /dev/md2 --run --quiet --assume-clean --homehost=any -n 2 -l 1 /dev/sda1 /dev/sdb1"
-	if err == nil || err.Error() != wantErr {
-		t.Fatalf("unexpected error:\nwant=%q\ngot=%v", wantErr, err)
+	if !errors.Is(err, store.runCreateErr) || !strings.Contains(err.Error(), "不要重复清盘") {
+		t.Fatal(err)
 	}
-	if last := store.events[len(store.events)-1]; last != "cleanup:/dev/md2" {
-		t.Fatalf("expected cleanup as final event, got %#v", store.events)
+	if last := store.events[len(store.events)-1]; !strings.HasPrefix(last, "create:") {
+		t.Fatal("failure executed unverified cleanup", store.events)
 	}
 }
 
@@ -278,6 +299,7 @@ func TestDeleteUnmountsStopsRemovesAndRegeneratesConfig(t *testing.T) {
 	}
 
 	want := []string{
+		"array-uuid:/dev/md1",
 		"raw-unmount:/mnt/raid",
 		"delete:[mdadm --stop /dev/md1 mdadm --remove /dev/md1 mdadm --zero-superblock /dev/sda1 /dev/sdb1]",
 		"remove:/dev/md1",
@@ -317,10 +339,10 @@ func TestAddPreparesMemberAddsAndGrowsArray(t *testing.T) {
 	}
 
 	want := []string{
+		"active-count:/dev/md1",
 		"erase:/dev/sdc",
 		"make-part:/dev/sdc",
 		"wait-partition",
-		"active-count:/dev/md1",
 		"add:mdadm -a /dev/md1 /dev/sdc1",
 		"grow:mdadm -G /dev/md1 -n 3",
 	}
@@ -332,7 +354,7 @@ func TestAddPreparesMemberAddsAndGrowsArray(t *testing.T) {
 func TestAddWrapsAddErrorWithStderr(t *testing.T) {
 	t.Parallel()
 
-	store := &fakeStore{runAddErr: errors.New("failed"), addStderr: "stderr"}
+	store := &fakeStore{activeDevices: 2, runAddErr: errors.New("failed"), addStderr: "stderr"}
 	err := NewService(store).Add(context.Background(), MemberInput{Path: "/dev/md1", MemberPath: "/dev/sdc"})
 	if err == nil || err.Error() != "扩充成员失败 stderr" {
 		t.Fatalf("unexpected add error: %v", err)
@@ -362,7 +384,7 @@ func TestRemoveWrapsError(t *testing.T) {
 
 	store := &fakeStore{runRemoveErr: errors.New("failed")}
 	err := NewService(store).Remove(context.Background(), MemberInput{Path: "/dev/md1", MemberPath: "/dev/sdc1"})
-	if err == nil || err.Error() != "删除成员失败" {
+	if !errors.Is(err, store.runRemoveErr) || !strings.Contains(err.Error(), "当前成员状态") {
 		t.Fatalf("unexpected remove error: %v", err)
 	}
 }
@@ -417,13 +439,91 @@ func TestRecoverPreparesMemberWhenExistingRaidPartitionIsNotUsed(t *testing.T) {
 	}
 }
 
-func TestRecoverWrapsErrorWithCommand(t *testing.T) {
+func TestRecoverPreservesCauseAndRequestsStateVerification(t *testing.T) {
 	t.Parallel()
 
 	store := &fakeStore{runRecoverErr: errors.New("failed")}
 	err := NewService(store).Recover(context.Background(), RecoverInput{Path: "/dev/md1", MemberPath: "/dev/sdc"})
-	want := "恢复失败 mdadm -a /dev/md1 /dev/sdc1"
-	if err == nil || err.Error() != want {
-		t.Fatalf("unexpected recover error:\nwant=%q\ngot=%v", want, err)
+	if !errors.Is(err, store.runRecoverErr) || !strings.Contains(err.Error(), "核对当前成员状态") {
+		t.Fatal(err)
+	}
+}
+
+func TestConfirmedExistingRecoveryNeverFallsBackToErase(t *testing.T) {
+	ctx := lease.WithExistingRaidMember(context.Background(), "/dev/sdc")
+	for _, valid := range []bool{false, true} {
+		store := &fakeStore{disks: map[string]*Disk{"/dev/sdc": {Path: "/dev/sdc", Partitions: []Partition{{Path: "/dev/sdc1", IsRaidOn: valid}}}}}
+		err := NewService(store).Recover(ctx, RecoverInput{Path: "/dev/md0", MemberPath: "/dev/sdc", CheckRaidPartition: true})
+		if (err == nil) != valid {
+			t.Fatal(valid, err)
+		}
+		for _, event := range store.events {
+			if strings.HasPrefix(event, "erase:") {
+				t.Fatal("unconfirmed destructive fallback", store.events)
+			}
+		}
+	}
+}
+
+func TestNewMembersUseResolvedPartitionWithoutConstructingDeviceNames(t *testing.T) {
+	for _, action := range []string{"create", "add", "recover"} {
+		store := &fakeStore{freeMd: 2, activeDevices: 2, disks: map[string]*Disk{"sda": {Path: "/dev/sda"}, "sdb": {Path: "/dev/sdb"}}, partPaths: map[string]string{"/dev/sda": "/dev/actual-a", "/dev/sdb": "/dev/actual-b"}}
+		var err error
+		switch action {
+		case "create":
+			_, err = NewService(store).Create(context.Background(), CreateInput{Level: "raid1", DevicePaths: []string{"/dev/sda", "/dev/sdb"}})
+		case "add":
+			err = NewService(store).Add(context.Background(), MemberInput{Path: "/dev/md2", MemberPath: "/dev/sda"})
+		case "recover":
+			err = NewService(store).Recover(context.Background(), RecoverInput{Path: "/dev/md2", MemberPath: "/dev/sda"})
+		}
+		if err != nil {
+			t.Fatal(action, err)
+		}
+		joined := strings.Join(store.events, "\n")
+		if !strings.Contains(joined, "/dev/actual-a") || strings.Contains(joined, "/dev/sda1") {
+			t.Fatal(action, store.events)
+		}
+	}
+}
+
+func TestGrowFailureReportsPartialAddAndNeverRepeatsErase(t *testing.T) {
+	cause := errors.New("injected grow failure")
+	store := &fakeStore{activeDevices: 2, growErr: cause}
+	err := NewService(store).Add(context.Background(), MemberInput{Path: "/dev/md1", MemberPath: "/dev/sdc"})
+	if !errors.Is(err, cause) || !strings.Contains(err.Error(), "PARTIAL_RAID_ADD") {
+		t.Fatal(err)
+	}
+	erases := 0
+	for _, event := range store.events {
+		if event == "erase:/dev/sdc" {
+			erases++
+		}
+	}
+	if erases != 1 || !strings.HasPrefix(store.events[len(store.events)-1], "grow:") {
+		t.Fatal(store.events)
+	}
+}
+func TestUnverifiedActiveCountStopsBeforeMemberPreparation(t *testing.T) {
+	for _, cause := range []error{nil, errors.New("detail failed")} {
+		store := &fakeStore{countErr: cause}
+		err := NewService(store).Add(context.Background(), MemberInput{Path: "/dev/md1", MemberPath: "/dev/sdc"})
+		if err == nil || len(store.events) != 1 || store.events[0] != "active-count:/dev/md1" {
+			t.Fatal(err, store.events)
+		}
+	}
+}
+
+func TestDeleteRemovesOnlyTheUUIDVerifiedBeforeStopping(t *testing.T) {
+	store := &fakeStore{}
+	if err := NewService(store).Delete(context.Background(), DeleteInput{Path: "/dev/md1", Members: []string{"/dev/sdb1"}}); err != nil {
+		t.Fatal(err)
+	}
+	if store.removedUUID != "11111111:22222222:33333333:44444444" {
+		t.Fatal(store.removedUUID)
+	}
+	failed := &fakeStore{uuidErr: errors.New("UUID lookup failed")}
+	if err := NewService(failed).Delete(context.Background(), DeleteInput{Path: "/dev/md1"}); err == nil || len(failed.events) != 1 {
+		t.Fatal(err, failed.events)
 	}
 }

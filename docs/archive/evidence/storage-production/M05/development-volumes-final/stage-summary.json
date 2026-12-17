@@ -1,0 +1,45 @@
+{
+  "stage": "M05 system-volume lifecycle",
+  "milestoneStatus": "in-progress",
+  "optimizationRounds": 0,
+  "backend": {
+    "packages": 33,
+    "passedTestResults": 1497
+  },
+  "web": {
+    "pass": 223,
+    "skip": 1
+  },
+  "racePackages": [
+    "storage/lvm",
+    "storage/ext4info",
+    "storage/inventory",
+    "storage/ownership",
+    "storage/writeguard"
+  ],
+  "vmEvidence": {
+    "normalCreate": "../initial/vm-signed-create-lighthost-management-volume-3.json",
+    "partialNewVolume": "../initial/vm-signed-create-volume-2.json",
+    "explicitFinish": "../initial/vm-signed-finish-volume.json",
+    "blockGrowAndFSRefusal": "../initial/vm-signed-grow-volume.json",
+    "filesystemOnlyRecovery": "../initial/vm-signed-filesystem-only-online.json",
+    "fileHashAfterRecovery": "../initial/vm-volume-file-after-filesystem-only-grow.json",
+    "deleteAndSiblingHash": "../initial/vm-signed-delete-volume-sibling-hash.json",
+    "supervisorFault": "../initial/vm-supervisor-fd-fault-probe.json"
+  },
+  "remaining": [
+    "fixed purpose layouts",
+    "production routes and UI",
+    "capacity pressure and discard VM cases",
+    "VM reboot",
+    "complete M05 self-check and fixed-commit review"
+  ],
+  "physicalHardwareValidated": false,
+  "compileOnly": [
+    "linux/arm64",
+    "linux/armv7"
+  ],
+  "developmentCorrections": [
+    "ARMv7 test fixture constant made explicitly uint64; product byte quantities already use uint64"
+  ]
+}

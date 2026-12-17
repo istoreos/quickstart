@@ -1,0 +1,6 @@
+#!/bin/sh /etc/rc.common
+START=10
+start() {
+ umask 077
+ /etc/quickstart/storage/m07-3d0a-tools/quickstart-storage-host-lab restore-boot-images > /etc/quickstart/storage/m07-3d0a-tools/restore.stdout 2> /etc/quickstart/storage/m07-3d0a-tools/restore.stderr
+}

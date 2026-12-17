@@ -1,0 +1,120 @@
+{
+  "status": "passed-K2-installed-native-partial-and-original-resume",
+  "scope": "authorized extra2; installed Web b8bf88d3/backend 6d210d92; actual original LV/EXT4/task; no fixtures or asset substitution",
+  "checks": [
+    "1440-light original partial volume shows actual EXT4 unmounted, with guarded continuation",
+    "1440-light disabled continuation retains native target-occupancy reason without preflight or apply",
+    "1440-light actual-protected-partial-volume no horizontal overflow",
+    "1440-light actual failed task exposes successful mkfs and guarded remaining stage without replay",
+    "1440-light original-failed-task no horizontal overflow",
+    "1440-light readonly inspection adds no storage task",
+    "1440-dark original partial volume shows actual EXT4 unmounted, with guarded continuation",
+    "1440-dark disabled continuation retains native target-occupancy reason without preflight or apply",
+    "1440-dark actual-protected-partial-volume no horizontal overflow",
+    "1440-dark actual failed task exposes successful mkfs and guarded remaining stage without replay",
+    "1440-dark original-failed-task no horizontal overflow",
+    "1440-dark readonly inspection adds no storage task",
+    "390-light original partial volume shows actual EXT4 unmounted, with guarded continuation",
+    "390-light disabled continuation retains native target-occupancy reason without preflight or apply",
+    "390-light actual-protected-partial-volume no horizontal overflow",
+    "390-light actual failed task exposes successful mkfs and guarded remaining stage without replay",
+    "390-light original-failed-task no horizontal overflow",
+    "390-light readonly inspection adds no storage task",
+    "390-dark original partial volume shows actual EXT4 unmounted, with guarded continuation",
+    "390-dark disabled continuation retains native target-occupancy reason without preflight or apply",
+    "390-dark actual-protected-partial-volume no horizontal overflow",
+    "390-dark actual failed task exposes successful mkfs and guarded remaining stage without replay",
+    "390-dark original-failed-task no horizontal overflow",
+    "390-dark readonly inspection adds no storage task",
+    "explicit installed-page refresh requalifies only the original volume after exact fixture removal",
+    "fresh native resume plan targets original LV/EXT4 and contains no recreate or reformat",
+    "unified review explicitly retains existing EXT4 and original mount/disabled boot policy",
+    "final original-volume resume requires explicit acknowledgement",
+    "preserve-existing-files resume follows native acknowledgement-only confirmation",
+    "resume review-original-no-format no horizontal overflow",
+    "one real explicit resume succeeds on same UUIDs without another mkfs or lvcreate",
+    "actual original directory is mounted and boot policy remains disabled",
+    "real result identifies verified directory and preserves old failed task",
+    "resume completed-original-volume no horizontal overflow",
+    "exactly one new task after explicit original resume"
+  ],
+  "screens": [
+    "1440-light-actual-protected-partial-volume.png",
+    "1440-light-original-failed-task.png",
+    "1440-dark-actual-protected-partial-volume.png",
+    "1440-dark-original-failed-task.png",
+    "390-light-actual-protected-partial-volume.png",
+    "390-light-original-failed-task.png",
+    "390-dark-actual-protected-partial-volume.png",
+    "390-dark-original-failed-task.png",
+    "resume-review-original-no-format.png",
+    "resume-completed-original-volume.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "occupancyProtections": [
+    {
+      "tag": "1440-light",
+      "reason": "目标目录已有文件，不能被挂载遮盖"
+    },
+    {
+      "tag": "1440-dark",
+      "reason": "目标目录已有文件，不能被挂载遮盖"
+    },
+    {
+      "tag": "390-light",
+      "reason": "目标目录已有文件，不能被挂载遮盖"
+    },
+    {
+      "tag": "390-dark",
+      "reason": "目标目录已有文件，不能被挂载遮盖"
+    }
+  ],
+  "forwardedStorageApplies": 1,
+  "reboots": 0,
+  "fixtureCleanup": {
+    "status": "removed-only-exact-owned-blocker",
+    "storageApplyCount": 0,
+    "reboots": 0
+  },
+  "originalKeySHA256": "7a0d96a7af3e2fdd7bad598087f154082bfaac19d6a0c85e982d60a3c32853af",
+  "resumeTaskId": "65f483fae5db296ee0f64a5ca0614e8d45f7ad6770c2b231a30fbd9f676347ef",
+  "resumeTask": {
+    "id": "65f483fae5db296ee0f64a5ca0614e8d45f7ad6770c2b231a30fbd9f676347ef",
+    "state": "succeeded",
+    "steps": [
+      {
+        "name": "系统卷操作：finish-system-volume",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "挂载已核实的EXT4文件系统",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      }
+    ]
+  },
+  "actual": {
+    "resourceId": "lv:6z9NcQ-D8l2-0exU-5v6i-soFF-qo24-bpV9V4",
+    "volumeUUID": "6z9NcQ-D8l2-0exU-5v6i-soFF-qo24-bpV9V4",
+    "filesystemUUID": "998bd954-4bf8-4a15-9bb2-12cc4f74169d",
+    "mounts": [
+      "/mnt/qs-core-k2-f17f0cbb8063731d92a6e7d5"
+    ],
+    "automaticMount": "false"
+  }
+}

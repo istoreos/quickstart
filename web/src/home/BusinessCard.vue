@@ -13,16 +13,17 @@ import NetworkWidgetDialog from './NetworkWidgetDialog.vue'
 import StudioGlyph from './HomeGlyph.vue'
 import {widget,type WidgetId} from './layout/rowLayout'
 import {serviceState,domainState,stateLabel} from './servicePresentation'
+import {projectStorage} from '../storage/projection'
 const props=defineProps<{id:WidgetId;data:Record<string,any>;errors:Record<string,string>;summary?:boolean}>()
 defineEmits<{(e:'retry'):void}>()
 const details=ref(false),english=window.vue_lang==='en',t=(zh:string,en:string)=>english?en:zh
-const titles:Record<string,[string,string]>={storage:['磁盘信息','Disk information'],sharing:['存储服务','Storage services'],docker:['Docker','Docker'],downloads:['下载服务','Download services'],remote:['远程域名','Remote domains'],system:['系统信息','System information']}
-const title=computed(()=>t(...titles[props.id])),aliases:Record<string,string>={storage:'disks',downloads:'download'},channel=computed(()=>aliases[props.id]||props.id),failure=computed(()=>props.id==='storage'?props.errors.disks&&props.errors.raid:props.errors[channel.value]||props.id==='system'&&props.errors.version)
+const titles:Record<string,[string,string]>={storage:['硬盘与存储','Disks & storage'],sharing:['存储服务','Storage services'],docker:['Docker','Docker'],downloads:['下载服务','Download services'],remote:['远程域名','Remote domains'],system:['系统信息','System information']}
+const title=computed(()=>t(...titles[props.id])),aliases:Record<string,string>={downloads:'download'},channel=computed(()=>aliases[props.id]||props.id),failure=computed(()=>props.errors[channel.value]||props.id==='system'&&props.errors.version)
 const summaryLines=computed(()=>{
  const d=props.data
  if(props.id==='system'&&!d.system)return [t('读取中','Loading')]
  if(props.id==='system')return [t('CPU使用率','CPU usage')+' '+(d.system?.cpuUsage||0)+'% · '+t('CPU温度','CPU temperature')+' '+(d.system?.cpuTemperature||0)+'℃',t('内存使用率','Memory usage')+' '+(100-(d.system?.memAvailablePercentage||100))+'%',d.version?.firmwareVersion||t('读取中','Loading')]
- if(props.id==='storage')return [`${props.errors.disks||!d.disks?'—':d.disks.disks?.length||0} ${t('块磁盘','disks')} · RAID ${props.errors.raid||!d.raid?'—':d.raid.disks?.length||0}`,...(props.errors.disks||props.errors.raid?[t('部分磁盘信息暂不可用','Some disk information is unavailable')]:[])]
+ if(props.id==='storage')return [`${!d.storage?'—':projectStorage(d.storage).physicalDisks.length} ${t('块磁盘','disks')} · RAID ${!d.storage?'—':projectStorage(d.storage).arrays.length}`,...(d.storage?.readState!=='fresh'?[t('存储信息尚未确认或已过期','Storage information is unconfirmed or stale')]:[])]
  if(props.id==='sharing')return d.sharing?[`易有云 · ${d.sharing.linkease?.enabel?t('已配置','Configured'):t('未配置','Not configured')}`,`SAMBA · ${d.sharing.sambas?.length?t('已启用','Enabled'):t('未启用','Disabled')}`,`WEBDAV · ${d.sharing.webdav?.path?t('已启用','Enabled'):t('未启用','Disabled')}`]:[t('读取中','Loading')]
  if(props.id==='docker')return [d.docker?stateLabel(serviceState(d.docker.status),english):t('读取中','Loading'),d.docker?.status==='running'?d.docker.path:''].filter(Boolean)
  if(props.id==='downloads')return ['aria2','qbittorrent','transmission'].map(name=>`${name} · ${d.download?stateLabel(serviceState(d.download[name]?.status),english):t('读取中','Loading')}`)

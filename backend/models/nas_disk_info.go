@@ -12,7 +12,7 @@ type NasDiskInfo struct {
 	// docker所在分区是否在该磁盘
 	IsDockerRoot bool `json:"isDockerRoot,omitempty"`
 
-	// 是否为外挂磁盘,包括sata和usb
+	// 是否为外挂磁盘,包括sata、usb和已识别的QEMU VirtIO硬盘
 	IsExternalDisk bool `json:"isExternalDisk,omitempty"`
 
 	// 系统所在分区是否在该磁盘

@@ -1,0 +1,1057 @@
+{
+  "status": "passed-owned-128-mounted-fixture-and-two-sentinels",
+  "bootId": "5849674f-0ba9-4606-9e24-1b490ec4f8ee",
+  "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+  "sshPort": 26872,
+  "webPort": 26880,
+  "storageApplyCount": 0,
+  "layoutWriteCount": 0,
+  "sentinels": [
+    {
+      "fsId": "filesystem:e8639d27da062e0abbd8780b11020726",
+      "uuid": "b6ec38ea-8b9f-4b82-9919-ab09021b3c4d",
+      "mount": "/mnt/nvme0n1-1",
+      "file": "/mnt/nvme0n1-1/.qs-m5-unmount-retain-r1",
+      "link": "/mnt/nvme0n1-1/.qs-m5-unmount-retain-r1-hardlink",
+      "sha256": "6a60fae61c050413e4ba6404d76f26efeffca43687f3ab334ec9f046d72359d3",
+      "stat": "13:2:640:0:0"
+    },
+    {
+      "fsId": "filesystem:29db7dc691e1beb3c3431ae109e6c225",
+      "uuid": "206ab474-fff1-4e7e-87ad-68e966420216",
+      "mount": "/mnt/nvme0n1-128",
+      "file": "/mnt/nvme0n1-128/.qs-m5-unmount-retain-r1",
+      "link": "/mnt/nvme0n1-128/.qs-m5-unmount-retain-r1-hardlink",
+      "sha256": "7ea7fe2740e7d3a07ea0c2b77a1e878b88692ad25853a646918bbf8437b8c062",
+      "stat": "13:2:640:0:0"
+    }
+  ],
+  "partitions": [
+    {
+      "id": "partition:9fdef802c8e3d77c287095e055e104f7",
+      "path": "/dev/nvme0n1p1",
+      "partUUID": "87914ed0-a7a2-47c8-9295-2825a4de6fd6",
+      "fsId": "filesystem:e8639d27da062e0abbd8780b11020726",
+      "fsUUID": "b6ec38ea-8b9f-4b82-9919-ab09021b3c4d",
+      "mount": "/mnt/nvme0n1-1"
+    },
+    {
+      "id": "partition:7487d680a118d6993ae25fdc82db3709",
+      "path": "/dev/nvme0n1p2",
+      "partUUID": "5bdc0c54-8234-460e-952b-18b55f33f2c3",
+      "fsId": "filesystem:47f92a5e535001d2373ecea17438acf3",
+      "fsUUID": "06e7a14f-0850-4d57-9e20-fc90903a8b31",
+      "mount": "/mnt/nvme0n1-2"
+    },
+    {
+      "id": "partition:18b4b6f8b457fe9a25e9a5d01fb21b46",
+      "path": "/dev/nvme0n1p3",
+      "partUUID": "812a797e-5e68-4eb3-82d2-b1358f848af2",
+      "fsId": "filesystem:c2b8c9b3cb1a88a9a9743fb42c8acbdb",
+      "fsUUID": "bb5ba871-b619-4502-8d24-5ea5b2fe2fef",
+      "mount": "/mnt/nvme0n1-3"
+    },
+    {
+      "id": "partition:83af789352e5cabc31981ad67565c5d5",
+      "path": "/dev/nvme0n1p4",
+      "partUUID": "b40257c8-5716-4a2f-b0a8-ae5f7a22b9b7",
+      "fsId": "filesystem:6f66607be5a86328a28d19dbed817df6",
+      "fsUUID": "63c43fcd-4518-478a-b34f-5859d384c4b1",
+      "mount": "/mnt/nvme0n1-4"
+    },
+    {
+      "id": "partition:8b336963394e52731aeb5d855dfd7441",
+      "path": "/dev/nvme0n1p5",
+      "partUUID": "9934386e-15b3-47dc-a890-4f9fac748b22",
+      "fsId": "filesystem:0ac27bd03704e7f639a9299d8d3298dd",
+      "fsUUID": "6ea07414-db72-4aae-8936-aee2fd6c32c6",
+      "mount": "/mnt/nvme0n1-5"
+    },
+    {
+      "id": "partition:25af62ad94c626e1d7ef420d6bc83466",
+      "path": "/dev/nvme0n1p6",
+      "partUUID": "8bf6dd4f-15a6-4db4-8b19-e590cec562b4",
+      "fsId": "filesystem:f10754654e53035b2d3dbd7fdc22f288",
+      "fsUUID": "f3befc48-f8ec-4e57-a529-4a26ef7a1c53",
+      "mount": "/mnt/nvme0n1-6"
+    },
+    {
+      "id": "partition:d21fea411bbc7a5ab8fd0a8f1da8d8b7",
+      "path": "/dev/nvme0n1p7",
+      "partUUID": "bd9af127-6ebf-47d5-9747-17db18690e9f",
+      "fsId": "filesystem:1560bec4621b9e08d3638930e9782a4c",
+      "fsUUID": "a820b72b-41ca-442a-a0b7-4090656d0b03",
+      "mount": "/mnt/nvme0n1-7"
+    },
+    {
+      "id": "partition:730ce83149b826abcfb460d99c7c3b1e",
+      "path": "/dev/nvme0n1p8",
+      "partUUID": "b2d739b3-141f-4dfe-8671-9d3c82d66855",
+      "fsId": "filesystem:5005a71e665a93a4885a03c0e22ae2ee",
+      "fsUUID": "f75852b4-832f-4b14-a653-8b9dfcb3b271",
+      "mount": "/mnt/nvme0n1-8"
+    },
+    {
+      "id": "partition:ff405a8bec7b3c17ebe4700e6c17f1f9",
+      "path": "/dev/nvme0n1p9",
+      "partUUID": "ddb554b1-6a86-4bd4-b13b-a8fc02cc3cdc",
+      "fsId": "filesystem:325aaf1078572b8f7cf1bb6ff2f2c363",
+      "fsUUID": "4c7b2514-65c7-4f81-9614-d3d8282b5a4b",
+      "mount": "/mnt/nvme0n1-9"
+    },
+    {
+      "id": "partition:05f2eef7d96db4ae7e42b02390674e76",
+      "path": "/dev/nvme0n1p10",
+      "partUUID": "a0197ed3-c652-4a8a-b41c-6653f1a8a463",
+      "fsId": "filesystem:676f91a2e5377c855e9e2276dd29728a",
+      "fsUUID": "acf6c5ad-99d1-4b88-9b7e-a2828cb0d9bc",
+      "mount": "/mnt/nvme0n1-10"
+    },
+    {
+      "id": "partition:aaaae57aa4f05a9c82d1a0de351c0391",
+      "path": "/dev/nvme0n1p11",
+      "partUUID": "3be8607c-0dba-418e-93b2-d1b52bd144c2",
+      "fsId": "filesystem:0413ea09afe046aeb82045e6c832b852",
+      "fsUUID": "cc465a0c-1c49-432d-8ec7-8ecf48a1eda7",
+      "mount": "/mnt/nvme0n1-11"
+    },
+    {
+      "id": "partition:465d04c37426b8ab536c6e616c49d292",
+      "path": "/dev/nvme0n1p12",
+      "partUUID": "97b89b65-37d3-466c-a583-10cf42f1dedb",
+      "fsId": "filesystem:6e496d94ad2f8f87236db5aa7e1618bb",
+      "fsUUID": "9b5c1800-9959-4640-99f0-a4b98f4a7406",
+      "mount": "/mnt/nvme0n1-12"
+    },
+    {
+      "id": "partition:bdb858823cc10a854394fb5aa3e738d3",
+      "path": "/dev/nvme0n1p13",
+      "partUUID": "6fdee895-1e20-4d30-bfad-5415ab17cd96",
+      "fsId": "filesystem:fd0be956f6665ec8cdce4dc517e8a61e",
+      "fsUUID": "e5616033-5da1-49e6-a7ac-c298c61194d6",
+      "mount": "/mnt/nvme0n1-13"
+    },
+    {
+      "id": "partition:179938c78053f46646c9c8b3e339761e",
+      "path": "/dev/nvme0n1p14",
+      "partUUID": "22605d57-8de6-4395-9ed6-d6920455d50a",
+      "fsId": "filesystem:8e9170ce0f11cd1ce45a73eae581a4fd",
+      "fsUUID": "ef7acfd4-0d50-4d1e-880c-79177bbbac94",
+      "mount": "/mnt/nvme0n1-14"
+    },
+    {
+      "id": "partition:bacd83f85d62292f47996e6c4e49b773",
+      "path": "/dev/nvme0n1p15",
+      "partUUID": "4104564f-073f-4efb-8ac2-7abdf47d151c",
+      "fsId": "filesystem:d39ff8a972f729ba3bb01c956e1d06f1",
+      "fsUUID": "48322748-326f-44ec-af23-320a282e4643",
+      "mount": "/mnt/nvme0n1-15"
+    },
+    {
+      "id": "partition:819096b8fcc5cb4000c855bd9be2c950",
+      "path": "/dev/nvme0n1p16",
+      "partUUID": "3e34882c-ef8a-409d-b35e-2c943abf6edc",
+      "fsId": "filesystem:fcb4dc82ed9398b24ed3c8a19bdda4fb",
+      "fsUUID": "62439109-3cf0-4ece-83f4-9c464390d73b",
+      "mount": "/mnt/nvme0n1-16"
+    },
+    {
+      "id": "partition:a7de3e68985189526cb8298ea6d039a6",
+      "path": "/dev/nvme0n1p17",
+      "partUUID": "8efd78a2-80d3-4bf8-8cff-4da67e443027",
+      "fsId": "filesystem:ba51a8bd6f4e63b05f932848e6b4202f",
+      "fsUUID": "f238ae1d-a184-4598-8ffb-09488600f677",
+      "mount": "/mnt/nvme0n1-17"
+    },
+    {
+      "id": "partition:648fe27425f19303415ba05c52f58e04",
+      "path": "/dev/nvme0n1p18",
+      "partUUID": "30f94019-6e94-4736-b038-0f914df1cd20",
+      "fsId": "filesystem:aee4a29dbc7d8c5b7ebd4a10960d085f",
+      "fsUUID": "c74bc91b-9c14-437f-86a4-a110d264de86",
+      "mount": "/mnt/nvme0n1-18"
+    },
+    {
+      "id": "partition:f8a07f3e0bfd969ec4c3970898abd8ce",
+      "path": "/dev/nvme0n1p19",
+      "partUUID": "e3beeb5e-c604-46bb-be59-5c9e997faa8a",
+      "fsId": "filesystem:685d98c532e0d4762cfd6eecdf9b92ce",
+      "fsUUID": "4aa76f96-4cf6-401c-92a2-ca34436ed9b0",
+      "mount": "/mnt/nvme0n1-19"
+    },
+    {
+      "id": "partition:4896c6b45a8f484e6f888c0df8d2fc5c",
+      "path": "/dev/nvme0n1p20",
+      "partUUID": "ca5fcd63-9b2e-48ac-83f3-9da9c8cff478",
+      "fsId": "filesystem:221f406081ac13dcdc17ee75480644c2",
+      "fsUUID": "ddd8730c-81b4-43c0-bc67-f72a1d86e5d8",
+      "mount": "/mnt/nvme0n1-20"
+    },
+    {
+      "id": "partition:a148ff07f35e29d5c850c4c49e5e45d5",
+      "path": "/dev/nvme0n1p21",
+      "partUUID": "04e626af-acc4-4c7f-a594-8931bcc1e23a",
+      "fsId": "filesystem:1ca37366038992a2f207d834b0b78a28",
+      "fsUUID": "972a1700-cb0c-454f-93af-e97f9e352878",
+      "mount": "/mnt/nvme0n1-21"
+    },
+    {
+      "id": "partition:cf965073e3f5b5343286aaaa5118e39b",
+      "path": "/dev/nvme0n1p22",
+      "partUUID": "7df325c4-dfef-44b4-a04e-b5cdde04cefb",
+      "fsId": "filesystem:6c8fe71cc5b809f4eb7acda52239926a",
+      "fsUUID": "4d358fbf-c999-4297-a698-836c30d49eb8",
+      "mount": "/mnt/nvme0n1-22"
+    },
+    {
+      "id": "partition:93156fc2bbd236afebe3d076656ef54a",
+      "path": "/dev/nvme0n1p23",
+      "partUUID": "bb76a82e-21ee-49e3-8a32-637d1e7b7e05",
+      "fsId": "filesystem:b4a2236a55d206c0efe19482c2b62f41",
+      "fsUUID": "cae408f8-e76f-45ad-ab3f-62600d6df388",
+      "mount": "/mnt/nvme0n1-23"
+    },
+    {
+      "id": "partition:2c06fe33f3fb96c28c99732bf3352d80",
+      "path": "/dev/nvme0n1p24",
+      "partUUID": "8f1a5bcb-c87a-4343-814f-e157bf2045db",
+      "fsId": "filesystem:0b30577594ba34b412cdaad482ca98c9",
+      "fsUUID": "7485b23b-d3b4-4f2d-b1d3-e1843e148c8f",
+      "mount": "/mnt/nvme0n1-24"
+    },
+    {
+      "id": "partition:119f26184201786b5ffb0b80266d8ce6",
+      "path": "/dev/nvme0n1p25",
+      "partUUID": "ff2be69b-50d5-4c17-8cb8-988a075ef856",
+      "fsId": "filesystem:5cf0410a0bab8abcdfd1087777f5942e",
+      "fsUUID": "3a3f3f84-67b6-46e7-861f-9d7e1b55a6f9",
+      "mount": "/mnt/nvme0n1-25"
+    },
+    {
+      "id": "partition:0e33a77308fc18ece4d6c53afd324bd6",
+      "path": "/dev/nvme0n1p26",
+      "partUUID": "5f097c39-d61e-42df-96de-b84ff392f81b",
+      "fsId": "filesystem:f26fda605b6d7253674ed8bf0a05aece",
+      "fsUUID": "c7786dda-5f38-477d-8a1b-d7639a5759a0",
+      "mount": "/mnt/nvme0n1-26"
+    },
+    {
+      "id": "partition:75f4b34ad2ae98014dfd07e464ff010b",
+      "path": "/dev/nvme0n1p27",
+      "partUUID": "a6f51d15-541b-4541-8bd7-3fcefd50abc0",
+      "fsId": "filesystem:6509288728b4abe91ba6fbc53e774da4",
+      "fsUUID": "76034520-b91f-4cc1-9c72-80a23f5e7070",
+      "mount": "/mnt/nvme0n1-27"
+    },
+    {
+      "id": "partition:710c3a7e3ba9ee36407cf4c338a0bb2f",
+      "path": "/dev/nvme0n1p28",
+      "partUUID": "0356371c-5592-4f93-8a27-2f52d519901b",
+      "fsId": "filesystem:6818bf744b31727a48a916b94a6d6dca",
+      "fsUUID": "eb40a4bc-e936-4206-b465-3a63fd5b926e",
+      "mount": "/mnt/nvme0n1-28"
+    },
+    {
+      "id": "partition:c443e9dd1150f1da73ad080dbdcb3755",
+      "path": "/dev/nvme0n1p29",
+      "partUUID": "545bbdf3-d5bd-4f10-a231-c1b751664a9f",
+      "fsId": "filesystem:7d75641db632d439b11b846649083793",
+      "fsUUID": "fd97742e-f096-49a5-b9bd-1b7306127d82",
+      "mount": "/mnt/nvme0n1-29"
+    },
+    {
+      "id": "partition:388f4c2b25ab4ec58ef0743296a23347",
+      "path": "/dev/nvme0n1p30",
+      "partUUID": "473e50fa-ad5f-486a-b40c-913616b1b854",
+      "fsId": "filesystem:4f2623d457e76b911ed9d92a1c21b99b",
+      "fsUUID": "4a3ac22a-8776-4d1d-a99d-0d7fd1806cc8",
+      "mount": "/mnt/nvme0n1-30"
+    },
+    {
+      "id": "partition:2e4eb75987b50f26202cf313d184ace9",
+      "path": "/dev/nvme0n1p31",
+      "partUUID": "e5993508-f525-4636-b0a7-eb58a87ab54e",
+      "fsId": "filesystem:d05fc3252e4f347bbcf8f71b6ebada9d",
+      "fsUUID": "dcff56db-ab17-4ca2-81d9-b5d66943d75c",
+      "mount": "/mnt/nvme0n1-31"
+    },
+    {
+      "id": "partition:0ce81d7af2a0921f3c6bf05274a1a8b1",
+      "path": "/dev/nvme0n1p32",
+      "partUUID": "2904328e-b839-4f9e-9237-2d6e416db5e5",
+      "fsId": "filesystem:d9e5df62622c69c6415c13942bb17a1e",
+      "fsUUID": "417befa4-af44-41b9-9c33-426306b1fd38",
+      "mount": "/mnt/nvme0n1-32"
+    },
+    {
+      "id": "partition:53470264c037abf3344500e64661dc87",
+      "path": "/dev/nvme0n1p33",
+      "partUUID": "991b2fa1-46d6-4b10-9d39-f1e74fbc5c05",
+      "fsId": "filesystem:cc75ae4397ab093202c206d200c5d60d",
+      "fsUUID": "a0fe3450-343d-4c8d-9d59-3c604b17b0bc",
+      "mount": "/mnt/nvme0n1-33"
+    },
+    {
+      "id": "partition:ae908ba28a8ceebd462c787e72d83543",
+      "path": "/dev/nvme0n1p34",
+      "partUUID": "55dba1fb-49fb-4264-bda1-624539353156",
+      "fsId": "filesystem:1fc267a3d6eccad600c618d00f9b6ed8",
+      "fsUUID": "4496dd70-eb4d-48ac-96f7-0fd2a28eeef7",
+      "mount": "/mnt/nvme0n1-34"
+    },
+    {
+      "id": "partition:6cb3af90e2f2fd63cf5c7fc3c595122f",
+      "path": "/dev/nvme0n1p35",
+      "partUUID": "a9ca4157-9945-41ec-aa7d-72d28263e445",
+      "fsId": "filesystem:c3c8ffe2163627f4b99a0194b54a199d",
+      "fsUUID": "7ec2f905-2f18-418b-b52e-fd13acd0cc1c",
+      "mount": "/mnt/nvme0n1-35"
+    },
+    {
+      "id": "partition:32019038fee7467c283ade208386a746",
+      "path": "/dev/nvme0n1p36",
+      "partUUID": "6f610cc3-b44d-4f78-a25f-a46a7d0929f8",
+      "fsId": "filesystem:e952c917d92df7ae96d9e8073004a93f",
+      "fsUUID": "75cc3428-6a05-4ad6-bfc2-cc55970b798d",
+      "mount": "/mnt/nvme0n1-36"
+    },
+    {
+      "id": "partition:169360972e58f9ab567d556767c59af1",
+      "path": "/dev/nvme0n1p37",
+      "partUUID": "e5e3da85-685f-4bce-bcbf-eb2770f8c45b",
+      "fsId": "filesystem:1cb021349ba325a5d32da674220fbe59",
+      "fsUUID": "e81b5c9d-008b-4a20-8924-7c89c7074617",
+      "mount": "/mnt/nvme0n1-37"
+    },
+    {
+      "id": "partition:f5583a81aedf6b3460e33dfd4f0fd5a2",
+      "path": "/dev/nvme0n1p38",
+      "partUUID": "644f9544-70d7-4901-9c37-3810df9b8111",
+      "fsId": "filesystem:aa7df0041422a101f817c71b41a5d6c9",
+      "fsUUID": "8058bc6f-817d-4f94-886e-9ccc3b5b30a8",
+      "mount": "/mnt/nvme0n1-38"
+    },
+    {
+      "id": "partition:6f26895b4aed0140fd6e42ff0cfb8fa5",
+      "path": "/dev/nvme0n1p39",
+      "partUUID": "baa9bf82-2ab6-4067-95e9-ffc5264fea13",
+      "fsId": "filesystem:61f7ddd73c6493a2d54479007903a593",
+      "fsUUID": "4a7057ef-8a61-4514-b0e5-92af8a930e86",
+      "mount": "/mnt/nvme0n1-39"
+    },
+    {
+      "id": "partition:89fe173bae4130ab1821d9dc9a1d6dd5",
+      "path": "/dev/nvme0n1p40",
+      "partUUID": "a74362a4-3fa6-4874-9ee7-5e213b690bc0",
+      "fsId": "filesystem:5e339493fc36a4821b488f464ca9f706",
+      "fsUUID": "889f3515-2479-4a51-9e4a-3a7fd557dbe1",
+      "mount": "/mnt/nvme0n1-40"
+    },
+    {
+      "id": "partition:e50796cb78209ac7cde7da50898c2f3d",
+      "path": "/dev/nvme0n1p41",
+      "partUUID": "279641e2-5fa6-4233-ae8e-0640c568a714",
+      "fsId": "filesystem:2b4a51cd633e8202201a7c98ee280ffd",
+      "fsUUID": "4bf7fb9a-cb87-4b39-aff0-6c5b742df0c9",
+      "mount": "/mnt/nvme0n1-41"
+    },
+    {
+      "id": "partition:c63658ad32df042be1a69183a898124c",
+      "path": "/dev/nvme0n1p42",
+      "partUUID": "abfbe229-fe5c-4471-8540-bd833426ddab",
+      "fsId": "filesystem:6e8eca836c305b6201ea6a67b8391dcc",
+      "fsUUID": "151742aa-9621-4e6c-bca6-bf2efd836d8f",
+      "mount": "/mnt/nvme0n1-42"
+    },
+    {
+      "id": "partition:e7e7b788d19182c470b50d185a04b9c1",
+      "path": "/dev/nvme0n1p43",
+      "partUUID": "b80fc937-d749-477f-98d0-18e19f9553d9",
+      "fsId": "filesystem:d5e0f1c15914a18c55d0e7733f2dd2b2",
+      "fsUUID": "4819420d-b11d-4dc2-a6ae-dd0484d969f9",
+      "mount": "/mnt/nvme0n1-43"
+    },
+    {
+      "id": "partition:e91a0cb9dbf9601e68f16d0b0682e778",
+      "path": "/dev/nvme0n1p44",
+      "partUUID": "7fc843e0-0307-4c07-824b-5e5098d2c030",
+      "fsId": "filesystem:d9454eb508b95f0e4aab3bb90d1b7b6b",
+      "fsUUID": "28d02d21-a51b-4b11-a833-b9043d3cb304",
+      "mount": "/mnt/nvme0n1-44"
+    },
+    {
+      "id": "partition:2a1d537cc847c8deea8cda694506b21e",
+      "path": "/dev/nvme0n1p45",
+      "partUUID": "0ee3125e-e26b-4390-b6e6-a6d428dfc00d",
+      "fsId": "filesystem:8f05f4b846a601ec0d36b72e4be23071",
+      "fsUUID": "a3815c50-38a6-44a3-9a1c-20431508f345",
+      "mount": "/mnt/nvme0n1-45"
+    },
+    {
+      "id": "partition:0b2f2ef991e519696f790930a53410de",
+      "path": "/dev/nvme0n1p46",
+      "partUUID": "1c61f3f0-4ec2-401e-9793-fb47edbf8587",
+      "fsId": "filesystem:bc243c28cf0137012bc7e760d6adce98",
+      "fsUUID": "c4abdc88-b1ea-4db4-acb0-6ad858258132",
+      "mount": "/mnt/nvme0n1-46"
+    },
+    {
+      "id": "partition:6f6565c407f211cbfc7d3cf56c100240",
+      "path": "/dev/nvme0n1p47",
+      "partUUID": "9435ff76-211e-4ede-81af-625cb4a06478",
+      "fsId": "filesystem:0ae4cd612a615652dce87433240e02a7",
+      "fsUUID": "96da2561-d2e9-44dd-9d4f-0f210962793a",
+      "mount": "/mnt/nvme0n1-47"
+    },
+    {
+      "id": "partition:9479a254b1c84cac2f15db665a87851f",
+      "path": "/dev/nvme0n1p48",
+      "partUUID": "4461695c-a1e6-493d-a12a-fb3fa674174b",
+      "fsId": "filesystem:c3e391faeaa2276720c1260efd07b16b",
+      "fsUUID": "b4d3a66b-4017-4397-af94-cb1895b2c5c3",
+      "mount": "/mnt/nvme0n1-48"
+    },
+    {
+      "id": "partition:502c6275089eda430549a4b01533548f",
+      "path": "/dev/nvme0n1p49",
+      "partUUID": "7357173c-7b43-491c-9db2-baca854a7edc",
+      "fsId": "filesystem:4b7dfe1b468378964a4eee3ab9e7111e",
+      "fsUUID": "7f013fac-76b1-47ff-b4c1-594d367387d9",
+      "mount": "/mnt/nvme0n1-49"
+    },
+    {
+      "id": "partition:8a8934f5c28278f708110ca74784d19c",
+      "path": "/dev/nvme0n1p50",
+      "partUUID": "9abf5ea6-7727-4eaa-9fc3-0e6248570560",
+      "fsId": "filesystem:8525dac4cc118066670b32cb39cc3eeb",
+      "fsUUID": "7f8dd2d3-2024-4e0c-b964-2f193825ad5b",
+      "mount": "/mnt/nvme0n1-50"
+    },
+    {
+      "id": "partition:27aa7c5343cc0f8aa13003f14e05dac4",
+      "path": "/dev/nvme0n1p51",
+      "partUUID": "55d163db-a845-4773-a535-354fe28f243a",
+      "fsId": "filesystem:ba3bb70cd67a18823e87ee22eeeb1d9a",
+      "fsUUID": "ad5e8907-2eb9-433d-9f08-715bc7b9da50",
+      "mount": "/mnt/nvme0n1-51"
+    },
+    {
+      "id": "partition:fb5f2c17f29051930197d751436e0c04",
+      "path": "/dev/nvme0n1p52",
+      "partUUID": "8a53bed5-ac10-45aa-b036-b729e451b867",
+      "fsId": "filesystem:fba87406957cb533d903b19c27bd226a",
+      "fsUUID": "8fc3f804-a063-49b2-aa1e-d78fd3ef338d",
+      "mount": "/mnt/nvme0n1-52"
+    },
+    {
+      "id": "partition:277e9ba0df7287f488b6620659711767",
+      "path": "/dev/nvme0n1p53",
+      "partUUID": "33658b85-eae4-4910-893d-98648efe7501",
+      "fsId": "filesystem:7ab3aabe9eb90999f7c14f6b9ef598e4",
+      "fsUUID": "49d33021-b05a-4412-8f74-8e8cbc7acaba",
+      "mount": "/mnt/nvme0n1-53"
+    },
+    {
+      "id": "partition:1610fcd355ee9cd12ad131382baf4ddf",
+      "path": "/dev/nvme0n1p54",
+      "partUUID": "64d11650-a525-4676-b0aa-5b0a4c79da41",
+      "fsId": "filesystem:176bd915b8100e08ded76e401158c13d",
+      "fsUUID": "3cde5744-8d22-427e-85b0-0a0789956388",
+      "mount": "/mnt/nvme0n1-54"
+    },
+    {
+      "id": "partition:834f7fb032edca85d9abfba65e0e0025",
+      "path": "/dev/nvme0n1p55",
+      "partUUID": "e09e681b-1645-4d47-80c3-98273b8285c1",
+      "fsId": "filesystem:a6ba95709ffc65d62d06160cc1f5d2c7",
+      "fsUUID": "5280452a-e254-4811-ac76-8522aee17ff6",
+      "mount": "/mnt/nvme0n1-55"
+    },
+    {
+      "id": "partition:ef58934a225f49f2100b6b0e15fbdcaf",
+      "path": "/dev/nvme0n1p56",
+      "partUUID": "882fac8c-fa94-4d6a-b30c-7e9228faa72f",
+      "fsId": "filesystem:3f6a60c9cf4eb2c9d84ba9b62e58b777",
+      "fsUUID": "2e1fd46f-9532-472c-a8a3-c0586d623428",
+      "mount": "/mnt/nvme0n1-56"
+    },
+    {
+      "id": "partition:0a6675ce4b7dbd7ff508902edbd43c9f",
+      "path": "/dev/nvme0n1p57",
+      "partUUID": "4c7566a2-f7a3-4ee0-8840-57695c204742",
+      "fsId": "filesystem:b864519df94a204dbe7c69811bc962dd",
+      "fsUUID": "f213e88a-95fc-44a2-b39d-d61ba6e0d879",
+      "mount": "/mnt/nvme0n1-57"
+    },
+    {
+      "id": "partition:e33cd6442cdb80e52b4805343b542a24",
+      "path": "/dev/nvme0n1p58",
+      "partUUID": "2ce7fb3a-510b-4251-8955-096db7e39ece",
+      "fsId": "filesystem:7a544d286ace1fcfc57cb5dc48375739",
+      "fsUUID": "4b45f974-2c5e-44fd-93d8-caf3eea362ff",
+      "mount": "/mnt/nvme0n1-58"
+    },
+    {
+      "id": "partition:33e04486dbfa3e98519d471ae08c61d8",
+      "path": "/dev/nvme0n1p59",
+      "partUUID": "612de18b-8e22-4418-b07c-863be6af049c",
+      "fsId": "filesystem:af6b4507e4e71557bdd79acbc822a005",
+      "fsUUID": "760074be-b828-46a6-8011-ce399a5e2625",
+      "mount": "/mnt/nvme0n1-59"
+    },
+    {
+      "id": "partition:017594800ae7731f205b3449abc2311b",
+      "path": "/dev/nvme0n1p60",
+      "partUUID": "8b3e6551-3758-4d15-a1bd-ad1a8016da80",
+      "fsId": "filesystem:7d416a9e6fbc58b9cf6e81838610305c",
+      "fsUUID": "0dc70b65-80b0-409d-bf7c-09b034fcf18c",
+      "mount": "/mnt/nvme0n1-60"
+    },
+    {
+      "id": "partition:3b3c39aa8fd0bff59da802693c65bcf3",
+      "path": "/dev/nvme0n1p61",
+      "partUUID": "2b670bd7-406f-49d1-8676-60f6a2996706",
+      "fsId": "filesystem:840dd8e60d93b04940d88d74d2e00a2d",
+      "fsUUID": "032cc028-785a-45f6-84ed-1d1fbb0fe03b",
+      "mount": "/mnt/nvme0n1-61"
+    },
+    {
+      "id": "partition:f0d1797c1eb5f70e774bb2d1724b3541",
+      "path": "/dev/nvme0n1p62",
+      "partUUID": "c267fd68-5598-48a5-9eec-29e1befcebf8",
+      "fsId": "filesystem:c0d93f50cc83063c19843e6955d2928e",
+      "fsUUID": "074450e2-61ab-40f6-895a-937833658e96",
+      "mount": "/mnt/nvme0n1-62"
+    },
+    {
+      "id": "partition:7396fc56d656e8c17a671137083ef84f",
+      "path": "/dev/nvme0n1p63",
+      "partUUID": "be143cac-8840-4091-9622-f27816fa38e6",
+      "fsId": "filesystem:d8d2a592b4cb3c16a2c8b5649b3e4502",
+      "fsUUID": "89d24600-3587-4c5c-b3bb-23bc1237963d",
+      "mount": "/mnt/nvme0n1-63"
+    },
+    {
+      "id": "partition:f7d89cb44d8802b007dde4cbbc2af111",
+      "path": "/dev/nvme0n1p64",
+      "partUUID": "abb6ec66-fa6d-4f9d-886d-5e32317206b7",
+      "fsId": "filesystem:0c01c7799ce42a9a7f57f423a6d6d7ee",
+      "fsUUID": "1b07ab83-a9a5-4a31-ab22-d633b5f1cc02",
+      "mount": "/mnt/nvme0n1-64"
+    },
+    {
+      "id": "partition:c3a291355ce36617c8a664fddbe77516",
+      "path": "/dev/nvme0n1p65",
+      "partUUID": "980ce54e-21f9-4d25-8eb4-b8801561806e",
+      "fsId": "filesystem:fd0b398de111105f00b3aa14e5e3ac77",
+      "fsUUID": "d33d0bfd-938e-42ca-a070-1ee97f57111d",
+      "mount": "/mnt/nvme0n1-65"
+    },
+    {
+      "id": "partition:41dbd70eddd8e651a7cecc42dba05458",
+      "path": "/dev/nvme0n1p66",
+      "partUUID": "e68e39cc-7753-47e3-bcc6-ae385a1a3224",
+      "fsId": "filesystem:5c36c74ea0a982a7ae7569ba210e0f34",
+      "fsUUID": "fb30b68b-17d8-4515-8598-9e8121b5c492",
+      "mount": "/mnt/nvme0n1-66"
+    },
+    {
+      "id": "partition:997935a86d2dd9f8a0e272672d146278",
+      "path": "/dev/nvme0n1p67",
+      "partUUID": "143eedc1-ad51-4d09-8f4d-256563f95522",
+      "fsId": "filesystem:a9b19e425d05866d5983432c74fada72",
+      "fsUUID": "61c52be2-5dfe-4a4e-975d-cabbd43e4a94",
+      "mount": "/mnt/nvme0n1-67"
+    },
+    {
+      "id": "partition:e4650ea0455cce149b37793a2a5fb72f",
+      "path": "/dev/nvme0n1p68",
+      "partUUID": "54fff42c-e14a-4f95-a65c-a8d56b0aaa9f",
+      "fsId": "filesystem:42bb885f38ddff447a7b76164037f363",
+      "fsUUID": "5c070132-2280-43fe-b95f-fba50cf18135",
+      "mount": "/mnt/nvme0n1-68"
+    },
+    {
+      "id": "partition:2083b59040f50405bb419e273ee8b011",
+      "path": "/dev/nvme0n1p69",
+      "partUUID": "eb6ee150-adac-4824-863f-0708db22954a",
+      "fsId": "filesystem:07571eb19881ec3d663a342edb8062bc",
+      "fsUUID": "dba830d4-60d8-4140-916e-0957db8a589c",
+      "mount": "/mnt/nvme0n1-69"
+    },
+    {
+      "id": "partition:8c7e3af3f3b6e15360f69955367fa671",
+      "path": "/dev/nvme0n1p70",
+      "partUUID": "a7a73111-9c2e-4944-8bda-e6e5a6df489f",
+      "fsId": "filesystem:2ee1ae5a32cd7c3041935a4ca43f32d7",
+      "fsUUID": "5bc0ebc7-cc98-4b9b-a608-3ed37b75a43b",
+      "mount": "/mnt/nvme0n1-70"
+    },
+    {
+      "id": "partition:ec64a7cf3a9acc0cd92b3b6143bbef51",
+      "path": "/dev/nvme0n1p71",
+      "partUUID": "889ceb8c-9a74-4e79-bde0-c252508d25ee",
+      "fsId": "filesystem:3fb84adaa6eb4389328003dda2dc584c",
+      "fsUUID": "1cbc70f6-4c2a-483d-9bb1-b185a3d2277a",
+      "mount": "/mnt/nvme0n1-71"
+    },
+    {
+      "id": "partition:0f001f623bff6e29c95e021a498bd60d",
+      "path": "/dev/nvme0n1p72",
+      "partUUID": "bd2cd86a-856c-4c8f-bce7-39b027fe75c3",
+      "fsId": "filesystem:0f5e71b6de4ddedf8cb6e338b190fdb3",
+      "fsUUID": "67aa9ece-7aa1-4742-a91a-d2db205ace21",
+      "mount": "/mnt/nvme0n1-72"
+    },
+    {
+      "id": "partition:095f6c66de9ec366f0266746fa0a9a7c",
+      "path": "/dev/nvme0n1p73",
+      "partUUID": "3ac33a5c-b79b-4cbb-9cdc-5abd99da142f",
+      "fsId": "filesystem:9351987e91efb9dbfc2fba6fbdc737a8",
+      "fsUUID": "c6d8424e-3a66-4bed-a2c4-53ed8446cdc6",
+      "mount": "/mnt/nvme0n1-73"
+    },
+    {
+      "id": "partition:4052f8000a9cc5002f63ceb4249500f7",
+      "path": "/dev/nvme0n1p74",
+      "partUUID": "c193d201-13e3-43e4-89ee-28d8b94f8de2",
+      "fsId": "filesystem:356cfd1955ac15157ad1bacb98f18958",
+      "fsUUID": "eb1a5648-7c8d-463e-95bc-59f8e16bcacf",
+      "mount": "/mnt/nvme0n1-74"
+    },
+    {
+      "id": "partition:86fc89d4c67aa08f1061f67ae96de536",
+      "path": "/dev/nvme0n1p75",
+      "partUUID": "de8d913c-2373-4b75-898f-a557a29415e1",
+      "fsId": "filesystem:687ea30493c740999a07d5682f7e8f61",
+      "fsUUID": "de9ad01c-2ac9-40cc-a5fe-0a19ed5e4941",
+      "mount": "/mnt/nvme0n1-75"
+    },
+    {
+      "id": "partition:f335a6fcce62ce681cf956a3bbff852c",
+      "path": "/dev/nvme0n1p76",
+      "partUUID": "9fae1812-fbd6-4222-a012-c75ba1f35b68",
+      "fsId": "filesystem:6590d7849e1453f27db6d377a7e432fd",
+      "fsUUID": "2b7d023a-2698-4c52-a582-5009cd8ce263",
+      "mount": "/mnt/nvme0n1-76"
+    },
+    {
+      "id": "partition:2ba73ca6139d4f73152c1e2ad22d3bd4",
+      "path": "/dev/nvme0n1p77",
+      "partUUID": "bde47e77-f040-4d78-bcfa-709cfe6d39d6",
+      "fsId": "filesystem:a3dca4329d74e0c8c9be3c8098cdf674",
+      "fsUUID": "802300f9-c43e-4aa6-b2ce-97139b1ba487",
+      "mount": "/mnt/nvme0n1-77"
+    },
+    {
+      "id": "partition:eb9565e70cdbdee2bd55808e4ed62fc9",
+      "path": "/dev/nvme0n1p78",
+      "partUUID": "9a8b9f21-ae93-488b-a729-5e4c5b95c7dd",
+      "fsId": "filesystem:16618ce97c743abb756b5cb399c01021",
+      "fsUUID": "f16505bc-6a87-49b1-9efa-275ad66198f5",
+      "mount": "/mnt/nvme0n1-78"
+    },
+    {
+      "id": "partition:ed3e152d625d3274d4d6772d4d5d106f",
+      "path": "/dev/nvme0n1p79",
+      "partUUID": "090bc396-77a0-406b-8399-4a03e2ec98e5",
+      "fsId": "filesystem:d3387f3957a8611c5c5872a8dfda3e6f",
+      "fsUUID": "b54c872e-893a-4f9a-aad5-8eee1e6f6562",
+      "mount": "/mnt/nvme0n1-79"
+    },
+    {
+      "id": "partition:cabbde23622859c0a59817d41ee3e9c3",
+      "path": "/dev/nvme0n1p80",
+      "partUUID": "0b5af31b-0373-42ed-a514-670f3e4905c6",
+      "fsId": "filesystem:2e2032838577d1e971b3e1c1b9ef0363",
+      "fsUUID": "4b4d4fdf-7fe5-41be-963a-b594ccbd6fa7",
+      "mount": "/mnt/nvme0n1-80"
+    },
+    {
+      "id": "partition:de2dbba1a0392856b50bad91e1d20751",
+      "path": "/dev/nvme0n1p81",
+      "partUUID": "ed695aec-85c4-4f00-9d62-772f66dbe5bc",
+      "fsId": "filesystem:bd209b4fa7f3a6b6f79fb32ab492c460",
+      "fsUUID": "bf90ed87-6213-4f02-98a9-fe93283acd59",
+      "mount": "/mnt/nvme0n1-81"
+    },
+    {
+      "id": "partition:b31a6390b741967db414db8ca56a57f3",
+      "path": "/dev/nvme0n1p82",
+      "partUUID": "6699e4a3-b2f4-4a98-9dca-3a4a8cedd667",
+      "fsId": "filesystem:3ec58d15608885bf73f4fb944b9a0b16",
+      "fsUUID": "65d0c26c-0988-47cf-a7d4-15f71b96b4c6",
+      "mount": "/mnt/nvme0n1-82"
+    },
+    {
+      "id": "partition:93515e320a318e85afb4e905ceacaad0",
+      "path": "/dev/nvme0n1p83",
+      "partUUID": "3b5401e3-4284-494f-96e3-e4934744ac42",
+      "fsId": "filesystem:be4add75362d004359a11cce8ddb14d9",
+      "fsUUID": "43d8841f-29eb-4a2c-aa69-9d54a3251647",
+      "mount": "/mnt/nvme0n1-83"
+    },
+    {
+      "id": "partition:4d7f38a51eedc5503a70ca66a588b8f9",
+      "path": "/dev/nvme0n1p84",
+      "partUUID": "97a67ef7-98af-42de-b883-2366fc1a4656",
+      "fsId": "filesystem:a9bc60c206e3a714592a062d8a9751d4",
+      "fsUUID": "e6f559f1-a985-4bdd-8fee-1e216073e713",
+      "mount": "/mnt/nvme0n1-84"
+    },
+    {
+      "id": "partition:f3fb5e2f66ee3544e2545acff45616f6",
+      "path": "/dev/nvme0n1p85",
+      "partUUID": "4da6f95e-9b44-4f65-a2c6-7e79424a0be7",
+      "fsId": "filesystem:ea0c7eb2ecc8b417d2d9e7b589d6d26e",
+      "fsUUID": "9cd35410-0fc7-437e-8f05-0a2be1c9fdd4",
+      "mount": "/mnt/nvme0n1-85"
+    },
+    {
+      "id": "partition:0b2c58b30b1db1013b67c500e72f3f63",
+      "path": "/dev/nvme0n1p86",
+      "partUUID": "f2a58974-9dd5-467f-9d1e-e4e111274ae7",
+      "fsId": "filesystem:3668e532a183b6751ee54ad86d4d4cb5",
+      "fsUUID": "45b68eb2-c8ff-4fa5-9b42-84e25026c21d",
+      "mount": "/mnt/nvme0n1-86"
+    },
+    {
+      "id": "partition:47e6d43466c4f2eabe3dddccc70dc998",
+      "path": "/dev/nvme0n1p87",
+      "partUUID": "ebb8e19b-eee4-4c4e-83c4-29fc13f601b9",
+      "fsId": "filesystem:42c6466e17474063e6363589081e74ec",
+      "fsUUID": "322f0218-7463-47d4-a9a9-9a2b076067aa",
+      "mount": "/mnt/nvme0n1-87"
+    },
+    {
+      "id": "partition:a306dbbbed5817d4c06e546e3c10cc97",
+      "path": "/dev/nvme0n1p88",
+      "partUUID": "8c477041-df0d-46ba-ab82-6b1ffda03e56",
+      "fsId": "filesystem:7d84a96bf2fb3dec6a099994f2933b86",
+      "fsUUID": "94dac124-d665-4597-a473-90036719b16f",
+      "mount": "/mnt/nvme0n1-88"
+    },
+    {
+      "id": "partition:b4e0f09294f3dcbd2943a686f6f1b08b",
+      "path": "/dev/nvme0n1p89",
+      "partUUID": "cb2f0bf0-eb06-4978-b647-9905b5c8052f",
+      "fsId": "filesystem:e03e4cc367b6329b0d448b137b4ad7e4",
+      "fsUUID": "d8cda71f-08ca-41d1-803d-6d46f7ba6bc3",
+      "mount": "/mnt/nvme0n1-89"
+    },
+    {
+      "id": "partition:5bc56f6098f383553d40361ff8edb94c",
+      "path": "/dev/nvme0n1p90",
+      "partUUID": "adb03c5e-77ad-4a68-8f46-51328bd60862",
+      "fsId": "filesystem:4c0b58cb08b246146ae60787b9d53c72",
+      "fsUUID": "47f7d267-c5a5-479b-8e79-ac43e406fb79",
+      "mount": "/mnt/nvme0n1-90"
+    },
+    {
+      "id": "partition:a1ca7005b0fffbca5993ff923c9e3c70",
+      "path": "/dev/nvme0n1p91",
+      "partUUID": "aa393b50-3cbc-43ed-b107-8a1cb8800a41",
+      "fsId": "filesystem:232275e6801ad7929810e91e607df6bf",
+      "fsUUID": "232f2caf-0db1-4e23-89cd-4f8f6d7601a5",
+      "mount": "/mnt/nvme0n1-91"
+    },
+    {
+      "id": "partition:fefb6c0be8f59d3f99bbba18c5a9d0c2",
+      "path": "/dev/nvme0n1p92",
+      "partUUID": "6769a04e-025a-4e10-b17a-ed4f9cc5aeac",
+      "fsId": "filesystem:07680ef508b6f00298020f4e53ad9591",
+      "fsUUID": "5696a7ed-6358-41e3-bc43-fb694d8e009b",
+      "mount": "/mnt/nvme0n1-92"
+    },
+    {
+      "id": "partition:4034eb62c02b2488420dc9cd81b74d7e",
+      "path": "/dev/nvme0n1p93",
+      "partUUID": "73e0a425-8824-41c7-b4ae-57abcda2cb7b",
+      "fsId": "filesystem:bbd6a3360d9660a6fe69c61c16c22f80",
+      "fsUUID": "2e0ebbd4-5320-4fb7-bacd-907952247079",
+      "mount": "/mnt/nvme0n1-93"
+    },
+    {
+      "id": "partition:b15e7c8e1d15b52140e9cb87bc0bf48c",
+      "path": "/dev/nvme0n1p94",
+      "partUUID": "49ad7b7b-7707-483c-8a00-91cb5bec8d41",
+      "fsId": "filesystem:f42efb3012f996ad3efa31291e963639",
+      "fsUUID": "8c50d551-4b5b-4e87-b3ad-6ea08fb62c59",
+      "mount": "/mnt/nvme0n1-94"
+    },
+    {
+      "id": "partition:f031be621856098193c046f2a61baf45",
+      "path": "/dev/nvme0n1p95",
+      "partUUID": "f62e3921-fee1-4f7d-83bb-098076703bc1",
+      "fsId": "filesystem:ef9d44245993365aea4113a1ac9d65ed",
+      "fsUUID": "b7f63e4a-e632-4809-b1b7-951d7441e832",
+      "mount": "/mnt/nvme0n1-95"
+    },
+    {
+      "id": "partition:a9e208770bd99498e9405d5d38a7f6b4",
+      "path": "/dev/nvme0n1p96",
+      "partUUID": "b1b71bc8-2745-4766-b592-b6d00eed9342",
+      "fsId": "filesystem:ea0ff398ffd60f06a79a48a31f82eac3",
+      "fsUUID": "36952777-c519-44c2-81e9-56c4f87d32ee",
+      "mount": "/mnt/nvme0n1-96"
+    },
+    {
+      "id": "partition:789de4a7e58a3978ad456463f01a339a",
+      "path": "/dev/nvme0n1p97",
+      "partUUID": "bf419a15-507c-4b3c-9fe9-135ca0991fa8",
+      "fsId": "filesystem:4a36c05bb6641afedbe1f5cbd7bd3db2",
+      "fsUUID": "1ca4965e-49d1-4cd8-8545-16791a2a26f5",
+      "mount": "/mnt/nvme0n1-97"
+    },
+    {
+      "id": "partition:1547abb09f85f6878d914ed7b03f0822",
+      "path": "/dev/nvme0n1p98",
+      "partUUID": "d10354e8-4bda-471b-b355-2564f5740373",
+      "fsId": "filesystem:7c22b4ba43b46a7348c6efc6b953a468",
+      "fsUUID": "0720612a-752d-4b9e-95cf-d35df1d5b346",
+      "mount": "/mnt/nvme0n1-98"
+    },
+    {
+      "id": "partition:ba003e77a792e2e2b38fb8cb36e38f37",
+      "path": "/dev/nvme0n1p99",
+      "partUUID": "5847f2bf-e691-4e12-9178-1c4800ba9d23",
+      "fsId": "filesystem:132bd9608ddb67a4bfe507172a41434d",
+      "fsUUID": "7546516c-700a-4096-a044-0885b78c0928",
+      "mount": "/mnt/nvme0n1-99"
+    },
+    {
+      "id": "partition:ee42880d7ab92d2527789d6734170e95",
+      "path": "/dev/nvme0n1p100",
+      "partUUID": "cd5ee079-d75e-40d5-bef9-9c98da5ee479",
+      "fsId": "filesystem:55fd38a2f92dd7d1160de9ba817818a2",
+      "fsUUID": "489e4f9c-e8b9-496a-924a-e6cfc42b9640",
+      "mount": "/mnt/nvme0n1-100"
+    },
+    {
+      "id": "partition:3a0ec6e34f1c452881d1556199e5f08c",
+      "path": "/dev/nvme0n1p101",
+      "partUUID": "5731a720-dfa2-481a-9538-403ec6a307d2",
+      "fsId": "filesystem:a4fcf435ab3260d375cf81efd6c499d8",
+      "fsUUID": "3a1c906f-c304-4871-8106-477e21829412",
+      "mount": "/mnt/nvme0n1-101"
+    },
+    {
+      "id": "partition:49ada6979acf53d91e99b665e3ce43ce",
+      "path": "/dev/nvme0n1p102",
+      "partUUID": "04e35219-bf57-4e8c-9cd6-b47b05aca4a7",
+      "fsId": "filesystem:8eb91c4401deecd1a844c46e85dd9bb9",
+      "fsUUID": "499bf8a4-d0cf-406c-a15b-0272ff9f762f",
+      "mount": "/mnt/nvme0n1-102"
+    },
+    {
+      "id": "partition:e3a406806865db9b9686a3a8c29690e1",
+      "path": "/dev/nvme0n1p103",
+      "partUUID": "9f77f44b-fe19-4e40-bc26-b49b903a12c4",
+      "fsId": "filesystem:6875b8063aabb88ce1625318fd010c29",
+      "fsUUID": "c35273cd-0bfa-41cd-8d98-d695df3f1748",
+      "mount": "/mnt/nvme0n1-103"
+    },
+    {
+      "id": "partition:0ee9c87c9326a21c779ac928b748ca1d",
+      "path": "/dev/nvme0n1p104",
+      "partUUID": "04aa7771-9867-4e8f-9e29-0d5deea759fc",
+      "fsId": "filesystem:517e563effc496d6bb4f3478cbc4e505",
+      "fsUUID": "722437b7-0f07-46d9-8c24-bc68ed20b6b3",
+      "mount": "/mnt/nvme0n1-104"
+    },
+    {
+      "id": "partition:1995a1b58efa354e409fb6c3c79701bc",
+      "path": "/dev/nvme0n1p105",
+      "partUUID": "c1cc196c-eb80-4850-8d53-f7bb66fba662",
+      "fsId": "filesystem:01ea05758ff1e11657e083e5355541f1",
+      "fsUUID": "1db143b6-b7f2-4d54-90b2-2f84bb01514f",
+      "mount": "/mnt/nvme0n1-105"
+    },
+    {
+      "id": "partition:4d2c07b4c0edd9953687f1d88d9f2179",
+      "path": "/dev/nvme0n1p106",
+      "partUUID": "cff6ec3d-70a6-4a5d-a697-006a36a3679b",
+      "fsId": "filesystem:44e1eadaeb6ae06429b07bc0b2a1d830",
+      "fsUUID": "e5813fdb-06bc-40d5-adf6-c0ffa3fd6d21",
+      "mount": "/mnt/nvme0n1-106"
+    },
+    {
+      "id": "partition:034a528f1ccb323cc393694f63bb9dd1",
+      "path": "/dev/nvme0n1p107",
+      "partUUID": "12eb9af9-3469-4cfc-9385-dcb9be859ef8",
+      "fsId": "filesystem:69385091b18877efdd06d425cdfd4d5b",
+      "fsUUID": "02969f4f-9242-4794-b485-4bfacadd31fc",
+      "mount": "/mnt/nvme0n1-107"
+    },
+    {
+      "id": "partition:bb675fb5d8b95316ba0ce547c67ab94a",
+      "path": "/dev/nvme0n1p108",
+      "partUUID": "961dd6d6-fe03-45ec-b80c-1735ac447a84",
+      "fsId": "filesystem:2a98f3e19dc3f8365be8b09c19ee9c30",
+      "fsUUID": "b00da618-2824-43f9-9477-976377edb142",
+      "mount": "/mnt/nvme0n1-108"
+    },
+    {
+      "id": "partition:2abeea0f0666072018f2c61c3858dc8e",
+      "path": "/dev/nvme0n1p109",
+      "partUUID": "216d9005-8b34-4b08-8f43-7f17d2d660b5",
+      "fsId": "filesystem:cd7f6d88ef75b4c18f25c5af8a1bdf9a",
+      "fsUUID": "46c97ae8-2620-4ad5-8e6d-480053998b2a",
+      "mount": "/mnt/nvme0n1-109"
+    },
+    {
+      "id": "partition:ca2c12f04c95edb5918376a0e83a70a9",
+      "path": "/dev/nvme0n1p110",
+      "partUUID": "6689d934-e02a-4438-9404-bd7e8c554f0b",
+      "fsId": "filesystem:5e71a5eee2a66f51d9b48e9bb27b686d",
+      "fsUUID": "0a901e52-c2c7-4b08-ae87-d63f48d3ef62",
+      "mount": "/mnt/nvme0n1-110"
+    },
+    {
+      "id": "partition:254815709764ee37ff25b3884da5719f",
+      "path": "/dev/nvme0n1p111",
+      "partUUID": "b4e419a1-d0ff-406f-ad68-429ffddcea80",
+      "fsId": "filesystem:8d3a59a6203ab5f6a6e9f599f94fb82a",
+      "fsUUID": "5fa71048-d704-4f19-999e-377091b9f740",
+      "mount": "/mnt/nvme0n1-111"
+    },
+    {
+      "id": "partition:58e13bd37733725656f7e6c51e63b0e7",
+      "path": "/dev/nvme0n1p112",
+      "partUUID": "a51560bf-4f23-467a-9339-a9f6fbdc82fb",
+      "fsId": "filesystem:60ffa6b30caf356247d93fd64aa9efb5",
+      "fsUUID": "b6a205e6-fa40-414a-ab27-a42c39ee37ce",
+      "mount": "/mnt/nvme0n1-112"
+    },
+    {
+      "id": "partition:fbbcbf09c2b954a39ce24adc96c3e64b",
+      "path": "/dev/nvme0n1p113",
+      "partUUID": "ef479064-4e8a-432c-8006-2eca15f59845",
+      "fsId": "filesystem:621e812bd12b3244406069f9c7acb65a",
+      "fsUUID": "e226e5e2-50d4-4296-8137-f5e532c29a24",
+      "mount": "/mnt/nvme0n1-113"
+    },
+    {
+      "id": "partition:1ca704111415981078e449c4b44cc1d8",
+      "path": "/dev/nvme0n1p114",
+      "partUUID": "1577e1c0-5caf-463c-b0fb-c0371b32318f",
+      "fsId": "filesystem:ec2d7590a2a2c5b23889fadfc2ba6c79",
+      "fsUUID": "2c3e42cf-a324-4502-b669-de4486992ccb",
+      "mount": "/mnt/nvme0n1-114"
+    },
+    {
+      "id": "partition:9f4fcca58e0d76cd2999726f29c7d09b",
+      "path": "/dev/nvme0n1p115",
+      "partUUID": "cb71b04d-90b3-4f45-8dc0-5cc95aaa7e36",
+      "fsId": "filesystem:ae25d39db217d23917fbca1ab9cad2f1",
+      "fsUUID": "b4f5362c-76d2-47dd-9c9d-6ae41cfc097e",
+      "mount": "/mnt/nvme0n1-115"
+    },
+    {
+      "id": "partition:42bccc92a60526b0cf2a6edb629d2dd9",
+      "path": "/dev/nvme0n1p116",
+      "partUUID": "5f18a19d-03e2-4212-bebe-c46e6c024bd0",
+      "fsId": "filesystem:211ee78fb69b24940b9aa5207be30b2d",
+      "fsUUID": "299f413f-2615-4014-93a2-3084deb448e7",
+      "mount": "/mnt/nvme0n1-116"
+    },
+    {
+      "id": "partition:4c214764eb59070b3fe714eb643f4098",
+      "path": "/dev/nvme0n1p117",
+      "partUUID": "0908fd26-da55-40de-a01e-213a81c8cdd3",
+      "fsId": "filesystem:3ae678fceea029f3eddd01fc3e3593e8",
+      "fsUUID": "c33e0c0d-d776-4174-b685-0a9f38a0c071",
+      "mount": "/mnt/nvme0n1-117"
+    },
+    {
+      "id": "partition:d5e02c7ca84cd5998c69aaa3ba15717d",
+      "path": "/dev/nvme0n1p118",
+      "partUUID": "46beed91-3849-4759-aef7-85f273f1cad7",
+      "fsId": "filesystem:c9bbf6c8b3ebc4326b589b96a2a56d87",
+      "fsUUID": "a26661ee-9299-4154-afdb-2ff2975e3aee",
+      "mount": "/mnt/nvme0n1-118"
+    },
+    {
+      "id": "partition:4c0c125cbdbfd755ecace8c04eb47cf2",
+      "path": "/dev/nvme0n1p119",
+      "partUUID": "7c4d45b8-04a9-466c-9352-84e6410bd2ad",
+      "fsId": "filesystem:edaf05261b2bf79f218c3e10a6d57be8",
+      "fsUUID": "2c0a1c3b-2b1c-4e6b-bac9-6fdbb143252b",
+      "mount": "/mnt/nvme0n1-119"
+    },
+    {
+      "id": "partition:fdcbcbc545ba151f54e10703d8307fd9",
+      "path": "/dev/nvme0n1p120",
+      "partUUID": "2faa60ad-7bcb-4df5-b896-7272818e1b5f",
+      "fsId": "filesystem:6529183b565563bcfc53f8c4fa31c219",
+      "fsUUID": "5a311578-6a20-4586-b77a-c21adf9c277c",
+      "mount": "/mnt/nvme0n1-120"
+    },
+    {
+      "id": "partition:77f2092f05934a6a861e89d455bd8050",
+      "path": "/dev/nvme0n1p121",
+      "partUUID": "ca921523-3a11-4e37-a50f-71fed5155c5b",
+      "fsId": "filesystem:942d61f55ec3c4697b53b94facdabb2b",
+      "fsUUID": "d45c0124-9ab7-41d0-819f-2239905f07d1",
+      "mount": "/mnt/nvme0n1-121"
+    },
+    {
+      "id": "partition:bbfcb754e7f0128c60a033cba26d2c39",
+      "path": "/dev/nvme0n1p122",
+      "partUUID": "20cb1b2d-d18d-4f79-9a77-270e86f56d83",
+      "fsId": "filesystem:67b3e9e9c61b97956c039fb5bd271a09",
+      "fsUUID": "ea75e45c-8afc-42b1-942a-35b237ffb657",
+      "mount": "/mnt/nvme0n1-122"
+    },
+    {
+      "id": "partition:73c9dc05a3a8532e7e97b7c6dbb3e914",
+      "path": "/dev/nvme0n1p123",
+      "partUUID": "8cd4652d-6bf1-4705-99d9-d55e75e0a364",
+      "fsId": "filesystem:195c05e834f7ad12a28e1ff182d4f1c2",
+      "fsUUID": "20b1bcea-bddb-4c8e-9ddc-70c2a48f829d",
+      "mount": "/mnt/nvme0n1-123"
+    },
+    {
+      "id": "partition:100994546ffb75f1e62331a7b9a868bd",
+      "path": "/dev/nvme0n1p124",
+      "partUUID": "98ceed0d-1636-41d3-8527-ca985d8120fd",
+      "fsId": "filesystem:a75c5aa9dd6ea6f0f288c3572979b451",
+      "fsUUID": "5ac31e7b-36f3-4bda-8afd-6da8ee42779b",
+      "mount": "/mnt/nvme0n1-124"
+    },
+    {
+      "id": "partition:606cdbbc1897b9a22bf4d2638e9a30d5",
+      "path": "/dev/nvme0n1p125",
+      "partUUID": "96de1633-a2a1-46aa-b68b-aad045f8ddbf",
+      "fsId": "filesystem:0f934dd08ee9c56a1d5cf444229e6f47",
+      "fsUUID": "c2ddff8b-0eaf-4677-bdbb-c726707d055c",
+      "mount": "/mnt/nvme0n1-125"
+    },
+    {
+      "id": "partition:9554fee6ec7405cad691133db997199f",
+      "path": "/dev/nvme0n1p126",
+      "partUUID": "669eddd3-f60b-4c7e-89de-15022745d4ef",
+      "fsId": "filesystem:36584c4a7c4f916854de540df254bc0e",
+      "fsUUID": "9cb2bf9e-7b12-488f-8cf5-9a9eeaa63f60",
+      "mount": "/mnt/nvme0n1-126"
+    },
+    {
+      "id": "partition:d501e1eb527479103ed6ab8cb70c4b86",
+      "path": "/dev/nvme0n1p127",
+      "partUUID": "84d3f1df-767b-497c-99eb-f5af217c8c20",
+      "fsId": "filesystem:83e7fbd85b5b20d3d02a00df4907ccde",
+      "fsUUID": "c2e78b61-fa00-497d-b817-f3446cb9a8e8",
+      "mount": "/mnt/nvme0n1-127"
+    },
+    {
+      "id": "partition:bd364b7dd3992fb9451443a2849dcbf6",
+      "path": "/dev/nvme0n1p128",
+      "partUUID": "5896a19a-fdbe-4ebb-b4a9-d63531c0c2fb",
+      "fsId": "filesystem:29db7dc691e1beb3c3431ae109e6c225",
+      "fsUUID": "206ab474-fff1-4e7e-87ad-68e966420216",
+      "mount": "/mnt/nvme0n1-128"
+    }
+  ],
+  "configurationProof": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "gptEdgeSHA256": "c021e56a7e8493893e635d2b1a51277d2d5b3fc3da085e822ae28348198cdc05"
+}

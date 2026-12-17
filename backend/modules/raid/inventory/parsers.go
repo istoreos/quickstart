@@ -41,6 +41,35 @@ func ParseMountPoint(mountOutput string, partition string) string {
 	return match[1]
 }
 
+// ParseMountInfoPoint identifies a mounted block instance by kernel
+// major:minor. The displayed source may be /proc/self/fd/N when QuickStart
+// pins the block device before mounting and is not an identity.
+func ParseMountInfoPoint(mountInfo string, majorMinor string) string {
+	if majorMinor == "" {
+		return ""
+	}
+	decode := strings.NewReplacer(`\040`, " ", `\011`, "\t", `\012`, "\n", `\134`, `\`).Replace
+	points := []string{}
+	for _, line := range strings.Split(mountInfo, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) < 7 || fields[2] != majorMinor {
+			continue
+		}
+		separator := -1
+		for i := 6; i < len(fields); i++ {
+			if fields[i] == "-" {
+				separator = i
+				break
+			}
+		}
+		if separator < 0 || len(fields) < separator+4 {
+			continue
+		}
+		points = append(points, decode(fields[4]))
+	}
+	return strings.Join(points, " ")
+}
+
 func ParseRaidMember(mdstat string, partition string) string {
 	lines := strings.SplitAfter(mdstat, "\n")
 	for _, line := range lines {

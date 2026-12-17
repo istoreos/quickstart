@@ -1,0 +1,41 @@
+{
+  "checks": [
+    "1440 original trigger focus restored",
+    "1440 readonly cannot prepare",
+    "1440 selected recovery has task",
+    "1440 no stale duplicate recovery button",
+    "1440 backup linked to original task",
+    "1440 restore history linked to task",
+    "390 original trigger focus restored",
+    "390 readonly cannot prepare",
+    "390 selected recovery has task",
+    "390 no stale duplicate recovery button",
+    "390 backup linked to original task",
+    "390 restore history linked to task"
+  ],
+  "failures": [
+    {
+      "name": "old-mount",
+      "width": 1440,
+      "error": "locator.fill: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sw-inspector:visible').getByLabel('挂载点', { exact: true })\u001b[22m\n"
+    },
+    {
+      "name": "permissions",
+      "width": 1440,
+      "error": "readonly notification save blocked"
+    },
+    {
+      "name": "old-mount",
+      "width": 390,
+      "error": "locator.fill: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sw-inspector:visible').getByLabel('挂载点', { exact: true })\u001b[22m\n"
+    },
+    {
+      "name": "permissions",
+      "width": 390,
+      "error": "readonly notification save blocked"
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "status": "failed"
+}

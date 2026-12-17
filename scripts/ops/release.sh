@@ -27,15 +27,26 @@ GOARCH=arm GOARM=7 "${SCRIPT_DIR}/build-backend.sh"
     "${BUILD_DIR}/quickstart.amd64" \
     "${BUILD_DIR}/quickstart.arm64" \
     "${BUILD_DIR}/quickstart.armv7"
-npm --prefix "${PROJECT_ROOT}/web" run builds
+web_build_dir="${WEB_BUILD_DIR:-${PROJECT_ROOT}/web/dist}"
+if [ -n "${WEB_BUILD_DIR:-}" ]; then
+    case "$web_build_dir" in /*) ;; *) die "WEB_BUILD_DIR must be absolute" ;; esac
+    # The release consumes luci-static, so a separate Web ZIP is unnecessary.
+    # Keep the existing Vite config/target while allowing SSD build output.
+    (cd "${PROJECT_ROOT}/web" && npm exec -- vite build --outDir "$web_build_dir")
+else
+    npm --prefix "${PROJECT_ROOT}/web" run builds
+fi
 
 rm -rf "$release_dir"
 mkdir -p "$release_dir"
 cp "${BUILD_DIR}/quickstart.arm64" "${release_dir}/quickstart.aarch64"
 cp "${BUILD_DIR}/quickstart.amd64" "${release_dir}/quickstart.x86_64"
 cp "${BUILD_DIR}/quickstart.armv7" "${release_dir}/quickstart.arm"
+cp "${BUILD_DIR}/quickstart-storage-guard.amd64" "${release_dir}/quickstart-storage-guard.x86_64"
+cp "${BUILD_DIR}/quickstart-storage-guard.arm64" "${release_dir}/quickstart-storage-guard.aarch64"
+cp "${BUILD_DIR}/quickstart-storage-guard.armv7" "${release_dir}/quickstart-storage-guard.arm"
 mkdir -p "${release_dir}/web"
-cp -a "${PROJECT_ROOT}/web/dist/luci-static" "${release_dir}/web/luci-static"
+cp -a "${web_build_dir}/luci-static" "${release_dir}/web/luci-static"
 
 binary_amd64_sha="$(sha256sum "${release_dir}/quickstart.x86_64" | awk '{print $1}')"
 binary_arm64_sha="$(sha256sum "${release_dir}/quickstart.aarch64" | awk '{print $1}')"
@@ -56,6 +67,9 @@ printf '%s\n' \
     "quickstart.x86_64=${binary_amd64_sha}" \
     "quickstart.aarch64=${binary_arm64_sha}" \
     "quickstart.arm=${binary_arm_sha}" \
+    "quickstart-storage-guard.x86_64=$(sha256sum "${release_dir}/quickstart-storage-guard.x86_64" | awk '{print $1}')" \
+    "quickstart-storage-guard.aarch64=$(sha256sum "${release_dir}/quickstart-storage-guard.aarch64" | awk '{print $1}')" \
+    "quickstart-storage-guard.arm=$(sha256sum "${release_dir}/quickstart-storage-guard.arm" | awk '{print $1}')" \
     "web.index.js=${index_sha}" \
     "web.i18n.en.json=${en_sha}" \
     "web.style.css=${style_sha}" \

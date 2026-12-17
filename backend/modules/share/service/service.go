@@ -19,11 +19,12 @@ type ShareRecord struct {
 }
 
 type CreateInput struct {
-	Name   string
-	Path   string
-	Samba  bool
-	Webdav bool
-	Users  []*models.ShareServiceUserPermission
+	OriginalName string
+	Name         string
+	Path         string
+	Samba        bool
+	Webdav       bool
+	Users        []*models.ShareServiceUserPermission
 }
 
 type UpdateInput = CreateInput
@@ -40,11 +41,16 @@ type Store interface {
 }
 
 type Service struct {
-	store Store
+	store      Store
+	pathPolicy PathPolicy
 }
 
 func NewService(store Store) *Service {
 	return &Service{store: store}
+}
+
+func NewServiceWithPathPolicy(store Store, policy PathPolicy) *Service {
+	return &Service{store: store, pathPolicy: policy}
 }
 
 func (svc *Service) List(ctx context.Context) ([]*models.ShareServiceInfo, error) {
@@ -74,7 +80,7 @@ func (svc *Service) List(ctx context.Context) ([]*models.ShareServiceInfo, error
 }
 
 func (svc *Service) Create(ctx context.Context, input CreateInput) error {
-	if err := validateShareInput(input); err != nil {
+	if err := svc.validateAndPrepare(ctx, input); err != nil {
 		return err
 	}
 
@@ -91,7 +97,7 @@ func (svc *Service) Create(ctx context.Context, input CreateInput) error {
 }
 
 func (svc *Service) Ensure(ctx context.Context, input CreateInput) error {
-	if err := validateShareInput(input); err != nil {
+	if err := svc.validateAndPrepare(ctx, input); err != nil {
 		return err
 	}
 
@@ -99,7 +105,11 @@ func (svc *Service) Ensure(ctx context.Context, input CreateInput) error {
 	if err != nil {
 		return err
 	}
-	index := findShareIndex(shares, input.Name)
+	lookupName := input.Name
+	if input.OriginalName != "" {
+		lookupName = input.OriginalName
+	}
+	index := findShareIndex(shares, lookupName)
 	if index >= 0 {
 		return svc.store.UpdateShare(ctx, index, UpdateInput(input))
 	}
@@ -107,7 +117,7 @@ func (svc *Service) Ensure(ctx context.Context, input CreateInput) error {
 }
 
 func (svc *Service) Update(ctx context.Context, input UpdateInput) error {
-	if err := validateShareInput(input); err != nil {
+	if err := svc.validateAndPrepare(ctx, input); err != nil {
 		return err
 	}
 
@@ -115,7 +125,11 @@ func (svc *Service) Update(ctx context.Context, input UpdateInput) error {
 	if err != nil {
 		return err
 	}
-	index := findShareIndex(shares, input.Name)
+	lookupName := input.Name
+	if input.OriginalName != "" {
+		lookupName = input.OriginalName
+	}
+	index := findShareIndex(shares, lookupName)
 	if index < 0 {
 		return errors.New("share not found")
 	}
@@ -167,12 +181,44 @@ func validateShareInput(input CreateInput) error {
 	if !filepath.IsAbs(path) || strings.ContainsAny(path, "\x00\r\n") {
 		return errors.New("invalid share path")
 	}
+	if !input.Samba && !input.Webdav {
+		return errors.New("at least one sharing protocol is required")
+	}
+	seen := make(map[string]struct{}, len(input.Users))
 	for _, user := range input.Users {
-		if user == nil || strings.ContainsAny(user.UserName, "\x00\r\n") || !IsNameValid(user.UserName) {
+		if user == nil || strings.ContainsAny(user.UserName, "\x00\r\n") || !IsNameValid(user.UserName) || user.UserName == "users" || user.UserName == "everyone" || user.UserName == "root" {
 			return errors.New("invalid share user")
+		}
+		if _, ok := seen[user.UserName]; ok {
+			return errors.New("duplicate share user")
+		}
+		seen[user.UserName] = struct{}{}
+		if user.Ro && user.Rw {
+			return errors.New("conflicting share permission")
 		}
 	}
 	return nil
+}
+
+func (svc *Service) validateAndPrepare(ctx context.Context, input CreateInput) error {
+	if err := validateShareInput(input); err != nil {
+		return err
+	}
+	if svc.pathPolicy == nil {
+		return nil
+	}
+	access, err := svc.pathPolicy.Inspect(ctx, input.Path)
+	if err != nil {
+		return err
+	}
+	if access.ReadOnly {
+		for _, user := range input.Users {
+			if user != nil && user.Rw {
+				return errors.New("read-only share path cannot grant write access")
+			}
+		}
+	}
+	return svc.pathPolicy.Prepare(ctx, input.Path, access)
 }
 
 func IsNameValid(name string) bool {

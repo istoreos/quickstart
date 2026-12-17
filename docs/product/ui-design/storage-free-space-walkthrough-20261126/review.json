@@ -1,0 +1,29 @@
+{
+  "status": "observed-with-product-gaps",
+  "cases": {
+    "directAllFree": {
+      "default": "/mnt/sda4",
+      "automaticManualChoiceControls": 0,
+      "capacityInputs": 0,
+      "executedInMemory": true,
+      "systemPreserved": true
+    },
+    "createEntry": {
+      "url": "http://127.0.0.1:5180/storage?tab=disks&identity-scene=a&disk=sda&part=sda-free&presentation=1",
+      "directCreateButtonCount": 0,
+      "requiresStoragePurpose": true,
+      "resultText": "分区与空间详情\n×\nSDA · sda4\n普通文件\n已挂载\n所选空间\n125.6 GiB\n文件占用\n0 MiB / 125.6 GiB\n挂载位置\n/mnt/sda4\n开机自动挂载\n已配置 · /mnt/sda4\n打开文件\n\n沿用当前 EXT4 文件系统，无需创建池或转换为 LVM。\n\n文件位置与应用使用\n硬盘健康与检测\n›\n更多操作\n调整整块硬盘\n›\n技术信息\n返回硬盘列表",
+      "plainExt4AllSpaceCompleted": true
+    },
+    "partialPartition": {
+      "desiredGiB": 32,
+      "availableGiB": 125.625,
+      "capacityInputs": 0,
+      "stageText": "✓\n选择方式\n2\n安排空间\n3\n确认范围\n4\n准备存储\n准备普通文件存储\n\nsda / 未分配 · 125.625 GiB\n\n普通文件存储 · 125.625 GiB\nEXT4 · 文件共享、下载、应用目录\n\n完成后可直接挂载并使用，不必先创建应用卷。Docker 也可以通过原有设置选择这个目录，LVM 快照不覆盖此区域。\n\n挂载点\n\n使用推荐目录 /mnt/sda4\n\n目录位于 /mnt 下。EXT4 挂载后按 UUID 保存开机挂载配置。\n本次影响\n仅使用所选未分配范围，新建分区\n保留内容\n同盘其他分区及其他硬盘保留\n\n容量均为演示值。正式预检需核算系统管理需求、元数据及余量。各区域已划分的容量不会自动互相借用。\n\n上一步\n核对并继续",
+      "closed": false,
+      "reason": "No size control in the approved plain-files flow; all remaining space is consumed."
+    }
+  },
+  "errors": [],
+  "realRequests": []
+}

@@ -1,0 +1,237 @@
+{
+  "status": "stopped-preserve-K1-target-and-original-receipts",
+  "phase": "mount-policy",
+  "round": 1,
+  "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+  "tasks": [
+    {
+      "label": "create-128MiB-ext4-without-boot-mount",
+      "id": "c9c86cd2256472f7da07050ee289ebe338d39e6d6744783088e4c7e4b0829451",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "应用已确认分区表变更",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "完成全部文件系统准备",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "EXT4格式化",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "exact 128MiB/4MiB and false policy bound in installed editor signature; GPT untouched before final apply",
+    "create-128MiB-ext4-without-boot-mount: exact original task/key/terminal bytes on repeat",
+    "actual 128MiB EXT4 mounted at backend-generated directory with signed UUID",
+    "only selected UUID receives disabled boot policy while mounted now",
+    "ordinary new boot leaves selected UUID unmounted without manual intervention",
+    "boot keeps exact fstab, preboot tasks and managed pool registry; no task replay",
+    "same installed product bytes/version after ordinary reboot"
+  ],
+  "newSubmissions": 2,
+  "sameKeyPosts": 1,
+  "systemReboots": 1,
+  "scope": "real 128MiB GPT/ordinary EXT4; installed backend; autoMount=false and one ordinary boot",
+  "phaseStage": "fresh-current-boot-preserve-file-mount",
+  "hostBefore": {
+    "status": "running",
+    "pid": 772081,
+    "thinPool": {
+      "active": 1,
+      "avail": 61795878726,
+      "content": "rootdir,images",
+      "enabled": 1,
+      "shared": 0,
+      "total": 164525768704,
+      "type": "lvmthin",
+      "used": 102729889978
+    },
+    "errors": {
+      "efidisk0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "pflash0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi1": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 3,
+        "failed_zone_append_operations": 0
+      },
+      "scsi2": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi3": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      }
+    }
+  },
+  "maxNewFilesystemBytes": 134217728,
+  "planOperations": [
+    {
+      "id": "remove-authorized-blank",
+      "kind": "delete",
+      "original": {
+        "id": "partition:f959e31eda188f99ede236ea4f2987bf",
+        "kind": "partition",
+        "name": "sdb1",
+        "parents": [
+          "disk:053351cfc616266116a867887bd38a23"
+        ],
+        "owner": "unknown",
+        "currentPath": "/dev/sdb1",
+        "identity": {
+          "key": "disk:053351cfc616266116a867887bd38a23:6685ef82-a50a-42d2-970e-ad4a6d62f52d",
+          "scope": "boot",
+          "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+          "diskSequence": "10",
+          "reliable": true,
+          "uuid": "6685ef82-a50a-42d2-970e-ad4a6d62f52d"
+        },
+        "revision": "21781291e880b750dbd8d11a8a18e41b",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "17162043392",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "",
+          "sampledAt": ""
+        },
+        "extent": {
+          "startSector": "32768",
+          "lengthSectors": "33519616",
+          "logicalSectorBytes": "512"
+        },
+        "consumers": [],
+        "operations": [],
+        "protected": false,
+        "readOnly": false,
+        "mounts": [],
+        "details": {
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelLength512": "33519616",
+          "kernelRangeState": "fresh",
+          "kernelStart512": "32768",
+          "logicalSectorBytes": "512",
+          "majorMinor": "8:17",
+          "partitionName": "primary",
+          "partitionNumber": "1"
+        }
+      },
+      "bounds": {
+        "start": "32768",
+        "end": "33552383"
+      },
+      "bytes": "17162043392",
+      "number": 1,
+      "expectedPath": "/dev/sdb1",
+      "oldUUIDs": [],
+      "dependsOn": [],
+      "purpose": ""
+    },
+    {
+      "id": "small-no-auto",
+      "kind": "create",
+      "bounds": {
+        "start": "8192",
+        "end": "270335"
+      },
+      "bytes": "134217728",
+      "number": 1,
+      "expectedPath": "/dev/sdb1",
+      "mountPoint": "/mnt/vio3-1",
+      "fsUUID": "b6a28011-59f0-4bf9-b085-be9484a2db1a",
+      "oldUUIDs": [],
+      "dependsOn": [
+        "remove-authorized-blank"
+      ],
+      "purpose": "files",
+      "alignmentMiB": 4,
+      "partitionName": "K1 no-auto 128MiB",
+      "autoMount": false
+    }
+  ],
+  "retained": {
+    "filesystemUUID": "b6a28011-59f0-4bf9-b085-be9484a2db1a",
+    "mountPoint": "/mnt/vio3-1",
+    "fileSHA256": "2ed00638e309165efb0b76d2b8f571b96bbfc9dc637933ed1f6e25ac49f0cf98",
+    "inode": "13:2",
+    "partitionBytes": "134217728"
+  },
+  "newBootId": "7ac53dfb-fadd-44f2-812d-a7cd822284e0",
+  "error": "RuntimeError: preserve-existing-file-mount-current-boot: original acceptance unresolved; no retry"
+}

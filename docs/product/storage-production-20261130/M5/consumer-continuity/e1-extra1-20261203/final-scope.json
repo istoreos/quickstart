@@ -1,0 +1,63 @@
+{
+  "status": "stopped-extra1-before-copy-not-E1-qualified",
+  "scope": "single extra1 dedicated VM only",
+  "nativeForcedKillObserved": true,
+  "termToKillSeconds": 5.075686,
+  "signals": [
+    {
+      "seconds": 168.435562,
+      "signal": 15,
+      "targetComm": "dockerd",
+      "targetPID": 8935,
+      "result": 0
+    },
+    {
+      "seconds": 173.511248,
+      "signal": 9,
+      "targetComm": "dockerd",
+      "targetPID": 8935,
+      "result": 0
+    },
+    {
+      "seconds": 173.511279,
+      "signal": 9,
+      "targetComm": "containerd",
+      "targetPID": 9813,
+      "result": 0
+    },
+    {
+      "seconds": 173.52752,
+      "signal": 9,
+      "targetComm": "containerd",
+      "targetPID": 9813,
+      "result": 1
+    },
+    {
+      "seconds": 173.528622,
+      "signal": 9,
+      "targetComm": "containerd",
+      "targetPID": 9813,
+      "result": 1
+    }
+  ],
+  "observedStopOutcome": "DOCKER_STOP_NOT_CONFIRMED; orphan shim remains",
+  "causalLimit": "proves native 5-second TERM/KILL happened in this case; does not yet explain shutdown wait or prove old R2 nested mount cause",
+  "passed": {
+    "singleNICFixture": 6,
+    "rootEnableReadOnly": 15,
+    "twoPointsAndRestore": 16,
+    "exit": 16,
+    "originalLVReenter": 16,
+    "failurePreservation": 7,
+    "localPythonTests": 17
+  },
+  "productionCodeChanged": false,
+  "controlledRsyncSignals": 0,
+  "normalMigrationApplyCount": 1,
+  "realPartialCopyQualified": false,
+  "copyResumeQualified": false,
+  "ordinaryPostMigrationBootQualified": false,
+  "fullABrowserChecks": 0,
+  "outerDeploymentCount": 0,
+  "nextWriteRoundAuthorized": false
+}

@@ -157,67 +157,21 @@ const checkResponse = (res: { data?: { error?: string } } | undefined) => {
     }
 }
 
-const mergeServiceUsers = (users: ShareServiceUserPermission[], userName: string) => {
-    const merged = users.map(item => ({ ...item }))
-    const user = merged.find(item => item.userName == userName)
-    if (user) {
-        user.ro = false
-        user.rw = true
-    } else {
-        merged.push({
-            userName,
-            rw: true
-        })
-    }
-    return merged
-}
-
 const onCreateUniShare = async (_unishare: NasCreateUniShare) => {
     disabled.value = true
     const load = Toast.Loading($gettext("创建中..."))
     let success = false
     try {
-        const servicesRes = await request.Share.Service.List.GET()
-        checkResponse(servicesRes)
-        const services = servicesRes?.data?.result?.services || []
-        const existingService = services.find(item => item.name == _unishare.shareName)
-        if (existingService && existingService.path != _unishare.rootPath) {
-            Toast.Warning($gettext("共享名称已存在且路径不同，请更换共享名"))
-            return
-        }
-
-        const userName = _unishare.username
-        const usersRes = await request.Share.User.List.GET()
-        checkResponse(usersRes)
-        const users = usersRes?.data?.result?.users || []
-        const existingUser = users.find(item => item.userName == userName)
-        if (!existingUser) {
-            const userPayload: ShareUserCreateRequest = {
-                userName,
-                password: _unishare.password
-            }
-            const userRes = await request.Share.User.Create.POST(userPayload)
-            checkResponse(userRes)
-        } else if (existingUser.password && existingUser.password != _unishare.password) {
-            Toast.Warning($gettext("用户名已存在，将复用原密码"))
-        }
-
-        const servicePayload: ShareServiceCreateRequest = {
+        const response = await request.Share.QuickSetup.POST({
             name: _unishare.shareName,
             path: _unishare.rootPath,
-            samba: Boolean(existingService?.samba || _unishare.samba),
-            webdav: Boolean(existingService?.webdav || _unishare.webdav),
-            users: existingService
-                ? mergeServiceUsers(existingService.users || [], userName)
-                : [{
-                    userName,
-                    rw: true
-                }]
-        }
-        const serviceRes = existingService
-            ? await request.Share.Service.Update.POST(servicePayload)
-            : await request.Share.Service.Create.POST(servicePayload)
-        checkResponse(serviceRes)
+            samba: _unishare.samba,
+            webdav: _unishare.webdav,
+            userName: _unishare.username,
+            password: _unishare.password,
+            permission: 'rw'
+        })
+        checkResponse(response)
 
         Toast.Success($gettext("创建成功"))
         success = true

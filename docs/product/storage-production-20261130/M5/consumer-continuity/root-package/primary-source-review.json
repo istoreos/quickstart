@@ -1,0 +1,11 @@
+{
+  "status": "primary-source-and-independent-native-trace-agree",
+  "source": "https://raw.githubusercontent.com/openwrt/fstools/408c2cc48e6694446c89da7f8121b399063e1067/block.c",
+  "sourceCommit": "408c2cc48e6694446c89da7f8121b399063e1067",
+  "functions": [
+    "main_umount",
+    "umount_device"
+  ],
+  "finding": "Native stop skips configured enabled extroot entries, but an unmatched base backing mount can be detached and its directory removed. The retained source fixture has a stale configured overlay UUID. The new rootpkg VM independently reproduces loss of overlay and ROM mount reachability with unchanged configuration bytes. This is not evidence of disk-data erasure or a safe online upgrade.",
+  "productionBypassAdded": false
+}

@@ -1,0 +1,131 @@
++ peer_uuid=1ZgVlf-3dHE-gKa7-JID3-qBLA-YCZF-LSjyoh
++ peer_fs_uuid=63c9afb6-ac8d-4e0f-aea0-eaa752121725
++ snapshot_uuid=aCxWWT-FXRG-QAH2-F1Ea-bUKg-b7dB-PBrM8N
++ root_uuid=qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe
++ vg_uuid=oaxVws-DpYB-lJDS-OX9c-gox6-Ej0B-QIeK28
++ set -eu
++ peer_view=/tmp/qs-f3h-peer-readonly-extra1
++ snapshot_view=/tmp/qs-f3h-point-readonly-extra1
++ peer_node=/dev/qs-f3h-peer-readonly-extra1
++ snapshot_node=/dev/qs-f3h-point-readonly-extra1
++ test '!' -e /tmp/qs-f3h-peer-readonly-extra1
++ test '!' -L /tmp/qs-f3h-peer-readonly-extra1
++ test '!' -e /tmp/qs-f3h-point-readonly-extra1
++ test '!' -L /tmp/qs-f3h-point-readonly-extra1
++ test '!' -e /dev/qs-f3h-peer-readonly-extra1
++ test '!' -L /dev/qs-f3h-peer-readonly-extra1
++ test '!' -e /dev/qs-f3h-point-readonly-extra1
++ test '!' -L /dev/qs-f3h-point-readonly-extra1
++ grep -q ' /ext_overlay ' /proc/self/mountinfo
++ peer_mounted=0
++ snapshot_mounted=0
++ trap cleanup EXIT
++ node_for_uuid 1ZgVlf-3dHE-gKa7-JID3-qBLA-YCZF-LSjyoh /dev/qs-f3h-peer-readonly-extra1
++ uuid=1ZgVlf-3dHE-gKa7-JID3-qBLA-YCZF-LSjyoh
++ node=/dev/qs-f3h-peer-readonly-extra1
++ test 1ZgVlf-3dHE-gKa7-JID3-qBLA-YCZF-LSjyoh '!=' qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe
++ printf '%s' oaxVws-DpYB-lJDS-OX9c-gox6-Ej0B-QIeK281ZgVlf-3dHE-gKa7-JID3-qBLA-YCZF-LSjyoh
++ tr -d -
++ expected=LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh
++ count=0
++ cat /sys/block/dm-0/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28Vpp7kLcu2jYQj8pZYJkzYqVdPFK10b07-tmeta '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh ]
++ cat /sys/block/dm-1/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28nXHaTXIAevh7JBqLuntEdVBV6De6vrhV-tdata '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh ]
++ cat /sys/block/dm-2/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK280DOzvKna738lXQctde2y7yuL61gzBeui-tpool '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh ]
++ cat /sys/block/dm-3/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK280DOzvKna738lXQctde2y7yuL61gzBeui-pool '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh ]
++ cat /sys/block/dm-4/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28qEAfwGNLmndsa0YPGTUn9r7IkJBZnioe '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh ]
++ cat /sys/block/dm-5/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh ]
++ count=1
++ cat /sys/block/dm-5/dev
++ numbers=253:5
++ cat /sys/block/dm-6/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh ]
++ test 1 '=' 1
++ cat /sys/dev/block/253:5/dm/uuid
++ test LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh
++ mknod -m 600 /dev/qs-f3h-peer-readonly-extra1 b 253 5
++ sed -n 's/^DEVNAME=//p' /sys/dev/block/253:5/uevent
++ peer_name=dm-5
++ cat /sys/class/block/dm-5/dm/uuid
++ printf '%s' oaxVws-DpYB-lJDS-OX9c-gox6-Ej0B-QIeK281ZgVlf-3dHE-gKa7-JID3-qBLA-YCZF-LSjyoh
++ tr -d -
++ test LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh
++ block info /dev/dm-5
++ grep -Fq 'UUID="63c9afb6-ac8d-4e0f-aea0-eaa752121725"'
++ node_for_uuid aCxWWT-FXRG-QAH2-F1Ea-bUKg-b7dB-PBrM8N /dev/qs-f3h-point-readonly-extra1
++ uuid=aCxWWT-FXRG-QAH2-F1Ea-bUKg-b7dB-PBrM8N
++ node=/dev/qs-f3h-point-readonly-extra1
++ test aCxWWT-FXRG-QAH2-F1Ea-bUKg-b7dB-PBrM8N '!=' qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe
++ printf '%s' oaxVws-DpYB-lJDS-OX9c-gox6-Ej0B-QIeK28aCxWWT-FXRG-QAH2-F1Ea-bUKg-b7dB-PBrM8N
++ tr -d -
++ expected=LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N
++ count=0
++ cat /sys/block/dm-0/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28Vpp7kLcu2jYQj8pZYJkzYqVdPFK10b07-tmeta '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N ]
++ cat /sys/block/dm-1/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28nXHaTXIAevh7JBqLuntEdVBV6De6vrhV-tdata '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N ]
++ cat /sys/block/dm-2/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK280DOzvKna738lXQctde2y7yuL61gzBeui-tpool '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N ]
++ cat /sys/block/dm-3/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK280DOzvKna738lXQctde2y7yuL61gzBeui-pool '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N ]
++ cat /sys/block/dm-4/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28qEAfwGNLmndsa0YPGTUn9r7IkJBZnioe '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N ]
++ cat /sys/block/dm-5/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK281ZgVlf3dHEgKa7JID3qBLAYCZFLSjyoh '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N ]
++ cat /sys/block/dm-6/dm/uuid
++ '[' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N ]
++ count=1
++ cat /sys/block/dm-6/dev
++ numbers=253:6
++ test 1 '=' 1
++ cat /sys/dev/block/253:6/dm/uuid
++ test LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N '=' LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28aCxWWTFXRGQAH2F1EabUKgb7dBPBrM8N
++ mknod -m 600 /dev/qs-f3h-point-readonly-extra1 b 253 6
++ cat /sys/dev/block/253:6/ro
++ test 1 '=' 1
++ mkdir -m 700 /tmp/qs-f3h-peer-readonly-extra1 /tmp/qs-f3h-point-readonly-extra1
++ mount -t ext4 -o ro,noload,nosuid,nodev,noexec /dev/qs-f3h-peer-readonly-extra1 /tmp/qs-f3h-peer-readonly-extra1
++ peer_mounted=1
++ mount -t ext4 -o ro,noload,nosuid,nodev,noexec /dev/qs-f3h-point-readonly-extra1 /tmp/qs-f3h-point-readonly-extra1
++ snapshot_mounted=1
++ echo PEER_HASH
++ sha256sum /tmp/qs-f3h-peer-readonly-extra1/f3h-independent
++ echo PEER_MODE
++ stat -c '%a:%u:%g' /tmp/qs-f3h-peer-readonly-extra1/f3h-independent
++ echo READONLY_MOUNTS
++ grep -E ' /tmp/qs-f3h-(peer|point)-readonly-extra1 ' /proc/self/mountinfo
++ echo SNAPSHOT_MOUNT_CONFIG
++ awk -v 'wanted=63c9afb6-ac8d-4e0f-aea0-eaa752121725' '
+function flush() { if (uuid == wanted) { printf "uuid=%s\ntarget=%s\nenabled=%s\n", uuid, target, enabled; found++ } }
+$1 == "config" { flush(); uuid=target=enabled=""; next }
+$1 == "option" { value=$3; gsub(/[\047\042]/,"",value); if ($2 == "uuid") uuid=value; if ($2 == "target") target=value; if ($2 == "enabled") enabled=value }
+END { flush(); if (found != 1) exit 1 }
+' /tmp/qs-f3h-point-readonly-extra1/upper/etc/config/fstab
++ echo BASE_MOUNT_CONFIG
++ grep -Fq 63c9afb6-ac8d-4e0f-aea0-eaa752121725 /overlay/upper/etc/config/fstab
++ echo absent
++ cleanup
++ result=0
++ trap - EXIT
++ '[' 1 '=' 1 ]
++ umount /tmp/qs-f3h-point-readonly-extra1
++ '[' 1 '=' 1 ]
++ umount /tmp/qs-f3h-peer-readonly-extra1
++ '[' -b /dev/qs-f3h-peer-readonly-extra1 ]
++ '[' '!' -L /dev/qs-f3h-peer-readonly-extra1 ]
++ rm /dev/qs-f3h-peer-readonly-extra1
++ '[' -b /dev/qs-f3h-point-readonly-extra1 ]
++ '[' '!' -L /dev/qs-f3h-point-readonly-extra1 ]
++ rm /dev/qs-f3h-point-readonly-extra1
++ '[' -d /tmp/qs-f3h-peer-readonly-extra1 ]
++ '[' '!' -L /tmp/qs-f3h-peer-readonly-extra1 ]
++ rmdir /tmp/qs-f3h-peer-readonly-extra1
++ '[' -d /tmp/qs-f3h-point-readonly-extra1 ]
++ '[' '!' -L /tmp/qs-f3h-point-readonly-extra1 ]
++ rmdir /tmp/qs-f3h-point-readonly-extra1
++ exit 0

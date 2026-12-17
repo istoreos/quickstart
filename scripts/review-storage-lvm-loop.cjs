@@ -1,0 +1,92 @@
+const assert=require('node:assert/strict')
+const {chromium}=require('/config/playwright-runner/node_modules/playwright')
+
+const base=process.env.QUICKSTART_DESIGN_URL||'http://127.0.0.1:11000'
+const executablePath='/config/.cache/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-linux64/chrome-headless-shell'
+
+;(async()=>{
+  const browser=await chromium.launch({executablePath,args:['--no-sandbox']})
+  const report={status:'running',checks:[],errors:[],backendRequests:[]}
+  try{
+    const page=await browser.newPage({viewport:{width:1440,height:1000},locale:'zh-CN'})
+    page.setDefaultTimeout(20000)
+    page.on('pageerror',error=>report.errors.push(error.message))
+    page.on('request',request=>{const url=new URL(request.url());if(url.pathname.startsWith('/cgi-bin/'))report.backendRequests.push(url.pathname)})
+
+    await page.goto(base+'/storage?tab=disks&tools=0&theme=light')
+    await page.locator('[data-storage-region="sdc2"]').click()
+    const detail=page.locator('[data-storage-detail]')
+    assert.match(await detail.innerText(),/来源分区[\s\S]*存储池 \/ VG[\s\S]*逻辑卷/)
+    assert.match(await detail.innerText(),/2 个逻辑卷 · 应用存储/)
+    await page.screenshot({path:'/tmp/quickstart-storage-lvm-member.png',fullPage:true})
+    await detail.getByRole('button',{name:'查看应用存储',exact:true}).click()
+    await page.waitForURL(/tab=pools/)
+    assert.equal(new URL(page.url()).searchParams.get('pool'),'apps')
+    const pools=page.locator('[data-committed-pools]')
+    await pools.waitFor()
+    assert.match(await pools.innerText(),/系统管理 · LVM/)
+    assert.match(await pools.innerText(),/Docker 数据目录/)
+    const capacityBox=await pools.locator('.spr-capacity').boundingBox()
+    assert.ok(capacityBox&&capacityBox.height<=64,`pool capacity area is too tall: ${capacityBox?.height}px`)
+    await page.screenshot({path:'/tmp/quickstart-storage-lvm-pool.png',fullPage:true})
+    report.checks.push('LVM2_MEMBER source opens its matching VG and logical volumes with a compact capacity strip')
+
+    await pools.getByRole('button',{name:/来源：SDC2/}).click()
+    await page.waitForURL(/tab=disks/)
+    await detail.waitFor()
+    assert.match(await detail.innerText(),/SDC · sdc2/)
+    report.checks.push('pool source returns to the selected LVM partition')
+
+    await detail.getByRole('button',{name:'关闭存储详情'}).click()
+    await detail.waitFor({state:'detached'})
+    await page.locator('[data-storage-region="sdb2"]').click()
+    assert.match(await detail.innerText(),/“LightHost 主机存储”的物理来源/)
+    await detail.getByRole('button',{name:'查看LightHost 主机存储',exact:true}).click()
+    await page.waitForURL(/pool=lh/)
+    assert.match(await pools.innerText(),/LightHost \/ Incus 管理 · LVM/)
+    assert.equal(await pools.getByRole('button',{name:'创建卷',exact:true}).count(),0)
+    assert.match(await pools.innerText(),/Ubuntu 主机系统盘/)
+    report.checks.push('LightHost pool is visible but remains owner-managed and read-only here')
+
+    await pools.getByRole('button',{name:/^应用存储/}).click()
+    await page.waitForURL(/pool=apps/)
+    await pools.getByRole('button',{name:'创建卷',exact:true}).click()
+    const drawer=page.locator('[data-pool-review-detail]')
+    await drawer.getByLabel('卷名称').fill('媒体资料')
+    await drawer.getByRole('button',{name:'下一步：核对',exact:true}).click()
+    assert.match(await drawer.innerText(),/核对创建内容[\s\S]*媒体资料[\s\S]*格式化为 EXT4 并挂载/)
+    assert.equal(await page.locator('[data-pool-pending]').count(),0)
+    await drawer.getByRole('button',{name:'确认创建',exact:true}).click()
+    const result=drawer.locator('[data-create-volume-result]')
+    await result.waitFor()
+    assert.equal(await result.getAttribute('data-result'),'success')
+    assert.match(await result.innerText(),/卷已创建[\s\S]*存储空间已就绪/)
+    await drawer.getByRole('button',{name:'打开文件',exact:true}).click()
+    assert.match(await drawer.innerText(),/文件目录[\s\S]*媒体资料/)
+    await drawer.getByRole('button',{name:'关闭池与卷详情'}).click()
+    await drawer.waitFor({state:'detached'})
+    assert.match(await pools.innerText(),/媒体资料/)
+    await page.screenshot({path:'/tmp/quickstart-storage-lvm-created.png',fullPage:true})
+    report.checks.push('single volume creation stays in one drawer through review, apply, result, and file follow-up')
+
+    await page.getByRole('button',{name:'任务记录',exact:true}).click()
+    await page.waitForURL(/tab=jobs/)
+    assert.match(await page.locator('[data-storage-jobs]').innerText(),/创建卷/)
+    assert.match(await page.locator('[data-storage-jobs]').innerText(),/已完成/)
+    report.checks.push('applied LVM operation remains traceable in task records')
+
+    await page.setViewportSize({width:390,height:844})
+    await page.goto(base+'/storage?tab=pools&pool=apps&tools=0&theme=light')
+    await page.locator('[data-committed-pools]').waitFor()
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true)
+    await page.screenshot({path:'/tmp/quickstart-storage-lvm-mobile.png',fullPage:true})
+    report.checks.push('pool and volume workspace stays usable without mobile horizontal overflow')
+
+    await page.screenshot({path:'/tmp/quickstart-storage-lvm-loop.png',fullPage:true})
+    assert.deepEqual(report.errors,[])
+    assert.deepEqual(report.backendRequests,[])
+    report.status='passed'
+    console.log(JSON.stringify(report,null,2))
+  }catch(error){report.status='failed';report.error=error.stack||String(error);console.error(JSON.stringify(report,null,2));process.exitCode=1}
+  finally{await browser.close()}
+})()

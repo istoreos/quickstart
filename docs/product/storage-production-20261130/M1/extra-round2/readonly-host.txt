@@ -1,0 +1,14 @@
+/ uid=0 gid=0 mode=755 type=directory size=4096
+/usr uid=0 gid=0 mode=2775 type=directory size=4096
+/usr/libexec uid=0 gid=0 mode=2775 type=directory size=4096
+/usr/libexec/quickstart-storage-guard uid=0 gid=0 mode=755 type=regular file size=4440226
+/etc uid=0 gid=0 mode=2755 type=directory size=4096
+/etc/hotplug.d uid=0 gid=0 mode=755 type=directory size=4096
+/etc/hotplug.d/block uid=0 gid=0 mode=755 type=directory size=4096
+/etc/hotplug.d/block/10-mount uid=0 gid=0 mode=644 type=regular file size=260
+c147111f84f105af0cb8effe277d5b765eb046f560fbcc75a3799ef3c12a0282  /usr/libexec/quickstart-storage-guard
+2e81de3f0bf606c7469e3b619f6c802e171241f6cae4218e6748f52fad17fe0a  /etc/hotplug.d/block/10-mount
+7e78f672dbd86a1b1b1d8f16adc3deb4c89cb97dad6c481e2e44a76d5a3b9da7  /etc/config/fstab
+6a6f7699-8cb6-4dfd-9c8a-aff3bddf5807
+/dev/sdc1 /ext_overlay ext4 rw,relatime 0 0
+overlayfs:/overlay / overlay rw,noatime,lowerdir=/overlay/upper:/,upperdir=/ext_overlay/upper,workdir=/ext_overlay/work,xino=off 0 0

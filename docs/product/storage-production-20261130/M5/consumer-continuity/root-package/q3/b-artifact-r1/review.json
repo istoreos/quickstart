@@ -1,0 +1,37 @@
+{
+  "status": "stopped-preserve-native-root-artifact",
+  "artifactPath": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m5-native-root-fw-r3-20261203",
+  "buildAttempt": 1,
+  "checks": [
+    "immutable v5 manifest and exact seven dependencies read back",
+    "native SDK runtime bytes and console character node preserved"
+  ],
+  "packageInstallProofSHA256": "a9b64cde307d6b680c6efb4da01a7b7879bb92cca34e1fe5bb29f32f3621c1a7",
+  "sourceSHA256": "485eedb3e9dd47b29a4cccc9b323856028ebe3e041d352c1badf81c6911992c7",
+  "sourceROMSHA256": "5cc7accd2513819f716a99d6d8972eff72a7c7689dd798feb2db3514ad79a46d",
+  "privateFixtureSourceUnchanged": true,
+  "existingFilesystemFormatCount": 0,
+  "newEmptyFilesystemFormatCount": 0,
+  "livePackageInstallRequests": 0,
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "rootRuntimeQualified": false,
+  "manifest": {
+    "files": {
+      "/lib/preinit/80_lvm2": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240",
+      "/sbin/dmsetup": "6d727a658c2efa7f4e45fd94faed70f326d19e63d1178df1b3a0c7708a47b2fd",
+      "/sbin/lvm": "328d05e41d77c91cab41ffb52cd20642174b09d39eb24a025c375d40a54b3d67",
+      "/usr/bin/lsblk": "7bb631e26617c2686b8a47e9d776b0e900414ff1e58c4dd9b89f7b06cf91343b",
+      "/usr/libexec/quickstart-storage-guard": "646ca2f2eed21a1cbd220893f6c72ec79f1189646fcb254f2efd53bf5585d863",
+      "/usr/sbin/mount_root": "c3500741834e06612de5a32743d37598e4540b37af79078984ca093df5bb2911",
+      "/usr/sbin/thin_check": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e"
+    },
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1",
+    "version": 5
+  },
+  "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+  "romBytes": 269205504,
+  "romSHA256": "e54a07f256ab9e92b7d84da8afb7bdee07e61945617726d9fb6c6c0c679b262c",
+  "error": "new ROM fits original partition without GPT or boot layout changes"
+}

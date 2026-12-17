@@ -1,0 +1,250 @@
+{
+  "status": "passed-scoped-native-MBR-production-A",
+  "label": "batch",
+  "bootId": "e5f1dc9e-987c-4600-a136-e2c476d3f37a",
+  "checks": [
+    "exact new boot, source identity, original MBR slots and mounted UUIDs fenced",
+    "1440-light real background refresh preserves target, confirmation DOM/focus and scroll",
+    "1440-light cancel exits with no unmount or layout effects",
+    "1440-dark real background refresh preserves target, confirmation DOM/focus and scroll",
+    "1440-dark cancel exits with no unmount or layout effects",
+    "390-light real background refresh preserves target, confirmation DOM/focus and scroll",
+    "390-light cancel exits with no unmount or layout effects",
+    "390-dark real background refresh preserves target, confirmation DOM/focus and scroll",
+    "390-dark cancel exits with no unmount or layout effects",
+    "unmount discarded acceptance resolves only the original key; one succeeded native task",
+    "actual preparation preserves old files, hardlinks/UUIDs and full filesystem bytes; readonly probe returns unmounted",
+    "real signed preflight refuses missing GPT and incomplete original deletions without table writes",
+    "all original deletions precede one explicit GPT draft; count/slider/name edits do not write MBR",
+    "cancel discard preserves GPT/create drafts and restores enabled review action",
+    "layout discarded acceptance resolves only the original key; one succeeded native task",
+    "one final native apply reads back GPT with exact aligned named new EXT4 UUIDs and zero mounts"
+  ],
+  "screens": [
+    "preparation-1440-light.png",
+    "acknowledged-1440-light.png",
+    "preparation-1440-dark.png",
+    "acknowledged-1440-dark.png",
+    "preparation-390-light.png",
+    "acknowledged-390-light.png",
+    "preparation-390-dark.png",
+    "acknowledged-390-dark.png",
+    "unmounted-mobile-dark.png",
+    "all-deletions-staged.png",
+    "gpt-draft-mobile-dark.png",
+    "discard-confirmation-mobile-dark.png",
+    "review-mobile-dark.png",
+    "actual-result-mobile-dark.png"
+  ],
+  "errors": [],
+  "submissions": [
+    {
+      "kind": "unmount",
+      "key": "c86d49ff7ba4189ca80cbc4b0cd98d9b",
+      "bytes": 14111,
+      "operations": 2,
+      "state": "succeeded",
+      "taskId": "70e286192f2f5989ce84b3990a13c944f06723ecae1298e7c11a68a4c72fd609",
+      "acceptanceCode": 0,
+      "task": {
+        "id": "70e286192f2f5989ce84b3990a13c944f06723ecae1298e7c11a68a4c72fd609",
+        "state": "succeeded",
+        "steps": [
+          {
+            "name": "核对MBR整盘实际卸载准备范围",
+            "state": "succeeded"
+          },
+          {
+            "name": "重新核对整份计划、来源及挂载位置",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p1 · 卸载文件系统（保留开机配置）",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p1 · 核实实际卸载结果",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p2 · 卸载文件系统（保留开机配置）",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p2 · 核实实际卸载结果",
+            "state": "succeeded"
+          },
+          {
+            "name": "读取执行后实际状态",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 2,
+            "name": "卸载实际文件系统",
+            "state": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "layout",
+      "key": "2581be923bd458d1530137dd386e3629",
+      "bytes": 14081,
+      "operations": 6,
+      "state": "succeeded",
+      "taskId": "813e026714a315c889e833d3f748b8e198b5f17d30fbdf8a03ac850202a42f79",
+      "acceptanceCode": 0,
+      "task": {
+        "id": "813e026714a315c889e833d3f748b8e198b5f17d30fbdf8a03ac850202a42f79",
+        "state": "succeeded",
+        "steps": [
+          {
+            "name": "应用已确认的整份硬盘调整方案",
+            "state": "succeeded"
+          },
+          {
+            "name": "读取执行后实际状态",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 2,
+            "name": "原子保存UUID开机挂载",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "完成全部分区变更并核对实际范围",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 3,
+            "name": "应用已确认MBR清空及GPT重建",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "应用已确认分区表变更",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "清除已确认新分区内的旧签名（非安全擦除）",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 3,
+            "name": "应用已确认分区表变更",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "完成全部文件系统准备",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "原子保存UUID开机挂载",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "EXT4格式化",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "原子保存UUID开机挂载",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "EXT4格式化",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "原子保存UUID开机挂载",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "EXT4格式化",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "交接所选应用与主机用途",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "核对文件系统与所选挂载结果",
+            "state": "succeeded"
+          }
+        ]
+      }
+    }
+  ],
+  "layoutApplyCount": 1,
+  "unmountApplyCount": 1,
+  "otherWriteCount": 0,
+  "preflights": 2,
+  "beforeConfiguration": "9a5b8ffb3ef0a048b8ea9a826b8751b784ff14f32d9399dd275574aa9510bdca  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json",
+  "readonlyDenials": [
+    {
+      "name": "missing explicit GPT",
+      "code": "MBR_GPT_STAGE_REQUIRED"
+    },
+    {
+      "name": "incomplete original deletion",
+      "code": "MBR_GPT_STAGE_INVALID"
+    }
+  ],
+  "expectedFirstName": "MBR 与照片",
+  "layoutTaskId": "813e026714a315c889e833d3f748b8e198b5f17d30fbdf8a03ac850202a42f79",
+  "filesystems": [
+    {
+      "partId": "partition:1ca6d01d17a8e5a69d17a6c8ff0f0060",
+      "partUUID": "73be0a4e-fb71-4ab3-b8cd-3b27354f4afd",
+      "path": "/dev/nvme0n1p1",
+      "uuid": "f499bfb0-9dc3-4bed-aeea-d73b5d699ac4",
+      "fsId": "filesystem:3f9c9a5239a2f417646f2cd9ed301aa7",
+      "bytes": "2856321024",
+      "extent": {
+        "startSector": "8192",
+        "lengthSectors": "5578752",
+        "logicalSectorBytes": "512"
+      },
+      "name": "MBR 与照片"
+    },
+    {
+      "partId": "partition:4dee979b52e402782bc2d3c9de152b64",
+      "partUUID": "5f53bff2-0e62-4a1d-a4bd-2a83a049564b",
+      "path": "/dev/nvme0n1p2",
+      "uuid": "da90a883-7f30-40c1-af94-8e372d2ee00c",
+      "fsId": "filesystem:1610f3e0483ca821ddaef57e1afeb970",
+      "bytes": "2864709632",
+      "extent": {
+        "startSector": "5586944",
+        "lengthSectors": "5595136",
+        "logicalSectorBytes": "512"
+      },
+      "name": "quickstart"
+    },
+    {
+      "partId": "partition:69cb540aa9db1845c95268bb8cbe3ec6",
+      "partUUID": "eb92f5f2-eeff-45b2-a34c-ad310b81ec39",
+      "path": "/dev/nvme0n1p3",
+      "uuid": "69cbc7f1-ab55-4575-9c37-f25305891d24",
+      "fsId": "filesystem:cb98bd262ad5bfba671739529900409e",
+      "bytes": "2860515328",
+      "extent": {
+        "startSector": "11182080",
+        "lengthSectors": "5586944",
+        "logicalSectorBytes": "512"
+      },
+      "name": "quickstart"
+    }
+  ],
+  "configurationProof": "ee74e858e0780fb65ed5473022ae0481e5551ebab6c00f55bc884f8ff876f486  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json"
+}

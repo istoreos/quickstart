@@ -1,0 +1,54 @@
+{
+  "status": "started-new-owned-manual-vm-cold-verification-pending",
+  "round": 3,
+  "pid": 20429,
+  "labPath": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-manual-20261205/vm-r3",
+  "sshPort": 29272,
+  "webPort": 29280,
+  "dmi": "QS-M5-MANUAL-20261205",
+  "batchSerial": "QS-M5-MANUAL-BATCH",
+  "uiSerial": "QS-M5-MANUAL-UI",
+  "baseArtifactSHA256": "0c66d6feef1d02382da5ab1c569aa30ea7a2679d6c45aff830f5090ec830a7ec",
+  "firmwareId": "621901e15ae1361f92476f6a91098ebf09b38587de3d5af36b96b7c8905ae294",
+  "kernelSHA256": "e03249ea5a1e04578db57b953cf07552e6cb0e442c5583abe726c8b16a78ad91",
+  "sourceUnchanged": true,
+  "storageApplyCount": 0,
+  "purpose": "same owned manual R3; only virgin RAID fixtures grew offline after normal shutdown",
+  "uiLogicalSectorBytes": 512,
+  "milestone": "M5.3 E3 native maintenance round 3",
+  "authorization": "user-manual-functional-validation-20261205",
+  "packageReviewSHA256": "5c2a49287de359142294b5bf0948036938150389ff114c82ad4d3f2f6aa491ef",
+  "firmwareReviewSHA256": "1f6b0bc7e073f992ae20aa1ff98f5c0d597916fd8cb838013249bb025434cb70",
+  "baseUuid": "66879fc9-ff3f-4011-a1b3-aa519e5979a3",
+  "rootRuntimeQualified": false,
+  "memoryMiB": 1024,
+  "vCPUs": 2,
+  "deploymentKind": "manual-payload",
+  "SDKQualified": false,
+  "manualPayloadProofSHA256": "2d755aee07ebb6cf66a7ed0a2e0d3f976418ec6d6d200a4d40975ab4d6c9ef5b",
+  "serialSocket": "/tmp/qs-storage-manual-20261205-r3/s",
+  "manualRAIDMembers": [
+    {
+      "name": "raida",
+      "path": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-manual-20261205/vm-r3/raida.qcow2",
+      "serial": "QS-M5-MANUAL-RAIDA",
+      "bytes": "1073741824",
+      "retainedBlankSource": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-manual-20261205/vm-r3/raida-before-legacy-minimum.qcow2",
+      "retainedBlankSHA256": "c199c9b64a0a6b5d90dac10b340b1f1e835f6478dc0df18efd0d1b89ed67875a"
+    },
+    {
+      "name": "raidb",
+      "path": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-manual-20261205/vm-r3/raidb.qcow2",
+      "serial": "QS-M5-MANUAL-RAIDB",
+      "bytes": "1073741824",
+      "retainedBlankSource": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-manual-20261205/vm-r3/raidb-before-legacy-minimum.qcow2",
+      "retainedBlankSHA256": "c199c9b64a0a6b5d90dac10b340b1f1e835f6478dc0df18efd0d1b89ed67875a"
+    }
+  ],
+  "fixtureRevision": 3,
+  "previousStartedProofSHA256": "155f4995465d04143189a296839853c2df51b8c0b44085056b68ea7a2e285554",
+  "expectedFailedTaskIDs": [
+    "2c89970e9cfbef6bee9f17c036ab62e44d827805bb1ebea1a61950d1eaedf812"
+  ],
+  "failureScenePath": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-manual-20261205/vm-r3/raid-failure-scene-1"
+}

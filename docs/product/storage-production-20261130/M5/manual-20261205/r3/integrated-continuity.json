@@ -1,0 +1,45 @@
+{
+  "status": "passed-integrated-manual-R3-readonly-continuity-only",
+  "SDKQualified": false,
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "bootId": "f74a0060-2bc1-4705-83de-d9714f9e9cbf",
+  "checks": [
+    "same final ordinary boot and dedicated VM identity",
+    "original successful RAID and one preserved failed RAID retain their real terminal states",
+    "all five pre-RAID task files retain exact original bytes",
+    "RAID EXT4 UUID and backend mount survive root recovery reset commit and ordinary boots",
+    "native RAID remains fully assembled",
+    "initialDockerVolume filesystem UUID and actual independent mount retained",
+    "targetVolume filesystem UUID and actual independent mount retained",
+    "both retained Docker source and target file hashes preserved",
+    "original independent native container remains running",
+    "independent recovery peer file bytes and attributes unchanged",
+    "original base UUID retained",
+    "no guest OOM in final verified boot"
+  ],
+  "taskStates": {
+    "49615a09b37145315749cf4cf7c5fb3032ff8ed014a045cb06289f748e381dec": "succeeded",
+    "b5510901f41ae70d2454d2336e6712aa19b714014b9ebfd3bfc838f7d3d14bb7": "succeeded",
+    "dfdc028f0ade2723febb02e19bac1bdf0b76fe065472541397455ce759f0b905": "succeeded",
+    "c34dae177de099e9e61da322fdb0fba02814da6358e5470d980199d7bad60887": "succeeded",
+    "f395020c610c195c1b24a80a9b8f427cc9efcd4a2887aebf2edb1c6ecc7c7249": "succeeded",
+    "f324678db2bf2bf8b503e465608d73c39bfa738c123ddbfe04cbf159c39b7560": "succeeded",
+    "798cfb29bcdcf57ceda85c4baae01f0232f077d019eda4ea0e47fbb4c348a0a6": "succeeded",
+    "aa1abe4359b3133aa217181abcf70a9d777664741136e2bc5917f79654aecbae": "succeeded",
+    "2c89970e9cfbef6bee9f17c036ab62e44d827805bb1ebea1a61950d1eaedf812": "failed",
+    "8f43bbb7fd515a88ce689ca2ac97d6e057ce5f8b2ef90d11d1b30c1951b71a5b": "succeeded",
+    "273b79f88d6600c26af1f12e3e6e49b8788d4cb704765de6f4af8679b8badb3e": "succeeded",
+    "ea4acd902be048424bd5b26a9e27ac9d720a00637f444c238952540733657719": "succeeded",
+    "ee2cd7f08b60ff2c19d4dd69f8921677ea8d8929afca940911968f11b8d03a6c": "succeeded"
+  },
+  "raidFilesystem": {
+    "uuid": "23e58913-5e2d-44af-af08-3d3c7276fa02",
+    "mounts": [
+      "/mnt/data_md1"
+    ]
+  },
+  "mdstat": "Personalities : [linear] [raid0] [raid1] [raid10] [raid6] [raid5] [raid4] [multipath] \nmd1 : active raid1 nvme2n1p1[0] nvme3n1p1[1]\n      1030144 blocks super 1.2 [2/2] [UU]\n      \nunused devices: <none>\n",
+  "guestOOMCurrentBoot": 0,
+  "memory": "              total        used        free      shared  buff/cache   available\nMem:         998192      260096       92612        4880      645484      671008\nSwap:             0           0           0\n"
+}

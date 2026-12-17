@@ -1,0 +1,53 @@
+{
+  "readState": "stale",
+  "partial": true,
+  "reason": "ROOT_POINTS_CHECKING: 保留原记录，等待后台核实",
+  "sources": [
+    {
+      "owner": "system",
+      "id": "164f38acc263da38c769e97b",
+      "resourceId": "lv:CmDjB1-9h6D-439C-hJSJ-X3CZ-t374-XR7oMi",
+      "name": "系统沙箱",
+      "kind": "root_overlay",
+      "generation": 1,
+      "consistency": "filesystem",
+      "coverage": [
+        "当前系统沙箱根可写层"
+      ],
+      "exclusions": [
+        "基础区与外部启动控制",
+        "独立挂载的数据和应用卷",
+        "跨卷数据库一致性"
+      ],
+      "reason": "ROOT_POINTS_CHECKING: 保留原记录，等待后台核实",
+      "blockedActions": {
+        "cleanup": "ROOT_CLEANUP_NOT_PENDING: 当前没有已核实的待清理恢复点",
+        "clone": "ROOT_RECOVERY_CLONE_UNSUPPORTED"
+      }
+    }
+  ],
+  "points": [
+    {
+      "id": "a339d2d69cf080611ff834aa32b500ae",
+      "sourceId": "164f38acc263da38c769e97b",
+      "owner": "system",
+      "name": "F4a 维护前 A",
+      "state": "unknown",
+      "consistency": "filesystem",
+      "scope": "root_overlay",
+      "createdAt": "2026-12-01T13:17:21.645548049Z",
+      "reason": "ROOT_RECOVERY_BASE_CHANGED: 基础层内容已变化，保留原恢复点"
+    },
+    {
+      "id": "e45597d8f844529e7d62964f2297d8ba",
+      "sourceId": "164f38acc263da38c769e97b",
+      "owner": "system",
+      "name": "F4a 维护前 B",
+      "state": "unknown",
+      "consistency": "filesystem",
+      "scope": "root_overlay",
+      "createdAt": "2026-12-01T13:17:43.928629947Z",
+      "reason": "ROOT_RECOVERY_BASE_CHANGED: 基础层内容已变化，保留原恢复点"
+    }
+  ]
+}

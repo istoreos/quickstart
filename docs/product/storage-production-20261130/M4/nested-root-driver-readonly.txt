@@ -1,0 +1,17 @@
+/dev/root /rom squashfs ro,relatime,errors=continue 0 0
+/dev/sda3 /overlay ext4 rw,relatime 0 0
+overlayfs:/overlay / overlay rw,noatime,lowerdir=/,upperdir=/overlay/upper,workdir=/overlay/work,xino=off 0 0
+/sys/module/nvme/:
+drivers
+parameters
+uevent
+
+/sys/module/nvme_core/:
+parameters
+uevent
+nvme-core.ko
+nvme.ko
+dm-bio-prison
+dm-bufio
+dm-persistent-data
+dm-thin-pool

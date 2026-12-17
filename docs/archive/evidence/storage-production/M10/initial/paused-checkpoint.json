@@ -1,0 +1,39 @@
+{
+  "status": "paused-after-three-optimizations",
+  "milestone": "M10",
+  "completedMilestones": "M00–M09",
+  "failedRequirement": "M10-02 LightHost owner restore lifecycle",
+  "finalTaskId": "d67651bad603976fca1f84fd978993f0e532aae7fb1bcd78bd563d3656ac8342",
+  "ownerOperationId": "01a20721-628a-70d6-a5a8-8e082bfd44de",
+  "ownerCode": "runtime_dependency_unavailable",
+  "retryable": false,
+  "milestonePassed": false,
+  "developmentEvidence": [
+    "api-system/summary.json",
+    "api-lighthost/summary.json",
+    "api-lighthost/application.json",
+    "browser-development/review.json",
+    "system-online-point-v3.json",
+    "system-reclaim-delete-round2.json"
+  ],
+  "checks": {
+    "storageAndServerTests": "passed on current checkpoint",
+    "relatedRaceTests": "passed before final display-only changes",
+    "webTypes": "passed on current checkpoint",
+    "gitDiffCheck": "passed",
+    "fullFinalBuildAndReview": "not completed"
+  },
+  "homepagePrototypeBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "testRuntimeOverride": {
+    "scope": "VM m07-native-r8 nesting.conf only; existing upstream patch applied",
+    "beforeSHA256": "7edc33aed6c760339ce953d6df733a765080feef9d7574f55f68f9523cab76e8",
+    "afterSHA256": "36ee1d0a846397dcd234aab6d5a4ac27a6873446f234c026f6a03722ea1f4fe1"
+  },
+  "outstanding": [
+    "owner restore/clone/delete success",
+    "backup missing/full/invalid-view failure and M09 attention integration",
+    "cancel/crash/boot cleanup qualification",
+    "final two-axis review and full RAID/browser/build regression"
+  ],
+  "resumeRequires": "user authorization to continue owner/runtime diagnosis and set a new retry limit"
+}

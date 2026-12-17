@@ -1,0 +1,27 @@
+{
+  "status": "passed-readonly-native-stop-safety-rejection-only",
+  "checks": [
+    "same exact boot and root mount records",
+    "root mount directory inode/mode/owner unchanged",
+    "root filesystem UUID unchanged",
+    "fstab Docker native init prerm opkg registry generation and Docker registration bytes unchanged",
+    "actual installer rejects known dangerous stop before guest mutation"
+  ],
+  "after": {
+    "dmi": "QS-M5-ROOTPKG-20261203",
+    "bootId": "c553f401-953c-434c-b2b3-9404912c4586",
+    "rootMountRecords": [
+      "15 25 8:2 / /rom ro,relatime - squashfs /dev/root ro,errors=continue",
+      "22 25 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw",
+      "25 1 0:22 / / rw,noatime - overlay overlayfs:/overlay rw,lowerdir=/,upperdir=/overlay/upper,workdir=/overlay/work,redirect_dir=nofollow,xino=off"
+    ],
+    "controlHashes": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\n30548c6caea2b6416f0138e1d9ef9d3a246d499425752e48f0859229786acbfc  /etc/init.d/fstab\n41e62438f65308026184be1d4d931ae9100923e5ae97b146fb678e5b6cd0fc6c  /usr/lib/opkg/info/block-mount.prerm\n0f3e0eb839a1cc278dad842dff502b0a80444f9e9d8148f705a4cbdeab6f1f87  /usr/lib/opkg/status\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /etc/quickstart/storage/root-base-generation.json\nd72d31bc39d47347158fb5dd7b9fbc98971b277bbd0f0dbb37070e30edca04f2  /etc/quickstart/storage/docker.json\n",
+    "overlayEntry": "directory:755:0:0:2051:2\n",
+    "rootUUID": "aeff47af-c4e3-43a2-a78b-92f13cfe5655"
+  },
+  "packageInstallRequests": 0,
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "serviceStops": 0,
+  "fullRootQualification": false
+}

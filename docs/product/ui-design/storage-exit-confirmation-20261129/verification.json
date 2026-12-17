@@ -1,0 +1,77 @@
+{
+  "status": "passed-design-only",
+  "optimization_rounds_used": 1,
+  "evidence": {
+    "round-1": {
+      "status": "failed",
+      "checks": 80,
+      "screenshots": 4,
+      "failures": [
+        {
+          "tag": "1440-light",
+          "name": "resume-and-discard",
+          "error": "confirmation has only two choices"
+        },
+        {
+          "tag": "1440-dark",
+          "name": "resume-and-discard",
+          "error": "confirmation has only two choices"
+        },
+        {
+          "tag": "390-light",
+          "name": "resume-and-discard",
+          "error": "confirmation has only two choices"
+        },
+        {
+          "tag": "390-dark",
+          "name": "resume-and-discard",
+          "error": "confirmation has only two choices"
+        }
+      ],
+      "errors": [],
+      "network": []
+    },
+    "round-2": {
+      "status": "passed-design-only",
+      "checks": 184,
+      "screenshots": 16,
+      "failures": [],
+      "errors": [],
+      "network": []
+    },
+    "planning-regression": {
+      "status": "passed-design-only",
+      "checks": 160,
+      "screenshots": 16,
+      "failures": [],
+      "errors": [],
+      "network": []
+    },
+    "selection-regression": {
+      "status": "passed-design-only",
+      "checks": 440,
+      "screenshots": 36,
+      "failures": [],
+      "errors": [],
+      "network": []
+    }
+  },
+  "sources_sha256": {
+    "web/src/design/StorageDiskManagerPrototype.vue": "1ddc2b280165121f4f8646c61eb4c2f317ae77769f3b47e29e14fb2edfb25174",
+    "web/src/design/StorageDiskFlowPrototype.vue": "993cca5197d8f4422709e089e685a1235c6a4624f8c9020fa2c2813f20fb6934",
+    "web/src/design/StorageFilePartitionPrototype.vue": "1d7af74fac8e617607811b4bd44cdb578d664b44e2847b415b39c4cfd3131cc3"
+  },
+  "note": "Planning and selection regression passed before the final aria-hidden background alignment; final exit matrix passed after it. Initial failure was limited to confirmation background role-query exposure.",
+  "manual_screens": [
+    "round-2/exit-confirmation-1440-light.png",
+    "round-2/exit-confirmation-390-dark.png",
+    "round-2/editing-resumed-390-light.png",
+    "round-2/prior-unmount-confirmation-390-light.png"
+  ],
+  "typecheck": "passed",
+  "design_build": "passed",
+  "diff_check": "passed",
+  "protected_home_blob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "production_modified": false,
+  "vm_deployment": false
+}

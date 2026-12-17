@@ -1,0 +1,46 @@
+{
+  "status": "passed-backend-all-race-web-type-build",
+  "approvedPrototypeCommit": "3c241bcc066878d5b308dda8e78620d8665c3714",
+  "storageAndRaid": {
+    "command": "GOMAXPROCS=2 GOPROXY=off CGO_ENABLED=0 go test -p 2 ./modules/storage/... ./modules/raid/...",
+    "passed": true
+  },
+  "race": {
+    "command": "GOMAXPROCS=2 GOPROXY=off CGO_ENABLED=1 go test -race -p 2 ./modules/storage/sandboxboot ./modules/storage/sandboxapp ./modules/storage/dockerapp",
+    "passed": true
+  },
+  "web": {
+    "command": "node --test --test-concurrency=2 web/test/*.test.cjs",
+    "passed": 206,
+    "failed": 0,
+    "initialFailure": "Late-qualification test assumed Vue nextTick ordering; replaced arbitrary tick count with explicit preflight-start promise. Initial 205/206 preserved in execution output; no capability bypass."
+  },
+  "resourcePolicy": "CPU-heavy phases serial, 2 Go workers or 2 Node test workers; Node heap 1536 MiB; SSD minimum 25 GiB, reserve 29 GiB before new artifacts",
+  "deploymentCount": 0,
+  "storageApplyCount": 0,
+  "typeCheck": {
+    "command": "npm --prefix web run tsc",
+    "passed": true
+  },
+  "productionBuild": {
+    "command": "npm exec -- vite build --outDir <dedicated-SSD-output>",
+    "passed": true,
+    "target": "es2015",
+    "output": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/e3-commit-source-production-r1-20261204/web",
+    "knownWarnings": "existing Sass import deprecations; external output directory deliberately retained"
+  },
+  "backendAll": {
+    "command": "GOMAXPROCS=2 GOPROXY=off CGO_ENABLED=0 go test -p 2 ./...",
+    "passed": true
+  },
+  "opsPython": {
+    "passed": 29,
+    "failed": 0,
+    "scripts": [
+      "storage-consumer-package.test.py",
+      "storage-native-root.test.py",
+      "storage-e1-console.test.py",
+      "storage-consumer-boot.test.py"
+    ]
+  }
+}

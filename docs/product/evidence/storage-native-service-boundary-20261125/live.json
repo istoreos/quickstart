@@ -1,0 +1,41 @@
+{
+  "scope": "installed backend, retained old registrations and native Docker start; no migration, mount, config changes or reboot",
+  "status": "passed",
+  "apps": {
+    "docker": {
+      "ready": false,
+      "canPlan": false,
+      "reason": "DOCKER_REGISTRATION_INVALID: 配置已变化或旧登记缺少配置校验依据，停止继续旧任务；保留当前配置、全部数据和任务记录，不自动回退。请核对原生 Docker 设置",
+      "historyRetained": true,
+      "resumeRejectedBeforeNewPlan": true
+    },
+    "lighthost": {
+      "ready": false,
+      "canPlan": false,
+      "reason": "LIGHTHOST_REGISTRATION_INVALID: 配置已变化或旧登记缺少配置校验依据，停止继续旧交接；保留当前配置、全部数据和任务记录，不自动回退。请从 LightHost 原生设置核对",
+      "historyRetained": true,
+      "resumeRejectedBeforeNewPlan": true
+    }
+  },
+  "dockerActualRoot": "/mnt/mise-runtime/docker",
+  "containers": 1,
+  "unchanged": {
+    "/etc/config/dockerd": true,
+    "/etc/config/lighthost": true,
+    "/etc/lighthost/runtime.env": true,
+    "/etc/quickstart/storage/docker.json": true,
+    "/etc/quickstart/storage/lighthost.json": true,
+    "/www/luci-static/quickstart/index.js": true
+  },
+  "allJsonRecordsByteIdentical": false,
+  "recordDiff": {
+    "removedOrChanged": [
+      "b3ee71b15bfbd00684072a32ea8c88e2f583fa17d552124be7ee9ecd2fa5bee8  /etc/quickstart/storage/attention.json"
+    ],
+    "newOrChanged": [
+      "c29f1bf3f986e5f8229e2dbdefd70ed81b80b263df5c227fa0e9af503b8382c9  /etc/quickstart/storage/attention.json"
+    ]
+  },
+  "taskCount": 84,
+  "terminalTasksPreserved": true
+}

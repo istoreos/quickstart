@@ -1,0 +1,52 @@
+{
+  "status": "read-only-after-copy-precondition-refusal",
+  "taskState": "failed",
+  "taskError": "执行失败；已完成步骤不会自动回滚",
+  "steps": [
+    {
+      "name": "登记并核对本次迁移",
+      "state": "succeeded"
+    },
+    {
+      "name": "准备并核对目标UUID挂载",
+      "state": "succeeded"
+    },
+    {
+      "name": "停止Docker并确认所有写入停止",
+      "state": "succeeded"
+    },
+    {
+      "name": "复制Docker数据（保留原目录）",
+      "state": "failed",
+      "error": "DOCKER_NESTED_MOUNT: 目录内仍有独立挂载，请从所属应用处理后重新核对"
+    },
+    {
+      "name": "校验内容、硬链接与文件属性",
+      "state": "not-run"
+    },
+    {
+      "name": "原子切换单一data-root",
+      "state": "not-run"
+    },
+    {
+      "name": "核对后通过原生服务启动Docker",
+      "state": "not-run"
+    },
+    {
+      "name": "核对Docker实际目录与容器记录",
+      "state": "not-run"
+    },
+    {
+      "name": "原子保存UUID开机挂载",
+      "state": "succeeded"
+    }
+  ],
+  "sourceAndTargetMounts": [
+    "131 133 0:39 / /mnt/volume-42248b0c49fff99ee5db9ea1/docker/overlay2/72ead08f64e223d8806a2b84f98090f5a47de6c7b3cc7e093f5f867a1e5c6d59/merged rw,relatime shared:5 - overlay overlay rw,lowerdir=/mnt/volume-42248b0c49fff99ee5db9ea1/docker/overlay2/l/OFXV22PRYJJDO7W6MIJ5YLMWHY:/mnt/volume-42248b0c49fff99ee5db9ea1/docker/overlay2/l/3QO7Y2XLEPGQPOOASS46E5ZTLX,upperdir=/mnt/volume-42248b0c49fff99ee5db9ea1/docker/overlay2/72ead08f64e223d8806a2b84f98090f5a47de6c7b3cc7e093f5f867a1e5c6d59/diff,workdir=/mnt/volume-42248b0c49fff99ee5db9ea1/docker/overlay2/72ead08f64e223d8806a2b84f98090f5a47de6c7b3cc7e093f5f867a1e5c6d59/work"
+  ],
+  "writers": "dockerd:\ncontainerd:\ncontainerd-shim-runc-v2:\nrsync:\n",
+  "dockerConfig": "3246119f93f3cb09a73a0d2bdab0974e77d4a84a6952589bd6d21f1cfb25cc1e  /etc/config/dockerd\n",
+  "bootId": "01c83dea-0521-46ea-bbff-b1eb1a119f45",
+  "rootState": "running",
+  "observerSignals": 0
+}

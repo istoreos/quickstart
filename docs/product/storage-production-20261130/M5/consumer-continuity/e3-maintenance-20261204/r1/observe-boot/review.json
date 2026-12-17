@@ -1,0 +1,61 @@
+{
+  "status": "passed-native-SDK-post-reset-ordinary-boot-only",
+  "phase": "observe-boot",
+  "checks": [
+    "actual new kernel boot belongs to the exact same guest and disks",
+    "same original root owner LV FS UUID and firmware remain active",
+    "production status agrees with actual managed root",
+    "complete original EXT4 is actual overlay upper and work",
+    "only upper system changes are cleared and base anchor hardlinks remain",
+    "original upper work directory identities and attributes remain",
+    "all LV identities thin IDs origins and sizes remain",
+    "fstab bindings point history registry base generation and Docker config remain",
+    "all previous successful task bytes remain unchanged",
+    "independent post-point file retains bytes owner and permissions",
+    "native boot starts same independent container image and target",
+    "independent container content hardlinks symlink and xattr remain",
+    "all installed SDK backend guard Web gateway and native Docker bytes remain"
+  ],
+  "bootId": "53723363-a564-46a8-a9aa-4112d1e35dd2",
+  "rootAssociation": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "bceec8f90813c5ae305c9822db89942f8d6ce80e588eb5c0b4bdd44c3c891164",
+    "beforeBootId": "ebcdc09a-c6ac-4c55-9266-65d7855ceca3",
+    "observedBootId": "53723363-a564-46a8-a9aa-4112d1e35dd2",
+    "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+    "baseUuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+    "pool": {
+      "id": "4c5889feb938bd1bfeb1dfba",
+      "source": {
+        "key": "serial:QS-M5-ROOTMAINT-BATC",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.4c5889feb938bd1bfeb1dfba",
+      "vgName": "qs_4c5889feb938bd1bfeb1dfba",
+      "poolName": "apps",
+      "pvUUID": "yhDiEC-g2PF-0cEl-0lGR-i0U8-Mme4-o4b9hW",
+      "vgUUID": "EgcdAx-uc3x-QScE-iRFf-j3Qr-oiRr-DlUIZD",
+      "poolUUID": "jcM9wK-QAsm-mlz7-yXT3-fbAc-Rmm5-E1iQJF",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "95fad541d3ae3fb710f64295",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "03mNmP-kb8Z-FTjn-5WcH-YreP-Wk01-BScawz",
+      "poolId": "4c5889feb938bd1bfeb1dfba",
+      "name": "vol_95fad541d3ae3fb710f64295",
+      "purpose": "generic",
+      "fsUUID": "84b1afb3-c9e4-4440-8a16-9dad882986ba",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-04T05:41:06.880085165Z"
+  },
+  "applyCount": 0,
+  "manualRebootRequests": 0,
+  "manualServiceStarts": 0,
+  "beforeBootId": "af46213a-e9a6-4a79-8906-9538894b7ce8",
+  "resourcesAfter": "MemAvailable:     670436 kB\noom_kill 0\n"
+}

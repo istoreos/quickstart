@@ -1,0 +1,5 @@
+QS_M4_BOOT_ID=de812d55-0494-41db-984e-b3f40611e17f
+QS_M4_ROOT=overlayfs:/overlay / overlay rw,noatime,lowerdir=/,upperdir=/overlay/upper,workdir=/overlay/work,xino=off 0 0
+QS_M4_OVERLAY=/dev/sda3 /overlay ext4 rw,relatime 0 0
+QS_M4_LISTEN=tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      ;tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      ;tcp        0      0 :::80                   :::*                    LISTEN      ;tcp        0      0 :::22                   :::*                    LISTEN      ;
+QS_M4_RULE=QS_M4_PRIVATE_ADMIN

@@ -1,0 +1,15 @@
+[
+  "/var/cache/build-cache/run.sh",
+  "--",
+  "env",
+  "-u",
+  "GOROOT",
+  "/config/.local/share/mise/installs/go/1.26.11/bin/go",
+  "test",
+  "./modules/storage/lvm",
+  "-run",
+  "TestStoppedRootDeletionRetainsGenericProtectionAndRejectsOccupancy",
+  "-count=1",
+  "-timeout",
+  "60s"
+]

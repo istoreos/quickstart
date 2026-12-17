@@ -90,14 +90,14 @@ func TestIsWholeDiskTargetDistinguishesDiskAndPartitionPaths(t *testing.T) {
 	}
 }
 
-func TestUsesDirectDeviceFormatDetectsMDDevicesOnly(t *testing.T) {
+func TestLegacyMDArrayNameDetection(t *testing.T) {
 	t.Parallel()
 
-	if !usesDirectDeviceFormat("md0") {
-		t.Fatalf("expected md devices to use direct device format")
+	if !isMDArrayName("md0") {
+		t.Fatalf("expected md devices to be recognized")
 	}
-	if usesDirectDeviceFormat("sda") {
-		t.Fatalf("expected non-md devices not to use direct device format")
+	if isMDArrayName("sda") {
+		t.Fatalf("expected non-md devices not to be recognized as md")
 	}
 }
 

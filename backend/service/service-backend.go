@@ -12,12 +12,21 @@ import (
 
 	"github.com/istoreos/quickstart/backend/dhns"
 	dhnsruntime "github.com/istoreos/quickstart/backend/modules/dhns/runtime"
+	"github.com/istoreos/quickstart/backend/modules/storage/attention"
+	"github.com/istoreos/quickstart/backend/modules/storage/maintenance"
+	"github.com/istoreos/quickstart/backend/modules/storage/recovery"
+	"github.com/istoreos/quickstart/backend/modules/storage/sandboxapp"
 	systemthermal "github.com/istoreos/quickstart/backend/modules/system/thermal"
 	"github.com/istoreos/quickstart/backend/utils"
 	"golang.org/x/sys/unix"
 )
 
 type ServiceBackend struct {
+	StorageAttention   *attention.Service
+	StorageBackups     *recovery.Backups
+	StorageMaintenance *maintenance.Service
+	StorageSandbox     *sandboxapp.Service
+	StorageRootPoints  *recovery.RootService
 	mu                 sync.Mutex
 	lanScopes          *LANScopeModule
 	accessBindingsOnce sync.Once

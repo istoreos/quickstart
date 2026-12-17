@@ -2,11 +2,14 @@ package sandbox
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"testing"
 	"time"
 
 	"github.com/istoreos/quickstart/backend/models"
+	"github.com/istoreos/quickstart/backend/modules/nas/diskinventory"
+	"github.com/istoreos/quickstart/backend/modules/nas/diskstatus"
 )
 
 type fakeDiskReader struct {
@@ -107,6 +110,121 @@ func TestServiceListDisksReturnsOnlyExternalDisks(t *testing.T) {
 	}
 	if len(disks) != 2 || disks[0].Name != "usb0" || disks[1].Name != "usb1" {
 		t.Fatalf("expected external disks only, got %#v", disks)
+	}
+}
+
+func TestServiceAlwaysExcludesSystemDisksAndRejectsTheirPartitions(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		disk *models.NasDiskInfo
+	}{
+		{name: "QEMU external system disk", disk: &models.NasDiskInfo{IsExternalDisk: true, IsSystemRoot: true}},
+		{name: "USB system disk", disk: &models.NasDiskInfo{IsExternalDisk: true, TranName: "usb", IsSystemRoot: true}},
+		{name: "system disk without external flag", disk: &models.NasDiskInfo{IsSystemRoot: true}},
+		{name: "system partition marker", disk: &models.NasDiskInfo{IsExternalDisk: true, Childrens: []*models.PartitionInfo{nil, {IsSystemRoot: true}}}},
+	}
+	for _, mount := range []string{"/", "/rom", "/overlay", "/boot"} {
+		tests = append(tests, struct {
+			name string
+			disk *models.NasDiskInfo
+		}{name: "system mount " + mount, disk: &models.NasDiskInfo{IsExternalDisk: true, Childrens: []*models.PartitionInfo{{MountPoint: mount}}}})
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			// An ordinary data partition on the system disk must also be blocked.
+			tt.disk.Name = "sda"
+			tt.disk.Path = "/dev/sda"
+			tt.disk.Childrens = append(tt.disk.Childrens, &models.PartitionInfo{Path: "/dev/sda4", MountPoint: "/mnt/data"})
+			dataDisk := &models.NasDiskInfo{Name: "sdb", IsExternalDisk: true}
+			reader := &fakeDiskReader{disksResults: [][]*models.NasDiskInfo{
+				{nil, tt.disk, dataDisk}, {tt.disk, dataDisk},
+			}}
+			store := &fakePartitionStore{formatErr: errors.New("format must not be called")}
+			svc := NewService(reader, &fakeRuntimeStore{}, store)
+			listed, err := svc.ListDisks(context.Background())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(listed) != 1 || listed[0] != dataDisk {
+				t.Errorf("system disk must be excluded; got %#v", listed)
+			}
+			err = svc.FormatPartition(context.Background(), "/dev/sda4")
+			if err == nil || err.Error() != "不能将系统盘用于沙箱" {
+				t.Errorf("expected system disk rejection, got %v", err)
+			}
+			if len(store.unmountCalls) != 0 || len(store.formatCalls) != 0 || store.clearOverlayCalls != 0 || len(store.addOverlayCalls) != 0 || store.commitCalls != 0 {
+				t.Fatalf("protected disk triggered a write: %#v", store)
+			}
+		})
+	}
+}
+
+func TestServiceListDisksRecognizesQEMUVirtioFromLSBLK(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name       string
+		deviceType string
+		vendor     string
+		model      string
+		serial     string
+		transport  string
+		subsystems string
+		wantListed bool
+	}{
+		{name: "server QEMU VirtIO SCSI", vendor: "QEMU    ", model: "QEMU HARDDISK   ", subsystems: "block:scsi:virtio:pci", wantListed: true},
+		{name: "QEMU VirtIO with serial", vendor: "QEMU", model: "QEMU HARDDISK", serial: "data-1", subsystems: "block:scsi:virtio:pci", wantListed: true},
+		{name: "QEMU without VirtIO", vendor: "QEMU", model: "QEMU HARDDISK", subsystems: "block:scsi:pci"},
+		{name: "QEMU missing subsystems", vendor: "QEMU", model: "QEMU HARDDISK"},
+		{name: "VirtIO without QEMU", vendor: "OTHER", model: "QEMU HARDDISK", subsystems: "block:scsi:virtio:pci"},
+		{name: "QEMU other model", vendor: "QEMU", model: "OTHER DISK", subsystems: "block:scsi:virtio:pci"},
+		{name: "VirtIO substring is insufficient", vendor: "QEMU", model: "QEMU HARDDISK", subsystems: "block:scsi:virtio_other:pci"},
+		{name: "serial cannot impersonate vendor and model", serial: "QEMU QEMU HARDDISK", subsystems: "block:virtio:pci"},
+		{name: "unknown disk"},
+		{name: "existing USB", transport: "usb", wantListed: true},
+		{name: "existing SATA", transport: "sata", wantListed: true},
+		{name: "non-disk QEMU VirtIO", deviceType: "rom", vendor: "QEMU", model: "QEMU HARDDISK", subsystems: "block:scsi:virtio:pci"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			deviceType := tt.deviceType
+			if deviceType == "" {
+				deviceType = "disk"
+			}
+			raw, err := json.Marshal(map[string]any{"blockdevices": []map[string]any{{
+				"name": "sdb", "path": "/dev/sdb", "type": deviceType,
+				"vendor": tt.vendor, "model": tt.model, "serial": tt.serial,
+				"tran": tt.transport, "subsystems": tt.subsystems,
+			}}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			inventory, err := diskinventory.ParseLSBLKDisks(raw)
+			if err != nil {
+				t.Fatal(err)
+			}
+			disks := make([]*models.NasDiskInfo, 0)
+			for _, item := range inventory {
+				if disk, ok := diskstatus.BuildDiskInfo(item); ok {
+					if disk.TranName != tt.transport {
+						t.Fatalf("transport changed: got %q, want %q", disk.TranName, tt.transport)
+					}
+					disks = append(disks, disk)
+				}
+			}
+			svc := NewService(&fakeDiskReader{disksResults: [][]*models.NasDiskInfo{disks}}, &fakeRuntimeStore{}, &fakePartitionStore{})
+			listed, err := svc.ListDisks(context.Background())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := len(listed) == 1; got != tt.wantListed {
+				t.Fatalf("sandbox disk listed = %v, want %v (disks: %#v)", got, tt.wantListed, disks)
+			}
+		})
 	}
 }
 

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "ae57186b79ccb3d039fa3bf9f1f473772165c2a3",
+  "defaultLevel": "raid5",
+  "levels": [
+    {"value": "jbod", "minimumMembers": 2},
+    {"value": "raid0", "minimumMembers": 2},
+    {"value": "raid1", "minimumMembers": 2},
+    {"value": "raid5", "minimumMembers": 3},
+    {"value": "raid6", "minimumMembers": 4},
+    {"value": "raid10", "minimumMembers": 4}
+  ],
+  "requests": [
+    {"name": "list", "client": "List", "method": "GET", "path": "/raid/list/", "body": null},
+    {"name": "createList", "client": "CreateList", "method": "GET", "path": "/raid/create/list/", "body": null},
+    {"name": "create", "client": "Create", "method": "POST", "path": "/raid/create/", "body": {"level": "raid5", "devicePaths": ["/dev/sdb", "/dev/sdc", "/dev/sdd"]}},
+    {"name": "add", "client": "Add", "method": "POST", "path": "/raid/add/", "body": {"path": "/dev/md0", "memberPath": "/dev/sde"}},
+    {"name": "remove", "client": "Remove", "method": "POST", "path": "/raid/remove/", "body": {"path": "/dev/md0", "memberPath": "/dev/sde"}},
+    {"name": "recover", "client": "Recover", "method": "POST", "path": "/raid/recover/", "body": {"path": "/dev/md0", "memberPath": "/dev/sde"}},
+    {"name": "detail", "client": "Detail", "method": "POST", "path": "/raid/detail/", "body": {"path": "/dev/md0"}},
+    {"name": "delete", "client": "Delete", "method": "POST", "path": "/raid/delete/", "body": {"path": "/dev/md0", "members": ["/dev/sdb1", "/dev/sdc1"]}},
+    {"name": "autofix", "client": "Autofix", "method": "POST", "path": "/raid/autofix/", "body": null}
+  ],
+  "optionalFields": {"recover": ["checkRaidPartition"], "delete": ["mountPath"]},
+  "disabledMemberEdits": [
+    {"level": "raid0", "status": "clean", "disabled": true},
+    {"level": "jbod", "status": "clean", "disabled": true},
+    {"level": "raid5", "status": "clean, degraded", "disabled": true},
+    {"level": "raid5", "status": "clean, resyncing(35%)", "disabled": true},
+    {"level": "raid1", "status": "clean", "disabled": false},
+    {"level": "raid5", "status": "clean", "disabled": false}
+  ],
+  "knownDefects": [
+    {"id": "grow-error", "milestone": "M04", "expected": "Add success and Grow failure report partial completion without replaying Erase"},
+    {"id": "batch-first-error", "milestone": "M02", "expected": "Stop at the first failed storage command and preserve its exit status"},
+    {"id": "autofix-errors", "milestone": "M04", "expected": "Read-only discovery never modifies configuration; failed scan preserves configuration; commit/restart failures propagate"},
+    {"id": "assume-clean", "milestone": "M04", "expected": "New arrays use validated initialization and never imply redundancy is already verified"},
+    {"id": "jbod-linear", "milestone": "M04", "expected": "Explicitly tested compatible alias without changing existing frontend requests"},
+    {"id": "smart-first-edit", "milestone": "M08", "expected": "First device configuration retains user-edited temperature values"},
+    {"id": "fixed-waits", "milestone": "M03", "expected": "Actual device and filesystem facts determine completion within a bounded deadline"}
+  ]
+}

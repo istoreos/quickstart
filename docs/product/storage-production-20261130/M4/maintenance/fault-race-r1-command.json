@@ -1,0 +1,17 @@
+[
+  "/var/cache/build-cache/run.sh",
+  "--",
+  "env",
+  "-u",
+  "GOROOT",
+  "/config/.local/share/mise/installs/go/1.26.11/bin/go",
+  "test",
+  "-race",
+  "./modules/storage/sandboxapp",
+  "-run",
+  "TestMaintenance",
+  "-count=1",
+  "-timeout",
+  "45s",
+  "-v"
+]

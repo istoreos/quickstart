@@ -1,0 +1,19 @@
+[
+  "/var/cache/build-cache/run.sh",
+  "--",
+  "env",
+  "-u",
+  "GOROOT",
+  "/config/.local/share/mise/installs/go/1.26.11/bin/go",
+  "test",
+  "./modules/storage/...",
+  "./modules/raid/...",
+  "./server",
+  "./cmd/backend",
+  "./cmd/storage-guard",
+  "./cmd/storage-lvm-lab",
+  "./service",
+  "./modules/nas/...",
+  "-timeout",
+  "120s"
+]

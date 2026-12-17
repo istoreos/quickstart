@@ -1,0 +1,45 @@
+{
+  "status": "passed-offline-v3-reset-artifact-only",
+  "checks": [
+    "reviewed source and exact ROM partition preserved",
+    "version 3 with candidate immutable reset owner",
+    "all seven dependency bytes read back",
+    "console character node retained",
+    "GPT boot base and outside-ROM bytes unchanged",
+    "original source hash unchanged"
+  ],
+  "firmwareId": "c6ed427c486eef8c9d706e18f2b370224a407c0127a291cc885e75c0d7bb594d",
+  "manifest": {
+    "files": {
+      "/lib/preinit/80_lvm2": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240",
+      "/sbin/dmsetup": "6d727a658c2efa7f4e45fd94faed70f326d19e63d1178df1b3a0c7708a47b2fd",
+      "/sbin/lvm": "328d05e41d77c91cab41ffb52cd20642174b09d39eb24a025c375d40a54b3d67",
+      "/usr/bin/lsblk": "7bb631e26617c2686b8a47e9d776b0e900414ff1e58c4dd9b89f7b06cf91343b",
+      "/usr/libexec/quickstart-storage-guard": "80e4ae2d945e01ea4e4526b8c77af2fe11dc57b743ae879f83c75da03e6576da",
+      "/usr/sbin/mount_root": "e8726bb73216f61482bf0ea51aa0225d84a39c97c6cf23c7ac86c993349994aa",
+      "/usr/sbin/thin_check": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e"
+    },
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1",
+    "version": 3
+  },
+  "compose": {
+    "kind": "owned-offline-firmware-artifact",
+    "bytes": 2554331136,
+    "sourceSHA256": "485eedb3e9dd47b29a4cccc9b323856028ebe3e041d352c1badf81c6911992c7",
+    "basePayloadSHA256": "cef43ad78b9aba773803ebbbabe257957837bbc9c2039fb8659cec843bc625e5",
+    "romSHA256": "2db70ea320821f6c3223ad6f8c62b4cdd56b78376b401f5888af7b52e94257dc",
+    "bootPayloadSHA256": {
+      "1": "ca5cb46a1038227087b8f177855dffddccc0e68d3c6057b9186528ff0682f499",
+      "128": "94f8ab68a0cb31eed95d1a3b75428de3f3ba6437ebb4bd78dbcd7a38ffb8bac0"
+    },
+    "outsideROMUnchanged": true,
+    "sourcePreserved": true,
+    "coldBootVerified": false
+  },
+  "romBytes": 267624448,
+  "romSHA256": "2db70ea320821f6c3223ad6f8c62b4cdd56b78376b401f5888af7b52e94257dc",
+  "baseArtifactSHA256": "591a098c34f6755144c48bb993596c80185a7e4445373652aa2dea419a39f629",
+  "coldBootVerified": false,
+  "resetVerified": false
+}

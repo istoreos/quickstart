@@ -1,0 +1,57 @@
+{
+  "status": "failed",
+  "checks": [
+    "page-1440-light: exact selected raw volume, backend review, stage focus, back/cancel and restored page scroll",
+    "page-1440-dark: exact selected raw volume, backend review, stage focus, back/cancel and restored page scroll",
+    "page-390-light: exact selected raw volume, backend review, stage focus, back/cancel and restored page scroll",
+    "real background status response retains mobile selection, DOM, focus and scroll",
+    "page-390-dark: exact selected raw volume, backend review, stage focus, back/cancel and restored page scroll"
+  ],
+  "screens": [
+    "page-1440-light-choose.png",
+    "page-1440-light-confirm.png",
+    "page-1440-dark-choose.png",
+    "page-1440-dark-confirm.png",
+    "page-390-light-choose.png",
+    "page-390-light-confirm.png",
+    "page-390-dark-choose.png",
+    "page-390-dark-confirm.png",
+    "home-1440-light-choose.png"
+  ],
+  "errors": [],
+  "writes": [],
+  "preflights": [
+    {
+      "status": 200,
+      "success": 0,
+      "resourceId": "lv:mTRNxQ-diZn-9j7h-ZtZ6-RUUp-hIQA-WZcTFq",
+      "willFormat": true
+    },
+    {
+      "status": 200,
+      "success": 0,
+      "resourceId": "lv:mTRNxQ-diZn-9j7h-ZtZ6-RUUp-hIQA-WZcTFq",
+      "willFormat": true
+    },
+    {
+      "status": 200,
+      "success": 0,
+      "resourceId": "lv:mTRNxQ-diZn-9j7h-ZtZ6-RUUp-hIQA-WZcTFq",
+      "willFormat": true
+    },
+    {
+      "status": 200,
+      "success": 0,
+      "resourceId": "lv:mTRNxQ-diZn-9j7h-ZtZ6-RUUp-hIQA-WZcTFq",
+      "willFormat": true
+    },
+    {
+      "status": 200,
+      "success": 0,
+      "resourceId": "lv:mTRNxQ-diZn-9j7h-ZtZ6-RUUp-hIQA-WZcTFq",
+      "willFormat": true
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /M4e 备用空白卷/. Input:\n\n'确认开启沙箱\\n' +\n  '沙箱存储卷\\n' +\n  '64 MiB · 应用存储池\\n' +\n  '初始化所选未格式化卷为 EXT4\\n' +\n  '由系统管理沙箱挂载\\n' +\n  '重启后启用并核对实际沙箱来源\\n' +\n  '\\n' +\n  '设备将重启。仅初始化所选卷，其他卷与硬盘上的文件保留。\\n' +\n  '\\n' +\n  '保护范围与技术信息\\n' +\n  '\\n' +\n  '保护系统配置和软件改动。独立挂载的 Docker、文件盘和主机数据不包含在内；原基础区保留必要的启动控制写入。\\n' +\n  '\\n' +\n  '文件系统 UUID\\n' +\n  'aeff47af-c4e3-43a2-a78b-92f13cfe5655\\n' +\n  '根 upper\\n' +\n  '/overlay/upper\\n' +\n  '启动身份\\n' +\n  '0ef4d6ea-919d-427c-bffc-67e846c38480'\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-shared-entry-live.cjs:52:83",
+  "failureBody": "确认开启沙箱\n沙箱存储卷\n64 MiB · 应用存储池\n初始化所选未格式化卷为 EXT4\n由系统管理沙箱挂载\n重启后启用并核对实际沙箱来源\n\n设备将重启。仅初始化所选卷，其他卷与硬盘上的文件保留。\n\n保护范围与技术信息\n\n保护系统配置和软件改动。独立挂载的 Docker、文件盘和主机数据不包含在内；原基础区保留必要的启动控制写入。\n\n文件系统 UUID\naeff47af-c4e3-43a2-a78b-92f13cfe5655\n根 upper\n/overlay/upper\n启动身份\n0ef4d6ea-919d-427c-bffc-67e846c38480"
+}

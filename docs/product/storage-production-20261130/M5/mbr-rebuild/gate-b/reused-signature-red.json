@@ -1,0 +1,33 @@
+{
+  "status": "expected-red-known-old-vfat-signature-at-reused-start",
+  "actualError": "EDITOR_UNEXPECTED_SIGNATURE",
+  "stage": "after GPT partition creation; before formatting or any extra header effect",
+  "rawLogSHA256": "1404970cc938b0e6a4334558c04a9420f18c4041e21f79ca4ba554f8ad909757",
+  "rawLogStorage": "private temporary evidence; contains local signed test plan; excluded from report",
+  "events": [
+    {
+      "Time": "2026-12-02T17:27:41.726441439Z",
+      "Action": "start",
+      "Package": "github.com/istoreos/quickstart/backend/modules/storage/ext4"
+    },
+    {
+      "Time": "2026-12-02T17:27:41.728291635Z",
+      "Action": "run",
+      "Package": "github.com/istoreos/quickstart/backend/modules/storage/ext4",
+      "Test": "TestMBRLayoutHandlesOnlyVerifiedOldSignatureAtReusedGPTStart"
+    },
+    {
+      "Time": "2026-12-02T17:27:41.74121214Z",
+      "Action": "fail",
+      "Package": "github.com/istoreos/quickstart/backend/modules/storage/ext4",
+      "Test": "TestMBRLayoutHandlesOnlyVerifiedOldSignatureAtReusedGPTStart",
+      "Elapsed": 0.01
+    },
+    {
+      "Time": "2026-12-02T17:27:41.741695846Z",
+      "Action": "fail",
+      "Package": "github.com/istoreos/quickstart/backend/modules/storage/ext4",
+      "Elapsed": 0.015
+    }
+  ]
+}

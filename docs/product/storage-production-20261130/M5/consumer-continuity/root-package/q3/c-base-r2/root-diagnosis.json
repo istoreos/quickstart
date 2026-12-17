@@ -1,0 +1,435 @@
+{
+  "status": "readonly-C0-R2-root-filesystem-diagnosis",
+  "readState": "fresh",
+  "sources": [
+    {
+      "id": "blocks",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "mounts",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "swap",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "ranges:disk:f42810e0bf51a8d433d74b68b8ab84f5",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "incus",
+      "readState": "unavailable",
+      "lastError": "exit status 1",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "ownership",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "system-ownership",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "lvm",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "applications",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "root-maintenance",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "root-restore",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "root-sandbox",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "maintenance",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "ext4-geometry:filesystem:f097063ec3b6bef44980bb5221da858c",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "system-volumes",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "system-recovery",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "root-recovery",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    },
+    {
+      "id": "file-images",
+      "readState": "fresh",
+      "sampledAt": "2026-12-03T06:31:31.189107238Z",
+      "lastSuccessfulAt": "2026-12-03T06:31:31.189107238Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+      "kind": "partition",
+      "name": "sda3",
+      "parents": [
+        "disk:f42810e0bf51a8d433d74b68b8ab84f5"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/sda3",
+      "identity": {
+        "key": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0303",
+        "reliable": false,
+        "uuid": "fe638594-e6b3-fa9f-3a56-4d4f9cfc0303",
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "revision": "a05a9d7a1ce1d086e904adeb4b7b81de",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-12-03T06:31:31.189107238Z"
+      },
+      "extent": {
+        "startSector": "786944",
+        "lengthSectors": "4194304",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [
+        {
+          "id": "mount:/overlay",
+          "purpose": "挂载于 /overlay"
+        },
+        {
+          "id": "mount:/overlay/upper/opt/docker",
+          "purpose": "挂载于 /overlay/upper/opt/docker"
+        },
+        {
+          "id": "app:dockerd:/overlay/upper/opt/docker",
+          "purpose": "dockerd 使用 /overlay/upper/opt/docker",
+          "destination": "/overlay/upper/opt/docker"
+        }
+      ],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "MOUNT_SCOPE_UNSUPPORTED: 存在多重挂载"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "MOUNT_SCOPE_UNSUPPORTED: 存在多重挂载"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "SYSTEM_PROTECTED",
+              "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "UNALLOCATED_RANGE_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "SYSTEM_PROTECTED",
+              "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+            }
+          ]
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "LVM_UNAVAILABLE",
+              "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+            }
+          ]
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "SYSTEM_PROTECTED",
+              "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+            }
+          ]
+        }
+      ],
+      "protected": true,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/overlay",
+        "/overlay/upper/opt/docker"
+      ],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "01dafd39-809e-44f9-b37f-dd226dd111c4",
+        "holdersState": "fresh",
+        "kernelLength512": "4194304",
+        "kernelName": "sda3",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "786944",
+        "logicalSectorBytes": "512",
+        "majorMinor": "8:3",
+        "mountRecords": "22 25 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw\n35 22 8:3 /upper/opt/docker /overlay/upper/opt/docker rw,relatime shared:2 - ext4 /dev/sda3 rw",
+        "mountState": "fresh",
+        "partitionName": "",
+        "partitionNumber": "3"
+      }
+    },
+    {
+      "id": "filesystem:f097063ec3b6bef44980bb5221da858c",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "partition:800dbbe89cb2d87eb4daffa5b9ac3d80"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/sda3",
+      "identity": {
+        "key": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0303",
+        "reliable": false,
+        "uuid": "01dafd39-809e-44f9-b37f-dd226dd111c4",
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "revision": "4ed647f182ff824320a5e45eb2015df1",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": "2147483648",
+        "usedBytes": "1183744",
+        "availableBytes": "1915039744",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-12-03T06:31:31.189107238Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/overlay",
+          "purpose": "挂载于 /overlay"
+        },
+        {
+          "id": "mount:/overlay/upper/opt/docker",
+          "purpose": "挂载于 /overlay/upper/opt/docker"
+        },
+        {
+          "id": "app:dockerd:/overlay/upper/opt/docker",
+          "purpose": "dockerd 使用 /overlay/upper/opt/docker",
+          "destination": "/overlay/upper/opt/docker"
+        }
+      ],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "MOUNT_SCOPE_UNSUPPORTED: 存在多重挂载"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "MOUNT_SCOPE_UNSUPPORTED: 存在多重挂载"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "SYSTEM_PROTECTED",
+              "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "UNALLOCATED_RANGE_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "SYSTEM_PROTECTED",
+              "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+            }
+          ]
+        }
+      ],
+      "protected": true,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/overlay",
+        "/overlay/upper/opt/docker"
+      ],
+      "details": {
+        "automaticMount": "false",
+        "configuredMount": "/overlay",
+        "ext4GeometrySampledAt": "2026-12-03T06:31:31.189107238Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "false",
+        "ext4SuperblockState": "1",
+        "kernelName": "sda3",
+        "label": "etc",
+        "majorMinor": "8:3",
+        "mountRecords": "22 25 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw\n35 22 8:3 /upper/opt/docker /overlay/upper/opt/docker rw,relatime shared:2 - ext4 /dev/sda3 rw",
+        "mountState": "fresh"
+      }
+    }
+  ],
+  "sandbox": {
+    "state": "unknown",
+    "association": null,
+    "readState": "unavailable",
+    "bootId": "ae68fb41-103a-403b-9e49-3963f81b8754",
+    "sampledAt": "2026-12-03T06:31:38.464954794Z",
+    "current": null,
+    "candidates": [],
+    "reason": "SANDBOX_ROOT_FILESYSTEM_UNKNOWN",
+    "enableReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+    "resumeReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+    "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_REVIEW_REQUIRED: 每项维护需单独核对原卷与影响范围",
+    "exitReason": "SANDBOX_EXIT_UNAVAILABLE: 当前后端或固件尚未核实退出能力",
+    "reenterReason": "SANDBOX_REENTER_UNAVAILABLE: 当前后端或固件尚未核实重新开启能力",
+    "releaseReason": "SANDBOX_RELEASE_UNAVAILABLE: 当前后端尚未核实解除关联能力",
+    "resetReason": "SANDBOX_RESET_UNAVAILABLE: 当前后端或固件尚未核实离线重置能力",
+    "commitReason": "ROOT_COMMIT_UNAVAILABLE: 当前后端或固件尚未核实基础回写能力"
+  },
+  "docker": {
+    "canPlan": true,
+    "runtime": {
+      "path": "/overlay/upper/opt/docker",
+      "configDigest": "492632ff409aee32d93eb50dcecca257c87b375cc0f0a6535dbd694aa6fc204f",
+      "running": true,
+      "liveRestore": false,
+      "driver": "overlay2",
+      "bytes": "245815",
+      "containers": 0,
+      "containerIds": []
+    },
+    "handoff": null,
+    "ready": false,
+    "reason": "",
+    "recovery": ""
+  },
+  "storageApplyCount": 0,
+  "rebootRequests": 0
+}

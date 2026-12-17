@@ -1,0 +1,39 @@
+{
+  "status": "passed-verified-base-partial-root-cleanup-qualified-only",
+  "actualEffect": {
+    "round": 1,
+    "taskId": "84806f8434459e6faacd7fd64ec2c64480b0e992f7cdba698ea8307ec3623466",
+    "bootId": "fe634381-3bdf-4d0b-bd9f-d330387ea9b5",
+    "checks": 24,
+    "evidence": "docs/product/storage-production-20261130/M4/maintenance-commit/fault-gates/clear-observe-r1/review.json"
+  },
+  "laterOrdinaryBoot": {
+    "bootId": "b792914c-76c8-4c0c-af4c-1f751f5e3adc",
+    "checks": 20,
+    "evidence": "docs/product/storage-production-20261130/M4/maintenance-commit/fault-gates/clear-later-observe-r1/review.json"
+  },
+  "productionFailureBrowser": {
+    "scopes": 8,
+    "screens": 8,
+    "checks": 10,
+    "storagePosts": 0,
+    "evidence": "docs/product/storage-production-20261130/M4/maintenance-commit/fault-gates/clear-ui-r1/review.json",
+    "method": "same production bundle with unchanged failed-VM GET through storage-POST-denying loopback proxy; not deployment"
+  },
+  "baseVerifiedObjects": 4967,
+  "baseObjects": 4967,
+  "retainedRootLeaves": 2855,
+  "originalRootLeaves": 4096,
+  "rootReadonlyCopySHA256": "b427bf873974df75ff186c504bb792176292e65ef24dcb018d20c26ae41ffe30",
+  "rootMountsByVerifier": 0,
+  "fsckWriteCount": 0,
+  "applyReplayCount": 0,
+  "notVerified": [
+    "physical power loss",
+    "Docker embedded layers",
+    "formal platform packages",
+    "full A",
+    "outer deployment",
+    "physical disks"
+  ]
+}

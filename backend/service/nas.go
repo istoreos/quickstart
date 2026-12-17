@@ -15,21 +15,22 @@ import (
 	"github.com/istoreos/quickstart/backend/modules/nas/diskcommands"
 	"github.com/istoreos/quickstart/backend/modules/nas/diskinventory"
 	"github.com/istoreos/quickstart/backend/modules/nas/diskstatus"
+	"github.com/istoreos/quickstart/backend/modules/storage/blockprobe"
 	"github.com/istoreos/quickstart/backend/utils"
 )
 
 type nasDiskCommandRunner struct{}
 
 func (runner nasDiskCommandRunner) Run(ctx context.Context, commands []string) error {
-	return utils.BatchRun(ctx, commands, 0)
+	return utils.StorageRun(ctx, commands, 0)
 }
 
 func (runner nasDiskCommandRunner) OutErr(ctx context.Context, commands []string) (string, string, error) {
-	return utils.BatchOutErr(ctx, commands, 0)
+	return utils.StorageOutErr(ctx, commands, 0)
 }
 
 func (runner nasDiskCommandRunner) Output(ctx context.Context, command string) ([]byte, error) {
-	return utils.BatchOutputCmd(ctx, command, 0)
+	return utils.StorageOutputCmd(ctx, command, 0)
 }
 
 func newNasDiskCommandService() *diskcommands.Service {
@@ -408,7 +409,7 @@ echo "$rootdisk"
 func GetDiskInfoForX86Install() (*DiskInfoForX86Install, error) {
 	ctx, cancel := context.WithTimeout(context.TODO(), time.Second*10)
 	defer cancel()
-	ret, err := utils.BatchOutputCmd(ctx, "lsblk --output NAME,MOUNTPOINT,TRAN,PTTYPE,SIZE,VENDOR,MODEL,SERIAL --json -b", 0)
+	ret, err := readNasBlockProbe(ctx, "lsblk --output NAME,MOUNTPOINT,TRAN,PTTYPE,SIZE,VENDOR,MODEL,SERIAL --json -b")
 	if err != nil {
 		return nil, err
 	}
@@ -429,7 +430,16 @@ func readRootEnd(name string) (int64, error) {
 }
 
 var readNasDiskInfoLSBLK = func(ctx context.Context) ([]byte, error) {
-	return utils.BatchOutputCmd(ctx, "lsblk --output NAME,MOUNTPOINT,UUID,RO,SIZE,TYPE,FSTYPE,FSSIZE,FSUSED,FSUSE%,VENDOR,MODEL,PATH,PTTYPE,TRAN,SERIAL,LABEL --json -b", 0)
+	return readNasBlockProbe(ctx, "lsblk --output NAME,MOUNTPOINT,UUID,RO,SIZE,TYPE,FSTYPE,FSSIZE,FSUSED,FSUSE%,VENDOR,MODEL,PATH,PTTYPE,TRAN,SERIAL,LABEL,SUBSYSTEMS --json -b")
+}
+
+func readNasBlockProbe(ctx context.Context, command string) ([]byte, error) {
+	release, err := blockprobe.Read(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
+	return utils.BatchOutputCmd(ctx, command, 0)
 }
 
 func getDiskInfo(ctx context.Context) ([]*diskinventory.DiskInfo, error) {

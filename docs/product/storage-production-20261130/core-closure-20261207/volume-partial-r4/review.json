@@ -1,0 +1,162 @@
+{
+  "status": "passed-native-anonymous-volume-partial",
+  "phase": "volume-partial",
+  "round": 4,
+  "bootId": "7ac53dfb-fadd-44f2-812d-a7cd822284e0",
+  "tasks": [],
+  "checks": [
+    "actual failed task stores specific target occupancy in the failed step, with successful real mkfs stage",
+    "same original LV and actual EXT4 UUID retained unmounted; original mount intent remains unfinished",
+    "same owned pool, original K1 file and all prior tasks preserved",
+    "system/boot/runtime disk UUIDs and network/Docker configuration unchanged",
+    "all preexisting task bytes retained"
+  ],
+  "newSubmissions": 0,
+  "sameKeyPosts": 0,
+  "systemReboots": 0,
+  "scope": "read-only final continuation of the actual r2 partial state; no create, format, apply or reboot",
+  "continuationOf": "volume-partial-r2/review.json",
+  "phaseStage": "native-partial-proof-passed-original-target-retained-for-UI",
+  "autoMountFieldPresent": false,
+  "autoMountValue": false,
+  "autoMountContract": "ownership.Volume.AutoMount bool json omitempty; absent encodes false",
+  "retained": {
+    "id": "f17f0cbb8063731d92a6e7d5",
+    "state": "preparing",
+    "reservationBytes": "134217728",
+    "uuid": "6z9NcQ-D8l2-0exU-5v6i-soFF-qo24-bpV9V4",
+    "poolId": "62ba0d9f7879a3a1ed089a08",
+    "name": "vol_f17f0cbb8063731d92a6e7d5",
+    "purpose": "generic",
+    "fsUUID": "998bd954-4bf8-4a15-9bb2-12cc4f74169d",
+    "initialization": "mount",
+    "mountPoint": "/mnt/qs-core-k2-f17f0cbb8063731d92a6e7d5",
+    "resourceId": "lv:6z9NcQ-D8l2-0exU-5v6i-soFF-qo24-bpV9V4",
+    "source": "/dev/dm-4",
+    "fixtureStage": "/tmp/qs-core-k2-f17f0cbb8063731d92a6e7d5",
+    "testMount": "/mnt/qs-core-k2-f17f0cbb8063731d92a6e7d5"
+  },
+  "filesystem": {
+    "id": "filesystem:19010017d5a010fddd4f3211be869289",
+    "kind": "filesystem",
+    "name": "ext4",
+    "parents": [
+      "lv:6z9NcQ-D8l2-0exU-5v6i-soFF-qo24-bpV9V4"
+    ],
+    "owner": "system",
+    "currentPath": "/dev/dm-4",
+    "identity": {
+      "key": "lv:6z9NcQ-D8l2-0exU-5v6i-soFF-qo24-bpV9V4",
+      "reliable": true,
+      "uuid": "998bd954-4bf8-4a15-9bb2-12cc4f74169d"
+    },
+    "revision": "a6a916a9210980ec4f5f012564c4fdec",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "134217728",
+      "filesystemBytes": "134217728",
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk+ext4-superblock",
+      "sampledAt": "2026-12-07T00:50:13.858014307Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+          }
+        ]
+      },
+      {
+        "name": "prepare",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+          }
+        ]
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+          }
+        ]
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "filesystem": "ext4",
+    "mounts": [],
+    "details": {
+      "ext4GeometrySampledAt": "2026-12-07T00:50:13.858014307Z",
+      "ext4GeometrySource": "ext4-superblock",
+      "ext4GeometryState": "fresh",
+      "ext4OfflineResizeReady": "true",
+      "ext4SuperblockState": "1",
+      "kernelName": "dm-4",
+      "majorMinor": "253:4",
+      "mountRecords": "",
+      "mountState": "fresh"
+    }
+  },
+  "failedTaskId": "e5d4580c53e33768ab94f6a6c05bb0edf682f378e58d140cb59e9dd1079dc314",
+  "failedSteps": [
+    {
+      "name": "系统卷操作：initialize-system-volume",
+      "state": "failed",
+      "error": "MOUNT_TARGET_NOT_EMPTY: 目标目录已有文件，不能被挂载遮盖"
+    }
+  ],
+  "watcherResult": {
+    "reads": 156,
+    "scope": "new 128MiB test LV read-only; pinned target directory",
+    "source": "/dev/dm-4",
+    "state": "blocker-created-after-real-EXT4",
+    "target": "/mnt/qs-core-k2-f17f0cbb8063731d92a6e7d5",
+    "uuid": "998bd954-4bf8-4a15-9bb2-12cc4f74169d"
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "status": "stopped-preserve-original-after-switch-continuation",
+  "dmi": "QS-M5-ROOTQUAL-20261203",
+  "bootId": "9915cca3-613c-44d4-8421-0b68ee335b37",
+  "checks": [
+    "original migration failed only after successful switch",
+    "exact accepted source and target retain starting phase",
+    "existing after-switch plan retains bindings and excludes copy"
+  ],
+  "tasks": [
+    {
+      "id": "459ec7d6222f04577e29d51fb495842c451f9c5e932a8ebe78033e457b694830",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "创建系统应用池并逐阶段核实",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建专属PV",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建系统应用VG",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建系统thin-pool",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "设置满池停止分配策略",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "id": "6413c260fc86212dcd4369ce84b0e216cfb1b9fe002adf3aa0622a22353d6393",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "id": "28145eb0a4739fcb8257f0338b47f59eafa29c91307a485a061baf82053d17f6",
+      "state": "failed",
+      "steps": [
+        {
+          "name": "登记并核对本次迁移",
+          "state": "succeeded"
+        },
+        {
+          "name": "准备并核对目标UUID挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "停止Docker并确认所有写入停止",
+          "state": "succeeded"
+        },
+        {
+          "name": "复制Docker数据（保留原目录）",
+          "state": "succeeded"
+        },
+        {
+          "name": "校验内容、硬链接与文件属性",
+          "state": "succeeded"
+        },
+        {
+          "name": "原子切换单一data-root",
+          "state": "succeeded"
+        },
+        {
+          "name": "核对后通过原生服务启动Docker",
+          "state": "failed",
+          "error": "DOCKER_START_NOT_VERIFIED: 保留新目录，核对原生服务和daemon日志后仅继续启动"
+        },
+        {
+          "name": "核对Docker实际目录与容器记录",
+          "state": "not-run"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 3,
+          "name": "核对空间、复制或校验已绑定的Docker目录",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子切换Docker data-root",
+          "state": "succeeded"
+        }
+      ],
+      "error": "执行失败；已完成步骤不会自动回滚"
+    },
+    {
+      "id": "a9d36f1f39286ac1ce5726dff9bfd49abeead8a2e06ad617c3a59999ea3ce0c9",
+      "state": "failed",
+      "steps": [
+        {
+          "name": "核对原迁移记录，继续新目录",
+          "state": "succeeded"
+        },
+        {
+          "name": "核对目标UUID真实挂载（不再复制旧目录）",
+          "state": "succeeded"
+        },
+        {
+          "name": "原子切换单一data-root",
+          "state": "succeeded"
+        },
+        {
+          "name": "核对后通过原生服务启动Docker",
+          "state": "failed",
+          "error": "DOCKER_START_NOT_VERIFIED: 保留新目录，核对原生服务和daemon日志后仅继续启动"
+        },
+        {
+          "name": "核对Docker实际目录与容器记录",
+          "state": "not-run"
+        }
+      ],
+      "error": "执行失败；已完成步骤不会自动回滚"
+    }
+  ],
+  "storageApplyCount": 3,
+  "manualDockerConfigWrites": 0,
+  "rebootRequests": 0,
+  "batchDiskBefore": {
+    "id": "disk:b15cd192904e617ba04feb2bb30be966",
+    "kind": "disk",
+    "name": "nvme0n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme0n1",
+    "identity": {
+      "key": "serial:QS-M5-ROOTQUAL-BATCH",
+      "reliable": true,
+      "serial": "QS-M5-ROOTQUAL-BATCH"
+    },
+    "revision": "bdd790974d17c193a4d15384dcf7049e",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "8589934592",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-03T23:41:08.626480495Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "9915cca3-613c-44d4-8421-0b68ee335b37",
+      "diskSequence": "9",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme0n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:0",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "sentinelBefore": "39982030976c4a92fd4922316c581fd1d51fd680261ecab2d4a6495ae608582a",
+  "submission": {
+    "label": "docker-migrate",
+    "state": "accepted",
+    "keyStoredPrivately": true,
+    "taskID": "28145eb0a4739fcb8257f0338b47f59eafa29c91307a485a061baf82053d17f6"
+  },
+  "pool": {
+    "id": "2944ded0587d8f57622fd6a8",
+    "source": {
+      "key": "serial:QS-M5-ROOTQUAL-BATCH",
+      "bytes": "8589934592",
+      "sector": "512"
+    },
+    "tag": "quickstart.2944ded0587d8f57622fd6a8",
+    "vgName": "qs_2944ded0587d8f57622fd6a8",
+    "poolName": "apps",
+    "pvUUID": "SXc1G3-dvGP-n7Jx-2tHM-aSNK-myIT-aDokCG",
+    "vgUUID": "vrmW2D-tBJA-Qduv-DxNe-mpax-nX3A-CbhcK3",
+    "poolUUID": "THNHqe-eB4T-Xekz-C6Qs-w23M-s57q-A371g0",
+    "state": "ready"
+  },
+  "targetVolume": {
+    "id": "348d0166040c774d780b7b99",
+    "name": "Q3 独立 Docker 数据",
+    "initialization": "mount",
+    "mountPoint": "/mnt/volume-348d0166040c774d780b7b99",
+    "autoMount": true,
+    "bytes": "1073741824",
+    "filesystemReady": false,
+    "fsUUID": "cad30875-9a93-476d-87a4-1e1a1ee77f10"
+  },
+  "targetFilesystemID": "filesystem:f14eb4780defe775f120fc98cb354485",
+  "error": "single explicit after-switch continuation succeeds without copy",
+  "resumeApplyCount": 1,
+  "formatCount": 0,
+  "newVolumeCount": 0,
+  "manualServiceStarts": 0,
+  "priorEvidence": "docs/product/storage-production-20261130/M5/consumer-continuity/e1-extra1-20261203/prepare/review.json",
+  "originalTaskProof": "632d2bd0d6baf9d0cc0d9fc5b9203e3ad8549c8e3f4c68366d785797fca2a011  /etc/quickstart/storage/tasks/28145eb0a4739fcb8257f0338b47f59eafa29c91307a485a061baf82053d17f6.json\n",
+  "stateBefore": {
+    "configuredDigest": "07894471cfc47e41d5486f929ba79e613f4ba13d02d8b3c2656baa2cafa7612d",
+    "version": 1,
+    "phase": "starting",
+    "parameters": {
+      "kind": "migrate",
+      "source": {
+        "resourceId": "filesystem:c92c42330c606d73d1d2a6163a364aa5",
+        "identity": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0303",
+        "uuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+        "ancestry": [
+          "disk:f42810e0bf51a8d433d74b68b8ab84f5|/dev/sda",
+          "filesystem:c92c42330c606d73d1d2a6163a364aa5|disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0303",
+          "partition:800dbbe89cb2d87eb4daffa5b9ac3d80|disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0303"
+        ],
+        "mountPoint": "/overlay/upper/opt/docker",
+        "mountRoot": "/upper/opt/docker",
+        "path": "/overlay/upper/opt/docker",
+        "filesystemBytes": "2147483648",
+        "inode": "111"
+      },
+      "target": {
+        "resourceId": "filesystem:f14eb4780defe775f120fc98cb354485",
+        "identity": "lv:BCXwr0-wI46-qBgd-AgUc-lVAK-fP1s-yXwJ17",
+        "uuid": "cad30875-9a93-476d-87a4-1e1a1ee77f10",
+        "ancestry": [
+          "disk:b15cd192904e617ba04feb2bb30be966|serial:QS-M5-ROOTQUAL-BATCH",
+          "filesystem:f14eb4780defe775f120fc98cb354485|lv:BCXwr0-wI46-qBgd-AgUc-lVAK-fP1s-yXwJ17",
+          "lv:BCXwr0-wI46-qBgd-AgUc-lVAK-fP1s-yXwJ17|lv:BCXwr0-wI46-qBgd-AgUc-lVAK-fP1s-yXwJ17",
+          "lv:THNHqe-eB4T-Xekz-C6Qs-w23M-s57q-A371g0|lv:THNHqe-eB4T-Xekz-C6Qs-w23M-s57q-A371g0",
+          "vg:vrmW2D-tBJA-Qduv-DxNe-mpax-nX3A-CbhcK3|vg:vrmW2D-tBJA-Qduv-DxNe-mpax-nX3A-CbhcK3"
+        ],
+        "mountPoint": "/mnt/volume-348d0166040c774d780b7b99",
+        "mountRoot": "/",
+        "path": "/mnt/volume-348d0166040c774d780b7b99/docker",
+        "filesystemBytes": "1073741824",
+        "inode": "13"
+      },
+      "runtime": {
+        "path": "/overlay/upper/opt/docker",
+        "configDigest": "492632ff409aee32d93eb50dcecca257c87b375cc0f0a6535dbd694aa6fc204f",
+        "running": true,
+        "liveRestore": false,
+        "driver": "overlay2",
+        "bytes": "245845",
+        "containers": 0,
+        "containerIds": []
+      },
+      "requiredBytes": "17047645",
+      "stateDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "updatedAt": "2026-12-03T23:42:28.865033029Z"
+  },
+  "configBefore": "07894471cfc47e41d5486f929ba79e613f4ba13d02d8b3c2656baa2cafa7612d  /etc/config/dockerd\n7ea12d66f121bad81b36d0a70d0667988d3215d6fd50cff19eaabfe6b497e1ca  /etc/config/fstab\n",
+  "resumeTaskID": "a9d36f1f39286ac1ce5726dff9bfd49abeead8a2e06ad617c3a59999ea3ce0c9"
+}

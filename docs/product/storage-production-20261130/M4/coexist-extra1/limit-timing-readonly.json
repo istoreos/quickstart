@@ -1,0 +1,33 @@
+{
+  "boot": "9b59a750-0eb1-4615-a739-7b77d21abf89",
+  "samples": [
+    {
+      "nofile": 1024,
+      "command": "/usr/bin/containerd --version",
+      "exit": 0,
+      "seconds": 0.342,
+      "output": "containerd github.com/containerd/containerd 1.7.22 \n"
+    },
+    {
+      "nofile": 1048576,
+      "command": "/usr/bin/containerd --version",
+      "exit": 0,
+      "seconds": 0.162,
+      "output": "containerd github.com/containerd/containerd 1.7.22 \n"
+    },
+    {
+      "nofile": 1024,
+      "command": "/sbin/modprobe -h",
+      "exit": 255,
+      "seconds": 0.132,
+      "output": "/sbin/modprobe: unrecognized option: h\n"
+    },
+    {
+      "nofile": 1048576,
+      "command": "/sbin/modprobe -h",
+      "exit": 255,
+      "seconds": 0.136,
+      "output": "/sbin/modprobe: unrecognized option: h\n"
+    }
+  ]
+}

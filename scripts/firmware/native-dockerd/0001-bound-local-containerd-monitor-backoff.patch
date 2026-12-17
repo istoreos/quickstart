@@ -1,0 +1,135 @@
+--- a/libcontainerd/supervisor/remote_daemon.go
++++ b/libcontainerd/supervisor/remote_daemon.go
+@@ -21,6 +21,7 @@
+ 	"github.com/pelletier/go-toml"
+ 	"github.com/pkg/errors"
+ 	"google.golang.org/grpc"
++	"google.golang.org/grpc/backoff"
+ 	"google.golang.org/grpc/credentials/insecure"
+ )
+ 
+@@ -301,13 +302,7 @@
+ 			client, err = containerd.New(
+ 				r.GRPC.Address,
+ 				containerd.WithTimeout(60*time.Second),
+-				containerd.WithDialOpts([]grpc.DialOption{
+-					grpc.WithUnaryInterceptor(grpcerrors.UnaryClientInterceptor),
+-					grpc.WithStreamInterceptor(grpcerrors.StreamClientInterceptor),
+-					grpc.WithTransportCredentials(insecure.NewCredentials()),
+-					grpc.WithDefaultCallOptions(grpc.MaxCallRecvMsgSize(defaults.DefaultMaxRecvMsgSize)),
+-					grpc.WithDefaultCallOptions(grpc.MaxCallSendMsgSize(defaults.DefaultMaxSendMsgSize)),
+-				}),
++				containerd.WithDialOpts(monitorDialOptions()),
+ 			)
+ 			if err != nil {
+ 				r.logger.WithError(err).Error("failed connecting to containerd")
+@@ -361,3 +356,21 @@
+ 		transientFailureCount = 0
+ 	}
+ }
++
++// monitorDialOptions configures the local containerd supervision connection.
++func monitorDialOptions() []grpc.DialOption {
++	return []grpc.DialOption{
++		// This is a local daemon which may create its socket late in the
++		// 15-second startup budget. The network-oriented default backoff can
++		// sleep through the remaining budget even after the socket is serving.
++		grpc.WithConnectParams(grpc.ConnectParams{
++			Backoff:           backoff.Config{BaseDelay: 100 * time.Millisecond, Multiplier: 1.6, Jitter: 0.2, MaxDelay: 200 * time.Millisecond},
++			MinConnectTimeout: healthCheckTimeout,
++		}),
++		grpc.WithUnaryInterceptor(grpcerrors.UnaryClientInterceptor),
++		grpc.WithStreamInterceptor(grpcerrors.StreamClientInterceptor),
++		grpc.WithTransportCredentials(insecure.NewCredentials()),
++		grpc.WithDefaultCallOptions(grpc.MaxCallRecvMsgSize(defaults.DefaultMaxRecvMsgSize)),
++		grpc.WithDefaultCallOptions(grpc.MaxCallSendMsgSize(defaults.DefaultMaxSendMsgSize)),
++	}
++}
+--- /dev/null
++++ b/libcontainerd/supervisor/monitor_connection_test.go
+@@ -0,0 +1,85 @@
++package supervisor
++
++import (
++	"context"
++	"net"
++	"os"
++	"path/filepath"
++	"testing"
++	"time"
++
++	"google.golang.org/grpc"
++	"google.golang.org/grpc/health"
++	pb "google.golang.org/grpc/health/grpc_health_v1"
++)
++
++// Exercise the actual supervisor options, not a second implementation.
++func TestMonitorConnectsWhenLocalSocketAppears(t *testing.T) {
++	testMonitorLateSocket(t, 120*time.Millisecond, 750*time.Millisecond)
++}
++func TestMonitorLateSocketWithinRealStartupBudget(t *testing.T) {
++	testMonitorLateSocket(t, 12*time.Second, startupTimeout)
++}
++func testMonitorLateSocket(t *testing.T, delay, budget time.Duration) {
++	t.Helper()
++	dir, e := os.MkdirTemp("/tmp", "qs-native-monitor-")
++	if e != nil {
++		t.Fatal(e)
++	}
++	defer os.RemoveAll(dir)
++	path := filepath.Join(dir, "c.sock")
++	ctx, cancel := context.WithTimeout(context.Background(), budget)
++	defer cancel()
++	server := grpc.NewServer()
++	pb.RegisterHealthServer(server, health.NewServer())
++	defer server.Stop()
++	ready := make(chan struct{})
++	defer func() { cancel(); <-ready }()
++	go func() {
++		defer close(ready)
++		select {
++		case <-time.After(delay):
++		case <-ctx.Done():
++			return
++		}
++		l, e := net.Listen("unix", path)
++		if e != nil {
++			t.Error(e)
++			return
++		}
++		defer l.Close()
++		go server.Serve(l)
++		<-ctx.Done()
++	}()
++	conn, e := grpc.DialContext(ctx, "unix://"+path, monitorDialOptions()...)
++	if e != nil {
++		t.Fatal(e)
++	}
++	defer conn.Close()
++	r, e := pb.NewHealthClient(conn).Check(ctx, &pb.HealthCheckRequest{}, grpc.WaitForReady(true))
++	if e != nil {
++		t.Fatal("late local socket must reconnect within startup budget:", e)
++	}
++	if r.Status != pb.HealthCheckResponse_SERVING {
++		t.Fatal(r)
++	}
++}
++func TestMonitorAbsentSocketKeepsCallerDeadline(t *testing.T) {
++	dir, e := os.MkdirTemp("/tmp", "qs-native-monitor-")
++	if e != nil {
++		t.Fatal(e)
++	}
++	defer os.RemoveAll(dir)
++	ctx, cancel := context.WithTimeout(context.Background(), 150*time.Millisecond)
++	defer cancel()
++	start := time.Now()
++	conn, e := grpc.DialContext(ctx, "unix://"+filepath.Join(dir, "absent.sock"), monitorDialOptions()...)
++	if e != nil {
++		t.Fatal(e)
++	}
++	defer conn.Close()
++	_, e = pb.NewHealthClient(conn).Check(ctx, &pb.HealthCheckRequest{}, grpc.WaitForReady(true))
++	if e == nil || time.Since(start) < 100*time.Millisecond || time.Since(start) > time.Second {
++		t.Fatalf("absence must fail within caller deadline: %v", e)
++	}
++}

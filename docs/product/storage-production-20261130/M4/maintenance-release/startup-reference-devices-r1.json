@@ -1,0 +1,362 @@
+{
+  "status": "proved-stale-reference-in-dedicated-fixture-not-production-cleanup-authorization",
+  "checks": [
+    "configured overlay UUID absent from all current block/LVM filesystem facts"
+  ],
+  "hypotheses": {
+    "actual-current-base-reference": "base UUID from independent actual mounts differs",
+    "actual-other-attached-filesystem-reference": "compare exact UUID across lsblk and fresh inventory",
+    "stale-inherited-reference": "configuration existed in original untouched clone, absence alone grants no production cleanup"
+  },
+  "lsblk": {
+    "blockdevices": [
+      {
+        "name": "sda",
+        "path": "/dev/sda",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ],
+        "children": [
+          {
+            "name": "sda1",
+            "path": "/dev/sda1",
+            "type": "part",
+            "uuid": "1234-ABCD",
+            "fstype": "vfat",
+            "mountpoints": [
+              "/boot",
+              "/boot"
+            ]
+          },
+          {
+            "name": "sda2",
+            "path": "/dev/sda2",
+            "type": "part",
+            "uuid": null,
+            "fstype": "squashfs",
+            "mountpoints": [
+              "/rom"
+            ]
+          },
+          {
+            "name": "sda3",
+            "path": "/dev/sda3",
+            "type": "part",
+            "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+            "fstype": "ext4",
+            "mountpoints": [
+              "/overlay"
+            ]
+          },
+          {
+            "name": "sda128",
+            "path": "/dev/sda128",
+            "type": "part",
+            "uuid": null,
+            "fstype": null,
+            "mountpoints": [
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "name": "nbd0",
+        "path": "/dev/nbd0",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd1",
+        "path": "/dev/nbd1",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd2",
+        "path": "/dev/nbd2",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd3",
+        "path": "/dev/nbd3",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd4",
+        "path": "/dev/nbd4",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd5",
+        "path": "/dev/nbd5",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd6",
+        "path": "/dev/nbd6",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd7",
+        "path": "/dev/nbd7",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "zram0",
+        "path": "/dev/zram0",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nvme0n1",
+        "path": "/dev/nvme0n1",
+        "type": "disk",
+        "uuid": "nKxBQ6-OgQm-NuW9-xYIP-M0tc-8kpF-juZske",
+        "fstype": "LVM2_member",
+        "mountpoints": [
+          null
+        ],
+        "children": [
+          {
+            "name": "qs_7db8e8d0cbd29e79f0a15ce9-apps_tmeta",
+            "path": "/dev/mapper/qs_7db8e8d0cbd29e79f0a15ce9-apps_tmeta",
+            "type": "lvm",
+            "uuid": null,
+            "fstype": null,
+            "mountpoints": [
+              null
+            ],
+            "children": [
+              {
+                "name": "qs_7db8e8d0cbd29e79f0a15ce9-apps-tpool",
+                "path": "/dev/mapper/qs_7db8e8d0cbd29e79f0a15ce9-apps-tpool",
+                "type": "lvm",
+                "uuid": null,
+                "fstype": null,
+                "mountpoints": [
+                  null
+                ],
+                "children": [
+                  {
+                    "name": "qs_7db8e8d0cbd29e79f0a15ce9-apps",
+                    "path": "/dev/mapper/qs_7db8e8d0cbd29e79f0a15ce9-apps",
+                    "type": "lvm",
+                    "uuid": null,
+                    "fstype": null,
+                    "mountpoints": [
+                      null
+                    ]
+                  },
+                  {
+                    "name": "qs_7db8e8d0cbd29e79f0a15ce9-vol_164f38acc263da38c769e97b",
+                    "path": "/dev/mapper/qs_7db8e8d0cbd29e79f0a15ce9-vol_164f38acc263da38c769e97b",
+                    "type": "lvm",
+                    "uuid": "40407275-326d-484e-b646-161b6716ac48",
+                    "fstype": "ext4",
+                    "mountpoints": [
+                      null
+                    ]
+                  },
+                  {
+                    "name": "qs_7db8e8d0cbd29e79f0a15ce9-vol_581491197f1c5462bfe30515",
+                    "path": "/dev/mapper/qs_7db8e8d0cbd29e79f0a15ce9-vol_581491197f1c5462bfe30515",
+                    "type": "lvm",
+                    "uuid": "4ae91d58-bd52-4b87-ba3b-2e22ebfd4ebb",
+                    "fstype": "ext4",
+                    "mountpoints": [
+                      "/mnt/f4a-independent"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "qs_7db8e8d0cbd29e79f0a15ce9-apps_tdata",
+            "path": "/dev/mapper/qs_7db8e8d0cbd29e79f0a15ce9-apps_tdata",
+            "type": "lvm",
+            "uuid": null,
+            "fstype": null,
+            "mountpoints": [
+              null
+            ],
+            "children": [
+              {
+                "name": "qs_7db8e8d0cbd29e79f0a15ce9-apps-tpool",
+                "path": "/dev/mapper/qs_7db8e8d0cbd29e79f0a15ce9-apps-tpool",
+                "type": "lvm",
+                "uuid": null,
+                "fstype": null,
+                "mountpoints": [
+                  null
+                ],
+                "children": [
+                  {
+                    "name": "qs_7db8e8d0cbd29e79f0a15ce9-apps",
+                    "path": "/dev/mapper/qs_7db8e8d0cbd29e79f0a15ce9-apps",
+                    "type": "lvm",
+                    "uuid": null,
+                    "fstype": null,
+                    "mountpoints": [
+                      null
+                    ]
+                  },
+                  {
+                    "name": "qs_7db8e8d0cbd29e79f0a15ce9-vol_164f38acc263da38c769e97b",
+                    "path": "/dev/mapper/qs_7db8e8d0cbd29e79f0a15ce9-vol_164f38acc263da38c769e97b",
+                    "type": "lvm",
+                    "uuid": "40407275-326d-484e-b646-161b6716ac48",
+                    "fstype": "ext4",
+                    "mountpoints": [
+                      null
+                    ]
+                  },
+                  {
+                    "name": "qs_7db8e8d0cbd29e79f0a15ce9-vol_581491197f1c5462bfe30515",
+                    "path": "/dev/mapper/qs_7db8e8d0cbd29e79f0a15ce9-vol_581491197f1c5462bfe30515",
+                    "type": "lvm",
+                    "uuid": "4ae91d58-bd52-4b87-ba3b-2e22ebfd4ebb",
+                    "fstype": "ext4",
+                    "mountpoints": [
+                      "/mnt/f4a-independent"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "nbd8",
+        "path": "/dev/nbd8",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd9",
+        "path": "/dev/nbd9",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd10",
+        "path": "/dev/nbd10",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd11",
+        "path": "/dev/nbd11",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd12",
+        "path": "/dev/nbd12",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd13",
+        "path": "/dev/nbd13",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd14",
+        "path": "/dev/nbd14",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      },
+      {
+        "name": "nbd15",
+        "path": "/dev/nbd15",
+        "type": "disk",
+        "uuid": null,
+        "fstype": null,
+        "mountpoints": [
+          null
+        ]
+      }
+    ]
+  },
+  "matches": [],
+  "bootId": "eba0523d-52c5-4211-a61f-c02c87b252d3",
+  "applyCount": 0,
+  "fstabHash": "4410708d4f3e30ea1016e6486ed779e752987cc3d4a7306ede6044312fbec4fb  /etc/config/fstab\n"
+}

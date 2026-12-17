@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "scope": "production Vue with explicit metadata fixtures; no VM device or notification writes",
+  "checks": [
+    "首页和详情共用提醒，已读仍保留实际问题",
+    "别名关联原身份、立即呈现且不写设备配置",
+    "诊断导出下载白名单JSON，包含部分结果标记",
+    "通知设置凭据不回显，测试接收和失败重试分开",
+    "坏响应保留旧提醒，没有空成功或渲染崩溃",
+    "只读会话仍可查看和导出，所有元数据写入按钮禁用"
+  ],
+  "errors": [],
+  "posts": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/read/",
+      "body": {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/alias/",
+      "body": {
+        "binding": {
+          "id": "disk:4502cab0f335b2d610cdd747f70ad530",
+          "identity": "test-image:106902959bc592066724bce7e85d1423"
+        },
+        "name": "M09 浏览器工作盘"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/channel/",
+      "body": {
+        "enabled": true,
+        "url": "https://notify.example/events",
+        "secret": "fixture-private-token",
+        "clearSecret": false
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/test/",
+      "body": {}
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/retry/",
+      "body": {
+        "id": "delivery-fixture"
+      }
+    }
+  ]
+}

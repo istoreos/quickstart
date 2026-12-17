@@ -1,0 +1,65 @@
+{
+  "scope": "read-only natural monitor refresh after actual reset",
+  "applyCount": 0,
+  "samples": [
+    {
+      "at": 1214805.969645467,
+      "readState": "fresh",
+      "reason": null,
+      "sources": 1,
+      "points": 2
+    }
+  ],
+  "last": {
+    "sources": [
+      {
+        "owner": "system",
+        "id": "dc0973a6f270c76da0f66915",
+        "resourceId": "lv:KRCqyf-bWY5-53aF-S52I-ElO0-BIAM-fsZwlp",
+        "name": "系统沙箱",
+        "kind": "root_overlay",
+        "generation": 1,
+        "consistency": "filesystem",
+        "coverage": [
+          "当前系统沙箱根可写层"
+        ],
+        "exclusions": [
+          "基础区与外部启动控制",
+          "独立挂载的数据和应用卷",
+          "跨卷数据库一致性"
+        ],
+        "blockedActions": {
+          "cleanup": "ROOT_CLEANUP_NOT_PENDING: 当前没有已核实的待清理恢复点",
+          "clone": "ROOT_RECOVERY_CLONE_UNSUPPORTED"
+        }
+      }
+    ],
+    "points": [
+      {
+        "id": "0d66ea4fc7f273372032ab754068cb1e",
+        "sourceId": "dc0973a6f270c76da0f66915",
+        "owner": "system",
+        "name": "F4c 重置前 A",
+        "state": "available",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T17:18:21.865211213Z"
+      },
+      {
+        "id": "9a48707f24db08f19651da0a35fc6368",
+        "sourceId": "dc0973a6f270c76da0f66915",
+        "owner": "system",
+        "name": "F4c 重置前 B",
+        "state": "available",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T17:18:45.01469701Z"
+      }
+    ],
+    "partial": false,
+    "retention": "手动保留，按所属模块限制；不会自动删除旧恢复点。快照仍依赖原存储，不能代替独立备份。",
+    "readState": "fresh",
+    "sampledAt": "2026-12-01T17:25:27.064052942Z"
+  },
+  "status": "passed-fresh-post-reset-points"
+}

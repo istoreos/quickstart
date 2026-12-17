@@ -1,0 +1,145 @@
+{
+  "status": "stopped-preserve-original-volume-and-tasks",
+  "phase": "lvm-reboot",
+  "round": 1,
+  "bootId": "c32b39b6-bba2-4e52-b2ee-7f2b0f2c5c16",
+  "tasks": [
+    {
+      "label": "create-reboot-volume",
+      "id": "aa39ffa66e37f8942f052c8d62a6cfa4a9c2265e5348dea310fbd8180b90efed",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "create-reboot-volume: exact original task/key/terminal bytes on repeat"
+  ],
+  "newSubmissions": 1,
+  "sameKeyPosts": 1,
+  "systemReboots": 1,
+  "hostBefore": {
+    "status": "running",
+    "pid": 772081,
+    "thinPool": {
+      "active": 1,
+      "avail": 61976857071,
+      "content": "rootdir,images",
+      "enabled": 1,
+      "shared": 0,
+      "total": 164525768704,
+      "type": "lvmthin",
+      "used": 102548911633
+    },
+    "errors": {
+      "efidisk0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "pflash0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi1": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 3,
+        "failed_zone_append_operations": 0
+      },
+      "scsi2": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi3": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      }
+    }
+  },
+  "registrySHA256": "6da9230024e89325f192cd835e2e79e654aa8a50d22a1e48f2eb5da7096fcb41",
+  "retainedVolume": {
+    "id": "0f1a73856435fc9f85f4e779",
+    "uuid": "DJudvq-JR2A-yHXE-8R2P-gM1v-SPFI-CtHrXT",
+    "filesystemUUID": "14b924c0-83e8-46b0-a043-2eddd8ff7617",
+    "fileSHA256": "0e7f0d3e459d88dd07a30158280a113cb718fd672feab8877cc61b8917167f76",
+    "inode": "13:2"
+  },
+  "newBootId": "b595f56e-6daa-4c7e-812b-a869f6ad2677",
+  "error": "HTTPError: HTTP Error 500: connect failed"
+}

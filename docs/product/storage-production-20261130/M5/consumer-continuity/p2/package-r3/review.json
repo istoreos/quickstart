@@ -1,0 +1,343 @@
+{
+  "status": "passed-new-consumer-SDK-package-install-only",
+  "checks": [
+    "new DMI boot and exact two consumer NVMe serials",
+    "base boot without an activated managed root",
+    "bounded root-owned package install parents",
+    "trusted package install parents",
+    "native opkg dependency and conflict dry run",
+    "one native package installation returned success",
+    "native Docker stopped before disposable source fixture preparation",
+    "all four native package versions installed",
+    "installed package backend guard Web gateway hook and native Docker bytes match SDK",
+    "fstab Docker config and persistent control bytes survive native upgrade",
+    "one actual native QuickStart service instance",
+    "actual native service uses both canonical Unix sockets",
+    "serving process executes the exact installed SDK backend",
+    "actual API sees fresh blank dedicated batch target",
+    "actual API sees fresh blank dedicated ui target"
+  ],
+  "packageInstallRequests": 1,
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "rootRuntimeQualified": false,
+  "bootId": "3f96a265-7d18-406a-a258-83d2fb8311c1",
+  "sshPort": 27572,
+  "webPort": 27580,
+  "dmi": "QS-M5-CONSUMER-20261203",
+  "controlBefore": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /etc/quickstart/storage/root-base-generation.json\nd72d31bc39d47347158fb5dd7b9fbc98971b277bbd0f0dbb37070e30edca04f2  /etc/quickstart/storage/docker.json\n",
+  "installParentsBefore": [
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:775:directory",
+    "0:775:directory",
+    "0:775:directory",
+    "0:775:directory"
+  ],
+  "installParentsAfter": [
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory"
+  ],
+  "copiedDockerPackageBefore": {
+    "Package": "dockerd",
+    "Version": "27.3.1-r4",
+    "Architecture": "x86_64",
+    "Status": "install hold installed"
+  },
+  "copiedDockerBinarySHA256": "8625536c9de3939309c770895cf305a3e8af5b946c5700ce05694533f0d160fd",
+  "disposableFixturePackageFlagInitialization": true,
+  "packageInstallState": "returned-success",
+  "dockerdPIDsAfterNativePostinst": "17603",
+  "installedHashes": [
+    "7a5f87b87ff8945ddfacb744b6926b433fd6dbca9e76850c7d09a2d8794ca4cf  /etc/init.d/quickstart",
+    "8198a7c109852110043e726b51687f7d1db109e2a29a6c4f4a7ebc5c379e28a9  /usr/libexec/quickstart/dhcpvalid.sh",
+    "646ca2f2eed21a1cbd220893f6c72ec79f1189646fcb254f2efd53bf5585d863  /usr/libexec/quickstart-storage-guard",
+    "bb3629b83d3def84f53b6ee37f6a339638c61b96c84c5b26212deac4c5d37922  /usr/sbin/quickstart",
+    "12aba66133d9c9171155755d3dedcb2df74a74c8db8146229eadf563e975078a  /usr/share/quickstart/MANIFEST",
+    "bc9bbae2223207dd705c4c0dd37fa07cd1c8a5851f82531be08a6dd92daa45d9  /usr/share/quickstart/manuf",
+    "ba94966b7235b0328ee6d60fc843e2fdd2273baa9e3b75385882c80239a7c890  /usr/lib/lua/luci/controller/istore_backend.lua",
+    "5c131dea16e3eaf03c9a327965e1d86c38b360ae743b541d8b9dfae5e47d3795  /usr/lib/lua/luci/controller/quickstart.lua",
+    "6ced435182d425be4d46d496ef7104b716ee9f44bc9d4483482bb4cb1739b6f7  /usr/lib/lua/luci/view/quickstart/home.htm",
+    "169227ee445728983642bd37033efcb48155b07fd0fb944ef412e9b573554548  /usr/lib/lua/luci/view/quickstart/main.htm",
+    "ee3cc6f2b3a91ff3032c4119881dd558f951c4eb3b3d6418e572635536968164  /usr/libexec/quickstart/auto_setup.sh",
+    "8567f2648c38580aa2d3d1005b1a32d8a89add806d0f8d5223816c7c46dcdfc7  /www/luci-static/quickstart/FastnetInstallDialog.js",
+    "399e46061285d8b8e5e6123b1318905e7e5e2402b1f37c60cddaa88f13c84430  /www/luci-static/quickstart/app.js",
+    "74adb16e5710e4206768873ef583cf8410fb2a970ab7b8df28bb177275c02d9c  /www/luci-static/quickstart/card-runtime-v1.js",
+    "14b2b7ab688d6245a26db5046f3b0ca86cd44c60fdbd36d55be5feac7a79d94f  /www/luci-static/quickstart/device-icons/access-point.webp",
+    "c0e54cc7ad393c841305ef733aebc84e558ad42c2f123f66f9c0ff8e3f31f565  /www/luci-static/quickstart/device-icons/air-conditioner.webp",
+    "672faae9d2402c13da85b48186d1e4200542ebab8e9daf68b7c0ae26fe622fc6  /www/luci-static/quickstart/device-icons/camera.webp",
+    "82bb257156dc0dc2d457913cf3ab937d6c89509f99221864794f4c9fa7188189  /www/luci-static/quickstart/device-icons/computer.webp",
+    "036f4d5390606a91b53d2e12afaa2574107da672e6b31088d3acd11f70d161a5  /www/luci-static/quickstart/device-icons/desktop.webp",
+    "c42d86fd75aeb665f9066ade02e5cad7946c4ef2267cc13348e558fc532e4473  /www/luci-static/quickstart/device-icons/door-lock.webp",
+    "b4e6e7f9a9a1f8add0bb36d944680e14c0b52f34cdf859178103d5a5d76329e6  /www/luci-static/quickstart/device-icons/e-reader.webp",
+    "4206a5805bf63af3fd2dd3b43f0021de658ade8d8cef89f0014a71f108cf5293  /www/luci-static/quickstart/device-icons/game-console.webp",
+    "085dd683126431571e8040ebaf9e438c14b495bafb3388656d2fdbd4f1d76e48  /www/luci-static/quickstart/device-icons/gaming.webp",
+    "e60ed0dbda76dbfd9729d881bc7c56c4003baa02da71e3860abbeb47a61d4996  /www/luci-static/quickstart/device-icons/handheld-game.webp",
+    "65890c82967d579e801efdb30de338408a96ef956411a944ab74f97a06b126f9  /www/luci-static/quickstart/device-icons/home-server.webp",
+    "b5bd95e817420998d8134a5dca82d00800284640144f48931c6e744d37a2d0fe  /www/luci-static/quickstart/device-icons/laptop.webp",
+    "393f9be7ca9252a94646a8111814df2a9e07690cd5777392fab85053b36e7309  /www/luci-static/quickstart/device-icons/manifest.json",
+    "d5fd123d4e3792fd6f4cfe3b2f319022bf120092b7d577786d86e9fcd39d12a2  /www/luci-static/quickstart/device-icons/network-bridge.webp",
+    "ce53010376bd3ed847bff478c03eaf032368f430611d6a3403ae7dbd0be0c8eb  /www/luci-static/quickstart/device-icons/network-switch.webp",
+    "99ad870128e25713c73276064969629d0f7dd637946e0087ebabab2fc69493e1  /www/luci-static/quickstart/device-icons/network.webp",
+    "15639ef366a0602dc90aef6df68ce3cc7a2f403c52dde4c9d1510e15cd6842ea  /www/luci-static/quickstart/device-icons/phone.webp",
+    "98963de59f526c38eea9861d4276e4a67a7377bc6c209de18ee248e3dcdcb1eb  /www/luci-static/quickstart/device-icons/printer.webp",
+    "df70cb8ce47f9d3c19d9cfa71b940e2c33c723786162aa40ab5a49842ff1e212  /www/luci-static/quickstart/device-icons/projector.webp",
+    "818178d38f30d54923eb134e992182a4105deb39b4bf2aca0710ffde8f9adf7e  /www/luci-static/quickstart/device-icons/robot-vacuum.webp",
+    "e222377ea4916504d49974fa87d3b2e58145d9f81edb6df07e8e93522a2fd3c3  /www/luci-static/quickstart/device-icons/sensor.webp",
+    "8712b0ad0d1c6e3a371e824735854eff92f756db82e9d90ffdd88cf5edcc3da4  /www/luci-static/quickstart/device-icons/set-top-box.webp",
+    "82f8e187cc1a643a75f656c24cd18aa9c21290b9332ccfcdf9fb7638ce7bbf94  /www/luci-static/quickstart/device-icons/smart-bulb.webp",
+    "ec1694171dfdeede9bd5d2f8f075a6a8fed00a2e877ccca25d3edf3ab4288c23  /www/luci-static/quickstart/device-icons/smart-home.webp",
+    "a501cc7ea35f3660af0248b57773272c673959b8574689a9d32e3116ac8987ce  /www/luci-static/quickstart/device-icons/smart-speaker.webp",
+    "797b4c4ebe880dfddd8c94f98ee2d13a910f9dbd6787ea690cddeec49a3a0cf5  /www/luci-static/quickstart/device-icons/storage.webp",
+    "557b1d381a1d02809e7e64a12f7f9aa55a5fa888539a0d2a3769b08bfba3fc06  /www/luci-static/quickstart/device-icons/tablet.webp",
+    "34966b0ea77c04ae05cccbe1af11bd5cf93e8ccf9aa538f120fba4d3be7df02d  /www/luci-static/quickstart/device-icons/thermostat.webp",
+    "79077d3a0ff8dc84acbd90694833332b42e19f5793fb555f370bf849a201b2bd  /www/luci-static/quickstart/device-icons/tv.webp",
+    "586f82007312632c62a888778f24e7283430db40e86d5e60ed7595c264fb1813  /www/luci-static/quickstart/device-icons/unknown.webp",
+    "4da8efb8ec12fd9113569a8fbfa39c78c8f2ada9beec29d783057e07878be319  /www/luci-static/quickstart/device-icons/wearable.webp",
+    "25c59cac2589d685d750258f9666f4cd2576cbae51b62c90023a3cc64183c5af  /www/luci-static/quickstart/i18n/en.json",
+    "799a23b2c098bf689311a3cb54dead69d472234861cc84c1ecb2f116f5bea1f3  /www/luci-static/quickstart/i18n/zh-cn.json",
+    "1366dcbeac6d4a1a1c8fe91e8b60e1fc69b3963c7f70f4e7fb66395e0e031c99  /www/luci-static/quickstart/index.js",
+    "9bde5d0b64e97419db6d0b4aa4867e8c1c8bae2918fb37a217bbf3c507f346ec  /www/luci-static/quickstart/installClient.js",
+    "3268f91fa796ee6862220340a7090516c6c933a349b416cbd4761f762b7c96a5  /www/luci-static/quickstart/style.css",
+    "14ac2626cbb8041de4f2544bc163d181dc4e863a69d37f052dac4c5a5b37a3c8  /www/luci-static/quickstart/vendor.js",
+    "5b63e68c354a111800c832c5cd12cf8423243262e34f6c6d13a298738da99d08  /etc/hotplug.d/block/10-mount",
+    "4410b9dddb5a6fa0b9103e8e49bfda023bf9bb2e0a345938a95c7c7c52ac21f9  /sbin/block",
+    "36573a8260be9392a9adc1e19a5874480a133681bcfcf08b41a214d2ffbad49b  /etc/init.d/dockerd",
+    "c80dfe1647ca64f31ff81788708181c38694bca86fd5bfe89d801dea0f68db5b  /usr/bin/docker-proxy",
+    "8f208b897efc0d289cbb7975262c0fde0b37117ab42c4a76b1193c895312b2bc  /usr/bin/dockerd"
+  ],
+  "serviceProcess": {
+    "pid": 17177,
+    "command": [
+      "/usr/sbin/quickstart",
+      "serve",
+      "--http-unix",
+      "/var/run/quickstart/http.sock",
+      "--unix",
+      "/var/run/quickstart/local.sock"
+    ],
+    "executableSHA256": "bb3629b83d3def84f53b6ee37f6a339638c61b96c84c5b26212deac4c5d37922"
+  },
+  "batchDisk": {
+    "id": "disk:1c3bbaf39ac943320d0942670b40fd86",
+    "kind": "disk",
+    "name": "nvme0n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme0n1",
+    "identity": {
+      "key": "serial:QS-M5-CONSUMER-BATCH",
+      "reliable": true,
+      "serial": "QS-M5-CONSUMER-BATCH"
+    },
+    "revision": "d2808765ca62441ac6f8d99611ed354f",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "8589934592",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-03T01:39:15.035088251Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "3f96a265-7d18-406a-a258-83d2fb8311c1",
+      "diskSequence": "9",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme0n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:0",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "uiDisk": {
+    "id": "disk:16b3afac2bcb453184a2051b421655d0",
+    "kind": "disk",
+    "name": "nvme1n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme1n1",
+    "identity": {
+      "key": "serial:QS-M5-CONSUMER-UI",
+      "reliable": true,
+      "serial": "QS-M5-CONSUMER-UI"
+    },
+    "revision": "ef39e2f4e00c47eab25fad8c6c227128",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "2147483648",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-03T01:39:15.035088251Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "3f96a265-7d18-406a-a258-83d2fb8311c1",
+      "diskSequence": "10",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme1n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:1",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  }
+}

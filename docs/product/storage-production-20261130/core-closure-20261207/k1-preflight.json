@@ -1,0 +1,1875 @@
+{
+  "disk": {
+    "id": "disk:053351cfc616266116a867887bd38a23",
+    "kind": "disk",
+    "name": "sdb",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/sdb",
+    "identity": {
+      "scope": "boot",
+      "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+      "diskSequence": "10",
+      "reliable": true,
+      "keySHA256": "4ae501a491624d22903a957629fc6d6240e123593d8b77b293137605fd138d73"
+    },
+    "revision": "b8b713f7a27bc29442e99a6b9384b3bf",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "17179869184",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-07T00:07:50.96900588Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "WHOLE_DISK_LAYOUT_REQUIRED: 重新规划整盘需明确整盘清空与分区表影响"
+          }
+        ]
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "RANGE_UNKNOWN: 实际扇区范围尚未核实"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "RANGE_UNKNOWN: 实际扇区范围尚未核实"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "LVM_UNAVAILABLE",
+            "message": "LVM_LAYOUT_REQUIRED: 现有结构不能直接接管；请通过用途布局明确保留与清空范围"
+          }
+        ]
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "partitionTable": "gpt",
+    "model": "QEMU HARDDISK",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+      "diskSequence": "10",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "sdb",
+      "logicalSectorBytes": "512",
+      "majorMinor": "8:16",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "parts": [
+    {
+      "id": "partition:f959e31eda188f99ede236ea4f2987bf",
+      "kind": "partition",
+      "name": "sdb1",
+      "parents": [
+        "disk:053351cfc616266116a867887bd38a23"
+      ],
+      "owner": "unknown",
+      "currentPath": "/dev/sdb1",
+      "identity": {
+        "key": "disk:053351cfc616266116a867887bd38a23:6685ef82-a50a-42d2-970e-ad4a6d62f52d",
+        "scope": "boot",
+        "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+        "diskSequence": "10",
+        "reliable": true,
+        "uuid": "6685ef82-a50a-42d2-970e-ad4a6d62f52d"
+      },
+      "revision": "21781291e880b750dbd8d11a8a18e41b",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "17162043392",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-12-07T00:07:50.96900588Z"
+      },
+      "extent": {
+        "startSector": "32768",
+        "lengthSectors": "33519616",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "UNALLOCATED_RANGE_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": true,
+          "reasons": []
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "",
+        "holdersState": "fresh",
+        "kernelLength512": "33519616",
+        "kernelName": "sdb1",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "32768",
+        "logicalSectorBytes": "512",
+        "majorMinor": "8:17",
+        "mountRecords": "",
+        "mountState": "fresh",
+        "partitionName": "primary",
+        "partitionNumber": "1"
+      }
+    }
+  ],
+  "inspection": {
+    "scope": {
+      "diskId": "disk:053351cfc616266116a867887bd38a23",
+      "baseline": "dc37a4972fe0325aaac5130bbf61663f41be18a55374136be3ee1edb4a417da4"
+    },
+    "resources": [
+      {
+        "id": "disk:053351cfc616266116a867887bd38a23",
+        "kind": "disk",
+        "name": "sdb",
+        "parents": [],
+        "owner": "unknown",
+        "currentPath": "/dev/sdb",
+        "identity": {
+          "scope": "boot",
+          "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+          "diskSequence": "10",
+          "reliable": true,
+          "keySHA256": "4ae501a491624d22903a957629fc6d6240e123593d8b77b293137605fd138d73"
+        },
+        "revision": "b8b713f7a27bc29442e99a6b9384b3bf",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "17179869184",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-12-07T00:07:51.354033382Z"
+        },
+        "extent": null,
+        "consumers": [],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "partitionTable": "gpt",
+        "model": "QEMU HARDDISK",
+        "mounts": [],
+        "details": {
+          "blockType": "disk",
+          "bootID": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+          "diskSequence": "10",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelName": "sdb",
+          "logicalSectorBytes": "512",
+          "majorMinor": "8:16",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "physicalSectorBytes": "512"
+        }
+      },
+      {
+        "id": "partition:f959e31eda188f99ede236ea4f2987bf",
+        "kind": "partition",
+        "name": "sdb1",
+        "parents": [
+          "disk:053351cfc616266116a867887bd38a23"
+        ],
+        "owner": "unknown",
+        "currentPath": "/dev/sdb1",
+        "identity": {
+          "key": "disk:053351cfc616266116a867887bd38a23:6685ef82-a50a-42d2-970e-ad4a6d62f52d",
+          "scope": "boot",
+          "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+          "diskSequence": "10",
+          "reliable": true,
+          "uuid": "6685ef82-a50a-42d2-970e-ad4a6d62f52d"
+        },
+        "revision": "21781291e880b750dbd8d11a8a18e41b",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "17162043392",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-12-07T00:07:51.354033382Z"
+        },
+        "extent": {
+          "startSector": "32768",
+          "lengthSectors": "33519616",
+          "logicalSectorBytes": "512"
+        },
+        "consumers": [],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "mounts": [],
+        "details": {
+          "blockType": "part",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelLength512": "33519616",
+          "kernelName": "sdb1",
+          "kernelRangeState": "fresh",
+          "kernelStart512": "32768",
+          "logicalSectorBytes": "512",
+          "majorMinor": "8:17",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "partitionName": "primary",
+          "partitionNumber": "1"
+        }
+      },
+      {
+        "id": "range:0d595511dd6c6799d09b3e8e39bf19ea",
+        "kind": "unallocated-range",
+        "name": "未分配空间",
+        "parents": [
+          "disk:053351cfc616266116a867887bd38a23"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/sdb",
+        "identity": {
+          "scope": "boot",
+          "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+          "diskSequence": "10",
+          "reliable": true,
+          "keySHA256": "4ae501a491624d22903a957629fc6d6240e123593d8b77b293137605fd138d73"
+        },
+        "revision": "c79548e88493d7db5113efa4ddd18ea2",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "16759808",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "parted",
+          "sampledAt": "2026-12-07T00:07:51.354033382Z"
+        },
+        "extent": {
+          "startSector": "34",
+          "lengthSectors": "32734",
+          "logicalSectorBytes": "512"
+        },
+        "consumers": [],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "mounts": []
+      },
+      {
+        "id": "range:c9fb01f019f8be3a7f837be1aa8fe1ce",
+        "kind": "unallocated-range",
+        "name": "未分配空间",
+        "parents": [
+          "disk:053351cfc616266116a867887bd38a23"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/sdb",
+        "identity": {
+          "scope": "boot",
+          "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+          "diskSequence": "10",
+          "reliable": true,
+          "keySHA256": "4ae501a491624d22903a957629fc6d6240e123593d8b77b293137605fd138d73"
+        },
+        "revision": "8384320238c9a2063e6087a3fd8829f4",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "1031680",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "parted",
+          "sampledAt": "2026-12-07T00:07:51.354033382Z"
+        },
+        "extent": {
+          "startSector": "33552384",
+          "lengthSectors": "2015",
+          "logicalSectorBytes": "512"
+        },
+        "consumers": [],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "mounts": []
+      }
+    ],
+    "hasReady": true
+  },
+  "tasks": [
+    {
+      "id": "529133705d14e1b23760b3cf76d9085817477af2f7d93cf633a9c69bb55f9210",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：delete-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "停用即将删除卷的UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "删除无使用者的已登记LV",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "eaecab50cee7a08103a7054158a324e0a5e8423cb0eeb5832a3cac8f64eefa7f",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：unmount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "089c7cd7c77a3d7c18a8f18e3ca1888f40500b786fa951b77da44cad8c051175",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：grow-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "在VG锁内扩大已核实UUID的LV",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "单独在线扩展已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "f67fe13c5be254a5adac0565eb63d1deba3ead96ffa31581acc937cdc11f38bc",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：mount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "aa39ffa66e37f8942f052c8d62a6cfa4a9c2265e5348dea310fbd8180b90efed",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "ad66762927b3c9acdb8aa346ddcb86b0ed78f6ef1f6c0eb8ce562e17f8459eae",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：delete-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "删除无使用者的已登记LV",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "aeab2817c019e275bccd2eb663981a926f88bdd2ada9168ea4303d2b9b53b3e6",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：unmount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "6490c897f7f8595a79f4061b6b989292b5175ac80ba60452d5fc9d363d9a6b0e",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：mount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "322a622ff7d39c94b4474c7ca1de21c30cb2409ab5b94c8298fb3d30a29f9232",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：unmount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "020824a23f7d0d5ac9ded19dcfef95ceeb0906cec5a26d35d59a04b0d2c53ae1",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：grow-system-filesystem",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "单独在线扩展已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "b6d153fe85ade0cb18860de53a49e83c46b06f12fb6f241c2d8762a256d8f220",
+      "state": "failed",
+      "error": "执行失败；已完成步骤不会自动回滚",
+      "steps": [
+        {
+          "name": "系统卷操作：grow-system-volume",
+          "state": "failed",
+          "error": "LVM_FILESYSTEM_GROW_FAILED: 块容量与文件系统容量分别查看；不重放lvextend: 单独扩展EXT4文件系统: exit status 1; resize2fs 1.47.0 (5-Feb-2023)\nresize2fs: Resource busy while trying to open /dev/quickstart-lvm-1042924066/volume\nCouldn't find valid filesystem superblock."
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "not-run"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "在VG锁内扩大已核实UUID的LV",
+          "state": "succeeded"
+        },
+        {
+          "name": "单独扩展EXT4文件系统",
+          "state": "failed",
+          "error": "单独扩展EXT4文件系统: exit status 1; resize2fs 1.47.0 (5-Feb-2023)\nresize2fs: Resource busy while trying to open /dev/quickstart-lvm-1042924066/volume\nCouldn't find valid filesystem superblock."
+        }
+      ]
+    },
+    {
+      "id": "e7d39e18ea7e3f5b7dfa3acc222a1e25bc7b128d22e179be500373e8d7103c94",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：mount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "301191ce485e345d8eabcfd4e5799f37cc8cd2ceb6c3237119d69a91fb5f7c13",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：initialize-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "dae3d2b9285c5f98857ccf689293ae8bab1bfd7b10745c3eaf116b49d56bb3b5",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "5b4d00fe59b661860eecba03eb46d8255824b02a7573cee6b925d898b890846b",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "创建系统应用池并逐阶段核实",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建专属PV",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建系统应用VG",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建系统thin-pool",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "设置满池停止分配策略",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "25127f58a65d1798658116c45deeb1454e7e6dcadd75607de8fb0ce0ac9b2d13",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "raid/delete",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "停止已核实的阵列句柄",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "清除本次确认成员的RAID元数据",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存阵列配置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "准备存储或更新服务",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核实阵列开机启用",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "5102eb33a65dc9af9c722881caac3fdc4276c6c795ed4e9e5fcdb485a1b818d5",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "raid/create",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "清除已确认来源前32MiB签名区域",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "建立已确认空GPT",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "建立已确认的单一RAID成员分区",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "清除已确认来源前32MiB签名区域",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "建立已确认空GPT",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "建立已确认的单一RAID成员分区",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "准备本次新阵列内核位置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "按正常初始化策略建立阵列",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存阵列配置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "准备存储或更新服务",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核实阵列开机启用",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化本次新阵列EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "a8d2d461a35c4a149afa91de0639aa66d9e484875e4b6025e87df4d9486af3d2",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部文件系统准备",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "7aec7122c77b6eb7b7928a92e815d6bcc14444cc1f51565b16b52fa12c9b35e0",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb1 · 卸载文件系统（保留开机配置）",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb1 · 核实实际卸载结果",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "e01f144cf17d1a16fe960ce2e2c25f398c6fd4e42a01f45fa67442747f675c02",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 停用将被替换的UUID开机挂载项",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 新建GPT分区表（整盘布局清空）",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 核对GPT主备表和保留范围",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 只在选定范围创建普通分区",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 核对实际新分区与所有旁分区",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 格式化已确认文件区为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建GPT分区表",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建指定扇区分区",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "887c9ce3d85bae23367be2a41b8bae7d0afe2618e2e4db21fc0979c2879e7d15",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 卸载文件系统（保留开机配置）",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 核实实际卸载结果",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "e0ab9271dd90024e9a2618bb73eac20436b1aa7fff1d50471cb2caf6350bbcc3",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部文件系统准备",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "919852062b85e8edb203be1f9b20f7e7e03a988d9f5f693c8d4ffc7827d89669",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdc1 · 卸载文件系统（保留开机配置）",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdc1 · 核实实际卸载结果",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "c01efc700aab0a68796df46b9671a608436f751b07054c01b90d485e4915b357",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 3,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部文件系统准备",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "f6a9668dff5ea85eaf9297a7ee3b5c12377bd2da035aca61f8fb49b03994d8a7",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdc1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdc1 · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdc1 · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "28c7a15f8882845b7c99882481448cb92c4d7f25cadaf5137403593d03b737f8",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 5,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部文件系统准备",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "87abebdd52e3d1c5ae19d9bae1a1c9582f25e7c8946ea6aef424a3442603b058",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "794a03d65eca0a018ea12202e69d21700ae603bc1c0ec736031d62f9c4f501ac",
+      "state": "succeeded",
+      "error": null,
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 卸载文件系统（保留开机配置）",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 核实实际卸载结果",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "6f62c7506bf9a0df1eb1f864617e84874dbf242911f4b762be1849e3700e7a87",
+      "state": "failed",
+      "error": "执行失败；已完成步骤不会自动回滚",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 卸载文件系统（保留开机配置）",
+          "state": "failed",
+          "error": "device or resource busy"
+        },
+        {
+          "name": "sdb · 核实实际卸载结果",
+          "state": "not-run"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "not-run"
+        },
+        {
+          "name": "卸载实际文件系统",
+          "state": "failed",
+          "error": "device or resource busy"
+        }
+      ]
+    },
+    {
+      "id": "2b4244cd831893dc3052fdb0187870bf209b87aa18de8d167389e5c9b8da18ad",
+      "state": "failed",
+      "error": "SUBMISSION_CANCELLED: 此提交标识已撤销；迟到请求不能执行",
+      "steps": [
+        {
+          "name": "撤销未接收的提交；未执行存储命令",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "evidenceRedaction": "Task plan signatures, ready MAC and raw anonymous keys omitted; keySHA256 retains identity comparison alongside boot/disk sequence. No credential fields recorded."
+}

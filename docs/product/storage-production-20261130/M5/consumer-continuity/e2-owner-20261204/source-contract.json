@@ -1,0 +1,64 @@
+{
+  "status": "passed-E2-A-source-contract-and-closed-runtime-capability-only",
+  "sourceCommit": "6ce3d17abc838368bee29ea1181f6cbc45ec2f3c",
+  "feedCommit": "ed52e75452b03f735db880dbfba225e3962d9091",
+  "files": [
+    {
+      "path": "/projects/workspace-linkease-ubuntu/linkease-github/linkease-lighthost/scripts/ops/preflight.sh",
+      "sha256": "214af630c250cdf8e8c2e5f9167610c86c417a1401faf45f9ff0e74dfbe05d08"
+    },
+    {
+      "path": "/projects/workspace-linkease-ubuntu/linkease-github/linkease-lighthost/scripts/ops/deploy.sh",
+      "sha256": "f25343ef1cf1c9252d25be359e7e8f6d73fb6d861a6c8cd4d5b85adb326ce280"
+    },
+    {
+      "path": "/projects/workspace-linkease-ubuntu/linkease-github/linkease-lighthost/scripts/ops/lib.sh",
+      "sha256": "9a21d46a673c1c13a615ced28416f534b0c78b41570a2912c21514b5024cac6f"
+    },
+    {
+      "path": "/projects/workspace-linkease-ubuntu/linkease-github/linkease-lighthost/scripts/release/internal-test-one-click-install.sh",
+      "sha256": "6d5ebc1dbd0ccd1db77242488de1e38bf425856ae2bb35fa01a4da53fd0e6df3"
+    },
+    {
+      "path": "/projects/workspace-linkease-ubuntu/linkease-github/linkease-lighthost/backend/adapters/httpapi/onboarding.go",
+      "sha256": "441c8c0a9b5670a7e0c750d9d9920c700292f2514d4a3e0a49c56abd500bec30"
+    },
+    {
+      "path": "/projects/workspace-linkease-ubuntu/linkease-github/linkease-lighthost/backend/adapters/systemonboarding/probe.go",
+      "sha256": "4fe19e134c71289c9ed8a34c13223de551289165d1120a6938d9ff81fa1c5e04"
+    },
+    {
+      "path": "/projects/workspace-linkease-ubuntu/linkease-github/lighthost-packages/lighthost/Makefile",
+      "sha256": "3aae2f9c30ac5d318babe295fb6bc992739889f68c6ff34dd3c09444b5e480ad"
+    },
+    {
+      "path": "/projects/workspace-linkease-ubuntu/linkease-github/lighthost-packages/lighthost/files/lighthost.init",
+      "sha256": "24053fb309f66a63d46421582cfe8c3d046c863472a1c936e901a01515b0c3bb"
+    }
+  ],
+  "ownerStatus": {
+    "state": null,
+    "ready": false,
+    "canPlan": false,
+    "reason": "LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先完成LightHost配套运行时安装",
+    "ownerURL": "/apps/lighthost/",
+    "returnTo": "/storage?tab=pools"
+  },
+  "nativePaths": [
+    "-rwxr-xr-x    1 root     root      23524000 Oct 15 22:35 /usr/bin/incus",
+    "-rwxr-xr-x    1 root     root         33386 Oct 15 22:35 /sbin/init.lxc",
+    "drwxr-xr-x    2 root     root            55 Oct 15 22:35 /usr/libexec/lxc",
+    "drwxr-xr-x    4 root     root            63 Oct 15 22:35 /usr/share/lxc",
+    "drwxr-xr-x    2 root     root            60 Oct 15 22:35 /usr/share/lxcfs",
+    "drwxr-xr-x    2 root     root            51 Oct 15 22:35 /etc/lxc"
+  ],
+  "blockers": [
+    "generic owner deploy rejects preinstalled native Incus/LXC paths; do not remove or spoof managed paths",
+    "existing incus-r8 local runtime release.env lacks VM_RUNTIME_INCLUDED and VM_PRODUCT_ENABLED required by current lib.sh",
+    "full one-click installer requires its exact bundle firmware dependencies, capacity and hardware; no gate bypass"
+  ],
+  "storageApplies": 0,
+  "packageInstalls": 0,
+  "serviceStarts": 0,
+  "existingRootChanged": false
+}

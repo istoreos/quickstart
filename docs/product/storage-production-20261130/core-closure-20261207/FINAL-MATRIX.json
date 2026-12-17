@@ -1,0 +1,328 @@
+{
+  "rows": [
+    {
+      "id": "H01",
+      "name": "H01 首页磁盘卡",
+      "design": "旧紧凑展示、容量/型号、顺序一致，展开其余",
+      "entry": "StorageHomeSummary/legacyHomeDisk/DiskItem；inventory",
+      "current": "首页紧凑卡及四项菜单、展开/收起、实际目的地通过。",
+      "evidence": "原生只读96项/20图；当前Web5f895151。",
+      "link": "final-home-r1/review.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "H02",
+      "name": "H02 点击“…”",
+      "design": "居中分区信息，型号、分区容量、FS、挂载、真实已用细条、归属",
+      "entry": "StorageHomeDiskDialog；inventory",
+      "current": "首页居中单弹窗、型号/容量/真实用量、固定分区与目录分层通过。",
+      "evidence": "原生四组合；设计与实装图供人工查看。",
+      "link": "final-home-r1/review.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "H03",
+      "name": "H03 打开目录",
+      "design": "点击目录关闭弹窗，沿用易有云及软件包检查",
+      "entry": "StorageHomeSummary / appUtils.installAndGo",
+      "current": "文件入口沿用原组件检查与真实/mnt目录交接。外部文件插件内容不属于本验收。",
+      "evidence": "复用原生交接/返回32项；该入口源码未随根点列表修正变化。",
+      "link": "../ui-coverage-20261205/file-entry-extra2-20261206/README.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "H04",
+      "name": "H04 未挂载EXT4",
+      "design": "固定原分区“手动挂载”，保留文件/UUID，不并列格式化",
+      "entry": "StorageMountFlow；editor/mount-point、plans、plans/apply",
+      "current": "已有EXT4按原UUID保留文件挂载；首页不并列重新格式化。",
+      "evidence": "K1真实保留文件重挂、41项/8图；新首页只读复核。",
+      "link": "K1.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "H05",
+      "name": "H05 高级管理交接",
+      "design": "一个“前往磁盘管理”，选中整盘并滚动；不自动打开抽屉",
+      "entry": "StorageHomeSummary → storage/index.vue",
+      "current": "单一高级入口选中原整盘、滚动/焦点正确，不自动开抽屉。",
+      "evidence": "最终实装四组合；返回不重新打开动作。",
+      "link": "final-home-r1/review.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "H06",
+      "name": "H06 空闲范围快捷格式化",
+      "design": "固定点击范围；默认全部，容量滑块/一半/全部；4MiB向内对齐；不选其他目标",
+      "entry": "原editor/inspect、editor/plans、layout/apply；diskAllocation",
+      "current": "首页固定空闲范围快捷流程已真实创建128MiB SDB2，保留SDB1。",
+      "evidence": "四组合原生预检/取消+一次真实apply；23项/5图及8项保全。",
+      "link": "H06-after.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "H07",
+      "name": "H07 自动/手动目录",
+      "design": "后端真实推荐，手动推荐/mnt；不得猜测设备目录",
+      "entry": "editor/mount-point、editor/plans",
+      "current": "实际后端推荐目录、手动/mnt、容量及开机策略独立。",
+      "evidence": "H06原生推荐/返回保持；非法路径另有既有回放；不猜设备命名。",
+      "link": "final-home-create-r1/review.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "H08",
+      "name": "H08 开机挂载",
+      "design": "默认勾选，可取消；确认和结果按实际表达",
+      "entry": "既有ext4/editor签名与Fstab策略",
+      "current": "false策略真实落盘、普通boot不自动挂载、保留UUID/文件重挂。",
+      "evidence": "K1真实boot；H06新分区仅目标enabled=0，旁分区策略保持。",
+      "link": "K1.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "H09",
+      "name": "H09 快捷确认/结果/未知",
+      "design": "确认容量/剩余/目录/保留范围；取消不写；未知只查原键，部分结果不当成功",
+      "entry": "原任务、PendingSubmission、StorageTaskRecords",
+      "current": "写前确认/返回、实际结果、失败只查原任务与未知原键保持。",
+      "evidence": "H06真实成功；K2a真实部分失败/续作；未知受理的UI按明确回放计。",
+      "link": "K2.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "D01",
+      "name": "D01 整盘/分区/范围",
+      "design": "整盘身份、分区细条，逐级返回，480px/手机全宽",
+      "entry": "DiskOverview/ResourceOverview/DiskList",
+      "current": "整盘、分区、空闲范围及逐级选择/返回已实现；保持真实数据。",
+      "evidence": "既有原生68项+最终首页高级交接；详情状态回放独立。",
+      "link": "../ui-alignment-20261205/README.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "D02",
+      "name": "D02 分区/FS详情",
+      "design": "单一底栏主操作；目录可复制；维护与技术折叠；保护范围不可改",
+      "entry": "ResourceOverview / MountFlow",
+      "current": "文件/挂载/使用方分层，目录与主操作收敛；保护范围不改。",
+      "evidence": "K1当前挂载/false原生页与K3/K4原生详情；其他原生/回放分项复用。",
+      "link": "K3-K4.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "D03",
+      "name": "D03 创建分区",
+      "design": "范围/数量/滑块/命名/4MiB，最终核对前仅草稿",
+      "entry": "DiskEditor/PartitionPlanner → 原editor API",
+      "current": "GPT数量/容量滑块/命名/4MiB及最终确认前仅草稿。",
+      "evidence": "复用128/256规划、4K及GPT原生证据；H06最新短入口实写。",
+      "link": "../device-identity-20261205/README.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "D04",
+      "name": "D04 格式化/删除",
+      "design": "所选分区意图明确，先真实卸载检查，最终确认后才写；取消回原详情",
+      "entry": "overviewAction → DiskEditor",
+      "current": "选定范围的格式化/删除走原编辑器；要求卸载时失败停止。",
+      "evidence": "复用原生卸载/删除/再次格式化生命周期；H06只写原空闲范围，未动挂载SDB1。",
+      "link": "../device-identity-20261205/README.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "D05",
+      "name": "D05 GPT退出",
+      "design": "底部两项，背景弱化；X/Escape/外部先取消确认，显式放弃回原详情",
+      "entry": "DiskEditor",
+      "current": "GPT退出保留草稿背景、两项确认及原上下文返回。",
+      "evidence": "既有68项及退出/CSS专项；相关组件未改，不再为截图写盘。",
+      "link": "../ui-alignment-20261205/README.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "V01",
+      "name": "V01 创建卷",
+      "design": "通用卷，无用途选择；名称、容量上限/剩余、4MiB、高级设置",
+      "entry": "StorageVolumeOperation → lvm/plans/layout/apply",
+      "current": "创建通用卷，无用途选择；精确容量/4MiB/高级设置分层。",
+      "evidence": "最新实装52项/8图，只有表单及取消，未创建第二个卷。",
+      "link": "final-create-volume-r1/review.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "V02",
+      "name": "V02 格式/挂载分离",
+      "design": "默认EXT4并挂载；高级仅格式化/仅建卷；auto/manual/boot独立",
+      "entry": "VolumeOperation/PlanReview",
+      "current": "默认EXT4并挂载；仅格式化/仅建卷；目录和boot独立。",
+      "evidence": "最新表单52项/8图；K2a真实raw→EXT4成功/挂载失败→原卷续挂。",
+      "link": "K2.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "V03",
+      "name": "V03 卷详情与维护",
+      "design": "状态、目录、文件入口；初始化/挂载/扩容/删除；只续未完成步骤",
+      "entry": "ResourceOverview/VolumeResult/poolView",
+      "current": "初始化部分失败及扩容部分失败只续剩余阶段；内部根点移回恢复点入口。",
+      "evidence": "K2a真实35项/10图；K2b回放61项/20图+历史真扩容/续作；根点实装20项/8图。",
+      "link": "K2.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "V04",
+      "name": "V04 Docker/LightHost",
+      "design": "卷/FS/挂载与使用方分开，原模块接管；Incus内部卷通用页不改",
+      "entry": "DockerHandoff/HostHandoff；docker、lighthost APIs",
+      "current": "Docker最新页面原生观察/预检取消通过；LightHost所属源码/候选有实现。",
+      "evidence": "未关闭：LightHost自身Web与兼容runtime未装，Incus接收/原交接续作缺原生验收。已请求工件/专用机。",
+      "link": "K3-K4.md",
+      "status": "未闭环",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "V05",
+      "name": "V05 普通EXT4恢复",
+      "design": "不冒充LVM恢复点",
+      "entry": "Recovery/presentation",
+      "current": "普通EXT4无LVM根恢复点；旧EXT4沙箱沿用原模块。",
+      "evidence": "K1原生页保护+旧普通EXT4明确回放，未改旧业务。",
+      "link": "K1.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "S01",
+      "name": "S01 首页沙箱",
+      "design": "原入口打开居中“沙箱模式”，高级页使用右侧栏，共用流程",
+      "entry": "SandboxDialog/SandboxFlow；sandbox/",
+      "current": "可信未格式化LV直接由沙箱模块初始化EXT4/管理挂载/重启核实。",
+      "evidence": "历史真实开启/原卷续作/LV根boot；新Web原生运行态/受限态及已有明确raw回放。",
+      "link": "K3-K4.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "S02",
+      "name": "S02 选择与开启确认",
+      "design": "可信未格式化系统卷，不填目录；确认初始化EXT4/系统挂载/重启",
+      "entry": "SandboxFlow；sandbox/plans、sandbox/apply",
+      "current": "首页居中，存储页侧栏，共用原卷/原任务及独立数据范围。",
+      "evidence": "新实装两机四组合；旧ROM保持拒绝。",
+      "link": "native-joint-dedicated-r3/review.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "S03",
+      "name": "S03 恢复点",
+      "design": "运行根创建/列表/选点恢复；保留其它点；重启结果核实",
+      "entry": "SandboxPoints；sandbox/points/*",
+      "current": "恢复点与普通卷分开；创建/删除/状态/原任务按真实事实。",
+      "evidence": "历史真实创建删除；新原生列表/创建取消、根点不重复列普通卷；真实30秒刷新保持输入。",
+      "link": "final-point-projection-r1/review.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "S04",
+      "name": "S04 退出/重开/重置/回写",
+      "design": "独立维护确认；基础必要控制写入；独立数据不属根恢复范围",
+      "entry": "SandboxMaintenance；sandbox/maintenance/*",
+      "current": "选点恢复需重启；中断只查原任务；已恢复仅清理不重复恢复。",
+      "evidence": "历史真实恢复/中断/清理；异常UI为明确回放；当前两点不可恢复，未伪造资格或再次restore。",
+      "link": "K3-K4.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "S05",
+      "name": "S05 中断/清理失败",
+      "design": "原卷/点/任务保留，仅原任务；单独清理不重复恢复/重启",
+      "entry": "Pending/Points/Maintenance",
+      "current": "退出/重开/解除/重置分开；配置不同或未知停止，不自动改写。",
+      "evidence": "历史独立固件真实维护及故障；新页面原生确认/取消，0维护apply。",
+      "link": "K3-K4.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "S06",
+      "name": "S06 普通EXT4沙箱",
+      "design": "真实旧业务保留，不提供LVM点，不覆盖现有沙箱",
+      "entry": "SandboxDialog legacy adapter",
+      "current": "回写修改基础；中断只查原任务，点/原卷保留；特殊文件保持拒绝。",
+      "evidence": "历史系统专用回写/中断/后续boot；新原生预检/取消，内嵌Docker等限制如实保留。",
+      "link": "K3-K4.md",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "R01",
+      "name": "R01 返回/取消/焦点",
+      "design": "目标/来源/草稿保留，关闭后页面恢复滚动",
+      "entry": "各弹窗/侧栏/NetworkWidgetDialog",
+      "current": "返回/取消保持原对象、计划和设置，未确认不写。",
+      "evidence": "H06四组合真实预检/取消；K3/K4原生确认返回；K2b未知回放。",
+      "link": "final-home-create-r1/review.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "R02",
+      "name": "R02 后台刷新",
+      "design": "选中、焦点、滚动保留；旧数据不冒充新状态",
+      "entry": "useStorageQuery/各flow",
+      "current": "焦点、滚动锁、手机无横向溢出及弹层层级保持。",
+      "evidence": "新首页96/20、创建卷52/8、K3/K4联合与根点20/8。",
+      "link": "final-home-r1/review.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "R03",
+      "name": "R03 明暗/手机视觉",
+      "design": "单层弹窗、无横向溢出、按钮44px、原生主题不污染",
+      "entry": "局部CSS、原LuCI壳",
+      "current": "后台刷新保留输入/选择/焦点/滚动；未知能力不冒充就绪。",
+      "evidence": "原生根点自然30秒与K1原生轮询；K2b自然计时/模拟库存明确区分。",
+      "link": "native-root-poll-r1/review.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    },
+    {
+      "id": "R04",
+      "name": "R04 能力与数据保护",
+      "design": "未支持/未知/失败不混淆，系统/Incus/已有UUID保护",
+      "entry": "原领域API/资格投影",
+      "current": "任务阶段、具体错误、未知原键查询及部分结果如实展示。",
+      "evidence": "真实历史失败任务原生读；K2原卷续作/新任务；H06成功；旧35任务字节保持。",
+      "link": "H06-after.json",
+      "status": "限定通过",
+      "human": "待逐项查看"
+    }
+  ],
+  "fullAAccepted": false,
+  "openItems": [
+    "V04",
+    "final-human-visual-review"
+  ]
+}

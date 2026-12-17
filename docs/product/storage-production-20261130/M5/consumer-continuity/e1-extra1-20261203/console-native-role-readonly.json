@@ -1,0 +1,6 @@
+{
+  "status": "read-only-native-role-and-firewall-zones",
+  "facts": "root-phase\r\nactive\r\ntask-state\r\nsucceeded\r\ninterface:wan\r\ndevice=eth0\r\nproto=static\r\nauto=ipaddr=192.168.30.7\r\ninterface:wan6\r\ndevice=eth0\r\nproto=dhcpv6\r\nauto=ipaddr=interface:lan\r\ndevice=br-lan\r\nproto=static\r\nauto=ipaddr=10.0.2.15\r\nfirewall.cfg02dc81:name=lan\r\nfirewall.cfg02dc81:input=ACCEPT\r\nfirewall.cfg02dc81:network=lan\r\nfirewall.cfg03dc81:name=wan\r\nfirewall.cfg03dc81:input=REJECT\r\nfirewall.cfg03dc81:network=wan wan6\r\nfirewall.docker:name=docker\r\nfirewall.docker:input=ACCEPT\r\nfirewall.docker:network=docker\r\nroot@iStoreOS:~# qs_e1_rc=$?\r\nroot@iStoreOS:~# printf '\\nQS_E1_END_e536c32418f9:%s\\n' \"$qs_e1_rc\"",
+  "writes": 0,
+  "consoleRecovery": "cancelled only the prior overlong read-only input; no business effect repeated"
+}

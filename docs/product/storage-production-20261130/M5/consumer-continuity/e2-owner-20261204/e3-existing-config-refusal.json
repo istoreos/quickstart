@@ -1,0 +1,43 @@
+{
+  "status": "passed-native-SDK-different-config-reset-refusal-only",
+  "bootId": "0747d8d8-97ab-42b5-b5e5-528aa2899c9b",
+  "checks": [
+    "actual managed root is fresh and running",
+    "base and effective fstab digests differ",
+    "capability reports exact mount-config refusal",
+    "actual signed-plan endpoint refuses same reason",
+    "all original control and task bytes retained",
+    "task set and states unchanged"
+  ],
+  "reason": "ROOT_RESET_MOUNT_CONFIG_CHANGED: 独立存储的挂载配置与基础系统不同，重置后可能无法自动挂载；当前不执行重置",
+  "controlAndTaskHashes": [
+    "ee5ad910ad5220b7a9f16d17d9a8171abe2eb98eefb3f97bf297c2aa46e8c9c7  /etc/config/fstab",
+    "43e0a44521fba4ed04e3e7f4d140d8dfc439465ef64b19db747f9e2d6ec57abb  /overlay/upper/etc/config/fstab",
+    "66f808f9f942a856009358f058fd9fa770ea289b2a96da9986a51decbbdbe62e  /etc/config/dockerd",
+    "7345c7e90bc4faef62598b3902624daf8ac2214ad7c6c618b8db2888ed50f6ba  /etc/quickstart/storage/docker.json",
+    "d82c0866e01c2c6e05c0d4215618f954c383ed087802fff333f9645c97b3bcde  /overlay/upper/etc/quickstart/sandbox/root.json",
+    "f30b25010e1aced894c1c272c28fb86cfc7f125274194231bd909d3996dba095  /overlay/upper/etc/quickstart/storage/root-points.json",
+    "f48abf43989af326c8fec05214c06ad7e90dd39e92316af9a387f9e5d4631856  /overlay/upper/etc/quickstart/storage/system-volumes.json",
+    "0ade8f8ae4ad1fbc2507a70d0cd45b3effa6f80a790b4fa4648fb70ae4334b4c  /overlay/upper/etc/quickstart/storage/root-maintenance.json",
+    "2fc9baa02ef1d80233f7342c591274c81b4cc682f5f3d7486a73cf424159e505  /overlay/upper/etc/quickstart/storage/tasks/27b58c5ee05e55555cfceb21d01b646bc02212d8f938aeb73b37750ca3f9732b.json",
+    "1d96af96eb2de3ea64d766a0f25dd17a29412f867b04371a07ed57487ecfd8a1  /overlay/upper/etc/quickstart/storage/tasks/2d9497c841bda333a816b1593078775303939154944a5392b9b7a1fb7e2e81a8.json",
+    "a251a08f27c32ada40df38471837ea7a54bbb5c197a8d26841e1cd6c2ccc7ea2  /overlay/upper/etc/quickstart/storage/tasks/3cff3ed4dcb5b76089e5070e4589b428765be474dbc1e112ff0f542fc841894a.json",
+    "2b5089a6ea926ccc2576e5eb028565c8f27709d5adc526a0dec900c9e3a329fd  /overlay/upper/etc/quickstart/storage/tasks/6319a7d37cf61d59e091665965b41f44dc8b78d2fa8d903fc4b08784db5e03e1.json",
+    "f0f63e0b400bb9e4442a57ecac264e0f279c2f13c95491123956bb82581ac214  /overlay/upper/etc/quickstart/storage/tasks/7d6c52883b96ea62ad86c0625db644735ccfd1e4656d1684fa6c1c0e926a7ee6.json",
+    "f97753e7923a39d06ff5c24231d1ddbe691ab197f8a3325fdc7fa6e427a74a14  /overlay/upper/etc/quickstart/storage/tasks/8bff731d688f4998c9474705cdcebfe5c3a55ec62a88fcdcd9f7a693001484e3.json",
+    "0cd1e27be7cd6b5e16147b7291df95035d0f4b2a4855d8a7079bceeae3edb7d1  /overlay/upper/etc/quickstart/storage/tasks/9f0b5458e4456f7d203ab0ae39599d1d883f89dc05fb7df9b64f7b2944172fda.json",
+    "f7cf2f1d3763379c5cba22111911388bf17230c2aa2528018143df82a0a7e71e  /overlay/upper/etc/quickstart/storage/tasks/af032dae4d27c86a27854259d10cded155fd4c32de468c15caf6bddf3fd64339.json",
+    "44682f685a8350b5f0c1ad24f2db0341b22ee40d3ae74931ad311e3fb656391d  /overlay/upper/etc/quickstart/storage/tasks/bd565cea050907fca5e6057983610c4e337e26bce5f4128bebc6691d6e15e2d0.json",
+    "8726688e010be40bfc1fb9a5aa2409bf1b3b6818fe13027fbe6c09c3aba73b58  /overlay/upper/etc/quickstart/storage/tasks/c7d2131eeb8b955a3a4d280b163d7be88be621e2108b0e82b7e81f666f6e3e5c.json",
+    "86e1ff2647af1855a7993938bc8968ac97beb544f5e484d8ada7ca3a92131f6d  /overlay/upper/etc/quickstart/storage/tasks/c965de63616b29792acf0ed12c28518662dc2daae6883964441983b1d6fa6982.json",
+    "f9e844cb571ca7e5b683ffe8a87a43b7e8957c2236e6a74e9c5e9b068dedf74c  /overlay/upper/etc/quickstart/storage/tasks/d925f8ba0b621fa5380f466936015ec2321504c3793a3d9dd6660c7abefb0b46.json",
+    "ba14caa5455ed99c11371cb6a578f3366c882a23b3b82bd237b116c223519720  /overlay/upper/etc/quickstart/storage/tasks/d9b85ee85521abfc08d49305dc4bb0a283fe1ce52a08317b95ae095844da4e4b.json",
+    "fd0c094745c6eab4e45a5f41917917d54bf093641728cbd79fd3c00470a8fe35  /overlay/upper/etc/quickstart/storage/tasks/db6007d8b864a6dff0ddd7137b4fbe77e125116d15fc13a85dd95efbc9e5f7b6.json",
+    "f6729af5be40e127598c5dd839ee0ce72559ef38d0d40c0928f512e4c4a47e29  /overlay/upper/etc/quickstart/storage/tasks/f0dbc89e31e3b79caf1a6ac85462d1679644ffb37c33c33691014506254a734a.json"
+  ],
+  "taskCount": 15,
+  "applyCount": 0,
+  "rebootRequests": 0,
+  "formatRequests": 0,
+  "configWrites": 0
+}

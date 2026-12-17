@@ -1,0 +1,27 @@
+{
+  "status": "passed-native-valid-preflight-matrix-only",
+  "bootId": "f3429b87-f81b-4f98-92fa-38b52981b6de",
+  "storageApplyCount": 0,
+  "notificationSendCount": 0,
+  "rebootRequests": 0,
+  "cases": [
+    {
+      "name": "retain-existing-EXT4-mount-preview-only",
+      "endpoint": "plans/",
+      "success": 0,
+      "error": "",
+      "coverage": "successful-read-only-preflight"
+    }
+  ],
+  "checks": [
+    "all request and response shapes validated against storage.yaml",
+    "valid JSON reached original domain preflight; no apply, unmount, format, reboot or notification",
+    "all original task/configuration bytes, block UUIDs, mount table and boot unchanged"
+  ],
+  "protectedProof": "0f90f754611c8f01e2771f1ca3a7f6e4ba7283a6c2313b26e34adb52d70d749f  /etc/config/fstab\n4fc539a554c463e13f1193b25a0c2eee1e1d282cc930ee7524c42fa182d03d21  /etc/config/dockerd\nf4656d112062269d0f058acf6808677d3710464882d3a251ec7862afaf3ab70e  /etc/config/network\n645ef481477d427720b14ac3151bbb98a95e50ab0c1f61cf5fb28f9474f14030  /etc/config/dhcp\ne664198095306c53c261b2647a8f7985724483e0e87873794a4af88130c0265b  /etc/config/firewall\n34ccbdb523a8a5b18f2498246bc3a924097af5a9f075bcfda08ba1d76b3b0d36  /etc/quickstart/storage/tasks/2b4244cd831893dc3052fdb0187870bf209b87aa18de8d167389e5c9b8da18ad.json\n",
+  "unverified": [
+    "no destructive positive storage workflow on this reset outer VM",
+    "no trusted dedicated destructive source; existing disks lack stable identity",
+    "root boot protocol and LightHost runtime unavailable; Docker config directory is untrusted"
+  ]
+}

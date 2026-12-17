@@ -1,0 +1,149 @@
+{
+  "status": "failed",
+  "checks": [
+    "actual root UUID, upper/work, boot and owning task/state verified; unverified point and maintenance actions remain closed",
+    "1440 light: real failed state, preserved volume name, closed actions and layout",
+    "1440 dark: real failed state, preserved volume name, closed actions and layout"
+  ],
+  "screens": [
+    "sandbox-1440-light.png",
+    "sandbox-1440-dark.png"
+  ],
+  "errors": [],
+  "mutations": [],
+  "before": {
+    "state": "failed",
+    "association": {
+      "name": "vol_e46b46405cae59e91dcc8aae",
+      "bytes": "4294967296",
+      "resourceId": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "volumeId": "e46b46405cae59e91dcc8aae",
+      "taskId": "21f119210da5fbfa435a89443619bd8ab0a9594285a705ab92fd93b9e29f215a",
+      "taskState": "failed",
+      "phase": "initializing",
+      "reason": "执行失败；已完成步骤不会自动回滚"
+    },
+    "readState": "fresh",
+    "bootId": "0a8a263a-ac7d-4353-825c-d0e5892698d5",
+    "sampledAt": "2026-11-30T11:52:57.340287682Z",
+    "current": {
+      "name": "sda3",
+      "path": "/dev/sda3",
+      "identityReliable": false,
+      "kind": "base",
+      "root": {
+        "upper": "/overlay/upper",
+        "work": "/overlay/work",
+        "lower": "/",
+        "mountPoint": "/overlay",
+        "device": "8:3",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+      "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+      "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "lvUuid": "",
+      "vgUuid": "",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": "2147483648",
+        "usedBytes": "262176768",
+        "availableBytes": "1757224960",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-30T11:52:57.340287682Z"
+      }
+    },
+    "candidates": [],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+    "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+  },
+  "titleHits": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "hits": [
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "hits": [
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "hits": [
+        {
+          "inside": false,
+          "tag": "A",
+          "id": "",
+          "className": "showSide",
+          "zIndex": "99"
+        },
+        {
+          "inside": false,
+          "tag": "A",
+          "id": "",
+          "className": "showSide",
+          "zIndex": "99"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        }
+      ]
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: dialog title is covered by an outside element\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-readonly-live.cjs:75:11"
+}

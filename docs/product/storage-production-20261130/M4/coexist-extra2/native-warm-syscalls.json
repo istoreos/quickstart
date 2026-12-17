@@ -1,0 +1,18 @@
+{
+  "scope": "owned guest PID1 descendants for 40 seconds; read-only syscall tracing; no init change",
+  "syscalls": [
+    "19925 1796047990.678819 execve(\"/usr/bin/dockerd\", [\"/usr/bin/dockerd\", \"--config-file=/tmp/dockerd/daemon.json\"], 0x7ffe26161568 /* 3 vars */) = 0 <0.014277>",
+    "20027 1796047996.138522 execve(\"/usr/bin/containerd\", [\"containerd\", \"--config\", \"/var/run/docker/containerd/containerd.toml\", \"--log-level\", \"debug\"], 0xc0006a6940 /* 3 vars */ <unfinished ...>",
+    "19995 1796047996.288956 connect(6, {sa_family=AF_UNIX, sun_path=\"/var/run/docker/containerd/containerd.sock\"}, 45) = -1 ENOENT (No such file or directory) <0.000024>",
+    "19967 1796047997.335083 connect(6, {sa_family=AF_UNIX, sun_path=\"/var/run/docker/containerd/containerd.sock\"}, 45) = -1 ENOENT (No such file or directory) <0.000032>",
+    "19995 1796047998.748701 connect(6, {sa_family=AF_UNIX, sun_path=\"/var/run/docker/containerd/containerd.sock\"}, 45) = -1 ENOENT (No such file or directory) <0.000031>",
+    "20083 1796047999.415378 execve(\"/sbin/modprobe\", [\"modprobe\", \"aufs\"], 0xc0004a2300 /* 3 vars */) = 0 <0.007617>",
+    "19995 1796048001.788887 connect(6, {sa_family=AF_UNIX, sun_path=\"/var/run/docker/containerd/containerd.sock\"}, 45) = -1 ENOENT (No such file or directory) <0.000027>",
+    "20081 1796048003.339669 bind(8, {sa_family=AF_UNIX, sun_path=\"/var/run/docker/containerd/containerd.sock\"}, 45) = 0 <0.000018>",
+    "19966 1796048005.475728 connect(6, {sa_family=AF_UNIX, sun_path=\"/var/run/docker/containerd/containerd.sock\"}, 45) = 0 <0.000027>",
+    "19966 1796048009.948032 connect(8, {sa_family=AF_UNIX, sun_path=\"/var/run/docker/containerd/containerd.sock\"}, 45) = 0 <0.000028>",
+    "20190 1796048011.018683 connect(10, {sa_family=AF_UNIX, sun_path=\"/var/run/docker/containerd/containerd.sock\"}, 45) = 0 <0.000036>",
+    "20318 1796048014.561987 execve(\"/sbin/modprobe\", [\"modprobe\", \"-va\", \"nf_conntrack\"], 0xc00073e240 /* 7 vars */ <unfinished ...>",
+    "20356 1796048016.106194 execve(\"/sbin/modprobe\", [\"modprobe\", \"-va\", \"nf_conntrack_netlink\"], 0xc0006e86c0 /* 7 vars */) = 0 <0.000261>"
+  ]
+}

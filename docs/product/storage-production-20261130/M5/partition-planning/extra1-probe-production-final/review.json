@@ -1,0 +1,72 @@
+{
+  "status": "passed-native-production-old-signature-replacement",
+  "checks": [
+    "existing mounted probe neighbor remains outside explicit replacement range",
+    "reviewed two operations retain two neighbors and bind original UUID",
+    "original production replacement task succeeds without early-hook scope change",
+    "both unrelated partition/filesystem UUIDs and mount choices retained",
+    "exact signed new EXT4 UUID name range and NoMount result",
+    "Docker registry base generation and root association preserved"
+  ],
+  "layoutApplyCount": 1,
+  "rebootRequests": 0,
+  "priorFailedTaskPreserved": "911b4930dd9e341704aaf1e819073fe7cd423391d0e80ab89d82a92f25015aca",
+  "key": "m5-extra1-probe-replace-3b",
+  "taskId": "a4dcecb51f28bfd8d2bb9858b57248ae45df25fb432ebd805117589c6c7a8eca",
+  "plannedFSUUID": "c8e3dd74-0e10-4ab5-a010-2b12321e7e64",
+  "task": {
+    "id": "a4dcecb51f28bfd8d2bb9858b57248ae45df25fb432ebd805117589c6c7a8eca",
+    "state": "succeeded",
+    "error": null,
+    "steps": [
+      {
+        "name": "应用已确认的整份硬盘调整方案",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "完成全部分区变更并核对实际范围",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 3,
+        "name": "应用已确认分区表变更",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "完成全部文件系统准备",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "交接所选应用与主机用途",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "核对文件系统与所选挂载结果",
+        "state": "succeeded"
+      }
+    ]
+  }
+}

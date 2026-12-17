@@ -29,7 +29,7 @@ func (store *fakeStore) Output(ctx context.Context, commands []string) (string, 
 	return store.output, store.outputErr
 }
 
-func TestServiceStartTestPreservesLegacyResultMessages(t *testing.T) {
+func TestServiceStartTestNeverClaimsCompletedOnSubmission(t *testing.T) {
 	store := &fakeStore{}
 	service := NewService(store)
 
@@ -41,7 +41,7 @@ func TestServiceStartTestPreservesLegacyResultMessages(t *testing.T) {
 		t.Fatalf("start test success: %v", err)
 	}
 	requireCommands(t, store.outErrCommands[0], []string{"smartctl -t short /dev/sda"})
-	if resp.Result == nil || resp.Result.Result != "磁盘检测运行成功" {
+	if resp.Result == nil || resp.Result.State != "submitted" {
 		t.Fatalf("unexpected success response: %#v", resp)
 	}
 
@@ -55,7 +55,7 @@ func TestServiceStartTestPreservesLegacyResultMessages(t *testing.T) {
 		t.Fatalf("start test running: %v", err)
 	}
 	requireCommands(t, store.outErrCommands[1], []string{"smartctl -t long /dev/sdb"})
-	if resp.Result == nil || resp.Result.Result != "磁盘测试正在运行\nSelf-test already in progress" {
+	if resp.Result == nil || resp.Result.State != "running" {
 		t.Fatalf("unexpected running response: %#v", resp)
 	}
 }
@@ -137,5 +137,12 @@ func TestInvalidDeviceNeverReachesSmartctl(t *testing.T) {
 		if len(store.outErrCommands)+len(store.outputCommands) != 0 {
 			t.Fatal("invalid device reached command runner")
 		}
+	}
+}
+
+func TestServiceStartTestFailureIsNotRunning(t *testing.T) {
+	store := &fakeStore{outErrStdout: "permission denied", outErrErr: errors.New("exit 2")}
+	if _, err := NewService(store).StartTest(context.Background(), models.SmartTestRequest{DevicePath: "/dev/sda", Type: "short"}); err == nil {
+		t.Fatal("failure reported as running")
 	}
 }

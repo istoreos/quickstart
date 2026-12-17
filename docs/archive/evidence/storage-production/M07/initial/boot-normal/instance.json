@@ -1,0 +1,302 @@
+{
+  "architecture": "x86_64",
+  "config": {
+    "boot.autostart": "true",
+    "boot.host_shutdown_timeout": "30",
+    "image.description": "QuickStart M07 local Go PID1 fixture",
+    "image.os": "QuickStartFixture",
+    "image.release": "m07",
+    "limits.cpu": "1",
+    "limits.memory": "268435456",
+    "security.nesting": "true",
+    "user.lighthost.create_source": "image",
+    "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+    "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+    "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+    "volatile.idmap.base": "0",
+    "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+    "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+    "volatile.lan0.host_name": "vetheea93740",
+    "volatile.last_state.idmap": "[]",
+    "volatile.last_state.power": "RUNNING",
+    "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+    "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+  },
+  "devices": {
+    "lan0": {
+      "hwaddr": "6a:5d:69:c0:8d:7c",
+      "name": "eth0",
+      "nictype": "bridged",
+      "parent": "lighthost-lan",
+      "type": "nic"
+    },
+    "root": {
+      "boot.priority": "20",
+      "path": "/",
+      "pool": "qs_host_8912884757e627c3",
+      "type": "disk"
+    }
+  },
+  "ephemeral": false,
+  "profiles": [
+    "default"
+  ],
+  "stateful": false,
+  "description": "",
+  "created_at": "2026-11-22T21:29:11.47358915Z",
+  "expanded_config": {
+    "boot.autostart": "true",
+    "boot.host_shutdown_timeout": "30",
+    "image.description": "QuickStart M07 local Go PID1 fixture",
+    "image.os": "QuickStartFixture",
+    "image.release": "m07",
+    "limits.cpu": "1",
+    "limits.memory": "268435456",
+    "security.nesting": "true",
+    "user.lighthost.create_source": "image",
+    "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+    "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+    "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+    "volatile.idmap.base": "0",
+    "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+    "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+    "volatile.lan0.host_name": "vetheea93740",
+    "volatile.last_state.idmap": "[]",
+    "volatile.last_state.power": "RUNNING",
+    "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+    "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+  },
+  "expanded_devices": {
+    "lan0": {
+      "hwaddr": "6a:5d:69:c0:8d:7c",
+      "name": "eth0",
+      "nictype": "bridged",
+      "parent": "lighthost-lan",
+      "type": "nic"
+    },
+    "root": {
+      "boot.priority": "20",
+      "path": "/",
+      "pool": "qs_host_8912884757e627c3",
+      "type": "disk"
+    }
+  },
+  "name": "lh-01a20529bd297ff0a52e2ee036c1812b",
+  "status": "Running",
+  "status_code": 103,
+  "last_used_at": "2026-11-22T21:37:29.501290404Z",
+  "location": "none",
+  "type": "container",
+  "project": "default",
+  "backups": null,
+  "state": {
+    "status": "Running",
+    "status_code": 103,
+    "disk": {
+      "root": {
+        "usage": 2912256,
+        "total": 0
+      }
+    },
+    "memory": {
+      "usage": 5206016,
+      "usage_peak": 0,
+      "total": 268435456,
+      "swap_usage": 0,
+      "swap_usage_peak": 0
+    },
+    "network": {
+      "erspan0": {
+        "addresses": [],
+        "counters": {
+          "bytes_received": 0,
+          "bytes_sent": 0,
+          "packets_received": 0,
+          "packets_sent": 0,
+          "errors_received": 0,
+          "errors_sent": 0,
+          "packets_dropped_outbound": 0,
+          "packets_dropped_inbound": 0
+        },
+        "hwaddr": "00:00:00:00:00:00",
+        "host_name": "",
+        "mtu": 1450,
+        "state": "down",
+        "type": "broadcast"
+      },
+      "eth0": {
+        "addresses": [
+          {
+            "family": "inet6",
+            "address": "fe80::685d:69ff:fec0:8d7c",
+            "netmask": "64",
+            "scope": "link"
+          }
+        ],
+        "counters": {
+          "bytes_received": 2055,
+          "bytes_sent": 726,
+          "packets_received": 10,
+          "packets_sent": 9,
+          "errors_received": 0,
+          "errors_sent": 0,
+          "packets_dropped_outbound": 0,
+          "packets_dropped_inbound": 0
+        },
+        "hwaddr": "6a:5d:69:c0:8d:7c",
+        "host_name": "vetheea93740",
+        "mtu": 1500,
+        "state": "up",
+        "type": "broadcast"
+      },
+      "gre0": {
+        "addresses": [],
+        "counters": {
+          "bytes_received": 0,
+          "bytes_sent": 0,
+          "packets_received": 0,
+          "packets_sent": 0,
+          "errors_received": 0,
+          "errors_sent": 0,
+          "packets_dropped_outbound": 0,
+          "packets_dropped_inbound": 0
+        },
+        "hwaddr": "00:00:00:00",
+        "host_name": "",
+        "mtu": 1476,
+        "state": "down",
+        "type": "unknown"
+      },
+      "gretap0": {
+        "addresses": [],
+        "counters": {
+          "bytes_received": 0,
+          "bytes_sent": 0,
+          "packets_received": 0,
+          "packets_sent": 0,
+          "errors_received": 0,
+          "errors_sent": 0,
+          "packets_dropped_outbound": 0,
+          "packets_dropped_inbound": 0
+        },
+        "hwaddr": "00:00:00:00:00:00",
+        "host_name": "",
+        "mtu": 1462,
+        "state": "down",
+        "type": "broadcast"
+      },
+      "ip6gre0": {
+        "addresses": [],
+        "counters": {
+          "bytes_received": 0,
+          "bytes_sent": 0,
+          "packets_received": 0,
+          "packets_sent": 0,
+          "errors_received": 0,
+          "errors_sent": 0,
+          "packets_dropped_outbound": 0,
+          "packets_dropped_inbound": 0
+        },
+        "hwaddr": "00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00",
+        "host_name": "",
+        "mtu": 1448,
+        "state": "down",
+        "type": "unknown"
+      },
+      "ip6tnl0": {
+        "addresses": [],
+        "counters": {
+          "bytes_received": 0,
+          "bytes_sent": 0,
+          "packets_received": 0,
+          "packets_sent": 0,
+          "errors_received": 0,
+          "errors_sent": 0,
+          "packets_dropped_outbound": 0,
+          "packets_dropped_inbound": 0
+        },
+        "hwaddr": "00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00",
+        "host_name": "",
+        "mtu": 1452,
+        "state": "down",
+        "type": "unknown"
+      },
+      "lo": {
+        "addresses": [
+          {
+            "family": "inet",
+            "address": "127.0.0.1",
+            "netmask": "8",
+            "scope": "local"
+          },
+          {
+            "family": "inet6",
+            "address": "::1",
+            "netmask": "128",
+            "scope": "local"
+          }
+        ],
+        "counters": {
+          "bytes_received": 0,
+          "bytes_sent": 0,
+          "packets_received": 0,
+          "packets_sent": 0,
+          "errors_received": 0,
+          "errors_sent": 0,
+          "packets_dropped_outbound": 0,
+          "packets_dropped_inbound": 0
+        },
+        "hwaddr": "",
+        "host_name": "",
+        "mtu": 65536,
+        "state": "up",
+        "type": "loopback"
+      },
+      "sit0": {
+        "addresses": [],
+        "counters": {
+          "bytes_received": 0,
+          "bytes_sent": 0,
+          "packets_received": 0,
+          "packets_sent": 0,
+          "errors_received": 0,
+          "errors_sent": 0,
+          "packets_dropped_outbound": 0,
+          "packets_dropped_inbound": 0
+        },
+        "hwaddr": "00:00:00:00",
+        "host_name": "",
+        "mtu": 1480,
+        "state": "down",
+        "type": "unknown"
+      },
+      "tunl0": {
+        "addresses": [],
+        "counters": {
+          "bytes_received": 0,
+          "bytes_sent": 0,
+          "packets_received": 0,
+          "packets_sent": 0,
+          "errors_received": 0,
+          "errors_sent": 0,
+          "packets_dropped_outbound": 0,
+          "packets_dropped_inbound": 0
+        },
+        "hwaddr": "00:00:00:00",
+        "host_name": "",
+        "mtu": 1480,
+        "state": "down",
+        "type": "unknown"
+      }
+    },
+    "pid": 12004,
+    "processes": 4,
+    "cpu": {
+      "usage": 37823000,
+      "allocated_time": 1000000000
+    },
+    "started_at": "2026-11-22T21:37:29.55Z",
+    "os_info": null
+  },
+  "snapshots": null
+}

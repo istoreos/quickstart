@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "scope": "production Vue; mocked inventory, capabilities and RAID API; no VM writes",
+  "checks": [
+    "新旧入口共用真实组件、原禁用规则与未卸载删除限制",
+    "手机抽屉保留默认级别候选、一次最终确认和返回失效",
+    "删除名称与勾选共同确认，轮询成员变化使原确认失效",
+    "确认后沿用原POST、凭证和持久提交标识，响应丢失刷新不重放",
+    "扫描失败保留已有阵列且暂停修改，只读识别保留未激活配置",
+    "某一级别缺失仍可打开创建并选择其他可用级别"
+  ],
+  "errors": [],
+  "writes": [
+    {
+      "path": "/cgi-bin/luci/istore/raid/create/",
+      "body": {
+        "level": "raid5",
+        "devicePaths": [
+          "/dev/test-a",
+          "/dev/test-b",
+          "/dev/test-c"
+        ]
+      },
+      "headers": {
+        "accept": "*/*",
+        "origin": "http://127.0.0.1:5182",
+        "referer": "http://127.0.0.1:5182/raid",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.7499.4 Safari/537.36",
+        "content-type": "application/json;charset=utf-8",
+        "idempotency-key": "f2df556033f27f2f52ff45bc2de1d41e",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "x-storage-confirmation": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    }
+  ],
+  "lookups": [
+    "f2df556033f27f2f52ff45bc2de1d41e",
+    "f2df556033f27f2f52ff45bc2de1d41e"
+  ]
+}

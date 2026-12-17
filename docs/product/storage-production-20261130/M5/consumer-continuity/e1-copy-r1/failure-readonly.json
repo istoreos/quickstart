@@ -1,0 +1,62 @@
+{
+  "task": {
+    "id": "9ced8fe625294a4a1fbb45f5816c2b6b79f67742bc646f54982ffc640fd1cbb3",
+    "state": "succeeded",
+    "error": null,
+    "steps": [
+      {
+        "name": "登记并核对本次迁移",
+        "state": "succeeded"
+      },
+      {
+        "name": "准备并核对目标UUID挂载",
+        "state": "succeeded"
+      },
+      {
+        "name": "停止Docker并确认所有写入停止",
+        "state": "succeeded"
+      },
+      {
+        "name": "复制Docker数据（保留原目录）",
+        "state": "succeeded"
+      },
+      {
+        "name": "校验内容、硬链接与文件属性",
+        "state": "succeeded"
+      },
+      {
+        "name": "原子切换单一data-root",
+        "state": "succeeded"
+      },
+      {
+        "name": "核对后通过原生服务启动Docker",
+        "state": "succeeded"
+      },
+      {
+        "name": "核对Docker实际目录与容器记录",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 3,
+        "name": "核对空间、复制或校验已绑定的Docker目录",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子切换Docker data-root",
+        "state": "succeeded"
+      }
+    ]
+  },
+  "handoffPhase": "active",
+  "runtimePath": "/mnt/volume-42248b0c49fff99ee5db9ea1/docker",
+  "ready": true,
+  "signalCount": 0,
+  "sourceFiles": "128",
+  "targetFiles": "128"
+}

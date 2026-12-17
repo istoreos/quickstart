@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "action": "prepare",
+  "checks": [
+    "same outer boot and root remains observation only",
+    "new destination never existed",
+    "at least 30 GiB remain on SSD",
+    "exact clean closed backing chain base",
+    "private copy and unchanged source checksum m4-shared-resume-20261130/base.qcow2",
+    "private copy and unchanged source checksum m4-shared-entry-20261130/base.qcow2",
+    "private copy and unchanged source checksum m4-isolated-20261130/base.qcow2",
+    "all local backing paths stay in private new directory base",
+    "exact clean closed backing chain nvme",
+    "private copy and unchanged source checksum m4-shared-resume-20261130/nvme.qcow2",
+    "private copy and unchanged source checksum m4-shared-entry-20261130/nvme.qcow2",
+    "all local backing paths stay in private new directory nvme",
+    "kernel private copy and unchanged original"
+  ],
+  "sourceWrites": 0,
+  "passedParentProof": "/etc/quickstart/storage/m4-shared-resume-20261130/base.qcow2: OK\n/etc/quickstart/storage/m4-shared-resume-20261130/nvme.qcow2: OK\n",
+  "copies": [
+    {
+      "source": "/etc/quickstart/storage/m4-shared-resume-20261130/base.qcow2",
+      "local": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-restore-local-20261201/base-parent-0.qcow2",
+      "sha256": "dab360e6a17ec63eb7a0dd6d9e6efe0da5813cb5b5e26d2410583d8f4add8654",
+      "bytes": 156041216
+    },
+    {
+      "source": "/etc/quickstart/storage/m4-shared-entry-20261130/base.qcow2",
+      "local": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-restore-local-20261201/base-parent-1.qcow2",
+      "sha256": "1f39a6675cb17edf71c6d3cf271d25e4469a367b9c769489eee8e4ebf8ca5711",
+      "bytes": 383975424
+    },
+    {
+      "source": "/etc/quickstart/storage/m4-isolated-20261130/base.qcow2",
+      "local": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-restore-local-20261201/base-parent-2.qcow2",
+      "sha256": "c8a5d9bf2501955b0c2d8a8221165491568058e9682a95e077e59cacaf1977da",
+      "bytes": 1784610816
+    },
+    {
+      "source": "/etc/quickstart/storage/m4-shared-resume-20261130/nvme.qcow2",
+      "local": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-restore-local-20261201/nvme-parent-0.qcow2",
+      "sha256": "97ddd83c97c2152acd1266194c07d2f60bf2979faa30eceef4ca7c71e13d728e",
+      "bytes": 53739520
+    },
+    {
+      "source": "/etc/quickstart/storage/m4-shared-entry-20261130/nvme.qcow2",
+      "local": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-restore-local-20261201/nvme-parent-1.qcow2",
+      "sha256": "83a0646efc7cbb1e671c086315e6c2cbb5bb9c161f1ed177fc4178a390c08818",
+      "bytes": 192544768
+    }
+  ]
+}

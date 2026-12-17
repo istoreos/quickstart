@@ -39,10 +39,12 @@ type createCall struct {
 type updateCall struct {
 	index    int
 	password string
+	comment  string
 }
 
 type deleteCall struct {
-	index int
+	index    int
+	userName string
 }
 
 func (store *fakeStore) ReadUsers(ctx context.Context) ([]*models.ShareUserInfo, error) {
@@ -57,13 +59,13 @@ func (store *fakeStore) CreateUser(ctx context.Context, index int, input CreateI
 	return store.createErr
 }
 
-func (store *fakeStore) UpdateUser(ctx context.Context, index int, password string) error {
-	store.updateCall = &updateCall{index: index, password: password}
+func (store *fakeStore) UpdateUser(ctx context.Context, index int, password, comment string) error {
+	store.updateCall = &updateCall{index: index, password: password, comment: comment}
 	return store.updateErr
 }
 
-func (store *fakeStore) DeleteUser(ctx context.Context, index int) error {
-	store.deleteCall = &deleteCall{index: index}
+func (store *fakeStore) DeleteUser(ctx context.Context, index int, userName string) error {
+	store.deleteCall = &deleteCall{index: index, userName: userName}
 	return store.deleteErr
 }
 
@@ -82,6 +84,9 @@ func TestServiceListFiltersEmptyUsernames(t *testing.T) {
 	}
 	if len(users) != 2 || users[0].UserName != "alice" || users[1].UserName != "bob" {
 		t.Fatalf("unexpected users: %#v", users)
+	}
+	if users[0].Password != "" || users[1].Password != "" {
+		t.Fatalf("passwords must be write-only: %#v", users)
 	}
 }
 
@@ -218,7 +223,7 @@ func TestServiceDeleteValidatesAndDeletesMatchingUser(t *testing.T) {
 	if err := svc.Delete(context.Background(), DeleteInput{UserName: "bob"}); err != nil {
 		t.Fatalf("unexpected delete error: %v", err)
 	}
-	if store.deleteCall == nil || store.deleteCall.index != 1 {
+	if store.deleteCall == nil || store.deleteCall.index != 1 || store.deleteCall.userName != "bob" {
 		t.Fatalf("unexpected delete call: %#v", store.deleteCall)
 	}
 

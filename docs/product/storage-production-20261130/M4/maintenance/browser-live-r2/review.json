@@ -1,0 +1,140 @@
+{
+  "status": "failed-preserve-original-maintenance-root-task-and-receipt",
+  "checks": [
+    "exit: accepted response aborted; durable original receipt, one apply, query only"
+  ],
+  "screens": [
+    "phone-light-exit-confirm.png",
+    "phone-light-exit-unknown-original-receipt.png"
+  ],
+  "errors": [],
+  "actions": [
+    {
+      "action": "exit",
+      "beforeBootId": "9e1c3c8f-b661-46ff-bebe-2d30a764c053",
+      "root": {
+        "version": 1,
+        "phase": "active",
+        "taskId": "096b09f9b3ea8e626f44a6b4e6dfc34f25bf2c7d6e4f15c0cf4b0f3014311747",
+        "beforeBootId": "43beb80f-bd23-4fb2-b0a1-3f3fa5ac7188",
+        "observedBootId": "5817b4e0-7a6b-4206-b4d0-234b8b1a3c91",
+        "firmwareId": "6e3bbe80776f3b197fbc566a3fa5255fe5c76cdc3a345a4d0530e8a160fae39f",
+        "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+        "pool": {
+          "id": "7db8e8d0cbd29e79f0a15ce9",
+          "source": {
+            "key": "serial:QS-M4-MAINT-ROOT",
+            "bytes": "8589934592",
+            "sector": "512"
+          },
+          "tag": "quickstart.7db8e8d0cbd29e79f0a15ce9",
+          "vgName": "qs_7db8e8d0cbd29e79f0a15ce9",
+          "poolName": "apps",
+          "pvUUID": "nKxBQ6-OgQm-NuW9-xYIP-M0tc-8kpF-juZske",
+          "vgUUID": "zxF2Tq-Zv0N-MtSt-ok7f-KPxv-zJJS-1Rzibk",
+          "poolUUID": "qvt2vt-2lFk-boUv-0SCe-n6Bh-pUmb-NBCBgu",
+          "state": "ready"
+        },
+        "volume": {
+          "id": "164f38acc263da38c769e97b",
+          "state": "ready",
+          "reservationBytes": "4294967296",
+          "uuid": "CmDjB1-9h6D-439C-hJSJ-X3CZ-t374-XR7oMi",
+          "poolId": "7db8e8d0cbd29e79f0a15ce9",
+          "name": "vol_164f38acc263da38c769e97b",
+          "purpose": "generic",
+          "fsUUID": "40407275-326d-484e-b646-161b6716ac48",
+          "initialization": "raw"
+        },
+        "updatedAt": "2026-12-01T13:10:58.907214391Z"
+      },
+      "checks": [],
+      "applyCount": 1,
+      "dataEvidence": "docs/product/storage-production-20261130/M4/maintenance/running-data-r1/review.json",
+      "nativeMetadataBefore": {
+        "report": [
+          {
+            "lv": [
+              {
+                "lv_name": "apps",
+                "lv_uuid": "qvt2vt-2lFk-boUv-0SCe-n6Bh-pUmb-NBCBgu",
+                "origin_uuid": "",
+                "thin_id": "",
+                "lv_size": "8501854208",
+                "lv_attr": "twi-aotz--",
+                "vg_uuid": "zxF2Tq-Zv0N-MtSt-ok7f-KPxv-zJJS-1Rzibk"
+              },
+              {
+                "lv_name": "qs_point_a339d2d69cf080611ff834aa32b500ae",
+                "lv_uuid": "lEepXL-EGKm-HOwZ-fFvV-NBa5-izKH-ZyQeou",
+                "origin_uuid": "CmDjB1-9h6D-439C-hJSJ-X3CZ-t374-XR7oMi",
+                "thin_id": "3",
+                "lv_size": "4294967296",
+                "lv_attr": "Vri---tz-k",
+                "vg_uuid": "zxF2Tq-Zv0N-MtSt-ok7f-KPxv-zJJS-1Rzibk"
+              },
+              {
+                "lv_name": "qs_point_e45597d8f844529e7d62964f2297d8ba",
+                "lv_uuid": "DEwJK1-IJk0-qWAj-IPg4-lAGd-sT7E-aTfipR",
+                "origin_uuid": "CmDjB1-9h6D-439C-hJSJ-X3CZ-t374-XR7oMi",
+                "thin_id": "4",
+                "lv_size": "4294967296",
+                "lv_attr": "Vri---tz-k",
+                "vg_uuid": "zxF2Tq-Zv0N-MtSt-ok7f-KPxv-zJJS-1Rzibk"
+              },
+              {
+                "lv_name": "vol_164f38acc263da38c769e97b",
+                "lv_uuid": "CmDjB1-9h6D-439C-hJSJ-X3CZ-t374-XR7oMi",
+                "origin_uuid": "",
+                "thin_id": "1",
+                "lv_size": "4294967296",
+                "lv_attr": "Vwi-aotz--",
+                "vg_uuid": "zxF2Tq-Zv0N-MtSt-ok7f-KPxv-zJJS-1Rzibk"
+              },
+              {
+                "lv_name": "vol_581491197f1c5462bfe30515",
+                "lv_uuid": "GsJI18-LQDC-1CrT-X3Yd-2lx9-8zrl-JmqUqg",
+                "origin_uuid": "",
+                "thin_id": "2",
+                "lv_size": "134217728",
+                "lv_attr": "Vwi-aotz--",
+                "vg_uuid": "zxF2Tq-Zv0N-MtSt-ok7f-KPxv-zJJS-1Rzibk"
+              }
+            ]
+          }
+        ]
+      },
+      "preflightResponses": [
+        {
+          "httpStatus": 200,
+          "success": -1000,
+          "error": "STORAGE_BUSY: 另一项存储操作仍在执行"
+        },
+        {
+          "httpStatus": 200,
+          "success": -1000,
+          "error": "STORAGE_BUSY: 另一项存储操作仍在执行"
+        },
+        {
+          "httpStatus": 200,
+          "success": 0
+        }
+      ],
+      "key": "0a9727a4991116efa24f80b08b5f4968",
+      "expectedTaskId": "1f64cd624ff3518fc7512cb4ef107d5bda00483e8298c68b1081fef5c08c6649",
+      "status": "acceptance-unknown-original-key-only",
+      "serverAccepted": true,
+      "bootId": "97e6212a-aac9-473d-9a48-c257ac8758ce",
+      "state": "succeeded"
+    }
+  ],
+  "storagePosts": [
+    "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/",
+    "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/",
+    "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/",
+    "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/apply/"
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'a339d2d69cf080611ff834aa32b500ae',\n-   'e45597d8f844529e7d62964f2297d8ba'\n- ]\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-maintenance-ui-live.cjs:73:11",
+  "pageText": "QUICKSTART\n沙箱模式\n×\n\n已退出沙箱，原卷、文件与恢复点保留。\n\n已退出\n存储卷\nF4a 系统沙箱 · 4 GiB\n所属\n应用存储池\n文件系统\n由系统核实原卷\n挂载\n基础系统运行 · 沙箱卷未启用\n\n已退出沙箱；原卷、文件与恢复点保留，启动关联仍由系统管理\n\n查看原任务\n恢复点\n0 个\n正在核对恢复点…\n\n退出或维护期间保留恢复点，暂不能使用。\n\n更多维护\n保护范围与技术信息\n返回\n重新开启",
+  "pageTextScope": "sandbox dialog only; unrelated homepage fields omitted"
+}

@@ -1,0 +1,525 @@
+goroutine 83 [running]:
+github.com/docker/docker/pkg/stack.dump
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/pkg/stack/stackdump.go:49
+github.com/docker/docker/pkg/stack.DumpToFile
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/pkg/stack/stackdump.go:38
+github.com/docker/docker/daemon.(*Daemon).setupDumpStackTrap.func1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/debugtrap_unix.go:20
+created by github.com/docker/docker/daemon.(*Daemon).setupDumpStackTrap in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/debugtrap_unix.go:18
+goroutine 1 [semacquire, locked to thread]:
+sync.runtime_Semacquire
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/sema.go:71
+sync.(*WaitGroup).Wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/sync/waitgroup.go:118
+main.(*DaemonCli).start
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/daemon.go:347
+main.runDaemon
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/docker_unix.go:13
+main.newDaemonCommand.func1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/docker.go:37
+github.com/spf13/cobra.(*Command).execute
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/spf13/cobra/command.go:985
+github.com/spf13/cobra.(*Command).ExecuteC
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/spf13/cobra/command.go:1117
+github.com/spf13/cobra.(*Command).Execute
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/spf13/cobra/command.go:1041
+main.main
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/docker.go:106
+goroutine 24 [select]:
+go.opencensus.io/stats/view.(*worker).start
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/go.opencensus.io/stats/view/worker.go:292
+created by go.opencensus.io/stats/view.init.0 in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/go.opencensus.io/stats/view/worker.go:34
+goroutine 8 [select]:
+io.(*pipe).read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/pipe.go:57
+io.(*PipeReader).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/pipe.go:134
+bufio.(*Scanner).Scan
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/bufio/scan.go:219
+github.com/sirupsen/logrus.(*Entry).writerScanner
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/sirupsen/logrus/writer.go:86
+created by github.com/sirupsen/logrus.(*Entry).WriterLevel in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/sirupsen/logrus/writer.go:57
+goroutine 9 [select]:
+io.(*pipe).read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/pipe.go:57
+io.(*PipeReader).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/pipe.go:134
+bufio.(*Scanner).Scan
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/bufio/scan.go:219
+github.com/sirupsen/logrus.(*Entry).writerScanner
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/sirupsen/logrus/writer.go:86
+created by github.com/sirupsen/logrus.(*Entry).WriterLevel in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/sirupsen/logrus/writer.go:57
+goroutine 10 [select]:
+io.(*pipe).read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/pipe.go:57
+io.(*PipeReader).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/pipe.go:134
+bufio.(*Scanner).Scan
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/bufio/scan.go:219
+github.com/sirupsen/logrus.(*Entry).writerScanner
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/sirupsen/logrus/writer.go:86
+created by github.com/sirupsen/logrus.(*Entry).WriterLevel in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/sirupsen/logrus/writer.go:57
+goroutine 11 [select]:
+github.com/docker/docker/libcontainerd/supervisor.(*remote).monitorDaemon
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libcontainerd/supervisor/remote_daemon.go:327
+created by github.com/docker/docker/libcontainerd/supervisor.Start in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libcontainerd/supervisor/remote_daemon.go:100
+goroutine 49 [syscall, locked to thread]:
+syscall.Syscall6
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/syscall/syscall_linux.go:95
+os.(*Process).pidfdWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/os/pidfd_linux.go:110
+os.(*Process).wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/os/exec_unix.go:27
+os.(*Process).Wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/os/exec.go:358
+os/exec.(*Cmd).Wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/os/exec/exec.go:906
+github.com/docker/docker/libcontainerd/supervisor.(*remote).startContainerd.func1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libcontainerd/supervisor/remote_daemon.go:202
+created by github.com/docker/docker/libcontainerd/supervisor.(*remote).startContainerd in goroutine 11
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libcontainerd/supervisor/remote_daemon.go:183
+goroutine 50 [select]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:76
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 11
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:52
+goroutine 51 [select]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:76
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 11
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:52
+goroutine 52 [select]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:76
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 11
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:52
+goroutine 58 [syscall]:
+os/signal.signal_recv
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/sigqueue.go:152
+os/signal.loop
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/os/signal/signal_unix.go:23
+created by os/signal.Notify.func1.1 in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/os/signal/signal.go:151
+goroutine 16 [IO wait]:
+internal/poll.runtime_pollWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/netpoll.go:351
+internal/poll.(*pollDesc).wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:84
+internal/poll.(*pollDesc).waitRead
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_unix.go:165
+net.(*netFD).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/fd_posix.go:55
+net.(*conn).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/net.go:189
+bufio.(*Reader).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/bufio/bufio.go:241
+io.ReadAtLeast
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:335
+io.ReadFull
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:354
+golang.org/x/net/http2.readFrameHeader
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/golang.org/x/net/http2/frame.go:237
+golang.org/x/net/http2.(*Framer).ReadFrame
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/golang.org/x/net/http2/frame.go:501
+google.golang.org/grpc/internal/transport.(*http2Client).reader
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:1593
+created by google.golang.org/grpc/internal/transport.newHTTP2Client in goroutine 14
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:400
+goroutine 66 [select]:
+google.golang.org/grpc/internal/transport.(*controlBuffer).get
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/controlbuf.go:418
+google.golang.org/grpc/internal/transport.(*loopyWriter).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/controlbuf.go:551
+google.golang.org/grpc/internal/transport.newHTTP2Client.func6
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:454
+created by google.golang.org/grpc/internal/transport.newHTTP2Client in goroutine 14
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:452
+goroutine 59 [chan receive]:
+github.com/docker/docker/cmd/dockerd/trap.Trap.func1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/trap/trap.go:32
+created by github.com/docker/docker/cmd/dockerd/trap.Trap in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/trap/trap.go:30
+goroutine 60 [chan receive]:
+main.(*DaemonCli).start.func2
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/daemon.go:208
+created by main.(*DaemonCli).start in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/daemon.go:202
+goroutine 61 [select]:
+github.com/moby/buildkit/util/tracing/detect.(*TraceRecorder).gcLoop
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/util/tracing/detect/recorder.go:108
+created by github.com/moby/buildkit/util/tracing/detect.NewTraceRecorder in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/util/tracing/detect/recorder.go:49
+goroutine 70 [select]:
+google.golang.org/grpc/internal/transport.(*controlBuffer).get
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/controlbuf.go:418
+google.golang.org/grpc/internal/transport.(*loopyWriter).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/controlbuf.go:551
+google.golang.org/grpc/internal/transport.newHTTP2Client.func6
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:454
+created by google.golang.org/grpc/internal/transport.newHTTP2Client in goroutine 91
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:452
+goroutine 72 [select]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:76
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:52
+goroutine 69 [IO wait]:
+internal/poll.runtime_pollWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/netpoll.go:351
+internal/poll.(*pollDesc).wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:84
+internal/poll.(*pollDesc).waitRead
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_unix.go:165
+net.(*netFD).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/fd_posix.go:55
+net.(*conn).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/net.go:189
+bufio.(*Reader).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/bufio/bufio.go:241
+io.ReadAtLeast
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:335
+io.ReadFull
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:354
+golang.org/x/net/http2.readFrameHeader
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/golang.org/x/net/http2/frame.go:237
+golang.org/x/net/http2.(*Framer).ReadFrame
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/golang.org/x/net/http2/frame.go:501
+google.golang.org/grpc/internal/transport.(*http2Client).reader
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:1593
+created by google.golang.org/grpc/internal/transport.newHTTP2Client in goroutine 91
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:400
+goroutine 87 [IO wait]:
+internal/poll.runtime_pollWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/netpoll.go:351
+internal/poll.(*pollDesc).wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:84
+internal/poll.(*pollDesc).waitRead
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_unix.go:620
+net.(*netFD).accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/fd_unix.go:172
+net.(*UnixListener).accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/unixsock_posix.go:172
+net.(*UnixListener).Accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/unixsock.go:260
+net/http.(*Server).Serve
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/http/server.go:3330
+github.com/docker/docker/daemon.(*Daemon).listenMetricsSock.func1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/metrics_unix.go:40
+created by github.com/docker/docker/daemon.(*Daemon).listenMetricsSock in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/metrics_unix.go:34
+goroutine 88 [select]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:76
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:52
+goroutine 89 [select]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:76
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:52
+goroutine 90 [select]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:76
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:52
+goroutine 71 [select]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:76
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:52
+goroutine 73 [select]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:76
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/grpcsync/callback_serializer.go:52
+goroutine 96 [select]:
+google.golang.org/grpc.newClientStreamWithParams.func4
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:392
+created by google.golang.org/grpc.newClientStreamWithParams in goroutine 75
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:391
+goroutine 97 [select]:
+google.golang.org/grpc/internal/transport.(*Stream).waitOnHeader
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/transport.go:329
+google.golang.org/grpc/internal/transport.(*Stream).RecvCompress
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/transport.go:344
+google.golang.org/grpc.(*csAttempt).recvMsg
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:1071
+google.golang.org/grpc.(*clientStream).RecvMsg.func1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:928
+google.golang.org/grpc.(*clientStream).withRetry
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:777
+google.golang.org/grpc.(*clientStream).RecvMsg
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:927
+github.com/containerd/containerd/api/services/events/v1.(*eventsSubscribeClient).Recv
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/containerd/containerd/api/services/events/v1/events_grpc.pb.go:99
+github.com/containerd/containerd.(*eventRemote).Subscribe.func1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/containerd/containerd/events.go:101
+created by github.com/containerd/containerd.(*eventRemote).Subscribe in goroutine 75
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/containerd/containerd/events.go:97
+goroutine 94 [IO wait]:
+internal/poll.runtime_pollWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/netpoll.go:351
+internal/poll.(*pollDesc).wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:84
+internal/poll.(*pollDesc).waitRead
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_unix.go:165
+net.(*netFD).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/fd_posix.go:55
+net.(*conn).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/net.go:189
+bufio.(*Reader).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/bufio/bufio.go:241
+io.ReadAtLeast
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:335
+io.ReadFull
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:354
+golang.org/x/net/http2.readFrameHeader
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/golang.org/x/net/http2/frame.go:237
+golang.org/x/net/http2.(*Framer).ReadFrame
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/golang.org/x/net/http2/frame.go:501
+google.golang.org/grpc/internal/transport.(*http2Client).reader
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:1593
+created by google.golang.org/grpc/internal/transport.newHTTP2Client in goroutine 74
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:400
+goroutine 95 [select]:
+google.golang.org/grpc/internal/transport.(*controlBuffer).get
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/controlbuf.go:418
+google.golang.org/grpc/internal/transport.(*loopyWriter).run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/controlbuf.go:551
+google.golang.org/grpc/internal/transport.newHTTP2Client.func6
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:454
+created by google.golang.org/grpc/internal/transport.newHTTP2Client in goroutine 74
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/http2_client.go:452
+goroutine 75 [select]:
+github.com/docker/docker/libcontainerd/remote.(*client).processEventStream
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libcontainerd/remote/client.go:624
+created by github.com/docker/docker/libcontainerd/remote.NewClient in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libcontainerd/remote/client.go:82
+goroutine 76 [sync.Cond.Wait]:
+sync.runtime_notifyListWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/sema.go:587
+sync.(*Cond).Wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/sync/cond.go:71
+github.com/docker/docker/daemon/stats.(*Collector).Run
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/stats/collector.go:91
+created by github.com/docker/docker/daemon.(*Daemon).newStatsCollector in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/stats_collector.go:24
+goroutine 77 [chan receive]:
+github.com/docker/docker/daemon.(*Daemon).execCommandGC
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/exec.go:323
+created by github.com/docker/docker/daemon.NewDaemon in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/daemon.go:1240
+goroutine 78 [select]:
+github.com/docker/docker/libcontainerd/remote.(*client).processEventStream
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libcontainerd/remote/client.go:624
+created by github.com/docker/docker/libcontainerd/remote.NewClient in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libcontainerd/remote/client.go:82
+goroutine 242 [chan receive]:
+github.com/moby/buildkit/solver.(*scheduler).loop.func3
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/solver/scheduler.go:90
+created by github.com/moby/buildkit/solver.(*scheduler).loop in goroutine 233
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/solver/scheduler.go:89
+goroutine 98 [select]:
+google.golang.org/grpc.newClientStreamWithParams.func4
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:392
+created by google.golang.org/grpc.newClientStreamWithParams in goroutine 78
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:391
+goroutine 99 [select]:
+google.golang.org/grpc/internal/transport.(*recvBufferReader).readClient
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/transport.go:192
+google.golang.org/grpc/internal/transport.(*recvBufferReader).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/transport.go:172
+google.golang.org/grpc/internal/transport.(*transportReader).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/transport.go:520
+io.ReadAtLeast
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:335
+io.ReadFull
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:354
+google.golang.org/grpc/internal/transport.(*Stream).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/internal/transport/transport.go:504
+google.golang.org/grpc.(*parser).recvMsg
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/rpc_util.go:614
+google.golang.org/grpc.recvAndDecompress
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/rpc_util.go:748
+google.golang.org/grpc.recv
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/rpc_util.go:814
+google.golang.org/grpc.(*csAttempt).recvMsg
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:1085
+google.golang.org/grpc.(*clientStream).RecvMsg.func1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:928
+google.golang.org/grpc.(*clientStream).withRetry
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:761
+google.golang.org/grpc.(*clientStream).RecvMsg
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/google.golang.org/grpc/stream.go:927
+github.com/containerd/containerd/api/services/events/v1.(*eventsSubscribeClient).Recv
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/containerd/containerd/api/services/events/v1/events_grpc.pb.go:99
+github.com/containerd/containerd.(*eventRemote).Subscribe.func1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/containerd/containerd/events.go:101
+created by github.com/containerd/containerd.(*eventRemote).Subscribe in goroutine 78
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/containerd/containerd/events.go:97
+goroutine 243 [select]:
+github.com/docker/docker/daemon.(*Daemon).ProcessClusterNotifications
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/events.go:105
+created by main.(*DaemonCli).start in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/daemon.go:316
+goroutine 245 [sleep]:
+time.Sleep
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/time.go:300
+github.com/moby/buildkit/control.NewController.After.throttle.func2.1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/util/throttle/throttle.go:52
+created by github.com/moby/buildkit/control.NewController.After.throttle.func2 in goroutine 244
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/util/throttle/throttle.go:31
+goroutine 232 [sleep]:
+time.Sleep
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/time.go:300
+github.com/moby/buildkit/solver/llbsolver.NewHistoryQueue.func2
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/solver/llbsolver/history.go:132
+created by github.com/moby/buildkit/solver/llbsolver.NewHistoryQueue in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/solver/llbsolver/history.go:129
+goroutine 223 [IO wait]:
+internal/poll.runtime_pollWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/netpoll.go:351
+internal/poll.(*pollDesc).wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:84
+internal/poll.(*pollDesc).waitRead
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_unix.go:165
+os.(*File).read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/os/file_posix.go:29
+os.(*File).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/os/file.go:124
+github.com/containerd/fifo.(*fifo).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/containerd/fifo/fifo.go:187
+io.copyBuffer
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:429
+io.CopyBuffer
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:402
+github.com/docker/docker/pkg/pools.Copy
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/pkg/pools/pools.go:81
+github.com/docker/docker/container/stream.(*Config).CopyToPipe.func1.1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/container/stream/streams.go:126
+created by github.com/docker/docker/container/stream.(*Config).CopyToPipe.func1 in goroutine 215
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/container/stream/streams.go:125
+goroutine 222 [IO wait]:
+internal/poll.runtime_pollWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/netpoll.go:351
+internal/poll.(*pollDesc).wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:84
+internal/poll.(*pollDesc).waitRead
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_unix.go:165
+os.(*File).read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/os/file_posix.go:29
+os.(*File).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/os/file.go:124
+github.com/containerd/fifo.(*fifo).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/containerd/fifo/fifo.go:182
+io.copyBuffer
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:429
+io.CopyBuffer
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/io/io.go:402
+github.com/docker/docker/pkg/pools.Copy
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/pkg/pools/pools.go:81
+github.com/docker/docker/container/stream.(*Config).CopyToPipe.func1.1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/container/stream/streams.go:126
+created by github.com/docker/docker/container/stream.(*Config).CopyToPipe.func1 in goroutine 215
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/container/stream/streams.go:125
+goroutine 221 [sync.Cond.Wait]:
+sync.runtime_notifyListWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/sema.go:587
+sync.(*Cond).Wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/sync/cond.go:71
+github.com/docker/docker/pkg/ioutils.(*BytesPipe).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/pkg/ioutils/bytespipe.go:137
+github.com/docker/docker/daemon/logger.(*Copier).copySrc
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/logger/copier.go:87
+created by github.com/docker/docker/daemon/logger.(*Copier).Run in goroutine 215
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/logger/copier.go:49
+goroutine 220 [sync.Cond.Wait]:
+sync.runtime_notifyListWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/sema.go:587
+sync.(*Cond).Wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/sync/cond.go:71
+github.com/docker/docker/pkg/ioutils.(*BytesPipe).Read
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/pkg/ioutils/bytespipe.go:137
+github.com/docker/docker/daemon/logger.(*Copier).copySrc
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/logger/copier.go:87
+created by github.com/docker/docker/daemon/logger.(*Copier).Run in goroutine 215
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/daemon/logger/copier.go:49
+goroutine 234 [chan receive]:
+main.(*DaemonCli).setupConfigReloadTrap.func1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/daemon_unix.go:63
+created by main.(*DaemonCli).setupConfigReloadTrap in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/daemon_unix.go:62
+goroutine 236 [IO wait]:
+internal/poll.runtime_pollWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/netpoll.go:351
+internal/poll.(*pollDesc).wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:84
+internal/poll.(*pollDesc).waitRead
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_unix.go:620
+net.(*netFD).accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/fd_unix.go:172
+net.(*UnixListener).accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/unixsock_posix.go:172
+net.(*UnixListener).Accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/unixsock.go:260
+net/http.(*Server).Serve
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/http/server.go:3330
+main.(*DaemonCli).start.func4
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/daemon.go:334
+created by main.(*DaemonCli).start in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/cmd/dockerd/daemon.go:331
+goroutine 233 [sync.Cond.Wait]:
+sync.runtime_notifyListWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/sema.go:587
+sync.(*Cond).Wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/sync/cond.go:71
+github.com/moby/buildkit/util/cond.(*StatefulCond).Wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/util/cond/cond.go:28
+github.com/moby/buildkit/solver.(*scheduler).loop
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/solver/scheduler.go:115
+created by github.com/moby/buildkit/solver.newScheduler in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/vendor/github.com/moby/buildkit/solver/scheduler.go:39
+goroutine 226 [select]:
+github.com/docker/docker/libnetwork/osl.removeUnusedPaths
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libnetwork/osl/namespace_linux.go:81
+created by github.com/docker/docker/libnetwork/osl.createBasePath in goroutine 193
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libnetwork/osl/namespace_linux.go:66
+goroutine 165 [IO wait]:
+internal/poll.runtime_pollWait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/runtime/netpoll.go:351
+internal/poll.(*pollDesc).wait
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:84
+internal/poll.(*pollDesc).waitRead
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/internal/poll/fd_unix.go:620
+net.(*netFD).accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/fd_unix.go:172
+net.(*UnixListener).accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/unixsock_posix.go:172
+net.(*UnixListener).Accept
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/staging_dir/hostpkg/lib/go-cross/src/net/unixsock.go:260
+github.com/docker/docker/libnetwork.(*Controller).acceptClientConnections
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libnetwork/sandbox_externalkey_unix.go:147
+created by github.com/docker/docker/libnetwork.(*Controller).startExternalKeyListener in goroutine 1
+/builder-state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/build_dir/target-x86_64_musl/dockerd-27.3.1/libnetwork/sandbox_externalkey_unix.go:141

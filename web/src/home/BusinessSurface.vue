@@ -2,15 +2,14 @@
  <div ref="surface" class="native-business-surface" :class="['native-'+id,{unbounded,'native-compact':compact}]" :data-business-surface="id">
   <template v-if="id==='system'"><p v-if="ready&&partial&&!failed" class="native-partial" role="status">{{t('部分信息读取失败，以下为已取得的快照，当前状态待确认。','Some information is unavailable. Showing previous snapshots; current state is unconfirmed.')}} <button @click="$emit('retry')">{{t('重试','Retry')}}</button></p><component :is="compact?SystemOverview:System" :loading="!ready" :read-error="failed?t('读取失败，其他组件仍可使用','Unavailable; other widgets remain usable'):undefined" @details="$emit('details')" @retry="$emit('retry')"/></template>
   <div v-else-if="failed" class="native-read-state" role="status">{{title}} · {{t('读取失败，其他组件仍可使用','Unavailable; other widgets remain usable')}}<button @click="$emit('retry')">{{t('重试','Retry')}}</button></div>
-  <template v-else><p v-if="partial" class="native-partial" role="status">{{t('部分信息读取失败，以下为已取得的快照，当前状态待确认。','Some information is unavailable. Showing previous snapshots; current state is unconfirmed.')}} <button @click="$emit('retry')">{{t('重试','Retry')}}</button></p><component v-if="ready&&visible" :is="component"/><div v-else class="native-read-state" role="status">{{title}} · {{t('读取中…','Loading…')}}</div></template>
-  <p v-if="ready&&!unbounded&&projectionWarning" class="native-partial" role="status" data-projection-warning>{{projectionWarning}} <button @click="$emit('details')" data-projection-warning-open>{{t('查看异常','View warnings')}}</button></p>
+  <template v-else><p v-if="partial" class="native-partial" role="status">{{t('部分信息读取失败，以下为已取得的快照，当前状态待确认。','Some information is unavailable. Showing previous snapshots; current state is unconfirmed.')}} <button @click="$emit('retry')">{{t('重试','Retry')}}</button></p><component v-if="ready&&visible" :is="component" v-bind="componentProps"/><div v-else class="native-read-state" role="status">{{title}} · {{t('读取中…','Loading…')}}</div></template>
  </div>
 </template>
 <script setup lang="ts">
 import {computed,onMounted,onUnmounted,provide,ref} from 'vue'
 import {widgetContext} from './widgetContext'
 import Disk from '../pages/index/info/DiskInfo.vue'
-import Sharing from '../pages/index/Storage/index.vue'
+import Sharing from '../design/UnifiedSharingCard.vue'
 import Docker from '../pages/index/info/Docker.vue'
 import Download from '../pages/index/service/DownloadService.vue'
 import Remote from '../pages/index/service/RemoteDomain.vue'
@@ -23,16 +22,13 @@ const surface=ref<HTMLElement|null>(null)
 provide(widgetContext,{data:props.data,bounded:()=>!props.unbounded,details:()=>emit('details'),invalidate:()=>emit('retry')})
 const english=window.vue_lang==='en',t=(zh:string,en:string)=>english?en:zh,visible=ref(!document.hidden),visibility=()=>visible.value=!document.hidden
 const components:Record<string,any>={storage:Disk,sharing:Sharing,docker:Docker,downloads:Download,remote:Remote,system:System},component=computed(()=>components[props.id])
-const channels:Record<string,string[]>={storage:['disks','raid'],sharing:['sharing'],docker:['docker'],downloads:['download'],remote:['remote'],system:['system','version']},keys=computed(()=>channels[props.id])
+const componentProps=computed(()=>props.id==='sharing'?{sharing:props.data.sharing,live:true}:{})
+const designPreview=Boolean((window as any).__quickstartDesign)
+const channels:Record<string,string[]>={storage:designPreview?['disks','raid']:['storage'],sharing:['sharing'],docker:['docker'],downloads:['download'],remote:['remote'],system:['system','version']},keys=computed(()=>channels[props.id])
 const titles:Record<string,string>={storage:t('磁盘信息','Disk information'),sharing:t('存储服务','Storage services'),docker:'Docker',downloads:t('下载服务','Download services'),remote:t('远程域名','Remote domains'),system:t('系统信息','System information')},title=computed(()=>titles[props.id])
 const failed=computed(()=>keys.value.every(k=>props.errors[k]&&!props.data[k]))
 const partial=computed(()=>keys.value.some(k=>props.errors[k]))
 const ready=computed(()=>keys.value.every(k=>props.data[k]||props.errors[k]))
-const projectionWarning=computed(()=>{
- if(props.id!=='storage')return ''
- const physical=props.errors.disks?[]:props.data.disks?.disks||[],raid=props.errors.raid?[]:props.data.raid?.disks||[]
- return [...physical,...raid].slice(3).some(d=>d.errorInfo||d.smartWarning||d.childrens?.some((p:any)=>p.isReadOnly&&p.filesystem!=='swap'))?t('有未展开的磁盘异常。','Additional disks have warnings.'):''
-})
 onMounted(()=>document.addEventListener('visibilitychange',visibility))
 onUnmounted(()=>document.removeEventListener('visibilitychange',visibility))
 </script>

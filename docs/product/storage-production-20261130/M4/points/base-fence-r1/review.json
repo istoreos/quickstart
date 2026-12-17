@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "boot": "c314b144-f2e3-4fcf-ac96-df266564d191",
+  "checks": [
+    "necessary external control content does not alter base identity",
+    "same firmware and base UUID cannot hide changed lower content",
+    "in-place content change invalidates old base digest",
+    "permission change invalidates otherwise equal content",
+    "removing only the owned test file restores original content identity",
+    "root sentinel and mode remain intact",
+    "no new task and no root switch occurred",
+    "root recovery actions remain closed"
+  ],
+  "samples": [
+    {
+      "label": "before",
+      "seconds": 4.756,
+      "identity": {
+        "version": 1,
+        "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+        "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+        "digest": "ec1c059d662a7083a69a02701d01f57d7559ae4bee008f31241452ba2e3aacba",
+        "objects": 739,
+        "bytes": "201186705"
+      }
+    },
+    {
+      "label": "after-control-write",
+      "seconds": 8.929,
+      "identity": {
+        "version": 1,
+        "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+        "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+        "digest": "ec1c059d662a7083a69a02701d01f57d7559ae4bee008f31241452ba2e3aacba",
+        "objects": 739,
+        "bytes": "201186705"
+      }
+    },
+    {
+      "label": "base-file-created",
+      "seconds": 8.609,
+      "identity": {
+        "version": 1,
+        "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+        "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+        "digest": "17d8da71bc342c617888f187c3590550f20027ecc56253826829405447cbc0d4",
+        "objects": 740,
+        "bytes": "201186734"
+      }
+    },
+    {
+      "label": "base-file-changed",
+      "seconds": 6.835,
+      "identity": {
+        "version": 1,
+        "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+        "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+        "digest": "d08e905743b9d82761c438bcec1aa8372f915d1e282080eb5e3cc9b731d30a80",
+        "objects": 740,
+        "bytes": "201186733"
+      }
+    },
+    {
+      "label": "base-mode-changed",
+      "seconds": 4.851,
+      "identity": {
+        "version": 1,
+        "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+        "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+        "digest": "4d40372044862ee7ce2096a560d8343862550e19dadc243b86a677ebacb06e2b",
+        "objects": 740,
+        "bytes": "201186733"
+      }
+    },
+    {
+      "label": "owned-base-file-removed",
+      "seconds": 7.616,
+      "identity": {
+        "version": 1,
+        "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+        "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+        "digest": "ec1c059d662a7083a69a02701d01f57d7559ae4bee008f31241452ba2e3aacba",
+        "objects": 739,
+        "bytes": "201186705"
+      }
+    }
+  ],
+  "retainedOwnedTestFiles": []
+}

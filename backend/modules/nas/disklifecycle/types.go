@@ -96,7 +96,10 @@ func isWholeDiskTarget(disks []DiskSnapshot, devicePath string) bool {
 	return false
 }
 
-func usesDirectDeviceFormat(diskName string) bool {
+// The old NAS initializer formatted /dev/mdN directly. Keep this recognizer
+// only to reject that write route; new arrays use the signed GPT editor and
+// format /dev/mdNpN after creating a real partition.
+func isMDArrayName(diskName string) bool {
 	return strings.HasPrefix(diskName, "md")
 }
 

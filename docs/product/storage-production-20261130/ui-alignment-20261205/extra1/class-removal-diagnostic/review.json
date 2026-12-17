@@ -1,0 +1,576 @@
+{
+  "status": "passed-danger-class-removal-diagnostic",
+  "scope": "DOM-only editor CSS fixture under native LuCI; no storage preparation",
+  "classRemovalDiagnostic": true,
+  "checks": [
+    "1440-light default danger/readability/alignment",
+    "1440-light hover danger/readability/alignment",
+    "1440-light focus danger/readability/alignment",
+    "1440-dark default danger/readability/alignment",
+    "1440-dark hover danger/readability/alignment",
+    "1440-dark focus danger/readability/alignment",
+    "390-light default danger/readability/alignment",
+    "390-light hover danger/readability/alignment",
+    "390-light focus danger/readability/alignment",
+    "390-dark default danger/readability/alignment",
+    "390-dark hover danger/readability/alignment",
+    "390-dark focus danger/readability/alignment"
+  ],
+  "views": [
+    {
+      "tag": "1440-light",
+      "file": "1440-light.png",
+      "states": {
+        "default": {
+          "background": "rgb(255, 255, 255)",
+          "image": "none",
+          "color": "rgb(38, 49, 67)",
+          "panel": "rgb(255, 255, 255)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        },
+        "hover": {
+          "background": "rgb(255, 255, 255)",
+          "image": "none",
+          "color": "rgb(38, 49, 67)",
+          "panel": "rgb(255, 255, 255)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        },
+        "focus": {
+          "background": "rgb(255, 255, 255)",
+          "image": "none",
+          "color": "rgb(38, 49, 67)",
+          "panel": "rgb(255, 255, 255)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "1440-dark",
+      "file": "1440-dark.png",
+      "states": {
+        "default": {
+          "background": "rgb(37, 43, 53)",
+          "image": "none",
+          "color": "rgb(224, 231, 242)",
+          "panel": "rgb(37, 43, 53)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        },
+        "hover": {
+          "background": "rgb(37, 43, 53)",
+          "image": "none",
+          "color": "rgb(224, 231, 242)",
+          "panel": "rgb(37, 43, 53)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        },
+        "focus": {
+          "background": "rgb(37, 43, 53)",
+          "image": "none",
+          "color": "rgb(224, 231, 242)",
+          "panel": "rgb(37, 43, 53)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "390-light",
+      "file": "390-light.png",
+      "states": {
+        "default": {
+          "background": "rgb(255, 255, 255)",
+          "image": "none",
+          "color": "rgb(38, 49, 67)",
+          "panel": "rgb(255, 255, 255)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        },
+        "hover": {
+          "background": "rgb(255, 255, 255)",
+          "image": "none",
+          "color": "rgb(38, 49, 67)",
+          "panel": "rgb(255, 255, 255)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        },
+        "focus": {
+          "background": "rgb(255, 255, 255)",
+          "image": "none",
+          "color": "rgb(38, 49, 67)",
+          "panel": "rgb(255, 255, 255)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "390-dark",
+      "file": "390-dark.png",
+      "states": {
+        "default": {
+          "background": "rgb(37, 43, 53)",
+          "image": "none",
+          "color": "rgb(224, 231, 242)",
+          "panel": "rgb(37, 43, 53)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        },
+        "hover": {
+          "background": "rgb(37, 43, 53)",
+          "image": "none",
+          "color": "rgb(224, 231, 242)",
+          "panel": "rgb(37, 43, 53)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        },
+        "focus": {
+          "background": "rgb(37, 43, 53)",
+          "image": "none",
+          "color": "rgb(224, 231, 242)",
+          "panel": "rgb(37, 43, 53)",
+          "alignment": "left",
+          "buttons": "flex-end",
+          "closeBorder": "0px",
+          "bodyOpacity": "0.55",
+          "rules": [
+            {
+              "sheet": "/luci-static/argon/css/cascade.css",
+              "selector": ".float-list, .btn, button, select, input, .cbi-dropdown",
+              "declarations": {
+                "background-image": {
+                  "value": "none",
+                  "priority": ""
+                },
+                "border-color": {
+                  "value": "rgb(222, 226, 230)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "rgb(136, 152, 170)",
+                  "priority": ""
+                }
+              }
+            },
+            {
+              "sheet": "/luci-static/quickstart/style.css",
+              "selector": ".disk-manager button[data-v-cae0d6cb]",
+              "declarations": {
+                "background": {
+                  "value": "var(--c-panel,#fff)",
+                  "priority": ""
+                },
+                "color": {
+                  "value": "inherit",
+                  "priority": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "storageApplyCount": 0
+}

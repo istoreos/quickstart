@@ -15,8 +15,10 @@ type SmartTestResponse struct {
 	// success
 	Success ResponseSuccess `json:"success,omitempty"`
 }
+
 // swagger:model SmartTestResponseResult
 type SmartTestResponseResult struct {
+	State string `json:"state"`
 
 	// result
 	Result string `json:"result,omitempty"`

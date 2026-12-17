@@ -1,0 +1,179 @@
+{
+  "status": "passed-synthetic-legacy-commit-release-readonly",
+  "scope": "synthetic state replay in actual LuCI; NOT native raw/root/point execution",
+  "checks": [
+    "1440-light normal commit preflight binds original root and shows independent data and no rollback promise",
+    "1440-light normal-commit-review no horizontal overflow",
+    "1440-light commit back preserves original root and returns opener focus",
+    "1440-light release review preserves EXT4 files and requires no reboot",
+    "1440-light release-confirm no horizontal overflow",
+    "1440-light release back restores original opener without removing association",
+    "1440-light ordinary EXT4 uses existing legacy workflow without LVM restore points",
+    "1440-light legacy remains inside one visible centered modal and all actions meet 44px",
+    "1440-light legacy embedded shell has no duplicate title or backdrop",
+    "1440-light ordinary-ext4-legacy no horizontal overflow",
+    "1440-light legacy cancel restores home entry and releases page scroll",
+    "1440-dark normal commit preflight binds original root and shows independent data and no rollback promise",
+    "1440-dark normal-commit-review no horizontal overflow",
+    "1440-dark commit back preserves original root and returns opener focus",
+    "1440-dark release review preserves EXT4 files and requires no reboot",
+    "1440-dark release-confirm no horizontal overflow",
+    "1440-dark release back restores original opener without removing association",
+    "1440-dark ordinary EXT4 uses existing legacy workflow without LVM restore points",
+    "1440-dark legacy remains inside one visible centered modal and all actions meet 44px",
+    "1440-dark legacy embedded shell has no duplicate title or backdrop",
+    "1440-dark ordinary-ext4-legacy no horizontal overflow",
+    "1440-dark legacy cancel restores home entry and releases page scroll",
+    "390-light normal commit preflight binds original root and shows independent data and no rollback promise",
+    "390-light normal-commit-review no horizontal overflow",
+    "390-light commit back preserves original root and returns opener focus",
+    "390-light release review preserves EXT4 files and requires no reboot",
+    "390-light release-confirm no horizontal overflow",
+    "390-light release back restores original opener without removing association",
+    "390-light ordinary EXT4 uses existing legacy workflow without LVM restore points",
+    "390-light legacy remains inside one visible centered modal and all actions meet 44px",
+    "390-light legacy embedded shell has no duplicate title or backdrop",
+    "390-light ordinary-ext4-legacy no horizontal overflow",
+    "390-light legacy cancel restores home entry and releases page scroll",
+    "390-dark normal commit preflight binds original root and shows independent data and no rollback promise",
+    "390-dark normal-commit-review no horizontal overflow",
+    "390-dark commit back preserves original root and returns opener focus",
+    "390-dark release review preserves EXT4 files and requires no reboot",
+    "390-dark release-confirm no horizontal overflow",
+    "390-dark release back restores original opener without removing association",
+    "390-dark ordinary EXT4 uses existing legacy workflow without LVM restore points",
+    "390-dark legacy remains inside one visible centered modal and all actions meet 44px",
+    "390-dark legacy embedded shell has no duplicate title or backdrop",
+    "390-dark ordinary-ext4-legacy no horizontal overflow",
+    "390-dark legacy cancel restores home entry and releases page scroll"
+  ],
+  "screens": [
+    "1440-light-normal-commit-review.png",
+    "1440-light-release-confirm.png",
+    "1440-light-ordinary-ext4-legacy.png",
+    "1440-dark-normal-commit-review.png",
+    "1440-dark-release-confirm.png",
+    "1440-dark-ordinary-ext4-legacy.png",
+    "390-light-normal-commit-review.png",
+    "390-light-release-confirm.png",
+    "390-light-ordinary-ext4-legacy.png",
+    "390-dark-normal-commit-review.png",
+    "390-dark-release-confirm.png",
+    "390-dark-ordinary-ext4-legacy.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "fakePlans": [
+    {
+      "tag": "1440-light",
+      "action": "commit",
+      "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA"
+    },
+    {
+      "tag": "1440-dark",
+      "action": "commit",
+      "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA"
+    },
+    {
+      "tag": "390-light",
+      "action": "commit",
+      "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA"
+    },
+    {
+      "tag": "390-dark",
+      "action": "commit",
+      "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA"
+    }
+  ],
+  "forwardedStoragePosts": 0,
+  "legacyMetrics": [
+    {
+      "tag": "1440-light",
+      "buttons": [
+        {
+          "name": "提交",
+          "height": 44
+        },
+        {
+          "name": "重置",
+          "height": 44
+        },
+        {
+          "name": "退出",
+          "height": 44
+        },
+        {
+          "name": "取消",
+          "height": 44
+        }
+      ],
+      "header": "none"
+    },
+    {
+      "tag": "1440-dark",
+      "buttons": [
+        {
+          "name": "提交",
+          "height": 44
+        },
+        {
+          "name": "重置",
+          "height": 44
+        },
+        {
+          "name": "退出",
+          "height": 44
+        },
+        {
+          "name": "取消",
+          "height": 44
+        }
+      ],
+      "header": "none"
+    },
+    {
+      "tag": "390-light",
+      "buttons": [
+        {
+          "name": "提交",
+          "height": 44
+        },
+        {
+          "name": "重置",
+          "height": 44
+        },
+        {
+          "name": "退出",
+          "height": 44
+        },
+        {
+          "name": "取消",
+          "height": 44
+        }
+      ],
+      "header": "none"
+    },
+    {
+      "tag": "390-dark",
+      "buttons": [
+        {
+          "name": "提交",
+          "height": 44
+        },
+        {
+          "name": "重置",
+          "height": 44
+        },
+        {
+          "name": "退出",
+          "height": 44
+        },
+        {
+          "name": "取消",
+          "height": 44
+        }
+      ],
+      "header": "none"
+    }
+  ]
+}

@@ -288,4 +288,4 @@ EngineRegistry 建议由 Quickstart 的本机配置和 NetPolicy 实例配置构
 
 本次验证：`npm --prefix web run tsc`、独立设计构建、`multi-lan-review.cjs` 的浏览器交互检查通过。检查覆盖跨网同 MAC 分列、lan1 限速演示不改变 lan2、外部 DHCP 只读、DHCP 示例按网络保存、无默认 lan、单网络引擎异常、未知归属锁定及 390px 布局；无浏览器脚本异常、无路由器或外部网络请求。设计构建产物位于 SSD 缓存，未写入生产 dist。另修正了设计配置中与当前 Vite 不兼容的 HTML 钩子格式，仅影响预览工具。
 
-截图：[桌面总览](ui-design/multi-lan/overview.png)、[lan1 设置](ui-design/multi-lan/lan1-settings.png)、[移动端](ui-design/multi-lan/mobile.png)、[移动端设置](ui-design/multi-lan/mobile-settings.png)、[深色主题](ui-design/multi-lan/dark.png)。[检查结果](ui-design/multi-lan/review.json)仅证明设计交互，不替代上述实机验收。
+截图：桌面总览：`ui-design/multi-lan/overview.png`（历史产物，已清理）、lan1 设置：`ui-design/multi-lan/lan1-settings.png`（历史产物，已清理）、移动端：`ui-design/multi-lan/mobile.png`（历史产物，已清理）、移动端设置：`ui-design/multi-lan/mobile-settings.png`（历史产物，已清理）、深色主题：`ui-design/multi-lan/dark.png`（历史产物，已清理）。[检查结果](ui-design/multi-lan/review.json)仅证明设计交互，不替代上述实机验收。

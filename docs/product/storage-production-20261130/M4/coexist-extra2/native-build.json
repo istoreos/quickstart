@@ -1,0 +1,49 @@
+{
+  "scope": "native Docker candidate, owned nested VM only; not QuickStart runtime logic",
+  "version": "27.3.1",
+  "commit": "41ca978-qs-native-backoff1",
+  "sourceSHA256": "d18208d9e0b6421307342cdef266193984c97c87177b9262b1113e6e9e7e020e",
+  "sourceURL": "https://codeload.github.com/moby/moby/tar.gz/refs/tags/v27.3.1",
+  "go": "1.23.12",
+  "CGO_ENABLED": 1,
+  "tags": [
+    "netgo",
+    "osusergo",
+    "static_build"
+  ],
+  "compiler": "zig 0.15.2 cc -target x86_64-linux-musl; native Linux UAPI headers",
+  "patchSHA256": "85ae97a29decae552f9df07c34ff5c447f1d171624488ddbd794fefef14fa31b",
+  "artifactSHA256": "db27a4c451c174f0e73a716dea1572d92791f5b4bf0b1ae573ca6b945084c32a",
+  "bytes": 73329304,
+  "productionPackageIntegrated": false,
+  "sourcePatchProductionSHA256": "d795dc033736feb0f5267bf4a1f17d6d3972adba079c1835c0853134a1371f6f",
+  "buildCommand": [
+    "go",
+    "build",
+    "-tags",
+    "netgo,osusergo,static_build",
+    "-ldflags",
+    "-w -X github.com/docker/docker/dockerversion.Version=27.3.1 -X github.com/docker/docker/dockerversion.GitCommit=41ca978-qs-native-backoff1 -X github.com/docker/docker/dockerversion.PlatformName=linux -extldflags -static",
+    "-o",
+    "<SSD>/work/bin/m4/dockerd-native-backoff1",
+    "./cmd/dockerd"
+  ],
+  "environment": {
+    "GOTOOLCHAIN": "go1.23.12",
+    "GOFLAGS": "-mod=vendor",
+    "CGO_ENABLED": "1",
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CC": "zig cc -target x86_64-linux-musl -isystem <SSD>/work/m4c-native-build/headers"
+  },
+  "headerSymlinks": {
+    "linux": "/usr/include/linux",
+    "asm-generic": "/usr/include/asm-generic",
+    "asm": "/usr/include/x86_64-linux-gnu/asm"
+  },
+  "sourceWorkspaceOnly": [
+    "copy vendor.mod to go.mod",
+    "copy vendor.sum to go.sum",
+    "apply pinned patch"
+  ]
+}

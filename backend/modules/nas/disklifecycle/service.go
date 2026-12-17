@@ -51,7 +51,21 @@ func NewService(snapshotReader SnapshotReader, commandStore CommandStore, mountP
 	}
 }
 
+// Bind production command adapters to the task context; test and other stores
+// without this optional adapter retain their existing behavior.
+func (svc *Service) withContext(ctx context.Context) *Service {
+	if adapter, ok := svc.commandStore.(interface {
+		WithContext(context.Context) CommandStore
+	}); ok {
+		copy := *svc
+		copy.commandStore = adapter.WithContext(ctx)
+		return &copy
+	}
+	return svc
+}
+
 func (svc *Service) MountPartition(ctx context.Context, input PartitionMountInput) (*models.PartitionInfo, error) {
+	svc = svc.withContext(ctx)
 	if len(input.MountPoint) < 2 || !strings.HasPrefix(input.MountPoint, "/") {
 		return nil, errors.New("挂载点必须以/开头且至少一级目录，例如/mnt/mydata")
 	}
@@ -99,6 +113,12 @@ func (svc *Service) GenerateMountPoint(ctx context.Context, path string) (string
 }
 
 func (svc *Service) FormatByDevicePath(ctx context.Context, input FormatByDevicePathInput) (*models.PartitionInfo, error) {
+	svc = svc.withContext(ctx)
+	// This legacy endpoint has no signed MD health/layout check. MD partitions
+	// must go through the same editor preflight as ordinary disk partitions.
+	if strings.HasPrefix(input.DevicePath, "/dev/md") {
+		return nil, errors.New("MD_PARTITION_EDITOR_REQUIRED: 请到硬盘与分区中调整 RAID 阵列分区")
+	}
 	disks, err := svc.snapshotReader.ReadAll(ctx)
 	if err != nil {
 		return nil, err
@@ -161,6 +181,7 @@ func (svc *Service) FormatByDevicePath(ctx context.Context, input FormatByDevice
 }
 
 func (svc *Service) InitDisk(ctx context.Context, input InitInput) (*models.NasDiskInfo, error) {
+	svc = svc.withContext(ctx)
 	if len(input.Name) == 0 || len(input.Path) == 0 {
 		return nil, errors.New("param missing")
 	}
@@ -168,6 +189,9 @@ func (svc *Service) InitDisk(ctx context.Context, input InitInput) (*models.NasD
 	disk, err := svc.snapshotReader.ReadDisk(ctx, input.Name)
 	if err != nil || disk == nil || disk.Name != input.Name || disk.Path == "" || disk.Path != input.Path {
 		return nil, errors.New("disk not found")
+	}
+	if isMDArrayName(input.Name) {
+		return nil, errors.New("MD_PARTITION_EDITOR_REQUIRED: 请到硬盘与分区中为 RAID 阵列建立标准分区")
 	}
 	for _, partition := range disk.Partitions {
 		if checkMountPoint(partition.MountPoint) {
@@ -180,27 +204,24 @@ func (svc *Service) InitDisk(ctx context.Context, input InitInput) (*models.NasD
 	if err := svc.commandStore.Erase(disk.Path); err != nil {
 		return nil, err
 	}
-	if usesDirectDeviceFormat(input.Name) {
-		if err := svc.commandStore.Ext4Partition(disk.Path); err != nil {
-			return nil, err
-		}
-	} else {
-		if err := svc.commandStore.MakePart(disk.Path); err != nil {
-			return nil, err
-		}
-		waitRefresh(3 * time.Millisecond)
-		disk, err = svc.snapshotReader.ReadDisk(ctx, input.Name)
-		if err != nil || disk == nil {
-			return nil, errors.New("disk not found")
-		}
-		for _, partition := range disk.Partitions {
-			_ = svc.commandStore.UnMount(partition.Path)
-			if err := svc.commandStore.Ext4Partition(partition.Path); err != nil {
+	if err := svc.commandStore.MakePart(disk.Path); err != nil {
+		return nil, err
+	}
+	waitRefresh(3 * time.Millisecond)
+	disk, err = svc.snapshotReader.ReadDisk(ctx, input.Name)
+	if err != nil || disk == nil {
+		return nil, errors.New("disk not found")
+	}
+	for _, partition := range disk.Partitions {
+		if checkMountPoint(partition.MountPoint) {
+			if err := svc.commandStore.UnMount(partition.Path); err != nil {
 				return nil, err
 			}
 		}
+		if err := svc.commandStore.Ext4Partition(partition.Path); err != nil {
+			return nil, err
+		}
 	}
-
 	waitRefresh(3 * time.Millisecond)
 	disk, err = svc.snapshotReader.ReadDisk(ctx, input.Name)
 	if err != nil || disk == nil {
@@ -231,6 +252,7 @@ func (svc *Service) InitDisk(ctx context.Context, input InitInput) (*models.NasD
 }
 
 func (svc *Service) InitDiskRest(ctx context.Context, input InitRestInput) (*models.NasDiskInfo, error) {
+	svc = svc.withContext(ctx)
 	if len(input.Name) == 0 || len(input.Path) == 0 {
 		return nil, errors.New("init rest disk, param missing")
 	}
@@ -238,6 +260,9 @@ func (svc *Service) InitDiskRest(ctx context.Context, input InitRestInput) (*mod
 	disk, err := svc.snapshotReader.ReadDiskIncludeFree(ctx, input.Name)
 	if err != nil || disk == nil || disk.Name != input.Name || disk.Path == "" || disk.Path != input.Path {
 		return nil, errors.New("disk not found")
+	}
+	if isMDArrayName(input.Name) {
+		return nil, errors.New("MD_PARTITION_EDITOR_REQUIRED: 请到硬盘与分区中为 RAID 阵列建立标准分区")
 	}
 	last := findLastPartition(*disk)
 	if last == nil {
@@ -298,7 +323,11 @@ func (svc *Service) InitDiskRest(ctx context.Context, input InitRestInput) (*mod
 		if err != nil {
 			return nil, err
 		}
-		_ = svc.commandStore.UnMount(lastModel.Path)
+		if checkMountPoint(lastModel.MountPoint) {
+			if err := svc.commandStore.UnMount(lastModel.Path); err != nil {
+				return nil, err
+			}
+		}
 		mountPoint, err = svc.commandStore.AddFstab(lastModel.UUID, mountPoint, fsExisted)
 		if err != nil {
 			return nil, err

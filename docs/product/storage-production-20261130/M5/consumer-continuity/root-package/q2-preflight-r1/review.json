@@ -1,0 +1,22 @@
+{
+  "status": "stopped-preserve-new-consumer-package-VM",
+  "checks": [
+    "new DMI boot and exact two consumer NVMe serials",
+    "base boot without an activated managed root"
+  ],
+  "packageInstallRequests": 0,
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "rootRuntimeQualified": false,
+  "bootId": "c553f401-953c-434c-b2b3-9404912c4586",
+  "sshPort": 27872,
+  "webPort": 27880,
+  "dmi": "QS-M5-ROOTPKG-20261203",
+  "round": 2,
+  "additionalRoundAuthorization": null,
+  "nativeStopInputs": {
+    "prermSHA256": "41e62438f65308026184be1d4d931ae9100923e5ae97b146fb678e5b6cd0fc6c",
+    "fstabInitSHA256": "30548c6caea2b6416f0138e1d9ef9d3a246d499425752e48f0859229786acbfc"
+  },
+  "error": "PACKAGE_LIVE_FSTAB_STOP_UNSAFE: 原生包停止会卸载根挂载来源，停止在线升级；保留配置与现状"
+}
