@@ -1,0 +1,599 @@
+{
+  "id": "537781d591d6d3ad997025fa33394de99ca73c0766e152843feb7fcbd9b9efaf",
+  "digest": "80f75f30ec9b06f9a17c8c2b46b1ee98de2e3973cf02038b7f269cf82524cb0b",
+  "plan": {
+    "request": {
+      "rootSandboxClaim": {
+        "volumeId": "e46b46405cae59e91dcc8aae",
+        "taskId": "21f119210da5fbfa435a89443619bd8ab0a9594285a705ab92fd93b9e29f215a"
+      },
+      "action": "root-sandbox-enable",
+      "targets": [
+        {
+          "id": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+          "mode": "use"
+        }
+      ],
+      "capabilities": [
+        "lvm",
+        "thin",
+        "thin-check",
+        "ext4",
+        "mount"
+      ],
+      "parameters": {
+        "kind": "resume",
+        "previousTaskId": "21f119210da5fbfa435a89443619bd8ab0a9594285a705ab92fd93b9e29f215a",
+        "allowFormat": false,
+        "beforeBootId": "203bacdb-9657-4924-a9bb-c17139553894",
+        "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+        "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+        "registryDigest": "d9376e8904ed82bba2ec0a99c3fe1741b8afbd83b123876d37126d6b0f92e75e",
+        "controlDigest": "9ae8432f7b4c13ead316d8a3880a3c5dadc5c8ced9fff2fd6e93293eb700f6ae",
+        "pool": {
+          "id": "ff3e1229ecab42222047d575",
+          "source": {
+            "key": "serial:QS-M4-ROOT-20261130",
+            "bytes": "8589934592",
+            "sector": "512"
+          },
+          "tag": "quickstart.ff3e1229ecab42222047d575",
+          "vgName": "qs_ff3e1229ecab42222047d575",
+          "poolName": "apps",
+          "pvUUID": "AlAyS8-xkId-IjKS-cjUl-9hTB-7w6e-PZ1CjF",
+          "vgUUID": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee",
+          "poolUUID": "c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi",
+          "state": "ready"
+        },
+        "volume": {
+          "id": "e46b46405cae59e91dcc8aae",
+          "state": "ready",
+          "reservationBytes": "4294967296",
+          "uuid": "Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+          "poolId": "ff3e1229ecab42222047d575",
+          "name": "vol_e46b46405cae59e91dcc8aae",
+          "purpose": "generic",
+          "fsUUID": "27842762-2031-43fa-86d8-03c2c07672fb",
+          "initialization": "raw"
+        },
+        "sourceId": "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+        "sourcePath": "/dev/nvme0n1",
+        "sourceRevision": "390b3cae18182865614fc4711738cbca"
+      }
+    },
+    "check": {
+      "fingerprint": "0ef456b5683a9cb3f45016deb1fa51e226562b44e2a1a8c60fd5d71f3f1b47de",
+      "lockKeys": [
+        "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+        "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+        "lv:c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi",
+        "vg:pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+      ],
+      "resources": [
+        {
+          "id": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+          "kind": "lv",
+          "name": "vol_e46b46405cae59e91dcc8aae",
+          "parents": [
+            "lv:c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/dm-4",
+          "identity": {
+            "key": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+            "reliable": true,
+            "uuid": "Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7"
+          },
+          "revision": "2e1d6d0c68b076441efe238422bdf985",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "4294967296",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lvs",
+            "sampledAt": "2026-11-30T12:08:43.319334801Z"
+          },
+          "extent": null,
+          "consumers": [
+            {
+              "id": "app:sandbox:e46b46405cae59e91dcc8aae",
+              "purpose": "系统沙箱 · 启动与维护由沙箱模块管理"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [],
+          "details": {
+            "blockType": "lvm",
+            "chunk_size": "0",
+            "discards": "passdown",
+            "dmName": "qs_ff3e1229ecab42222047d575-vol_e46b46405cae59e91dcc8aae",
+            "dmUUID": "LVM-pn85MN8ChtFGldVPCNGejuwYSgVuuSeeBu6cgWhw9eXfEzkiV83awglN1KVfkoa7",
+            "filesystemUUID": "27842762-2031-43fa-86d8-03c2c07672fb",
+            "holdersState": "fresh",
+            "kernelName": "dm-4",
+            "logicalSectorBytes": "512",
+            "lv_attr": "Vwi-XXtz--",
+            "lv_health_status": "",
+            "lv_metadata_size": "",
+            "lv_role": "public",
+            "lv_tags": "quickstart.ff3e1229ecab42222047d575,quickstart.volume.e46b46405cae59e91dcc8aae",
+            "majorMinor": "253:4",
+            "mountRecords": "",
+            "mountState": "fresh",
+            "origin": "",
+            "physicalSectorBytes": "512",
+            "pool_lv": "apps",
+            "rootSandboxClaim": "e46b46405cae59e91dcc8aae",
+            "rootSandboxPhase": "initializing",
+            "rootSandboxTask": "21f119210da5fbfa435a89443619bd8ab0a9594285a705ab92fd93b9e29f215a",
+            "seg_monitor": "",
+            "segtype": "thin",
+            "systemOwnershipState": "verified",
+            "systemPoolID": "ff3e1229ecab42222047d575",
+            "systemVolumeAutoMount": "false",
+            "systemVolumeID": "e46b46405cae59e91dcc8aae",
+            "systemVolumeInitialization": "raw",
+            "systemVolumeMountPoint": "",
+            "systemVolumePurpose": "generic",
+            "systemVolumeReason": "系统沙箱已预留；由沙箱模块核对启动和剩余步骤",
+            "systemVolumeReservationBytes": "4294967296",
+            "systemVolumeSampledAt": "2026-11-30T12:08:43.319334801Z",
+            "systemVolumeState": "application-referenced",
+            "vgUUID": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+          }
+        }
+      ]
+    },
+    "expiresAt": "2026-11-30T12:13:45.330987385Z",
+    "signature": "[redacted]"
+  },
+  "state": "succeeded",
+  "createdAt": "2026-11-30T12:08:46.623545283Z",
+  "updatedAt": "2026-11-30T12:10:48.414825382Z",
+  "steps": [
+    {
+      "name": "核对来源并保存原卷初始化意图",
+      "state": "succeeded"
+    },
+    {
+      "name": "初始化原卷并正常卸载准备挂载",
+      "state": "succeeded"
+    },
+    {
+      "name": "核实初始化结果并保存待启动阶段",
+      "state": "succeeded"
+    },
+    {
+      "name": "请求重启；新启动核实前不记成功",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "持久保存沙箱独占关联；尚未格式化",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "挂载已核实的EXT4文件系统",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "正常卸载沙箱准备挂载，不强制或延迟卸载",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "只读核实已有EXT4完整性",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "挂载已核实的EXT4文件系统",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "准备标准upper与work，保留已有内容",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "正常卸载沙箱准备挂载，不强制或延迟卸载",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "保存沙箱阶段：prepared",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "保存沙箱阶段：boot-requested",
+      "state": "succeeded"
+    }
+  ],
+  "observedResources": [
+    {
+      "id": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "kind": "lv",
+      "name": "vol_e46b46405cae59e91dcc8aae",
+      "parents": [
+        "lv:c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/dm-4",
+      "identity": {
+        "key": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+        "reliable": true,
+        "uuid": "Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7"
+      },
+      "revision": "70536c16de4c8974ddc79974f36fd80f",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "4294967296",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-30T12:10:47.150290094Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/ext_overlay",
+          "purpose": "挂载于 /ext_overlay"
+        },
+        {
+          "id": "app:sandbox:e46b46405cae59e91dcc8aae",
+          "purpose": "系统沙箱 · 启动与维护由沙箱模块管理"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": true,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/ext_overlay"
+      ],
+      "details": {
+        "blockType": "lvm",
+        "chunk_size": "0",
+        "discards": "passdown",
+        "dmName": "qs_ff3e1229ecab42222047d575-vol_e46b46405cae59e91dcc8aae",
+        "dmUUID": "LVM-pn85MN8ChtFGldVPCNGejuwYSgVuuSeeBu6cgWhw9eXfEzkiV83awglN1KVfkoa7",
+        "filesystemUUID": "27842762-2031-43fa-86d8-03c2c07672fb",
+        "holdersState": "fresh",
+        "kernelName": "dm-4",
+        "logicalSectorBytes": "512",
+        "lv_attr": "Vwi-XXtz--",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public",
+        "lv_tags": "quickstart.ff3e1229ecab42222047d575,quickstart.volume.e46b46405cae59e91dcc8aae",
+        "majorMinor": "253:4",
+        "mountRecords": "23 27 253:4 / /ext_overlay rw,noatime - ext4 /proc/self/fd/4 rw,stripe=16",
+        "mountState": "fresh",
+        "origin": "",
+        "physicalSectorBytes": "512",
+        "pool_lv": "apps",
+        "rootSandboxClaim": "e46b46405cae59e91dcc8aae",
+        "rootSandboxPhase": "active",
+        "rootSandboxTask": "537781d591d6d3ad997025fa33394de99ca73c0766e152843feb7fcbd9b9efaf",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "systemOwnershipState": "verified",
+        "systemPoolID": "ff3e1229ecab42222047d575",
+        "systemVolumeAutoMount": "false",
+        "systemVolumeID": "e46b46405cae59e91dcc8aae",
+        "systemVolumeInitialization": "raw",
+        "systemVolumeMountPoint": "",
+        "systemVolumePurpose": "generic",
+        "systemVolumeReason": "系统沙箱已预留；由沙箱模块核对启动和剩余步骤",
+        "systemVolumeReservationBytes": "4294967296",
+        "systemVolumeSampledAt": "2026-11-30T12:10:47.150290094Z",
+        "systemVolumeState": "application-referenced",
+        "vgUUID": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+      }
+    },
+    {
+      "id": "filesystem:9ff762f7fe6fbbf8f7894b536365d287",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/dm-4",
+      "identity": {
+        "key": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+        "reliable": true,
+        "uuid": "27842762-2031-43fa-86d8-03c2c07672fb"
+      },
+      "revision": "9cc53e20b0029776da97cce702131eed",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "4294967296",
+        "filesystemBytes": "4294967296",
+        "usedBytes": "1560576",
+        "availableBytes": "3910594560",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-30T12:10:47.150290094Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/ext_overlay",
+          "purpose": "挂载于 /ext_overlay"
+        },
+        {
+          "id": "app:sandbox:e46b46405cae59e91dcc8aae",
+          "purpose": "系统沙箱 · 启动与维护由沙箱模块管理"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": true,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/ext_overlay"
+      ],
+      "details": {
+        "ext4GeometrySampledAt": "2026-11-30T12:10:47.150290094Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "false",
+        "ext4SuperblockState": "1",
+        "kernelName": "dm-4",
+        "majorMinor": "253:4",
+        "mountRecords": "23 27 253:4 / /ext_overlay rw,noatime - ext4 /proc/self/fd/4 rw,stripe=16",
+        "mountState": "fresh",
+        "rootSandboxClaim": "e46b46405cae59e91dcc8aae",
+        "rootSandboxPhase": "active",
+        "rootSandboxTask": "537781d591d6d3ad997025fa33394de99ca73c0766e152843feb7fcbd9b9efaf"
+      }
+    }
+  ],
+  "observedReadState": "fresh",
+  "observedTopology": "7cecf46ec557a262a3dfeeaf2e5b0b9d",
+  "response": {
+    "bootId": "67b4a852-94a5-4fae-bf13-b590b9a18e4b",
+    "lvUuid": "Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+    "vgUuid": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee",
+    "fsUuid": "27842762-2031-43fa-86d8-03c2c07672fb",
+    "root": {
+      "upper": "/ext_overlay/upper",
+      "work": "/ext_overlay/work",
+      "lower": "/overlay/upper:/",
+      "mountPoint": "/ext_overlay",
+      "device": "253:4",
+      "filesystem": "ext4"
+    }
+  }
+}

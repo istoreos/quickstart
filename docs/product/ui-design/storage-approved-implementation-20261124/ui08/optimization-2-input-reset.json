@@ -1,0 +1,54 @@
+{
+  "scope": "same design model projected into an explicitly simulated production inventory; not real-device qualification",
+  "checks": [],
+  "comparisons": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "expected": [
+        {
+          "x": 237,
+          "y": 216.78125,
+          "width": 1166,
+          "height": 57
+        },
+        {
+          "x": 237,
+          "y": 368.78125,
+          "width": 1166,
+          "height": 75.390625
+        },
+        {
+          "x": 237,
+          "y": 464.171875,
+          "width": 1166,
+          "height": 577.5625
+        }
+      ],
+      "actual": [
+        {
+          "x": 237,
+          "y": 216.78125,
+          "width": 1166,
+          "height": 57
+        },
+        {
+          "x": 237,
+          "y": 368.96875,
+          "width": 1166,
+          "height": 83.390625
+        },
+        {
+          "x": 237,
+          "y": 472.359375,
+          "width": 1166,
+          "height": 584.546875
+        }
+      ],
+      "differences": "Application reference is labelled readiness-unverified instead of inventing application runtime readiness."
+    }
+  ],
+  "errors": [],
+  "status": "failed",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'24580' !== '28672'\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-approved-ui-review.cjs:17:443"
+}

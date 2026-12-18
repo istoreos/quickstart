@@ -7,11 +7,41 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/istoreos/quickstart/backend/modules/homeconfig"
 )
+
+func TestRootPointTimingIncludesAuthWithoutChangingReadPolicy(t *testing.T) {
+	for _, allowed := range []bool{true, false} {
+		authorize := func(*http.Request) (homeconfig.Access, error) {
+			time.Sleep(20 * time.Millisecond)
+			return homeconfig.Access{Read: allowed}, nil
+		}
+		handler := secureHTTP(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("cached point display")) }), authorize)
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/cgi-bin/luci/istore/storage/v1/sandbox/points/", nil))
+		value, err := strconv.ParseFloat(strings.TrimPrefix(w.Header().Get("Server-Timing"), "quickstart;dur="), 64)
+		if err != nil || value < 20 {
+			t.Fatal("auth excluded from backend timing", w.Header(), err)
+		}
+		if allowed {
+			if w.Code != http.StatusOK || w.Body.String() != "cached point display" {
+				t.Fatal("timing changed allowed response", w.Code, w.Body.String())
+			}
+		} else {
+			var response struct {
+				Success int `json:"success"`
+			}
+			if json.Unmarshal(w.Body.Bytes(), &response) != nil || response.Success != -1001 {
+				t.Fatal("timing changed denial envelope", w.Code, w.Body.String())
+			}
+		}
+	}
+}
 
 // Exercise the assembled router: a module-level check cannot prove that every
 // old route, alias and future module is protected at the HTTP boundary.

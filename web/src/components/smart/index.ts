@@ -21,6 +21,7 @@ export const ActionSmartEditDisk: ActionSmartEditDisk = (props) => {
         }
     });
     const close = () => {
+        render(null, el)
         el.remove()
     }
     // 捆绑主实例
@@ -40,6 +41,7 @@ export const ActionSmartAddTask: ActionSmartAddTask = (props) => {
         }
     });
     const close = () => {
+        render(null, el)
         el.remove()
     }
     // 捆绑主实例
@@ -59,6 +61,7 @@ export const ActionSmartTestTask: ActionSmartTestTask = (props) => {
         }
     });
     const close = () => {
+        render(null, el)
         el.remove()
     }
     // 捆绑主实例
@@ -78,6 +81,7 @@ export const ActionSmartDiskInfo: ActionSmartDiskInfo = (props) => {
         }
     });
     const close = () => {
+        render(null, el)
         el.remove()
     }
     // 捆绑主实例

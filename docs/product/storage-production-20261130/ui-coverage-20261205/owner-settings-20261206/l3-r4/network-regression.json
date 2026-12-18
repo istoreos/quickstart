@@ -1,0 +1,178 @@
+{
+  "scope": "minimal GET only; no candidate bundles or storage writes",
+  "document": "native-network-then-setContent",
+  "responses": [
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+        "queryKeys": []
+      },
+      "status": 200,
+      "location": null,
+      "redirectedFrom": null,
+      "contentType": "application/json"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+        "queryKeys": []
+      },
+      "status": 200,
+      "location": null,
+      "redirectedFrom": null,
+      "contentType": "application/json"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+        "queryKeys": []
+      },
+      "status": 200,
+      "location": null,
+      "redirectedFrom": null,
+      "contentType": "application/json"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+        "queryKeys": []
+      },
+      "status": 200,
+      "location": null,
+      "redirectedFrom": null,
+      "contentType": "application/json"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/locations/",
+        "queryKeys": []
+      },
+      "status": 404,
+      "location": null,
+      "redirectedFrom": null,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/locations/",
+        "queryKeys": []
+      },
+      "status": 404,
+      "location": null,
+      "redirectedFrom": null,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/locations/",
+        "queryKeys": []
+      },
+      "status": 404,
+      "location": null,
+      "redirectedFrom": null,
+      "contentType": "text/plain; charset=utf-8"
+    }
+  ],
+  "failures": [],
+  "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "networkFailures": [],
+  "blocked": [],
+  "probes": [
+    {
+      "suffix": "lighthost/",
+      "redirect": "error",
+      "status": 200,
+      "type": "basic",
+      "redirected": false,
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+        "queryKeys": []
+      },
+      "success": 0,
+      "resultReady": false,
+      "hasLocations": false
+    },
+    {
+      "suffix": "lighthost/",
+      "redirect": "manual",
+      "status": 200,
+      "type": "basic",
+      "redirected": false,
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+        "queryKeys": []
+      },
+      "success": 0,
+      "resultReady": false,
+      "hasLocations": false
+    },
+    {
+      "suffix": "lighthost/",
+      "redirect": "follow",
+      "status": 200,
+      "type": "basic",
+      "redirected": false,
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+        "queryKeys": []
+      },
+      "success": 0,
+      "resultReady": false,
+      "hasLocations": false
+    },
+    {
+      "suffix": "lighthost/locations/",
+      "redirect": "error",
+      "status": 404,
+      "type": "basic",
+      "redirected": false,
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/locations/",
+        "queryKeys": []
+      },
+      "hasLocations": false
+    },
+    {
+      "suffix": "lighthost/locations/",
+      "redirect": "manual",
+      "status": 404,
+      "type": "basic",
+      "redirected": false,
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/locations/",
+        "queryKeys": []
+      },
+      "hasLocations": false
+    },
+    {
+      "suffix": "lighthost/locations/",
+      "redirect": "follow",
+      "status": 404,
+      "type": "basic",
+      "redirected": false,
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/locations/",
+        "queryKeys": []
+      },
+      "hasLocations": false
+    }
+  ],
+  "verdict": "passed-native-document-with-security-policy-intact"
+}

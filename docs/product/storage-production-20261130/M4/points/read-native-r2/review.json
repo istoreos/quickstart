@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "boot": "c314b144-f2e3-4fcf-ac96-df266564d191",
+  "checks": [
+    "existing point read completed without creating or restoring a point",
+    "snapshot preserves original EXT4 UUID",
+    "snapshot contains original sentinel bytes",
+    "snapshot preserves original sentinel mode and ownership",
+    "later root file is excluded from the existing point",
+    "only owned later-file fixture removed",
+    "point journal byte identity preserved",
+    "original actual root and boot retained after read-only view cleanup",
+    "live original sentinel remains intact"
+  ],
+  "labSha256": "25ea21b065401aa007dc7125ae1fbef32f636c592b41ec5ddccabe7e2aff3086",
+  "outcome": {
+    "fileMode": "640",
+    "fileOwner": "0:0",
+    "filesystemUuid": "6ae799ce-0133-4061-8f20-a7b9433762e4",
+    "kind": "root-point-readonly-content-probe",
+    "laterFileExcluded": true,
+    "pointId": "59c05fc474a7dd734110e44caade4adc",
+    "productionPlanAcceptance": false,
+    "sentinelSha256": "ec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1",
+    "snapshotUuid": "lMpjjn-KmSm-4AE0-LviE-icOX-OWB8-yKE8BX",
+    "status": "passed"
+  },
+  "seconds": 22.879
+}

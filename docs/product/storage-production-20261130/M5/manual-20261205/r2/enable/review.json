@@ -1,0 +1,81 @@
+{
+  "deploymentKind": "manual-payload",
+  "SDKQualified": false,
+  "status": "accepted-awaiting-real-root-boot-query-only",
+  "dmi": "QS-M5-MANUAL-20261205",
+  "beforeBootId": "daa2db86-4d42-41cd-809c-e2655869b315",
+  "checks": [
+    "exact verified base is off without root association",
+    "Docker remains ready on independent generic filesystem",
+    "real independent container verifies bytes hardlinks symlink and xattr before root enable",
+    "native Docker retains security and exact external data-root",
+    "trusted new raw generic root LV remains without any filesystem",
+    "original sandbox preflight binds exact blank LV base firmware and original boot"
+  ],
+  "tasks": [
+    {
+      "id": "46e3ee294371b85c8e9aebb4c924133a3e4a75e2e80ee789d364773baf09bdbc",
+      "state": "succeeded",
+      "label": "raw-root-volume"
+    },
+    {
+      "id": "788a0135d95862c192cd5969499134650625f1be2d48053ebb08de3cf5071b50",
+      "state": "queued",
+      "label": "root-enable"
+    }
+  ],
+  "rootEnableApplyCount": 1,
+  "lvmApplyCount": 1,
+  "manualRebootRequests": 0,
+  "rootRuntimeQualified": false,
+  "baseUuid": "bd5069b2-9b9b-4dce-9d03-0d0a11c3e218",
+  "firmwareId": "2904ccf4796c5b59f248d8aab29b1e37b4639d2655ea2099f06d596aa03e85a4",
+  "containerID": "e90ca9b9a3322187b52a798443227d542a939d0fc2fc25290e5539c828fd0a1e",
+  "imageID": "sha256:155a69fb83d55b4819e649a2a584d3775ba5adac45b02e0bb41b60ed038ac4b6",
+  "dockerDataRoot": "/mnt/volume-704c37a2186f077fb08a7da7/docker",
+  "anchorBefore": {
+    "sha256": "26cc5f6e0db33eeef5fc0db275ddc021699efa07208b0bf2a84c2f00dad13bbb",
+    "attributes": "640:0:0:2"
+  },
+  "rootVolume": {
+    "id": "c59d8d444fb1ab7f29edb2f6",
+    "state": "ready",
+    "reservationBytes": "4294967296",
+    "uuid": "ZIU2aF-ieVr-Eoxy-jMa3-12Tm-P93q-WmVNy8",
+    "poolId": "170d178080f34a8d203fd89b",
+    "name": "vol_c59d8d444fb1ab7f29edb2f6",
+    "purpose": "generic",
+    "fsUUID": "7f62440e-be70-4325-83f1-e4da864467ac",
+    "initialization": "raw"
+  },
+  "pool": {
+    "id": "170d178080f34a8d203fd89b",
+    "source": {
+      "key": "serial:QS-M5-MANUAL-BATCH",
+      "bytes": "8589934592",
+      "sector": "512"
+    },
+    "tag": "quickstart.170d178080f34a8d203fd89b",
+    "vgName": "qs_170d178080f34a8d203fd89b",
+    "poolName": "apps",
+    "pvUUID": "NWYSoF-yGzS-3Qe4-YlIy-cBXR-T31u-VtANoU",
+    "vgUUID": "sE9s3v-dHhy-6JWi-WWrC-uiQQ-JOyx-2UJmZL",
+    "poolUUID": "0VSUfC-kVZt-Tbvx-7OlH-084L-iHip-oTKuWb",
+    "state": "ready"
+  },
+  "controlBefore": "d1a6d30beecb0c3cb6312c4426814e9e910ca5933a4323ab4562fe3e89156208  /etc/config/fstab\nb525f0127b5830b51479482301b73e24c19bb29f640df1d565d6c200d9964931  /etc/config/dockerd\nf36bdc981e51f4444afc8e0e8c90a17182afbb9466eaf6a0b4804fc31326f77b  /etc/quickstart/storage/docker.json\n7f2175400be219dfe84a9167f17886a11c202d393697850cf5de2ff9112fa490  /etc/quickstart/storage/root-base-generation.json\n",
+  "containerBefore": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 20018,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-05T01:06:59.492306956Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "rootTaskID": "788a0135d95862c192cd5969499134650625f1be2d48053ebb08de3cf5071b50"
+}

@@ -1,0 +1,104 @@
+{
+  "status": "passed-exact-storage-SDK-package-payloads-only",
+  "checks": [
+    "QuickStart installs exact manifest backend/guard and keeps control state without duplicate hook ownership",
+    "LuCI contains the exact forty release assets/cache key and canonical Unix/root-session gateway",
+    "native block-mount owns the exact embedded guarded/native-fallback hook",
+    "native dockerd carries its explicit patch marker and unmodified service ownership"
+  ],
+  "packages": [
+    {
+      "path": "ipk/nas/quickstart_0.18.1-test20261203-r1_x86_64.ipk",
+      "sha256": "53f9101869bbaedd878a4ee8085e90cec62c455f8bafe4f92775beeca5f50206",
+      "metadata": {
+        "Package": "quickstart",
+        "Version": "0.18.1-test20261203-r1",
+        "Depends": "libc, shadow-utils, shadow-useradd, mount-utils, block-mount, lsblk, e2fsprogs, parted, smartmontools, smartd, smartmontools-drivedb, mdadm, ip-full, ubus, uci, bash",
+        "Source": "feeds/nas/network/services/quickstart",
+        "SourceName": "quickstart",
+        "Section": "net",
+        "SourceDateEpoch": "1795783188",
+        "URL": "https://easepi.linkease.com/",
+        "Architecture": "x86_64",
+        "Installed-Size": "26910720",
+        "Description": " Quickstart is a dashboard & user guide"
+      },
+      "ELFs": {
+        "usr/sbin/quickstart": "bb3629b83d3def84f53b6ee37f6a339638c61b96c84c5b26212deac4c5d37922",
+        "usr/libexec/quickstart-storage-guard": "646ca2f2eed21a1cbd220893f6c72ec79f1189646fcb254f2efd53bf5585d863"
+      },
+      "payloadFiles": 12
+    },
+    {
+      "path": "ipk/nas_luci/luci-app-quickstart_0.18.1-test20261203-r1_all.ipk",
+      "sha256": "de90677a78bb43ed0cb90345ef39cf4f25a847cfa96ebe7b2eda0e6411c97f71",
+      "metadata": {
+        "Package": "luci-app-quickstart",
+        "Version": "0.18.1-test20261203-r1",
+        "Depends": "libc, quickstart, luci-app-store, luci-lua-runtime",
+        "Source": "feeds/nas_luci/luci/luci-app-quickstart",
+        "SourceName": "luci-app-quickstart",
+        "Section": "luci",
+        "SourceDateEpoch": "1795786006",
+        "URL": "https://github.com/openwrt/luci",
+        "Maintainer": "OpenWrt LuCI community",
+        "Architecture": "all",
+        "Installed-Size": "2979840",
+        "Description": " LuCI support for quickstart "
+      },
+      "ELFs": {},
+      "payloadFiles": 48
+    },
+    {
+      "path": "ipk/packages/block-mount_2024.07.14~408c2cc4-r2_x86_64.ipk",
+      "sha256": "c1607990794699142054ee6347fbb4e1bbc647d3647fdf741d322d54ee091f7f",
+      "metadata": {
+        "Package": "block-mount",
+        "Version": "2024.07.14~408c2cc4-r2",
+        "Depends": "libc, ubox, libubox20240329, libuci20250120, libblobmsg-json20240329, libjson-c5",
+        "Source": "feeds/base/package/system/fstools",
+        "SourceName": "fstools",
+        "License": "GPL-2.0",
+        "Section": "base",
+        "SourceDateEpoch": "1720982721",
+        "Maintainer": "John Crispin <john@phrozen.org>",
+        "Architecture": "x86_64",
+        "Installed-Size": "81920",
+        "Description": " Block device mounting and checking"
+      },
+      "ELFs": {
+        "sbin/block": "4410b9dddb5a6fa0b9103e8e49bfda023bf9bb2e0a345938a95c7c7c52ac21f9"
+      },
+      "payloadFiles": 7
+    },
+    {
+      "path": "ipk/packages/dockerd_27.3.1-r4_x86_64.ipk",
+      "sha256": "92416ba6573fe83a91e3d57e0c06bafed8071195d63e0338aa908cc6075daa79",
+      "metadata": {
+        "Package": "dockerd",
+        "Version": "27.3.1-r4",
+        "Depends": "libc, ca-certificates, containerd, iptables, iptables-mod-extra, ip6tables, kmod-ipt-nat6, libseccomp, kmod-ipt-nat, kmod-ipt-physdev, kmod-nf-ipvs, kmod-veth, tini, uci-firewall",
+        "Source": "feeds/packages/utils/dockerd",
+        "SourceName": "dockerd",
+        "License": "Apache-2.0",
+        "LicenseFiles": "LICENSE",
+        "Section": "utils",
+        "Require-User": "docker:docker",
+        "SourceDateEpoch": "1795986223",
+        "URL": "https://www.docker.com/",
+        "Maintainer": "Gerard Ryan <G.M0N3Y.2503@gmail.com>",
+        "Architecture": "x86_64",
+        "Installed-Size": "65454080",
+        "Description": " The Docker CE Engine."
+      },
+      "ELFs": {
+        "usr/bin/dockerd": "8f208b897efc0d289cbb7975262c0fde0b37117ab42c4a76b1193c895312b2bc",
+        "usr/bin/docker-proxy": "c80dfe1647ca64f31ff81788708181c38694bca86fd5bfe89d801dea0f68db5b"
+      },
+      "payloadFiles": 5
+    }
+  ],
+  "installCount": 0,
+  "storageApplyCount": 0,
+  "runtimeAcceptance": false
+}

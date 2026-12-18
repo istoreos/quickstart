@@ -1,0 +1,69 @@
+{
+  "status": "readonly-not-root-qualification",
+  "dmi": "QS-M5-CONSUMER-20261203",
+  "bootId": "be465acb-a414-4c2c-bd55-39a05cd8e992",
+  "firmwareVersion": 5,
+  "protocol": "quickstart-root-sandbox-v1",
+  "kernel": "6.6.144",
+  "firmwareFiles": [
+    {
+      "path": "/lib/preinit/80_lvm2",
+      "expected": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240",
+      "rom": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240",
+      "runtime": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240",
+      "immutableMatches": true,
+      "runtimeMatchesImmutable": true
+    },
+    {
+      "path": "/sbin/dmsetup",
+      "expected": "6d727a658c2efa7f4e45fd94faed70f326d19e63d1178df1b3a0c7708a47b2fd",
+      "rom": "6d727a658c2efa7f4e45fd94faed70f326d19e63d1178df1b3a0c7708a47b2fd",
+      "runtime": "6d727a658c2efa7f4e45fd94faed70f326d19e63d1178df1b3a0c7708a47b2fd",
+      "immutableMatches": true,
+      "runtimeMatchesImmutable": true
+    },
+    {
+      "path": "/sbin/lvm",
+      "expected": "328d05e41d77c91cab41ffb52cd20642174b09d39eb24a025c375d40a54b3d67",
+      "rom": "328d05e41d77c91cab41ffb52cd20642174b09d39eb24a025c375d40a54b3d67",
+      "runtime": "328d05e41d77c91cab41ffb52cd20642174b09d39eb24a025c375d40a54b3d67",
+      "immutableMatches": true,
+      "runtimeMatchesImmutable": true
+    },
+    {
+      "path": "/usr/bin/lsblk",
+      "expected": "7bb631e26617c2686b8a47e9d776b0e900414ff1e58c4dd9b89f7b06cf91343b",
+      "rom": "7bb631e26617c2686b8a47e9d776b0e900414ff1e58c4dd9b89f7b06cf91343b",
+      "runtime": "7bb631e26617c2686b8a47e9d776b0e900414ff1e58c4dd9b89f7b06cf91343b",
+      "immutableMatches": true,
+      "runtimeMatchesImmutable": true
+    },
+    {
+      "path": "/usr/libexec/quickstart-storage-guard",
+      "expected": "1c48011552e8bf7795aaf6781d984015bd497fcfa3a55bac784897ab0e09595e",
+      "rom": "1c48011552e8bf7795aaf6781d984015bd497fcfa3a55bac784897ab0e09595e",
+      "runtime": "646ca2f2eed21a1cbd220893f6c72ec79f1189646fcb254f2efd53bf5585d863",
+      "immutableMatches": true,
+      "runtimeMatchesImmutable": false
+    },
+    {
+      "path": "/usr/sbin/mount_root",
+      "expected": "c3500741834e06612de5a32743d37598e4540b37af79078984ca093df5bb2911",
+      "rom": "c3500741834e06612de5a32743d37598e4540b37af79078984ca093df5bb2911",
+      "runtime": "c3500741834e06612de5a32743d37598e4540b37af79078984ca093df5bb2911",
+      "immutableMatches": true,
+      "runtimeMatchesImmutable": true
+    },
+    {
+      "path": "/usr/sbin/thin_check",
+      "expected": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e",
+      "rom": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e",
+      "runtime": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e",
+      "immutableMatches": true,
+      "runtimeMatchesImmutable": true
+    }
+  ],
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "manualServiceStarts": 0
+}

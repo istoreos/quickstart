@@ -1,0 +1,40 @@
+{
+  "status": "failed",
+  "round": 1,
+  "cases": {
+    "uc4": {
+      "customPath": "/mnt/new/disk",
+      "resultMatchesResource": true,
+      "policySavedInMemory": true
+    },
+    "uc3": {
+      "unmountConfirmation": true,
+      "savedPolicyRetained": true,
+      "globalCustomPath": true,
+      "fileUsePreservedGiB": 24
+    },
+    "uc5": {
+      "homeAndGlobalMount": true,
+      "preserveFiles": true
+    },
+    "uc1": {
+      "spareFormatOnly": true,
+      "systemAndSiblingPreserved": true,
+      "wholeDiskResetBlocked": true
+    },
+    "uc2": {
+      "unmountDeleteApplyCreateFormatMount": true,
+      "mount": "/mnt/rebuilt",
+      "wholeDiskReset": true
+    },
+    "partialFree": {
+      "customMount": true,
+      "siblingFilesPreserved": true,
+      "invalidAndOverlappingPathsBlocked": true
+    }
+  },
+  "visual": [],
+  "errors": [],
+  "realRequests": [],
+  "failure": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').filter({ has: locator('[data-home-disk-dialog]') }).getByRole('button', { name: '返回', exact: true })\u001b[22m\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-use-cases-closure-20261125/review.cjs:29:347"
+}

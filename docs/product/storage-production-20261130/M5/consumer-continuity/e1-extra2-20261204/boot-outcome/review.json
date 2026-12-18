@@ -1,0 +1,30 @@
+{
+  "status": "passed-extra2-native-copy-resume-ordinary-boot-only",
+  "phase": "observe",
+  "checks": [
+    "one new kernel boot on the same owned guest and disks",
+    "native boot starts the same original container image at the resumed data-root",
+    "production status retains original managed root association and FS UUID",
+    "actual complete managed filesystem remains the running root upper and work",
+    "all LV identities thin IDs origins and sizes remain unchanged",
+    "source and resumed target retain all bytes modes links and symlink",
+    "native original container verifies file xattr and link evidence",
+    "configuration bindings registry point restore and maintenance bytes retained without replay",
+    "all original success and failure task bytes retained",
+    "backend reads original terminal tasks without creating a replacement",
+    "all three independent generic UUIDs and mounts are preserved with only the known Docker shared bind",
+    "all immutable SDK backend guard Web gateway and native consumer bytes unchanged"
+  ],
+  "bootBefore": "04be17e7-3b41-4c71-8dc9-1c06eef21f92",
+  "rebootRequests": 0,
+  "storageApplyCount": 0,
+  "manualDockerStarts": 0,
+  "bootAfter": "0747d8d8-97ab-42b5-b5e5-528aa2899c9b",
+  "containerAfter": {
+    "id": "e04513ca7de7fc8743e5f5f7592ba3163938ad24e7bc497c7fa43db0f24c3070",
+    "image": "sha256:9e2ddb78abf203faee29d704953e82138d35ed44d4c3067b360689cf8f25202b",
+    "startedAt": "2026-12-04T03:30:39.125871052Z"
+  },
+  "resourceAfter": "MemTotal:         998248 kB\nMemAvailable:     662728 kB\noom_kill 0\nsome avg10=1.25 avg60=0.28 avg300=0.06 total=185480\nfull avg10=0.98 avg60=0.21 avg300=0.04 total=180694\nsome avg10=3.67 avg60=1.51 avg300=0.37 total=1375982\nfull avg10=1.90 avg60=0.76 avg300=0.19 total=753006\n",
+  "originalTaskCount": 15
+}

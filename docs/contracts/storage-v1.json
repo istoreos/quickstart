@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "sampledAt": "2026-11-22T00:00:00Z",
+  "topologyRevision": "example-topology-1",
+  "capabilityRevision": "example-capability-1",
+  "readState": "fresh",
+  "sources": [{"id": "blocks", "readState": "fresh", "sampledAt": "2026-11-22T00:00:00Z"}],
+  "capabilities": [{"feature": "ext4", "state": "ready", "reasonCode": "", "message": "EXT4 formatting tool available", "sampledAt": "2026-11-22T00:00:00Z"}],
+  "resources": [{
+    "id": "disk:example", "kind": "disk", "name": "vdb", "parents": [], "owner": "unknown", "currentPath": "/dev/vdb",
+    "identity": {"key": "serial:EXAMPLE-DISK-01", "reliable": true, "serial": "EXAMPLE-DISK-01"},
+    "revision": "example-resource-1", "readState": "fresh",
+    "capacity": {"blockBytes": "17179869184", "filesystemBytes": null, "usedBytes": null, "availableBytes": null, "metadataUsedPercent": null, "dataUsedPercent": null, "vgFreeBytes": null, "source": "lsblk", "sampledAt": "2026-11-22T00:00:00Z"},
+    "extent": null, "consumers": [], "operations": [{"name": "prepare", "allowed": false, "reasons": [{"code": "BACKEND_NOT_CONNECTED", "message": "Production execution is not connected"}]}],
+    "protected": false, "readOnly": false, "mounts": []
+  }]
+}

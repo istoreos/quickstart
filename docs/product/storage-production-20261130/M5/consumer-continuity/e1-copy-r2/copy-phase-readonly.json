@@ -1,0 +1,43 @@
+{
+  "taskState": "failed",
+  "steps": [
+    {
+      "name": "登记并核对本次迁移",
+      "state": "succeeded"
+    },
+    {
+      "name": "准备并核对目标UUID挂载",
+      "state": "succeeded"
+    },
+    {
+      "name": "停止Docker并确认所有写入停止",
+      "state": "succeeded"
+    },
+    {
+      "name": "复制Docker数据（保留原目录）",
+      "state": "failed",
+      "error": "DOCKER_NESTED_MOUNT: 目录内仍有独立挂载，请从所属应用处理后重新核对"
+    },
+    {
+      "name": "校验内容、硬链接与文件属性",
+      "state": "not-run"
+    },
+    {
+      "name": "原子切换单一data-root",
+      "state": "not-run"
+    },
+    {
+      "name": "核对后通过原生服务启动Docker",
+      "state": "not-run"
+    },
+    {
+      "name": "核对Docker实际目录与容器记录",
+      "state": "not-run"
+    },
+    {
+      "name": "原子保存UUID开机挂载",
+      "state": "succeeded"
+    }
+  ],
+  "nativeCopies": ""
+}

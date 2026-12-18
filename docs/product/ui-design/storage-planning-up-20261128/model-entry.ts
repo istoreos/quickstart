@@ -1,0 +1,6 @@
+export {workbench,resetWorkbench} from '../../../../web/src/design/storageWorkbenchPrototype'
+export {createDiskEditor} from '../../../../web/src/design/storageDiskEditorPrototype'
+export {alignedExtent,alignedSize,alignedValue} from '../../../../web/src/design/storageAllocationPrototype'
+export {setCapabilityProfile} from '../../../../web/src/design/storageCapabilitiesPrototype'
+export {applyExistingMount} from '../../../../web/src/design/storageExistingMountPrototype'
+export {previewMountName} from '../../../../web/src/design/storageMountNamePrototype'

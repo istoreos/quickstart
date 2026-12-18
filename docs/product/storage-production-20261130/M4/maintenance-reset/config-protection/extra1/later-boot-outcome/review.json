@@ -1,0 +1,140 @@
+{
+  "status": "passed-ordinary-boot-without-reset-replay",
+  "phase": "observe",
+  "checks": [
+    "one new ordinary boot in the exact owned VM",
+    "same LV filesystem and original owner at actual current boot",
+    "historical reset remains the same successful original result",
+    "sentinel proves upper was not reset again",
+    "all LV and physical point identities retained",
+    "independent target 0 mounts automatically",
+    "independent data 0 and filesystem UUID retained",
+    "independent target 1 mounts automatically",
+    "independent data 1 and filesystem UUID retained",
+    "both retained points remain available at later boot",
+    "config control points ROM marker and both task histories byte-stable"
+  ],
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "originalResetTask": "f1a447379dbe01fd84df5ec9cc53a6a93325c2b8b56f1c02641afb0af798e7bf",
+  "resetBootId": "e1b7fe19-d8c2-4529-bc23-e456a329ae82",
+  "bootId": "373dcc58-4b27-46cb-99cd-828b4a220919",
+  "sandbox": {
+    "state": "running",
+    "association": {
+      "name": "vol_c163425bbd3f928127d26ece",
+      "bytes": "4294967296",
+      "resourceId": "lv:Hvbagu-ybyp-771U-uavu-JZG9-LHNP-o629Fg",
+      "volumeId": "c163425bbd3f928127d26ece",
+      "taskId": "073292e7708fbd9c56ca5c96b67667b62116cf8141a5618d7689662fb8bb50a5",
+      "taskState": "succeeded",
+      "phase": "active",
+      "reason": "当前启动与原沙箱卷已核实"
+    },
+    "maintenance": {
+      "taskId": "f1a447379dbe01fd84df5ec9cc53a6a93325c2b8b56f1c02641afb0af798e7bf",
+      "action": "reset",
+      "rootTaskId": "073292e7708fbd9c56ca5c96b67667b62116cf8141a5618d7689662fb8bb50a5",
+      "sourceId": "c163425bbd3f928127d26ece",
+      "resourceId": "lv:Hvbagu-ybyp-771U-uavu-JZG9-LHNP-o629Fg",
+      "beforeBootId": "0017af7f-4ae8-4dc9-8327-b9db1be558cd",
+      "phase": "done",
+      "taskState": "succeeded"
+    },
+    "readState": "fresh",
+    "bootId": "373dcc58-4b27-46cb-99cd-828b4a220919",
+    "sampledAt": "2026-12-02T00:04:48.607363055Z",
+    "current": {
+      "name": "vol_c163425bbd3f928127d26ece",
+      "path": "/dev/dm-4",
+      "identityReliable": true,
+      "kind": "managed-lv",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "253:4",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:4ce689fbac9b3fcb1b83f82cb1373a3f",
+      "resourceId": "lv:Hvbagu-ybyp-771U-uavu-JZG9-LHNP-o629Fg",
+      "uuid": "9d4c5426-e374-432e-ad66-6bfd93c26718",
+      "lvUuid": "Hvbagu-ybyp-771U-uavu-JZG9-LHNP-o629Fg",
+      "vgUuid": "kT020t-jMXb-4rgy-NFMw-39o2-gL4r-nW48ir",
+      "capacity": {
+        "blockBytes": "4294967296",
+        "filesystemBytes": "4294967296",
+        "usedBytes": "1605632",
+        "availableBytes": "3910549504",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-12-02T00:04:48.607363055Z"
+      }
+    },
+    "candidates": [],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+    "resumeReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+    "pointReason": "",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 重置与回写尚未开放",
+    "exitReason": "",
+    "reenterReason": "SANDBOX_REENTER_UNAVAILABLE: 当前后端或固件尚未核实重新开启能力",
+    "releaseReason": "SANDBOX_RELEASE_UNAVAILABLE: 当前后端尚未核实解除关联能力",
+    "resetReason": ""
+  },
+  "points": {
+    "sources": [
+      {
+        "owner": "system",
+        "id": "c163425bbd3f928127d26ece",
+        "resourceId": "lv:Hvbagu-ybyp-771U-uavu-JZG9-LHNP-o629Fg",
+        "name": "系统沙箱",
+        "kind": "root_overlay",
+        "generation": 1,
+        "consistency": "filesystem",
+        "coverage": [
+          "当前系统沙箱根可写层"
+        ],
+        "exclusions": [
+          "基础区与外部启动控制",
+          "独立挂载的数据和应用卷",
+          "跨卷数据库一致性"
+        ],
+        "blockedActions": {
+          "cleanup": "ROOT_CLEANUP_NOT_PENDING: 当前没有已核实的待清理恢复点",
+          "clone": "ROOT_RECOVERY_CLONE_UNSUPPORTED"
+        }
+      }
+    ],
+    "points": [
+      {
+        "id": "9b742616d29e2f037a6b44f768547ccd",
+        "sourceId": "c163425bbd3f928127d26ece",
+        "owner": "system",
+        "name": "F4c 重置前 A",
+        "state": "available",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T23:52:25.675675682Z"
+      },
+      {
+        "id": "c7264cc7f94cdd935a91a99294274ceb",
+        "sourceId": "c163425bbd3f928127d26ece",
+        "owner": "system",
+        "name": "F4c 重置前 B",
+        "state": "available",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T23:52:47.199330886Z"
+      }
+    ],
+    "partial": false,
+    "retention": "手动保留，按所属模块限制；不会自动删除旧恢复点。快照仍依赖原存储，不能代替独立备份。",
+    "readState": "fresh",
+    "sampledAt": "2026-12-02T00:04:54.322131108Z"
+  },
+  "controlProof": "e8f55f6058e21e5a57b8b64135f14aec9d1ef2d3169363975afcd876a0f8599b  /overlay/upper/etc/quickstart/storage/root-maintenance.json\n3e042ea0dacba051990dade06e0abef78df74ad0fa5eb936fd3ce50c6be611b9  /overlay/upper/etc/quickstart/storage/root-points.json\n499b3e1dd63f45ab3e6b697e954dcf8ea59db5c2a5fb7b9a0470af2a659b0aa2  /overlay/upper/etc/quickstart/storage/system-volumes.json\n1d3d737f79d8fa2aac9176d473ac1b1440c740e121fe597cb2963b3e92a90381  /overlay/upper/etc/quickstart/storage/tasks/073292e7708fbd9c56ca5c96b67667b62116cf8141a5618d7689662fb8bb50a5.json\n6de03a76bd1929b6b3392aeb1af884e801426563c0a80b19c99fb7d2d688403f  /overlay/upper/etc/quickstart/storage/tasks/f1a447379dbe01fd84df5ec9cc53a6a93325c2b8b56f1c02641afb0af798e7bf.json\ndd4af2c6e75dcb3959af6ef24228ce6ec5aa12bde966098bcedb0480a82217c5  /etc/config/fstab\nf856ace62177f1c77efafc971a217c729365c8949c79ebd1969e71109e3ed7a2  /rom/usr/share/quickstart/root-sandbox.json\n6dada79a704b7527650aa9cf73c9a674832c40b03f27419e3cf848067dbabd23  /rom/usr/libexec/quickstart-storage-guard\n2fa8c4441f65de84c5e8aa431ed655990bfd4cbe5983c64c6919ad75dee3a9c1  /ext_overlay/.quickstart-root.json\n"
+}

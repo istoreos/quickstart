@@ -266,6 +266,10 @@ declare interface ShareUserCreateRequest {
     password: string;
 }
 
+declare interface ShareUserDeleteRequest {
+    userName: string;
+}
+
 declare interface ShareUserListResponse {
     users: ShareUserInfo[];
 }

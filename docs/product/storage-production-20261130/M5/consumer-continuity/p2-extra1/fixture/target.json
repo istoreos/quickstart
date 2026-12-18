@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "poolID": "4b6b42baae2a12b5a8153329",
+  "volume": {
+    "id": "98028a8f8bd04f873a656862",
+    "name": "M5.3 Docker 迁移目标",
+    "initialization": "mount",
+    "mountPoint": "/mnt/volume-98028a8f8bd04f873a656862",
+    "autoMount": true,
+    "bytes": "1073741824",
+    "filesystemReady": false,
+    "fsUUID": "e5b5672a-f4fe-4afb-b52e-b28165e56827"
+  },
+  "resourceID": "lv:Dml5oZ-4ew9-2Slf-ihiu-7S5i-9uzH-cDFr8A",
+  "filesystemID": "filesystem:b8de1dff4b7788811c5b5bcadc74a99e",
+  "actualLVUUID": "Dml5oZ-4ew9-2Slf-ihiu-7S5i-9uzH-cDFr8A",
+  "task": {
+    "id": "f53ab2901f083b875a21c8caebbc79f2b1c50bd3edc2a83cf6e615a4082317c5",
+    "state": "succeeded",
+    "steps": [
+      {
+        "name": "系统卷操作：create-system-volume",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "创建未接入的系统应用卷",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "保存存储名称与提醒登记",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "格式化新建卷为EXT4",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "挂载已核实的EXT4文件系统",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      }
+    ],
+    "error": ""
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "passed-owned-blank-vm-deploy-trust-precheck",
+  "bootId": "f87e21e3-0c66-4767-848c-be870e8ec08c",
+  "dmi": "QS-M4-CONFIG-20261201",
+  "paths": [
+    "/usr",
+    "/usr/libexec",
+    "/www",
+    "/www/luci-static",
+    "/www/luci-static/quickstart",
+    "/usr/lib/lua/luci/view",
+    "/usr/lib/lua/luci/view/quickstart"
+  ],
+  "before": [
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:775:directory",
+    "0:775:directory",
+    "0:775:directory",
+    "0:775:directory"
+  ],
+  "after": [
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory"
+  ],
+  "configurationHashes": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\n",
+  "storageApplyCount": 0,
+  "sandboxPresent": false,
+  "scope": "fixed root-owned installation parents in new blank disposable VM only; no automatic production permission repair"
+}

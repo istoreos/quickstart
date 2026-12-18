@@ -1,0 +1,39 @@
+{
+  "status": "passed-one-native-128-unmount-and-preserved-files",
+  "checks": [
+    "same original key has one succeeded task",
+    "128 journaled actual unmounts; no table filesystem or fstab effect",
+    "all 128 partition and filesystem UUIDs remain and mounts are released",
+    "complete fstab Docker registry and base generation unchanged by preparation",
+    "actual GPT primary and backup edge bytes unchanged",
+    "single durable task respects unchanged record and byte budgets",
+    "actual unmount result grants read-only planning readiness",
+    "sentinel 1 file hardlink inode mode owner and UUID preserved by original mount flow",
+    "sentinel 2 file hardlink inode mode owner and UUID preserved by original mount flow",
+    "only the two explicitly requested sentinel filesystems remounted",
+    "original preparation and preexisting source history bytes preserved"
+  ],
+  "acceptances": [
+    {
+      "key": "m5-editor-prep-retain-0-r1",
+      "label": "explicit preserve-file remount",
+      "state": "succeeded",
+      "taskId": "135a7bda81a399201509d9639daee06260290ae24fbe172b95601e82302b3461"
+    },
+    {
+      "key": "m5-editor-prep-retain-1-r1",
+      "label": "explicit preserve-file remount",
+      "state": "succeeded",
+      "taskId": "e73c9059f728398a6f63e3fb4a064639bc3c13dd2ee51f3bdb42ad818165007f"
+    }
+  ],
+  "layoutApplyCount": 0,
+  "formatCount": 0,
+  "rebootCount": 0,
+  "taskId": "97e06806cf74cd49b93d7f5845536ce5fa748dcb6ef4062def3266f4eafbdca3",
+  "taskSHA256": "13629b6fa6374c5f4a5d0d25fe9e92aa7fac528821fcf230d6590cd9e76c56dd",
+  "journalRecords": 11,
+  "durableBytes": 455486,
+  "applyPayloadBytes": 388838,
+  "configurationAfterExplicitRemounts": "ebe9bc051b10d0ac527806539c12b241ee780992757f2ec945a5433259b261b9  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n"
+}

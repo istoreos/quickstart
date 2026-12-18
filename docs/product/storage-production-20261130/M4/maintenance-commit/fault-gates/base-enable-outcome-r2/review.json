@@ -1,0 +1,60 @@
+{
+  "status": "passed-actual-v5-root-enable",
+  "scope": "actual v5 root enable only; no base commit",
+  "checks": [
+    "actual new kernel boot",
+    "fixed new DMI/actual serial",
+    "same immutable firmware",
+    "original task and volume identity retained",
+    "actual managed root upper/work",
+    "complete writable EXT4 backing",
+    "actual mounted filesystem UUID retained",
+    "anchor content/mode/owner preserved",
+    "native root directory permissions",
+    "control remains outside root volume",
+    "marker binds original LV/VG/FS",
+    "backend reconciles original enable success",
+    "persisted actual boot/root result",
+    "actual active root boot recorded",
+    "no restore intent manufactured during enable"
+  ],
+  "taskId": "9f237c202701001973e5541b2cc536c1581d215a9964e112cb52e9aa8ae5a775",
+  "bootId": "4f6f3363-c85e-4358-b0fd-d8d1e4dd6c29",
+  "root": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "9f237c202701001973e5541b2cc536c1581d215a9964e112cb52e9aa8ae5a775",
+    "beforeBootId": "3388226e-4d5b-4814-aa1e-d14b0346ec8d",
+    "observedBootId": "4f6f3363-c85e-4358-b0fd-d8d1e4dd6c29",
+    "firmwareId": "b772ada34e8a3de391a8292defdde4b0d4181fbc4302ace53ba914db46861b86",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "ba7db794c5225d293986fbf4",
+      "source": {
+        "key": "serial:QS-M4-COMMIT-ROOT",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.ba7db794c5225d293986fbf4",
+      "vgName": "qs_ba7db794c5225d293986fbf4",
+      "poolName": "apps",
+      "pvUUID": "7CJ9o6-DLaw-nJX6-njsp-eavj-tML9-dSeIz0",
+      "vgUUID": "mDwtJn-twYA-32PY-k8fV-72VV-sk81-Mjo1go",
+      "poolUUID": "zFpfR5-blqN-Qmzu-3o3P-rfFK-gzXn-sVNMG3",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "ce09ae6903306fe57f06c043",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "4dAPqh-NEiJ-I9vv-Ufax-3daN-4ID6-hPMxQX",
+      "poolId": "ba7db794c5225d293986fbf4",
+      "name": "vol_ce09ae6903306fe57f06c043",
+      "purpose": "generic",
+      "fsUUID": "3499c378-9da1-4f86-bc55-d15b8ff3fb90",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-02T08:04:00.01186758Z"
+  },
+  "originalEnableTaskSHA256": "a373cd38fac22eb9fc4c7a016b46b0b4e874bfe3abc060c0458f4b37543107ab"
+}

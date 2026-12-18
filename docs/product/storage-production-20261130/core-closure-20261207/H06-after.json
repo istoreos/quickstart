@@ -1,0 +1,42 @@
+{
+  "status": "passed-H06-native-preservation",
+  "bootId": "7ac53dfb-fadd-44f2-812d-a7cd822284e0",
+  "checks": [
+    "protected bytes/UUIDs retained",
+    "registry bytes/UUIDs retained",
+    "k1 bytes/UUIDs retained",
+    "installed bytes/UUIDs retained",
+    "35 original task bytes retained and exactly one homepage task added",
+    "complete original mount table kept, only the new EXT4 mount added",
+    "only new partition UUID fstab section added with boot disabled",
+    "same boot with no reboot"
+  ],
+  "taskCount": 36,
+  "newTaskId": "9bb3557ef7b8de34d6c0d633b0d2ae215470ad23350cac75d50ae48ed0441aa4",
+  "result": {
+    "taskId": "9bb3557ef7b8de34d6c0d633b0d2ae215470ad23350cac75d50ae48ed0441aa4",
+    "state": "succeeded",
+    "partition": "/dev/sdb2",
+    "filesystemUUID": "2d13b673-0be8-482b-b339-829e8113351a",
+    "mounts": [
+      "/mnt/vio3-0"
+    ],
+    "automaticMount": "false"
+  },
+  "fstabAddedLines": [
+    "fstab.quickstart_storage_2d13b6730be8482bb339829e8113351a.enabled='0'",
+    "fstab.quickstart_storage_2d13b6730be8482bb339829e8113351a.fstype='ext4'",
+    "fstab.quickstart_storage_2d13b6730be8482bb339829e8113351a.target='/mnt/vio3-0'",
+    "fstab.quickstart_storage_2d13b6730be8482bb339829e8113351a.uuid='2d13b673-0be8-482b-b339-829e8113351a'",
+    "fstab.quickstart_storage_2d13b6730be8482bb339829e8113351a=mount"
+  ],
+  "addedMounts": [
+    "40 27 8:18 / /mnt/vio3-0 rw,noatime shared:6 - ext4 /proc/self/fd/10 rw"
+  ],
+  "originalK1FileProof": "2ed00638e309165efb0b76d2b8f571b96bbfc9dc637933ed1f6e25ac49f0cf98  /mnt/vio3-1/qs-core-k1-preserve\n13:2\n",
+  "nativeApplies": 1,
+  "newPartitions": 1,
+  "newFormats": 1,
+  "reboots": 0,
+  "memAvailableKiB": 1680256
+}

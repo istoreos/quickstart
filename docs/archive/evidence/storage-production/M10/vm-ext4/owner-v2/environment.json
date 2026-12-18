@@ -1,0 +1,68 @@
+{
+  "id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+  "displayName": "QuickStart M10 single GPT EXT4 VM fixture",
+  "kind": "virtual_machine",
+  "imageId": "00000000-0000-7000-8000-000000001010",
+  "createSource": "image",
+  "generation": 1,
+  "desiredState": "stopped",
+  "actualState": "stopped",
+  "health": {
+    "status": "healthy",
+    "reasons": []
+  },
+  "autostart": true,
+  "shutdownTimeoutSeconds": 30,
+  "bootOrder": "disk",
+  "secureBoot": false,
+  "usbDevices": [],
+  "resources": {
+    "cpu": {
+      "requested": 1,
+      "effective": 1,
+      "capability": {
+        "status": "supported",
+        "reason": "incus_config_observed"
+      }
+    },
+    "memoryBytes": {
+      "requested": 805306368,
+      "effective": 805306368,
+      "capability": {
+        "status": "supported",
+        "reason": "incus_config_observed"
+      }
+    },
+    "swapBytes": {
+      "requested": 0,
+      "effective": null,
+      "capability": {
+        "status": "unknown",
+        "reason": "host_swap_accounting_unavailable"
+      }
+    },
+    "rootDiskBytes": {
+      "requested": null,
+      "effective": null,
+      "capability": {
+        "status": "unsupported",
+        "reason": "ext4_dir_quota_unsupported"
+      }
+    }
+  },
+  "capabilities": {
+    "environment.virtual_machine": {
+      "status": "supported",
+      "reason": "runtime_configured"
+    }
+  },
+  "lanIdentity": {
+    "macAddress": "3a:36:d2:92:62:ad",
+    "ipAddresses": [],
+    "hostname": "lh-01a207c79f607b12894949ba7829090d",
+    "observedAt": "2026-11-23T09:41:02.013797732Z"
+  },
+  "createdAt": "2026-11-23T09:40:52.704786735Z",
+  "updatedAt": "2026-11-23T09:41:02.013797732Z",
+  "observedAt": "2026-11-23T09:41:02.013797732Z"
+}

@@ -1,0 +1,73 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "app": "docker",
+      "width": 1440,
+      "invalidRegistrationVisible": true,
+      "nativeSettingsPreserved": true
+    },
+    {
+      "app": "host",
+      "width": 1440,
+      "invalidRegistrationVisible": true,
+      "nativeSettingsPreserved": true
+    },
+    {
+      "app": "docker",
+      "width": 390,
+      "invalidRegistrationVisible": true,
+      "nativeSettingsPreserved": true
+    },
+    {
+      "app": "host",
+      "width": 390,
+      "invalidRegistrationVisible": true,
+      "nativeSettingsPreserved": true
+    }
+  ],
+  "errors": [
+    "XHR request aborted by browser",
+    "XHR request aborted by browser",
+    "XHR request aborted by browser",
+    "XHR request aborted by browser",
+    "XHR request aborted by browser",
+    "XHR request aborted by browser"
+  ],
+  "httpFailures": [],
+  "blockedWrites": [
+    {
+      "method": "POST",
+      "path": "/ubus/"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/admin/ubus"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/admin/ubus"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/admin/ubus"
+    },
+    {
+      "method": "POST",
+      "path": "/ubus/"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/admin/ubus"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/admin/ubus"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/admin/ubus"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'XHR request aborted by browser',\n+   'XHR request aborted by browser',\n+   'XHR request aborted by browser',\n+   'XHR request aborted by browser',\n+   'XHR request aborted by browser',\n+   'XHR request aborted by browser'\n+ ]\n- []\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-native-service-boundary-live.cjs:21:10"
+}

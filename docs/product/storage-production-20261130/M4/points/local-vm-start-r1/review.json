@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "action": "start",
+  "checks": [
+    "same outer boot and root remains observation only",
+    "exact owned private directory",
+    "VM has never started from this directory",
+    "same copied kernel",
+    "unchanged private copied parents",
+    "private backing chain before start base",
+    "private backing chain before start nvme"
+  ],
+  "sourceWrites": 0,
+  "disposableDisk": {
+    "file": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-restore-local-20261201/merge-probe.raw",
+    "bytes": 268435456,
+    "serial": "QS-M4F-MERGE-20261201"
+  },
+  "error": "[Errno 13] Permission denied: '/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-restore-local-20261201/qemu.pid'"
+}

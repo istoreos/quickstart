@@ -1,0 +1,18 @@
+{
+  "scope": "design preview only; production components and test VM untouched",
+  "typecheck": "passed: SSD wrapper npm --prefix web run tsc",
+  "designBuild": "passed: scripts/ui-design.sh start; SSD vue-preview output",
+  "productionComponentsUnchanged": [
+    "web/src/pages/index/info/DiskInfo.vue",
+    "web/src/pages/index/components/DiskItem.vue",
+    "web/src/storage/StorageHomeSummary.vue",
+    "web/src/design/StorageHomeSummaryPrototype.vue"
+  ],
+  "preservedOldHomeBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "sources": {
+    "web/src/design/StorageLegacyHomePrototype.vue": "f921f7719e3ac8eaeaeb318c97e86047fe52c43b28d8c00433ac9cb8c21368cb",
+    "web/src/design/StorageHomeReviewPrototype.vue": "1c88c712f33c45a4ccef88981dee09d91e3c2f6923982e6ff6e9b3326c5d2047",
+    "web/vite.design.config.ts": "0bc1e3c858740f9d2b7a7f0c295cb58e3932b83178f30d5b94ebd5defd4c3423"
+  },
+  "manualReview": "Legacy identity text used a hardcoded muted colour; design wrapper now uses homepage theme tokens. Final browser check asserts text contrast >= 4.5."
+}

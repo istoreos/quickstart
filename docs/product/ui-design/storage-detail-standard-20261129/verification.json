@@ -1,0 +1,69 @@
+{
+  "scope": "5180 A design prototype only; no production changes, deployment, or device writes",
+  "status": "passed-design-only-awaiting-human-review",
+  "optimizationCount": 1,
+  "cycles": 2,
+  "suites": {
+    "detail": {
+      "status": "passed-design-only",
+      "checks": 508,
+      "screens": 44,
+      "failures": [],
+      "errors": [],
+      "network": [],
+      "evidence": "round-2/review.json"
+    },
+    "selection": {
+      "status": "passed-design-only",
+      "checks": 440,
+      "screens": 36,
+      "failures": [],
+      "errors": [],
+      "network": [],
+      "evidence": "selection-regression/review.json"
+    },
+    "exit": {
+      "status": "passed-design-only",
+      "checks": 184,
+      "screens": 16,
+      "failures": [],
+      "errors": [],
+      "network": [],
+      "evidence": "exit-regression-final/review.json"
+    },
+    "home": {
+      "status": "passed-design-only",
+      "checks": 164,
+      "screens": 20,
+      "failures": [],
+      "errors": [],
+      "network": [],
+      "evidence": "home-regression/review.json"
+    }
+  },
+  "totalChecks": 1296,
+  "totalScreens": 116,
+  "typecheck": "passed",
+  "designBuild": "passed",
+  "buildOutput": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview",
+  "protectedHomeGitBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "sourceSha256": {
+    "web/src/design/StorageResourceOverviewPrototype.vue": "6557cf25e2e88b0b0419f558b0895912c6b4da09070820f6a7ea6dd5bd2ac295",
+    "web/src/design/StorageDiskFlowPrototype.vue": "a18b7ce471fcdb9be6ddb0f90932997054f5e4c2b97d1119c592b4b08add02ff",
+    "web/src/design/storageDetailReviewPrototype.ts": "d3b244417d3b77e921e991231c25c35bf1874faf82cd6625b34c9ab4a61f6216",
+    "web/src/design/StorageHomeSummaryPrototype.vue": "b291daacbf51f29aaeacc8f56ff76122a790ae7da933d42aaa648d3430e9b5d7"
+  },
+  "manualVisualReview": [
+    "round-2/mounted-summary-1440-dark.png",
+    "round-2/maintenance-expanded-1440-light.png",
+    "round-2/mounted-summary-390-light.png",
+    "round-2/long-mount-path-390-light.png"
+  ],
+  "notes": [
+    "Initial failed checks preserved in round-1.",
+    "selection regression ran before the local contrast correction; selection/navigation logic did not change afterward.",
+    "Exit suite label and fact selector updated to the new approved detail structure; historical evidence preserved.",
+    "Source flow header comment clarified after build; executable code unchanged.",
+    "No physical hardware, boot persistence, or real storage backend qualification claimed."
+  ]
+}

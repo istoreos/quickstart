@@ -1,0 +1,20 @@
+{
+  "base": "3102fec",
+  "red": "Go test -overlay old layout.go: TestConflictingWholeEXT4AndPartitionTableIsNotSingleFilesystem and TestAuxiliaryPartitionLabelsCannotHideAdditionalDataFilesystems both failed, unsafe layouts accepted",
+  "green": "same tests plus TestVerifiedSwapAndEFIMetadataAreExcludedFromTheOnlyDataFilesystem pass after content checks",
+  "standards": {
+    "P2": [
+      "auxiliary partition content not checked",
+      "preview option documented as private-only"
+    ],
+    "suggestion": "derive descriptor paths from actual command attachments"
+  },
+  "spec": {
+    "P2": [
+      "whole-disk EXT4 short-circuited ambiguous MBR",
+      "auxiliary partition labels could hide extra data filesystem"
+    ]
+  },
+  "correction": "whole filesystem conflicts rejected; FAT16/32 and swap geometry validated, BIOS remains unsupported until qualified; private option description corrected and original flag restoration recorded; command descriptor setup centralized",
+  "recheck": "13f0a64...aa8b00f independent Standards and Spec review: no unresolved concrete P1/P2"
+}

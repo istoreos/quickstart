@@ -1,0 +1,66 @@
+{
+  "scope": "record of actual final VM commands, not a replay script; private helper/env remains outside repository",
+  "commands": [
+    {
+      "phase": "artifact-final",
+      "command": "python3 scripts/ops/storage-sandbox-reset-firmware.py --round 4",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "new-vm",
+      "command": "python3 scripts/ops/storage-sandbox-reset-vm.py --round 3 --artifact-round 4 --out docs/product/storage-production-20261130/M4/maintenance-reset/c2/vm-r3",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "cold-boot",
+      "command": "python3 scripts/ops/storage-sandbox-reset-boot.py --vm-round 3 --out docs/product/storage-production-20261130/M4/maintenance-reset/c2/cold-boot-r3",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "deploy-precheck",
+      "command": "python3 scripts/ops/storage-sandbox-reset-deploy-precheck.py --private-helper /tmp/qs-reset-api-private.py --cold-boot docs/product/storage-production-20261130/M4/maintenance-reset/c2/cold-boot-r3/review.json --out docs/product/storage-production-20261130/M4/maintenance-reset/c2/deploy-precheck-r4.json",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "deploy",
+      "command": "ENV_DIR=/tmp/qs-reset-r4-deploy-env DEPLOY_TARGET=quickstart-storage-lab DEPLOY_RELEASE=f4c-reset-c2-runtime-r4 bash scripts/ops/deploy.sh",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "raw-fixture",
+      "command": "python3 scripts/ops/storage-sandbox-restore-v2-prepare.py --private-helper /tmp/qs-reset-api-private.py --lab reset --attempt 2 --candidate docs/product/storage-production-20261130/M4/maintenance-reset/c2/candidate-artifacts-r4.json --boot 08503133-a840-437e-8802-33ba8e633524 --out docs/product/storage-production-20261130/M4/maintenance-reset/c2/raw-prepare-r2",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "base-data",
+      "command": "python3 scripts/ops/storage-sandbox-reset-data.py --private-helper /tmp/qs-reset-api-private.py --fixture docs/product/storage-production-20261130/M4/maintenance-reset/c2/raw-prepare-r2/fixture.json --phase base --attempt 2 --out docs/product/storage-production-20261130/M4/maintenance-reset/c2/base-data-r2",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "enable-once",
+      "command": "python3 scripts/ops/storage-sandbox-restore-v2-enable.py --private-helper /tmp/qs-reset-api-private.py --lab reset --attempt 2 --candidate docs/product/storage-production-20261130/M4/maintenance-reset/c2/candidate-artifacts-r4.json --fixture docs/product/storage-production-20261130/M4/maintenance-reset/c2/raw-prepare-r2/fixture.json --out docs/product/storage-production-20261130/M4/maintenance-reset/c2/enable-r2",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "enable-outcome",
+      "command": "python3 scripts/ops/storage-sandbox-restore-v2-enable-outcome.py --private-helper /tmp/qs-reset-api-private.py --lab reset --request docs/product/storage-production-20261130/M4/maintenance-reset/c2/enable-r2/review.json --out docs/product/storage-production-20261130/M4/maintenance-reset/c2/enable-outcome-r2",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "running-data",
+      "command": "python3 scripts/ops/storage-sandbox-reset-data.py --private-helper /tmp/qs-reset-api-private.py --fixture docs/product/storage-production-20261130/M4/maintenance-reset/c2/raw-prepare-r2/fixture.json --phase running --attempt 2 --enabled docs/product/storage-production-20261130/M4/maintenance-reset/c2/enable-outcome-r2/review.json --base-data docs/product/storage-production-20261130/M4/maintenance-reset/c2/base-data-r2/review.json --out docs/product/storage-production-20261130/M4/maintenance-reset/c2/running-data-r2",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "reset-once",
+      "command": "python3 scripts/ops/storage-sandbox-reset-live.py --private-helper /tmp/qs-reset-api-private.py --data docs/product/storage-production-20261130/M4/maintenance-reset/c2/running-data-r2/review.json --candidate docs/product/storage-production-20261130/M4/maintenance-reset/c2/candidate-artifacts-r4.json --attempt 2 --out docs/product/storage-production-20261130/M4/maintenance-reset/c2/reset-live-r2",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    },
+    {
+      "phase": "reset-outcome-readonly",
+      "command": "python3 scripts/ops/storage-sandbox-reset-outcome.py --private-helper /tmp/qs-reset-api-private.py --request docs/product/storage-production-20261130/M4/maintenance-reset/c2/reset-live-r2/review.json --out docs/product/storage-production-20261130/M4/maintenance-reset/c2/reset-outcome-r2-readonly",
+      "result": "passed within stated scope; do not replay real apply or fixture commands"
+    }
+  ],
+  "ordinaryBoot": "one explicit sync; reboot after persisting later-boot-request-r2.json, then read-only original histories/sentinel/root/point/whole-unmounted-peer evidence; no reset apply"
+}

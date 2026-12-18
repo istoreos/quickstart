@@ -1,0 +1,137 @@
+{
+  "status": "stopped-preserve-original-tasks-and-MBR-fixture",
+  "label": "batch",
+  "bootId": "06db6eb3-21cc-449b-894a-505a898ddda1",
+  "checks": [
+    "exact new boot, source identity, original MBR slots and mounted UUIDs fenced",
+    "1440-light real background refresh preserves target, confirmation DOM/focus and scroll",
+    "1440-light cancel exits with no unmount or layout effects",
+    "1440-dark real background refresh preserves target, confirmation DOM/focus and scroll",
+    "1440-dark cancel exits with no unmount or layout effects",
+    "390-light real background refresh preserves target, confirmation DOM/focus and scroll",
+    "390-light cancel exits with no unmount or layout effects",
+    "390-dark real background refresh preserves target, confirmation DOM/focus and scroll",
+    "390-dark cancel exits with no unmount or layout effects",
+    "unmount discarded acceptance resolves only the original key; one succeeded native task",
+    "actual preparation preserves old files, hardlinks/UUIDs and full filesystem bytes; readonly probe returns unmounted",
+    "all original deletions precede one explicit GPT draft; count/slider/name edits do not write MBR",
+    "cancel discard preserves GPT/create drafts and restores enabled review action"
+  ],
+  "screens": [
+    "preparation-1440-light.png",
+    "acknowledged-1440-light.png",
+    "preparation-1440-dark.png",
+    "acknowledged-1440-dark.png",
+    "preparation-390-light.png",
+    "acknowledged-390-light.png",
+    "preparation-390-dark.png",
+    "acknowledged-390-dark.png",
+    "unmounted-mobile-dark.png",
+    "all-deletions-staged.png",
+    "gpt-draft-mobile-dark.png",
+    "discard-confirmation-mobile-dark.png",
+    "review-mobile-dark.png"
+  ],
+  "errors": [],
+  "submissions": [
+    {
+      "kind": "unmount",
+      "key": "b9ccc0213a8401c275197480df3d0c90",
+      "bytes": 14106,
+      "operations": 2,
+      "state": "succeeded",
+      "taskId": "37660314521c7323136e7ccb6b119672b0e1ba6b582835da8f8bf9251f4a14e5",
+      "acceptanceCode": 0,
+      "task": {
+        "id": "37660314521c7323136e7ccb6b119672b0e1ba6b582835da8f8bf9251f4a14e5",
+        "state": "succeeded",
+        "steps": [
+          {
+            "name": "核对MBR整盘实际卸载准备范围",
+            "state": "succeeded"
+          },
+          {
+            "name": "重新核对整份计划、来源及挂载位置",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p1 · 卸载文件系统（保留开机配置）",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p1 · 核实实际卸载结果",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p2 · 卸载文件系统（保留开机配置）",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p2 · 核实实际卸载结果",
+            "state": "succeeded"
+          },
+          {
+            "name": "读取执行后实际状态",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 2,
+            "name": "卸载实际文件系统",
+            "state": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "layout",
+      "key": "ca0ec42c65b1f9a32a4d30a0b9a5fd85",
+      "bytes": 14079,
+      "operations": 6,
+      "state": "acceptance-unknown",
+      "taskId": "1c49ff107abc03a4f87e8ea40de956570718345270c37fb2df81c88ef768adf1",
+      "acceptanceCode": 0,
+      "task": {
+        "id": "1c49ff107abc03a4f87e8ea40de956570718345270c37fb2df81c88ef768adf1",
+        "state": "failed",
+        "steps": [
+          {
+            "name": "应用已确认的整份硬盘调整方案",
+            "state": "failed",
+            "error": "FOREIGN_SIGNATURE: 存在未获准清空的结构：vfat"
+          },
+          {
+            "name": "读取执行后实际状态",
+            "state": "not-run"
+          },
+          {
+            "commandsSucceeded": 2,
+            "name": "原子保存UUID开机挂载",
+            "state": "succeeded"
+          },
+          {
+            "name": "完成全部分区变更并核对实际范围",
+            "state": "failed",
+            "error": "FOREIGN_SIGNATURE: 存在未获准清空的结构：vfat"
+          },
+          {
+            "commandsSucceeded": 3,
+            "name": "应用已确认MBR清空及GPT重建",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "应用已确认分区表变更",
+            "state": "succeeded"
+          }
+        ]
+      }
+    }
+  ],
+  "layoutApplyCount": 1,
+  "unmountApplyCount": 1,
+  "otherWriteCount": 0,
+  "preflights": 2,
+  "beforeConfiguration": "7a2c7532ecea5cd9508ee9ba12ddc23463c0429a781053df3c17718c4df7c625  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json",
+  "expectedFirstName": "MBR 与照片",
+  "failure": "AssertionError [ERR_ASSERTION]: [{\"name\":\"应用已确认的整份硬盘调整方案\",\"state\":\"failed\",\"error\":\"FOREIGN_SIGNATURE: 存在未获准清空的结构：vfat\"},{\"name\":\"读取执行后实际状态\",\"state\":\"not-run\"},{\"commandsSucceeded\":2,\"name\":\"原子保存UUID开机挂载\",\"state\":\"succeeded\"},{\"name\":\"完成全部分区变更并核对实际范围\",\"state\":\"failed\",\"error\":\"FOREIGN_SIGNATURE: 存在未获准清空的结构：vfat\"},{\"commandsSucceeded\":3,\"name\":\"应用已确认MBR清空及GPT重建\",\"state\":\"succeeded\"},{\"commandsSucceeded\":1,\"name\":\"应用已确认分区表变更\",\"state\":\"succeeded\"}]\n+ actual - expected\n\n+ 'failed'\n- 'succeeded'\n\n    at discarded (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-mbr-live.cjs:34:168)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-mbr-live.cjs:44:1145"
+}

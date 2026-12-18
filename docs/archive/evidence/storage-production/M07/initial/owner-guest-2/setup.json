@@ -1,0 +1,87 @@
+{
+  "state": "ready",
+  "mode": "configured",
+  "dataRoot": {
+    "path": "/mnt/quickstart-m07-3d0a/lighthost",
+    "mountPath": "/mnt/quickstart-m07-3d0a",
+    "filesystem": "ext4",
+    "capacityBytes": 4141580288,
+    "availableBytes": 3799478272,
+    "managed": true
+  },
+  "releaseId": "0.3.0-r87",
+  "checks": [
+    {
+      "id": "architecture",
+      "status": "pass",
+      "reason": "ready",
+      "message": "宿主架构符合 x86_64 产品范围",
+      "blocking": true
+    },
+    {
+      "id": "data-root",
+      "status": "pass",
+      "reason": "ready",
+      "message": "LightHost 数据目录位于独立挂载分区",
+      "blocking": true
+    },
+    {
+      "id": "filesystem",
+      "status": "pass",
+      "reason": "ready",
+      "message": "数据分区使用 EXT4",
+      "blocking": true
+    },
+    {
+      "id": "managed-root",
+      "status": "pass",
+      "reason": "ready",
+      "message": "数据目录由 LightHost 管理",
+      "blocking": true
+    },
+    {
+      "id": "available-space",
+      "status": "pass",
+      "reason": "ready",
+      "message": "数据分区空间满足当前最低要求",
+      "blocking": true
+    },
+    {
+      "id": "runtime",
+      "status": "pass",
+      "reason": "ready",
+      "message": "统一运行时已完整安装",
+      "blocking": true
+    },
+    {
+      "id": "br-lan",
+      "status": "pass",
+      "reason": "ready",
+      "message": "宿主 LAN bridge 已就绪",
+      "blocking": true
+    },
+    {
+      "id": "lighthost-lan",
+      "status": "pass",
+      "reason": "ready",
+      "message": "LightHost 独立 LAN 已就绪",
+      "blocking": true
+    },
+    {
+      "id": "kvm",
+      "status": "pass",
+      "reason": "ready",
+      "message": "KVM 硬件加速设备已就绪",
+      "blocking": false
+    },
+    {
+      "id": "vhost-vsock",
+      "status": "pass",
+      "reason": "ready",
+      "message": "VM 来宾通信设备已就绪",
+      "blocking": false
+    }
+  ],
+  "nextAction": "continue",
+  "observedAt": "2026-11-22T21:28:46.935748855Z"
+}

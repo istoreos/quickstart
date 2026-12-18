@@ -1,0 +1,78 @@
+{
+  "scope": "R3 minimum LuCI shell diagnostic; all non-GET blocked locally; no sandbox UI opened",
+  "requests": [
+    {
+      "path": "/ubus/",
+      "method": "POST",
+      "rpc": [
+        {
+          "jsonrpc": "2.0",
+          "method": "list",
+          "sessionMatches": false,
+          "sessionIsZero": false
+        }
+      ]
+    },
+    {
+      "path": "/cgi-bin/luci/admin/ubus",
+      "method": "POST",
+      "rpc": [
+        {
+          "jsonrpc": "2.0",
+          "method": "call",
+          "parameterCount": 4,
+          "sessionMatches": true,
+          "sessionIsZero": false,
+          "object": "uci",
+          "operation": "get",
+          "argumentKeys": [
+            "config"
+          ]
+        },
+        {
+          "jsonrpc": "2.0",
+          "method": "call",
+          "parameterCount": 4,
+          "sessionMatches": true,
+          "sessionIsZero": false,
+          "object": "luci",
+          "operation": "getFeatures",
+          "argumentKeys": []
+        },
+        {
+          "jsonrpc": "2.0",
+          "method": "call",
+          "parameterCount": 4,
+          "sessionMatches": true,
+          "sessionIsZero": false,
+          "object": "file",
+          "operation": "list",
+          "argumentKeys": [
+            "path"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/cgi-bin/luci/admin/ubus",
+      "method": "POST",
+      "rpc": [
+        {
+          "jsonrpc": "2.0",
+          "method": "call",
+          "parameterCount": 4,
+          "sessionMatches": true,
+          "sessionIsZero": false,
+          "object": "uci",
+          "operation": "changes",
+          "argumentKeys": []
+        }
+      ]
+    }
+  ],
+  "errors": [
+    "XHR request aborted by browser",
+    "XHR request aborted by browser",
+    "XHR request aborted by browser"
+  ]
+}

@@ -1,0 +1,4831 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-23T00:54:45.413698227Z",
+  "architecture": "amd64",
+  "runtime": "go1.26.11",
+  "os": "linux",
+  "kernel": "6.6.144",
+  "readState": "fresh",
+  "resources": [
+    {
+      "reference": "ccb43c1ee3bf736ff3144fc1",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "8398ea341e0f92550db73c4b",
+      "kind": "md",
+      "parents": [
+        "dcff62a59e5b53b4d9076e60",
+        "ccb43c1ee3bf736ff3144fc1"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "267386880",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "bffe5825e70b78b83bc6bd48",
+      "kind": "filesystem",
+      "parents": [
+        "8398ea341e0f92550db73c4b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "267386880",
+        "filesystemBytes": "267386880",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "dcff62a59e5b53b4d9076e60",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d758ab52fe665d6322614170",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "a8d4e30da4013d859eca804c",
+      "kind": "md",
+      "parents": [
+        "d758ab52fe665d6322614170",
+        "631cd356d2560ecc3d1025c7"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "267386880",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "2676b1b2781483b5695c19e4",
+      "kind": "filesystem",
+      "parents": [
+        "a8d4e30da4013d859eca804c"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "267386880",
+        "filesystemBytes": "267386880",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "631cd356d2560ecc3d1025c7",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "9edb7483c65c3f8e8ee504ff",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "134217728",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "ef7a35d6a21078b332fb777d",
+      "kind": "partition",
+      "parents": [
+        "9edb7483c65c3f8e8ee504ff"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "132120576",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "fcb636d97fb7c16c650435b9",
+      "kind": "filesystem",
+      "parents": [
+        "ef7a35d6a21078b332fb777d"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "132120576",
+        "filesystemBytes": "132120576",
+        "usedBytes": "112640",
+        "availableBytes": "108689408",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "053a6aa5655040f06660d8ef",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "7ba1c36b6a0e0096181bb1a0",
+      "kind": "partition",
+      "parents": [
+        "053a6aa5655040f06660d8ef"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "3796dfcaf49ec3b94fe7ccae",
+      "kind": "filesystem",
+      "parents": [
+        "7ba1c36b6a0e0096181bb1a0"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "a348ab9eecb5a7726438bc19",
+      "kind": "partition",
+      "parents": [
+        "053a6aa5655040f06660d8ef"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c8c558af44877893332b0a37",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "32ca0d52258a6b0ca9066501",
+      "kind": "partition",
+      "parents": [
+        "c8c558af44877893332b0a37"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "47dcc777c53730f96a2aae71",
+      "kind": "filesystem",
+      "parents": [
+        "32ca0d52258a6b0ca9066501"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "f37f4ca9bc3108658f518579",
+      "kind": "partition",
+      "parents": [
+        "c8c558af44877893332b0a37"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "0bfb5952fd3d2ce5861db898",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "81e360346d9528070110c9c7",
+      "kind": "partition",
+      "parents": [
+        "0bfb5952fd3d2ce5861db898"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "961ae8fb484a96466d7f1cb5",
+      "kind": "filesystem",
+      "parents": [
+        "81e360346d9528070110c9c7"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "071e748da5ae103b81e5313f",
+      "kind": "partition",
+      "parents": [
+        "0bfb5952fd3d2ce5861db898"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "f8ab3510e8867100d0d3dc25",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4c5a1e86f03deeedcf9f5a7d",
+      "kind": "partition",
+      "parents": [
+        "f8ab3510e8867100d0d3dc25"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "1161f537ec065f41841f661b",
+      "kind": "filesystem",
+      "parents": [
+        "4c5a1e86f03deeedcf9f5a7d"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "7a6333a5ab7bd4f917e35ea9",
+      "kind": "partition",
+      "parents": [
+        "f8ab3510e8867100d0d3dc25"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "9c257e2febb64452782d525a",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "801abc2096b6f68c95a45012",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "e0adab6184e68534a9411fef",
+      "kind": "partition",
+      "parents": [
+        "801abc2096b6f68c95a45012"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "10734c10f8bf2620bf4e392d",
+      "kind": "filesystem",
+      "parents": [
+        "e0adab6184e68534a9411fef"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "0a6a995219b22cec08f60d02",
+      "kind": "partition",
+      "parents": [
+        "801abc2096b6f68c95a45012"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "1a6fcd74defc52fad4b7aa91",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d8015267a20eac567d72de0d",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "91a3f167181c97a5a5f182f8",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "5147367830ebc1d62b669f52",
+      "kind": "filesystem",
+      "parents": [
+        "91a3f167181c97a5a5f182f8"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "eb22d669cc54814b456ee6fb",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "00cabd27ae15ab95be10a577",
+      "kind": "partition",
+      "parents": [
+        "eb22d669cc54814b456ee6fb"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "97470f524b9e69359ac9cdee",
+      "kind": "filesystem",
+      "parents": [
+        "00cabd27ae15ab95be10a577"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "802f311957f2a3ac5a37a57a",
+      "kind": "partition",
+      "parents": [
+        "eb22d669cc54814b456ee6fb"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "843ad72241b2041976ba420e",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "685b638e65e426e0225fdfaa",
+      "kind": "partition",
+      "parents": [
+        "843ad72241b2041976ba420e"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4e81ee9dc6567f42d087e1fb",
+      "kind": "filesystem",
+      "parents": [
+        "685b638e65e426e0225fdfaa"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "9e2e8a1f2d46da65b49ce540",
+      "kind": "partition",
+      "parents": [
+        "843ad72241b2041976ba420e"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "ea1b590e657c2fcc282315e6",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4049f79cee54865166b4df7b",
+      "kind": "partition",
+      "parents": [
+        "ea1b590e657c2fcc282315e6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "9f272a77119c11e0d44c6d10",
+      "kind": "filesystem",
+      "parents": [
+        "4049f79cee54865166b4df7b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "7d98cbd362af2f5fc7f6611a",
+      "kind": "partition",
+      "parents": [
+        "ea1b590e657c2fcc282315e6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "0563bc9d34b6ffc5f53b41b0",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "db80a4a67ff1e0cd7e906e3d",
+      "kind": "filesystem",
+      "parents": [
+        "0563bc9d34b6ffc5f53b41b0"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "291d7711ee8dcbf75c52b653",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "134217728",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c8d042829f84973ef899eb5c",
+      "kind": "partition",
+      "parents": [
+        "291d7711ee8dcbf75c52b653"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "41943040",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "63740579fff0e3be39db2676",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "b8b87b923d607066717ac9cd",
+      "kind": "partition",
+      "parents": [
+        "63740579fff0e3be39db2676"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "ff5e77131899122245e7af3f",
+      "kind": "filesystem",
+      "parents": [
+        "b8b87b923d607066717ac9cd"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c05f0265b785b042dcd7aa74",
+      "kind": "partition",
+      "parents": [
+        "63740579fff0e3be39db2676"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "2520963eb733543c9676896b",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "0c70089b05b7187e0983cb27",
+      "kind": "partition",
+      "parents": [
+        "2520963eb733543c9676896b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "2ebb8a581f9882b069891d47",
+      "kind": "filesystem",
+      "parents": [
+        "0c70089b05b7187e0983cb27"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "28aec705f73dc1741582ec3e",
+      "kind": "partition",
+      "parents": [
+        "2520963eb733543c9676896b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "2e1e7bcc1193724c96e045c8",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "100663296",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "932a09fff5daaaf55d4ecbec",
+      "kind": "partition",
+      "parents": [
+        "2e1e7bcc1193724c96e045c8"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "83869184",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "8c70a0dddea30874c9a80dbb",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "100663296",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "39d165095c8bcc9b8415e503",
+      "kind": "partition",
+      "parents": [
+        "8c70a0dddea30874c9a80dbb"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "83869184",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "859e7d6a00a45a33846d1353",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "100663296",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "1a3ec17fec8062db44055a0e",
+      "kind": "partition",
+      "parents": [
+        "859e7d6a00a45a33846d1353"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "83865600",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d11a38d429eb1f76e0175ef7",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "100663296",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "41b1eec93a1bf319052a23b1",
+      "kind": "partition",
+      "parents": [
+        "d11a38d429eb1f76e0175ef7"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "83865600",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "0ac2bb387cc4836941d6d1a2",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "100663296",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "ee3d3076e301d73f80da4db2",
+      "kind": "partition",
+      "parents": [
+        "0ac2bb387cc4836941d6d1a2"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "83865600",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c687522e482cc3e78a984ec7",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "100663296",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "8fd5178e4853c93e94b5c346",
+      "kind": "partition",
+      "parents": [
+        "c687522e482cc3e78a984ec7"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "83865600",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "89ed5ccbbc9932b3b6bc2d9a",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "afee50a6a86f1020d81294ae",
+      "kind": "lv",
+      "parents": [
+        "bea31d6c2ea8adb1f3bb9bc1"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "63f556c7edf15c5e2950f98e",
+      "kind": "thin-pool",
+      "parents": [
+        "bea31d6c2ea8adb1f3bb9bc1"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "536870912",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 10.205078125,
+        "dataUsedPercent": 0,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "bebb083bb9a8ccceeae9e5b1",
+      "kind": "lv",
+      "parents": [
+        "bea31d6c2ea8adb1f3bb9bc1"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "536870912",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "5392c20806e29597023707cf",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d6150e6a8b1ade6578699aac",
+      "kind": "lv",
+      "parents": [
+        "4da914435956a66cb5e3dd04"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "f240e03cbe070fa0c39e5103",
+      "kind": "thin-pool",
+      "parents": [
+        "4da914435956a66cb5e3dd04"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "985661440",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 10.2294921875,
+        "dataUsedPercent": 0.4654255319148936,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c11d288be6341a9b3e5fc589",
+      "kind": "lv",
+      "parents": [
+        "f240e03cbe070fa0c39e5103"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "134217728",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "a52a16a714679e6367cb6923",
+      "kind": "filesystem",
+      "parents": [
+        "c11d288be6341a9b3e5fc589"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "134217728",
+        "filesystemBytes": "134217728",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "072986b0dccbdaa4155e6565",
+      "kind": "lv",
+      "parents": [
+        "4da914435956a66cb5e3dd04"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "985661440",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "df1c2c2949ac2f6daf37ec9b",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4f1062ba9f773f227ea6754d",
+      "kind": "partition",
+      "parents": [
+        "df1c2c2949ac2f6daf37ec9b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "0c82758c86e8eb424d224a4a",
+      "kind": "filesystem",
+      "parents": [
+        "4f1062ba9f773f227ea6754d"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": "3358720",
+        "availableBytes": "50622464",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "63616f3b9af56cbce9312382",
+      "kind": "partition",
+      "parents": [
+        "df1c2c2949ac2f6daf37ec9b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1004535808",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "90ac3f04a98cb1b989432ebe",
+      "kind": "lv",
+      "parents": [
+        "d60935a7e28443018bc8b8e6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "b37ecc5cc938a9844a942753",
+      "kind": "thin-pool",
+      "parents": [
+        "d60935a7e28443018bc8b8e6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "918552576",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 10.2783203125,
+        "dataUsedPercent": 2.0619292237442925,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "0c8141434cfdfd607abe58eb",
+      "kind": "lv",
+      "parents": [
+        "b37ecc5cc938a9844a942753"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "befbfaa8778d7a9fd068be22",
+      "kind": "filesystem",
+      "parents": [
+        "0c8141434cfdfd607abe58eb"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": "9785344",
+        "availableBytes": "44195840",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "89032a4f65579b6849439aa7",
+      "kind": "lv",
+      "parents": [
+        "d60935a7e28443018bc8b8e6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "918552576",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "141f3d7fbf6fb9ead555d617",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "9a06732bf50d15da6595f1c5",
+      "kind": "partition",
+      "parents": [
+        "141f3d7fbf6fb9ead555d617"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "66060288",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "a656e18f2837e94b71002c4a",
+      "kind": "partition",
+      "parents": [
+        "141f3d7fbf6fb9ead555d617"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "e533bd092b40fcaf15af1742",
+      "kind": "filesystem",
+      "parents": [
+        "a656e18f2837e94b71002c4a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": "3366912",
+        "availableBytes": "50614272",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "ba60c2e966838a7437ae916b",
+      "kind": "partition",
+      "parents": [
+        "141f3d7fbf6fb9ead555d617"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "66060288",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d9b8e1281ad363bc797523aa",
+      "kind": "partition",
+      "parents": [
+        "141f3d7fbf6fb9ead555d617"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "872415232",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "8a9134f71b861c6ec6acfa52",
+      "kind": "lv",
+      "parents": [
+        "263998d0682001e846ceb7bf"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "6845a95a438073ac2db68c3a",
+      "kind": "thin-pool",
+      "parents": [
+        "263998d0682001e846ceb7bf"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "784334848",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 10.205078125,
+        "dataUsedPercent": 0,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "cc380cb677bb8fde6feed25c",
+      "kind": "lv",
+      "parents": [
+        "263998d0682001e846ceb7bf"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "784334848",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "1f5439ead12cb56a033f1960",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "e325b6458c7e47098b2524cc",
+      "kind": "partition",
+      "parents": [
+        "1f5439ead12cb56a033f1960"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c39c5c4cdbbc918458bba780",
+      "kind": "filesystem",
+      "parents": [
+        "e325b6458c7e47098b2524cc"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": "3366912",
+        "availableBytes": "50614272",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "e6d0a967061f1fe0e4a68227",
+      "kind": "partition",
+      "parents": [
+        "1f5439ead12cb56a033f1960"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1004535808",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "aa8e3c9a5ebb821c484f9250",
+      "kind": "lv",
+      "parents": [
+        "224e415bbf8b80055a8a7dff"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "bb9394fb17fc9aae31c1e038",
+      "kind": "thin-pool",
+      "parents": [
+        "224e415bbf8b80055a8a7dff"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "918552576",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 10.2294921875,
+        "dataUsedPercent": 0.4994292237442922,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "888cf35467e4c17185a83eff",
+      "kind": "lv",
+      "parents": [
+        "bb9394fb17fc9aae31c1e038"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "dfbcac220996812beaef365d",
+      "kind": "filesystem",
+      "parents": [
+        "888cf35467e4c17185a83eff"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "fc00b9925688ef060a94f0d1",
+      "kind": "lv",
+      "parents": [
+        "224e415bbf8b80055a8a7dff"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "918552576",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "18245d6930c994e9dcb66e2a",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "7dcdbac4446e721ad795809f",
+      "kind": "partition",
+      "parents": [
+        "18245d6930c994e9dcb66e2a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "66060288",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "fb37ace0019d7627a1b8e1e2",
+      "kind": "partition",
+      "parents": [
+        "18245d6930c994e9dcb66e2a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "2d4d0f46f0dba428bdaad80c",
+      "kind": "partition",
+      "parents": [
+        "18245d6930c994e9dcb66e2a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "66060288",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c1e6e25867406cc6a0e6543e",
+      "kind": "partition",
+      "parents": [
+        "18245d6930c994e9dcb66e2a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "872415232",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "63a11aefc2bb4bd029ac6f62",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "3d04acc6ea6c3ff9b2cab0f0",
+      "kind": "lv",
+      "parents": [
+        "e020e10c6a110390bdab1b3a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "7406f0891aa5f84360366d3c",
+      "kind": "thin-pool",
+      "parents": [
+        "e020e10c6a110390bdab1b3a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "230686720",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 10.2294921875,
+        "dataUsedPercent": 0,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "e9143fe9cdc31ae9285853dd",
+      "kind": "lv",
+      "parents": [
+        "7406f0891aa5f84360366d3c"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "180355072",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c897171ea08da44e0d7b3bd6",
+      "kind": "lv",
+      "parents": [
+        "e020e10c6a110390bdab1b3a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "230686720",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4a7c624dd083fc099aece2fd",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "f51c82a71a74b5551fbede23",
+      "kind": "partition",
+      "parents": [
+        "4a7c624dd083fc099aece2fd"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "66060288",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "a91900e093228d9dcb186b35",
+      "kind": "filesystem",
+      "parents": [
+        "f51c82a71a74b5551fbede23"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "66060288",
+        "filesystemBytes": "66060288",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "ed0e0111fcd6237b51a41480",
+      "kind": "partition",
+      "parents": [
+        "4a7c624dd083fc099aece2fd"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "66060288",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "a1b0c7039888500cf3af027a",
+      "kind": "partition",
+      "parents": [
+        "4a7c624dd083fc099aece2fd"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "15ec32695dd6c08fdc6bfae9",
+      "kind": "filesystem",
+      "parents": [
+        "a1b0c7039888500cf3af027a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": "3375104",
+        "availableBytes": "50606080",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "8ce572d655e2899713787cc3",
+      "kind": "partition",
+      "parents": [
+        "4a7c624dd083fc099aece2fd"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "872415232",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "ac68e86d8aeeef505a02402a",
+      "kind": "lv",
+      "parents": [
+        "d19c4dd767565df2af39bcbf"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "cc9c0526836f15a0dfbed6d4",
+      "kind": "thin-pool",
+      "parents": [
+        "d19c4dd767565df2af39bcbf"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "784334848",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 10.205078125,
+        "dataUsedPercent": 0,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "bcd73bb53308d3a564f829a7",
+      "kind": "lv",
+      "parents": [
+        "d19c4dd767565df2af39bcbf"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "784334848",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c19676f06acfea2e87a01f94",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4a03f791687dc32d23395ae3",
+      "kind": "partition",
+      "parents": [
+        "c19676f06acfea2e87a01f94"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "33d2629ef337210e6a5af91d",
+      "kind": "filesystem",
+      "parents": [
+        "4a03f791687dc32d23395ae3"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": "3366912",
+        "availableBytes": "50614272",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "460c06535fef52e346f275fa",
+      "kind": "partition",
+      "parents": [
+        "c19676f06acfea2e87a01f94"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1004535808",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "84fec6544a82f23745fb6c1a",
+      "kind": "lv",
+      "parents": [
+        "f5b65dc6e730b72d3355e15c"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "45380043a774ca5661b71173",
+      "kind": "thin-pool",
+      "parents": [
+        "f5b65dc6e730b72d3355e15c"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "918552576",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 10.205078125,
+        "dataUsedPercent": 0,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "47c00ae2a6b915352ea9a7e6",
+      "kind": "lv",
+      "parents": [
+        "f5b65dc6e730b72d3355e15c"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "918552576",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c8928c0bb32f8d302fd050bd",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "4294967296",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "7f6aff8a3c3ba9ddce87ba81",
+      "kind": "partition",
+      "parents": [
+        "c8928c0bb32f8d302fd050bd"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "4292870144",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "1265943105bce8e54727048c",
+      "kind": "filesystem",
+      "parents": [
+        "7f6aff8a3c3ba9ddce87ba81"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "4292870144",
+        "filesystemBytes": "4292870144",
+        "usedBytes": "161357824",
+        "availableBytes": "3748802560",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4d32c44a6eb0e82acdf8543b",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "4294967296",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "1ff034bdb3139000d060bbe8",
+      "kind": "partition",
+      "parents": [
+        "4d32c44a6eb0e82acdf8543b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "536870912",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "8e7bbaa4d8625c4af16d8182",
+      "kind": "filesystem",
+      "parents": [
+        "1ff034bdb3139000d060bbe8"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "536870912",
+        "filesystemBytes": "536870912",
+        "usedBytes": "155648",
+        "availableBytes": "473141248",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "af460fd94815cf87e7b02f70",
+      "kind": "partition",
+      "parents": [
+        "4d32c44a6eb0e82acdf8543b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "329616b799417f882950a4d3",
+      "kind": "lv",
+      "parents": [
+        "39213212a3aeba055ca3287a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "4194304",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "79b44e3b34935ff8e3f1a7d2",
+      "kind": "thin-pool",
+      "parents": [
+        "39213212a3aeba055ca3287a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "2134900736",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 12.109375,
+        "dataUsedPercent": 4.435780943025541,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "0b7ca561e84de9890522c066",
+      "kind": "lv",
+      "parents": [
+        "79b44e3b34935ff8e3f1a7d2"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "6d39efe39457f34032b04704",
+      "kind": "filesystem",
+      "parents": [
+        "0b7ca561e84de9890522c066"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": "1073741824",
+        "usedBytes": "2912256",
+        "availableBytes": "947326976",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "56712ce68c30a799842e963b",
+      "kind": "lv",
+      "parents": [
+        "39213212a3aeba055ca3287a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "2134900736",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d9130eb411fd3713be367c81",
+      "kind": "partition",
+      "parents": [
+        "4d32c44a6eb0e82acdf8543b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1608515584",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "048221982975030c70b1763e",
+      "kind": "lv",
+      "parents": [
+        "6f81284044f69b34b6aad0c2"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "896563b328e6bf97e10595e1",
+      "kind": "thin-pool",
+      "parents": [
+        "6f81284044f69b34b6aad0c2"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1522532352",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 10.2294921875,
+        "dataUsedPercent": 0,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "38c85da6d6968874e4eb11cb",
+      "kind": "lv",
+      "parents": [
+        "6f81284044f69b34b6aad0c2"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1522532352",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "b4ac9e74f28352d11a7ce4f6",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "2554331136",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "0efb85ef25d24dced054afb4",
+      "kind": "partition",
+      "parents": [
+        "b4ac9e74f28352d11a7ce4f6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "134217728",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "ee9c8122e371ead2e6c0d32e",
+      "kind": "filesystem",
+      "parents": [
+        "0efb85ef25d24dced054afb4"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "134217728",
+        "filesystemBytes": "133937152",
+        "usedBytes": "9060352",
+        "availableBytes": "124876800",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "5ec628f9386aa0c1a98f8dcf",
+      "kind": "partition",
+      "parents": [
+        "b4ac9e74f28352d11a7ce4f6"
+      ],
+      "state": "fresh",
+      "readOnly": true,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "f9743dfe3a3f3270e8b1cb44",
+      "kind": "filesystem",
+      "parents": [
+        "5ec628f9386aa0c1a98f8dcf"
+      ],
+      "state": "fresh",
+      "readOnly": true,
+      "capacity": {
+        "blockBytes": "268435456",
+        "filesystemBytes": "266338304",
+        "usedBytes": "266338304",
+        "availableBytes": "0",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "0576105ff03c03397039791f",
+      "kind": "partition",
+      "parents": [
+        "b4ac9e74f28352d11a7ce4f6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "75439b76a484b3ea0ff7bd5f",
+      "kind": "filesystem",
+      "parents": [
+        "0576105ff03c03397039791f"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": "2147483648",
+        "usedBytes": "46104576",
+        "availableBytes": "1973297152",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "28b3b0bd839963ecb19d16a9",
+      "kind": "partition",
+      "parents": [
+        "b4ac9e74f28352d11a7ce4f6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "244736",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "90c8dd266f62c891471f3817",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "17179869184",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "842880b55cc46e39b8f7fc16",
+      "kind": "filesystem",
+      "parents": [
+        "90c8dd266f62c891471f3817"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "17179869184",
+        "filesystemBytes": "17179869184",
+        "usedBytes": "2597081088",
+        "availableBytes": "13257043968",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "bc333bc95e58e4e728dbb4a6",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "17179869184",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "da5b976ff2c724e402b17d82",
+      "kind": "partition",
+      "parents": [
+        "bc333bc95e58e4e728dbb4a6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "17163091968",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "907fbbd9fe9d175e506120e8",
+      "kind": "filesystem",
+      "parents": [
+        "da5b976ff2c724e402b17d82"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "17163091968",
+        "filesystemBytes": "17163091968",
+        "usedBytes": "2362957824",
+        "availableBytes": "13542338560",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "34536783806af6b6870f53af",
+      "kind": "disk",
+      "parents": [],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "68719476736",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "67702f2995d8f95e658467a7",
+      "kind": "unallocated-range",
+      "parents": [
+        "9edb7483c65c3f8e8ee504ff"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "369a8ffc0b10f7149ddbbbd1",
+      "kind": "unallocated-range",
+      "parents": [
+        "9edb7483c65c3f8e8ee504ff"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031680",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "73c40b93daf372b709a3bf09",
+      "kind": "unallocated-range",
+      "parents": [
+        "053a6aa5655040f06660d8ef"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "5910dad35f0f37b1fd96ec02",
+      "kind": "unallocated-range",
+      "parents": [
+        "053a6aa5655040f06660d8ef"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "200261120",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "429a1cf07da49b1f7503497b",
+      "kind": "unallocated-range",
+      "parents": [
+        "c8c558af44877893332b0a37"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1024000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "dea5aa9698cad12ca145ce5f",
+      "kind": "unallocated-range",
+      "parents": [
+        "c8c558af44877893332b0a37"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "200257536",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "90eee188719b1ca7ae398f56",
+      "kind": "unallocated-range",
+      "parents": [
+        "0bfb5952fd3d2ce5861db898"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "97e63c15b9b1c4a139fa02f5",
+      "kind": "unallocated-range",
+      "parents": [
+        "0bfb5952fd3d2ce5861db898"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "200261120",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "f50ca39348aa42318b22506f",
+      "kind": "unallocated-range",
+      "parents": [
+        "f8ab3510e8867100d0d3dc25"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1024000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "918e5802efd1caa2ca68afc5",
+      "kind": "unallocated-range",
+      "parents": [
+        "f8ab3510e8867100d0d3dc25"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "200257536",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "53dad34bfa2d1d3f95d9f981",
+      "kind": "unallocated-range",
+      "parents": [
+        "801abc2096b6f68c95a45012"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "dd30e17d823b4a2b3aec3998",
+      "kind": "unallocated-range",
+      "parents": [
+        "801abc2096b6f68c95a45012"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "200261120",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "6e39cafec183ec3994b6766f",
+      "kind": "unallocated-range",
+      "parents": [
+        "eb22d669cc54814b456ee6fb"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "f50b5d050d830ce33d11ac68",
+      "kind": "unallocated-range",
+      "parents": [
+        "eb22d669cc54814b456ee6fb"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "200261120",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "59bed9802c59b0feb479b8c5",
+      "kind": "unallocated-range",
+      "parents": [
+        "843ad72241b2041976ba420e"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "7d88f3e4f2463c6c0893dc6b",
+      "kind": "unallocated-range",
+      "parents": [
+        "843ad72241b2041976ba420e"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "200261120",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "3f9d8825331f1f799ec8394d",
+      "kind": "unallocated-range",
+      "parents": [
+        "ea1b590e657c2fcc282315e6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1024000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "84a196ae8f3c7191e3e2b0ff",
+      "kind": "unallocated-range",
+      "parents": [
+        "ea1b590e657c2fcc282315e6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "200257536",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "76439fdb0c09c6a79a6e73a7",
+      "kind": "unallocated-range",
+      "parents": [
+        "291d7711ee8dcbf75c52b653"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "83868672",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "fcd744354585ab3c554ace47",
+      "kind": "unallocated-range",
+      "parents": [
+        "291d7711ee8dcbf75c52b653"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "8371712",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "b1c62c50cda775e91d8bd867",
+      "kind": "unallocated-range",
+      "parents": [
+        "63740579fff0e3be39db2676"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "8303c1b712af6591cc2db92f",
+      "kind": "unallocated-range",
+      "parents": [
+        "63740579fff0e3be39db2676"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "200261120",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "e107fad8211b6bb6d5a9e19f",
+      "kind": "unallocated-range",
+      "parents": [
+        "2520963eb733543c9676896b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1024000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "452db1f8b9f978959a804600",
+      "kind": "unallocated-range",
+      "parents": [
+        "2520963eb733543c9676896b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "200257536",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "1824d181dc279f5360cff67f",
+      "kind": "unallocated-range",
+      "parents": [
+        "2e1e7bcc1193724c96e045c8"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16759808",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "64c33fb68f1d2b6360b0ed91",
+      "kind": "unallocated-range",
+      "parents": [
+        "8c70a0dddea30874c9a80dbb"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16759808",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "9aa264e11ff2ac45f369c9f2",
+      "kind": "unallocated-range",
+      "parents": [
+        "859e7d6a00a45a33846d1353"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16752640",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "45cfbdc69b026120122097a8",
+      "kind": "unallocated-range",
+      "parents": [
+        "d11a38d429eb1f76e0175ef7"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16752640",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "f689cbedfcd2f2ae9b7816f4",
+      "kind": "unallocated-range",
+      "parents": [
+        "0ac2bb387cc4836941d6d1a2"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16752640",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4d2d5bb88de33b6947970ee5",
+      "kind": "unallocated-range",
+      "parents": [
+        "c687522e482cc3e78a984ec7"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16752640",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "c15b306d722a917b7f7924ee",
+      "kind": "unallocated-range",
+      "parents": [
+        "df1c2c2949ac2f6daf37ec9b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "fb246b3e13ea18e3df836b1e",
+      "kind": "unallocated-range",
+      "parents": [
+        "df1c2c2949ac2f6daf37ec9b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031680",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "e04da3c56421ac656ba9e624",
+      "kind": "unallocated-range",
+      "parents": [
+        "141f3d7fbf6fb9ead555d617"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d2da86bfab372d96458efd1f",
+      "kind": "unallocated-range",
+      "parents": [
+        "141f3d7fbf6fb9ead555d617"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031680",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d0c7f2b23952dcc222a8c920",
+      "kind": "unallocated-range",
+      "parents": [
+        "1f5439ead12cb56a033f1960"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1024000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d3a1a08c7740697e72795ecb",
+      "kind": "unallocated-range",
+      "parents": [
+        "1f5439ead12cb56a033f1960"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1028096",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "309a13d2f659ca7438516ebd",
+      "kind": "unallocated-range",
+      "parents": [
+        "18245d6930c994e9dcb66e2a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1024000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "5f4f3693e00560de9019bbfc",
+      "kind": "unallocated-range",
+      "parents": [
+        "18245d6930c994e9dcb66e2a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1028096",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4459b79abfee58cd917fee74",
+      "kind": "unallocated-range",
+      "parents": [
+        "4a7c624dd083fc099aece2fd"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1024000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "6d3ba0094e6c910ae3572624",
+      "kind": "unallocated-range",
+      "parents": [
+        "4a7c624dd083fc099aece2fd"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1028096",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "006895f050f8ab9df56b7f70",
+      "kind": "unallocated-range",
+      "parents": [
+        "c19676f06acfea2e87a01f94"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1024000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "519a5c250886496af14885f7",
+      "kind": "unallocated-range",
+      "parents": [
+        "c19676f06acfea2e87a01f94"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1028096",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d4c58d1f483e532461c411b1",
+      "kind": "unallocated-range",
+      "parents": [
+        "c8928c0bb32f8d302fd050bd"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "116ac0ce83163d10fd42c50e",
+      "kind": "unallocated-range",
+      "parents": [
+        "c8928c0bb32f8d302fd050bd"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031680",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "790a887d7cc7c1f5162fd7c8",
+      "kind": "unallocated-range",
+      "parents": [
+        "4d32c44a6eb0e82acdf8543b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031168",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "a4a038a2b34b904f208411d8",
+      "kind": "unallocated-range",
+      "parents": [
+        "4d32c44a6eb0e82acdf8543b"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031680",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "051045572a15aea0a1ccf8b1",
+      "kind": "unallocated-range",
+      "parents": [
+        "b4ac9e74f28352d11a7ce4f6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "3915264",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4f8bc6ce5ac600c42bc53c02",
+      "kind": "unallocated-range",
+      "parents": [
+        "bc333bc95e58e4e728dbb4a6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "15711232",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "6f473898034fcc2c526a2ea9",
+      "kind": "unallocated-range",
+      "parents": [
+        "bc333bc95e58e4e728dbb4a6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1031680",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "6f81284044f69b34b6aad0c2",
+      "kind": "vg",
+      "parents": [
+        "d9130eb411fd3713be367c81"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1606418432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "50331648",
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "f5b65dc6e730b72d3355e15c",
+      "kind": "vg",
+      "parents": [
+        "460c06535fef52e346f275fa"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1002438656",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "50331648",
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "224e415bbf8b80055a8a7dff",
+      "kind": "vg",
+      "parents": [
+        "e6d0a967061f1fe0e4a68227"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1002438656",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "50331648",
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d60935a7e28443018bc8b8e6",
+      "kind": "vg",
+      "parents": [
+        "63616f3b9af56cbce9312382"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1002438656",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "50331648",
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d19c4dd767565df2af39bcbf",
+      "kind": "vg",
+      "parents": [
+        "8ce572d655e2899713787cc3"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "868220928",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "50331648",
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "e020e10c6a110390bdab1b3a",
+      "kind": "vg",
+      "parents": [
+        "63a11aefc2bb4bd029ac6f62"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "264241152",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "0",
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "263998d0682001e846ceb7bf",
+      "kind": "vg",
+      "parents": [
+        "d9b8e1281ad363bc797523aa"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "868220928",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "50331648",
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4da914435956a66cb5e3dd04",
+      "kind": "vg",
+      "parents": [
+        "5392c20806e29597023707cf"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1069547520",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "50331648",
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "39213212a3aeba055ca3287a",
+      "kind": "vg",
+      "parents": [
+        "af460fd94815cf87e7b02f70"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "2143289344",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "0",
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "bea31d6c2ea8adb1f3bb9bc1",
+      "kind": "vg",
+      "parents": [
+        "89ed5ccbbc9932b3b6bc2d9a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1069547520",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "499122176",
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "4ddeafaa1900e4a2c381d9e7",
+      "kind": "lv",
+      "parents": [
+        "6f81284044f69b34b6aad0c2"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "356124e29617b5eb5398b315",
+      "kind": "lv",
+      "parents": [
+        "f5b65dc6e730b72d3355e15c"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "8736cf9fcb7237ddf97e22bd",
+      "kind": "lv",
+      "parents": [
+        "224e415bbf8b80055a8a7dff"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "dd00a533513a0d033a02b84d",
+      "kind": "lv",
+      "parents": [
+        "d60935a7e28443018bc8b8e6"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "d9a181b508ad8e40a3e9123a",
+      "kind": "lv",
+      "parents": [
+        "d19c4dd767565df2af39bcbf"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "426fa186fd78ed8faf93fc08",
+      "kind": "lv",
+      "parents": [
+        "e020e10c6a110390bdab1b3a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "fd7d2cc25401703a051e9198",
+      "kind": "lv",
+      "parents": [
+        "263998d0682001e846ceb7bf"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "93f83a7f941835220d23d0a5",
+      "kind": "lv",
+      "parents": [
+        "4da914435956a66cb5e3dd04"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "7a9aad180a6d355596b7d1cc",
+      "kind": "lv",
+      "parents": [
+        "79b44e3b34935ff8e3f1a7d2"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "1bb1adf850f534f7a5feb1a4",
+      "kind": "lv",
+      "parents": [
+        "39213212a3aeba055ca3287a"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "4194304",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    },
+    {
+      "reference": "692bb7fb2b7c6f51d74d4c52",
+      "kind": "lv",
+      "parents": [
+        "bea31d6c2ea8adb1f3bb9bc1"
+      ],
+      "state": "fresh",
+      "readOnly": false,
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "storage-inventory",
+        "sampledAt": "2026-11-23T00:54:40.520243297Z"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "reference": "2870b8149658976fc6b92566",
+      "state": "succeeded",
+      "stages": [
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "74551dab854c1b28bf280f73",
+      "state": "failed",
+      "stages": [
+        "unknown"
+      ]
+    },
+    {
+      "reference": "b19bf2cb8d6b5fe99e8da043",
+      "state": "succeeded",
+      "stages": [
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "aeb5dbd1f167c72d162da9cb",
+      "state": "succeeded",
+      "stages": [
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "42ce5ecaa11153ac3b09c8e9",
+      "state": "succeeded",
+      "stages": [
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "2e0d3c280e732d841bed1411",
+      "state": "failed",
+      "stages": [
+        "succeeded",
+        "failed",
+        "succeeded",
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "1b371e4c632964b0ae4e87d5",
+      "state": "failed",
+      "stages": [
+        "failed",
+        "unknown",
+        "failed"
+      ]
+    },
+    {
+      "reference": "d0d5e316f407d00d04f64610",
+      "state": "succeeded",
+      "stages": [
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "5a50a2d4e3a0897665119c77",
+      "state": "succeeded",
+      "stages": [
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "7e3ce20787ecec5d53ff124e",
+      "state": "succeeded",
+      "stages": [
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "ff08291ff267789da1235e8a",
+      "state": "succeeded",
+      "stages": [
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "956a9d485ee51ee42c6894fe",
+      "state": "failed",
+      "stages": [
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "failed",
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "43d9f623ad411693abc8b6e9",
+      "state": "failed",
+      "stages": [
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "failed",
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "f423fa434eddc8b3daf3813a",
+      "state": "failed",
+      "stages": [
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "failed",
+        "succeeded"
+      ]
+    },
+    {
+      "reference": "eab2f89e4cdbf7b0b6ed4ac0",
+      "state": "succeeded",
+      "stages": [
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ]
+    }
+  ],
+  "partial": false
+}

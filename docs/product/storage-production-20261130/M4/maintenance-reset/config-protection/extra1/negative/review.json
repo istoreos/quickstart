@@ -1,0 +1,73 @@
+{
+  "status": "stopped-preserve-negative-fixture",
+  "checks": [
+    "authorized fixture restoration preserves root points registry and data",
+    "same-config positive plan binds full digest",
+    "invalid-syntax capability closes with reason",
+    "invalid-syntax preflight refuses",
+    "invalid-syntax no task reboot root data or point change",
+    "invalid-syntax product leaves config as supplied",
+    "empty capability closes with reason",
+    "empty preflight refuses",
+    "empty no task reboot root data or point change",
+    "empty product leaves config as supplied",
+    "untrusted-mode capability closes with reason",
+    "untrusted-mode preflight refuses",
+    "untrusted-mode no task reboot root data or point change",
+    "untrusted-mode product leaves config as supplied",
+    "confirmation race original key absent"
+  ],
+  "cases": [
+    {
+      "case": "invalid-syntax",
+      "reason": "FSTAB_PENDING_UNKNOWN",
+      "preflightReason": "FSTAB_PENDING_UNKNOWN",
+      "preflightAccepted": false,
+      "tasksCreated": 0
+    },
+    {
+      "case": "empty",
+      "reason": "ROOT_RESET_MOUNT_CONFIG_UNKNOWN",
+      "preflightReason": "ROOT_RESET_MOUNT_CONFIG_UNKNOWN",
+      "preflightAccepted": false,
+      "tasksCreated": 0
+    },
+    {
+      "case": "untrusted-mode",
+      "reason": "ROOT_RESET_MOUNT_CONFIG_UNKNOWN",
+      "preflightReason": "ROOT_RESET_MOUNT_CONFIG_UNKNOWN",
+      "preflightAccepted": false,
+      "tasksCreated": 0
+    }
+  ],
+  "applyCount": 1,
+  "bootId": "0017af7f-4ae8-4dc9-8327-b9db1be558cd",
+  "previousEvidence": "docs/product/storage-production-20261130/M4/maintenance-reset/config-protection/negative-r2/review.json",
+  "previousCompletedCases": [
+    "enabled",
+    "target",
+    "global",
+    "unknown-option",
+    "comment"
+  ],
+  "fixtureRestore": {
+    "state": "restored-and-verified",
+    "originalSHA256": "dd4af2c6e75dcb3959af6ef24228ce6ec5aa12bde966098bcedb0480a82217c5",
+    "originalMode": "644"
+  },
+  "key": "f4c-config-changed-after-confirmation-20261201-r2",
+  "taskId": "fee5807eabd5d1440f9f87f6a7793505f70bdaae13f7d88c24cbbf9b84876384",
+  "taskState": "failed",
+  "steps": [
+    {
+      "name": "核对原根并保存独立维护任务",
+      "state": "failed",
+      "error": "ROOT_RESET_MOUNT_CONFIG_CHANGED: 独立存储的挂载配置与基础系统不同，重置后可能无法自动挂载；当前不执行重置"
+    },
+    {
+      "name": "核实下一启动选择并等待新启动结果",
+      "state": "not-run"
+    }
+  ],
+  "error": "after-confirmation change stops original task before arm"
+}

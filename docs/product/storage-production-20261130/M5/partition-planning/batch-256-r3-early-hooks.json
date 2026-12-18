@@ -1,0 +1,44 @@
+{
+  "status": "read-only-early-hook-classification",
+  "hooks": [
+    {
+      "name": "00-media-change",
+      "sha256": "58070fd57c6372327d678690955ac6155fbe2211bb0361c178cf8e77619fd863",
+      "commandPaths": [
+        "/sbin/block"
+      ],
+      "containsBlockHotplug": false,
+      "containsQuickstartStorageGuard": false,
+      "mountTokenPresent": false
+    },
+    {
+      "name": "09-blockmount",
+      "sha256": "bde4d0f5109fcf4024e020edb86264acca2471ada33548c5dd0107e9a145fe57",
+      "commandPaths": [
+        "/usr/libexec/blockmount.sh"
+      ],
+      "containsBlockHotplug": false,
+      "containsQuickstartStorageGuard": false,
+      "mountTokenPresent": false
+    },
+    {
+      "name": "09-quickstart",
+      "sha256": "3b9cf308fc8a4154aee1745cd3dca133c4599e8de86b96b8137585f9bc995ecc",
+      "commandPaths": [],
+      "containsBlockHotplug": false,
+      "containsQuickstartStorageGuard": false,
+      "mountTokenPresent": false
+    },
+    {
+      "name": "10-mount",
+      "sha256": "2e81de3f0bf606c7469e3b619f6c802e171241f6cae4218e6748f52fad17fe0a",
+      "commandPaths": [
+        "/usr/libexec/quickstart-storage-guard"
+      ],
+      "containsBlockHotplug": false,
+      "containsQuickstartStorageGuard": true,
+      "mountTokenPresent": false
+    }
+  ],
+  "attributionEstablished": false
+}

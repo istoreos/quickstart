@@ -15,6 +15,9 @@ const actionBridge={
   },
   load(id:string){if(!id.startsWith('\0design-native-action:'))return;const kind=id.slice('\0design-native-action:'.length);return `import {dispatchNativeAction} from ${JSON.stringify(path.resolve(__dirname,'src/design/nativeActionBridge.ts'))};import original from ${JSON.stringify(path.resolve(__dirname,'src/components',kind,'index.ts')+'?native-original')};export default (props={})=>dispatchNativeAction(${JSON.stringify(kind)},props,original);`},
   transform(code:string,id:string){
+    if(id===path.resolve(__dirname,'src/home/BusinessSurface.vue'))return code
+      .replace("import Disk from '../pages/index/info/DiskInfo.vue'","import Disk from '../design/HomeStorageConfirmedPreview.vue'")
+      .replace("import Sharing from '../pages/index/Storage/index.vue'","import Sharing from '../design/UnifiedSharingCard.vue'")
     if(['src/pages/index/info/SystemInfo.vue','src/pages/index/Storage/samba.vue','src/pages/index/service/RemoteDomain.vue'].some(file=>id===path.resolve(__dirname,file)))return code
     const frame=id===path.resolve(__dirname,'src/components/action-ddnsto/setup-ddnsto-login.vue')?'auth':id===path.resolve(__dirname,'src/components/action-ddnsto/setup-ddnsto-bind.vue')?'bind':''
     if(frame)return code.replace('<script setup lang="ts">','<script setup lang="ts">\nimport NativeRemoteFrame from "/@/design/NativeRemoteFrame.vue"').replace(/<iframe[^>]+\/>/,`<NativeRemoteFrame stage="${frame}"/>`)
@@ -45,7 +48,7 @@ export default defineConfig({
     configurePreviewServer:controlMiddleware,
   }],
   css: { preprocessorOptions: { scss: { charset: false, additionalData: `@import ${JSON.stringify(path.resolve(__dirname, 'src/style/theme.scss'))};` } } },
-  server: { host: '0.0.0.0', port: 5180, strictPort: true, hmr: { overlay: true } },
+  server: { host: '0.0.0.0', port: 11000, strictPort: true, hmr: { overlay: true } },
   build: { rollupOptions:{preserveEntrySignatures:"strict",input:path.resolve(__dirname,'index.html'),output:{entryFileNames:chunk=>chunk.name==='card-runtime-v1'?'luci-static/quickstart/card-runtime-v1.js':'assets/[name]-[hash].js'}}, outDir:path.join(process.env.BUILD_CACHE_WORK_DIR || '/tmp/quickstart-design-cache','vue-preview'),emptyOutDir:true,chunkSizeWarningLimit:4096 },
-  preview: { host:'0.0.0.0',port:5180,strictPort:true },
+  preview: { host:'0.0.0.0',port:11000,strictPort:true },
 })

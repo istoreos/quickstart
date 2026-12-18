@@ -16,6 +16,7 @@ import (
 
 	"github.com/istoreos/quickstart/backend/dhns"
 	"github.com/istoreos/quickstart/backend/models"
+	"github.com/istoreos/quickstart/backend/modules/storage/loopdisk"
 	"github.com/istoreos/quickstart/backend/server"
 	"github.com/istoreos/quickstart/backend/service"
 	"github.com/urfave/cli/v2"
@@ -47,9 +48,35 @@ func startMain(httpAddr, unixAddr string) error {
 	}
 
 	serviceBackend := service.NewServiceBackend()
+	httpRouter := server.RouterInit(serviceBackend)
 	policyContext, stopPolicies := context.WithCancel(context.Background())
 	defer stopPolicies()
+	go func() {
+		ctx, cancel := context.WithTimeout(policyContext, 90*time.Second)
+		defer cancel()
+		if err := loopdisk.RestoreDefault(ctx); err != nil {
+			l.Warnln("file image restoration pending:", err)
+		}
+	}()
 	serviceBackend.StartLANPolicyReconciliation(policyContext)
+	if serviceBackend.StorageMaintenance != nil {
+		go serviceBackend.RunStorageMaintenance(policyContext)
+	}
+	if serviceBackend.StorageAttention != nil {
+		go serviceBackend.StorageAttention.Run(policyContext)
+	}
+	if serviceBackend.StorageBackups != nil {
+		go serviceBackend.StorageBackups.Run(policyContext)
+	}
+	if serviceBackend.StorageSandbox != nil {
+		go serviceBackend.StorageSandbox.Run(policyContext, func(err error) {
+			// procd captures stderr; the facility logger writes to stdout.
+			log.Println("root sandbox reconciliation pending:", err)
+		})
+	}
+	if serviceBackend.StorageRootPoints != nil {
+		go serviceBackend.StorageRootPoints.Run(policyContext, func(err error) { log.Println("root point reconciliation pending:", err) })
+	}
 
 	serveErr := make(chan error, 2)
 	if local != nil {
@@ -64,7 +91,7 @@ func startMain(httpAddr, unixAddr string) error {
 	}
 
 	s := http.Server{
-		Handler:           server.RouterInit(serviceBackend),
+		Handler:           httpRouter,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       30 * time.Second,
 		IdleTimeout:       30 * time.Second,
@@ -84,6 +111,14 @@ func main() {
 			return mainPrompt()
 		},
 		Commands: []*cli.Command{
+			{Name: "loop-restore", Usage: "Restore explicitly enrolled file disks without replaying tasks", Action: func(c *cli.Context) error {
+				ctx, cancel := context.WithTimeout(c.Context, 90*time.Second)
+				defer cancel()
+				if err := loopdisk.RestoreDefault(ctx); err != nil {
+					return cli.Exit(err.Error(), 1)
+				}
+				return nil
+			}},
 			{
 				Name:  "version",
 				Usage: "Show the current version",

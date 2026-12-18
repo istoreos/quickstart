@@ -1,0 +1,38 @@
+{
+  "status": "audit-completed-with-gaps",
+  "cases": {
+    "uc5": {
+      "manualMount": true,
+      "retainedUsedGiB": 24,
+      "path": "/mnt/uc5"
+    },
+    "uc4": {
+      "partitionAndFormat": true,
+      "requested": "/mnt/uc4-custom",
+      "successClaim": "QUICKSTART\n硬盘配置\n×\n格式化成功\n\n已经成功格式化磁盘并挂载到 /mnt/uc4-custom\n\n内存演示，未操作真实硬盘。\n\n完成",
+      "actual": "/mnt/sdb1",
+      "gap": "requested mount path ignored; success message inconsistent"
+    },
+    "uc1": {
+      "systemPartitionsProtected": true,
+      "systemDiskFreeRangeCanBeUsed": true,
+      "existingExtraPartition": "source reviewed; not present in current default fixture"
+    },
+    "uc3": {
+      "unmount": true,
+      "automaticMountControls": false,
+      "globalMountUses": "fixed /mnt/<part-id> without a path form",
+      "note": "No persistent mount policy is modeled in the prototype"
+    },
+    "uc2": {
+      "unmountThenDelete": true,
+      "freeRangeAfterDelete": "未分配\n57.8 GiB",
+      "recreate": "same global purpose flow as new free range; no single whole-disk reset wizard in A prototype",
+      "scope": "no real disks changed",
+      "recreateFormatMount": true,
+      "actualMount": "/mnt/sda1"
+    }
+  },
+  "errors": [],
+  "realRequests": []
+}

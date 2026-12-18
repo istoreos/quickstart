@@ -1,0 +1,175 @@
+{
+  "kind": "fixed-v2-production-raw-fixture",
+  "boot": "437cb478-3b64-498b-82cd-5258d08551ef",
+  "sourceID": "disk:951226a7d5f33b0fea2350db4017eac7",
+  "tasks": [
+    {
+      "id": "18b24b2be3385c6376f726bbad95c7d57fcd8f0e258b1b8ca0f94796426fc3a7",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "创建系统应用池并逐阶段核实",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建专属PV",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建系统应用VG",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建系统thin-pool",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "设置满池停止分配策略",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "25ad506d9b23954596328a3583418252b087567e11a23eaead295160e9da20a0",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "760e2543cf02438902b332bb593093261e326c41202722d4aebf8a69bc4aa1c7",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "submission": {
+    "key": "e9fd0a8e8125ceb0eece33c397b95a3a",
+    "kind": "create-system-volume",
+    "state": "accepted",
+    "taskId": "760e2543cf02438902b332bb593093261e326c41202722d4aebf8a69bc4aa1c7"
+  },
+  "poolResourceID": "lv:uqYq22-sdTA-5e5R-vJLo-CjDN-BIXR-AOMbo6",
+  "poolId": "87a2640a4b58d8592a6281fe",
+  "rootVolumeId": "e8071c7c53db511ed8707732",
+  "otherVolumeId": "c55350fd5985aee40b3b2994",
+  "candidates": [
+    {
+      "resourceId": "lv:Cuftzp-Hljm-viTc-Isrx-Byxm-Ucqb-0PgwI2",
+      "volumeId": "e8071c7c53db511ed8707732",
+      "name": "vol_e8071c7c53db511ed8707732",
+      "bytes": "4294967296",
+      "poolId": "87a2640a4b58d8592a6281fe",
+      "reason": ""
+    },
+    {
+      "resourceId": "lv:vuOe74-M2il-7whN-Vlnz-kyHO-875m-52BhSt",
+      "volumeId": "c55350fd5985aee40b3b2994",
+      "name": "vol_c55350fd5985aee40b3b2994",
+      "bytes": "134217728",
+      "poolId": "87a2640a4b58d8592a6281fe",
+      "reason": ""
+    }
+  ],
+  "rootResourceId": "lv:Cuftzp-Hljm-viTc-Isrx-Byxm-Ucqb-0PgwI2",
+  "otherResourceId": "lv:vuOe74-M2il-7whN-Vlnz-kyHO-875m-52BhSt",
+  "status": "passed"
+}

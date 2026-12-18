@@ -1,0 +1,28 @@
+{
+  "status": "passed-extra1-failure-readonly-preservation-only",
+  "bootId": "8de3b91c-7814-4e21-af13-bd5708d40e03",
+  "rootFSUUID": "b1947959-81d1-4ec4-a810-80578ebd33e7",
+  "sourcePath": "/mnt/volume-348d0166040c774d780b7b99/docker",
+  "targetPath": "/mnt/volume-77f1b47eae550a3e7aadcbe3/docker",
+  "targetFSUUID": "2f38d02c-15f8-416c-9505-c33eb9a147ba",
+  "taskID": "73064be9501ed3430cd3494360a69b5a58a55e98f9b2bb6351e191eb40ad5922",
+  "phase": "blocked",
+  "checks": [
+    "same owned boot and managed root",
+    "all 128 source files bytes links modes and symlink retained",
+    "original root association points restore maintenance and enable-task bytes retained",
+    "single data-root config unchanged",
+    "original failed stop task retained; copy verify switch start not run",
+    "target directory empty and original target FS UUID retained",
+    "kernel signal trace retained with its isolated instance removed"
+  ],
+  "controlledRsyncSignals": 0,
+  "resumeApplyCount": 0,
+  "manualReboots": 0,
+  "manualUnmounts": 0,
+  "namespaceAndFDs": "PROCESS:7752\nmnt:[4026531841]\n/usr/sbin/quickstart\nPROCESS:10995\nmnt:[4026531841]\n/usr/bin/containerd-shim-runc-v2\n42 34 0:38 / /mnt/volume-348d0166040c774d780b7b99/docker/overlay2/182531d9b8888e0c3491f6b98bb6fc53f3c095207dc5f9f12e6299e03a044a79/merged rw,relatime shared:3 - overlay overlay rw,lowerdir=/mnt/volume-348d0166040c774d780b7b99/docker/overlay2/l/ZI24B4LFUSJWDTBLP5KFH4BHXB:/mnt/volume-348d0166040c774d780b7b99/docker/overlay2/l/H5VFUONNUPI6FFA5JUDOOGBGPB,upperdir=/mnt/volume-348d0166040c774d780b7b99/docker/overlay2/182531d9b8888e0c3491f6b98bb6fc53f3c095207dc5f9f12e6299e03a044a79/diff,workdir=/mnt/volume-348d0166040c774d780b7b99/docker/overlay2/182531d9b8888e0c3491f6b98bb6fc53f3c095207dc5f9f12e6299e03a044a79/work\n",
+  "scope": "normal-stage failed stop only; earlier setup migrations accounted separately",
+  "migrationApplyCount": 1,
+  "targetCreateApplyCount": 1,
+  "actualCopyStarts": 0
+}

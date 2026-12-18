@@ -6,12 +6,17 @@ import (
 	"fmt"
 	"io/ioutil"
 	"net/http"
+	"os"
+	"regexp"
 
 	"github.com/istoreos/quickstart/backend/models"
 	smartcommands "github.com/istoreos/quickstart/backend/modules/smart/commands"
 	smartconfig "github.com/istoreos/quickstart/backend/modules/smart/config"
 	smartinfo "github.com/istoreos/quickstart/backend/modules/smart/info"
 	smartinventory "github.com/istoreos/quickstart/backend/modules/smart/inventory"
+	"github.com/istoreos/quickstart/backend/modules/storage/execution"
+	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
+	"github.com/istoreos/quickstart/backend/modules/storage/maintenance"
 	"github.com/istoreos/quickstart/backend/utils"
 )
 
@@ -39,19 +44,46 @@ func SmartGetConfig(ctx context.Context) (*models.SmartConfigResponse, error) {
 		resp := models.SmartConfigResponse{Result: model}
 		return &resp, nil
 	} else {
-		return nil, errors.New("smartd.conf文件不存在")
+		return &models.SmartConfigResponse{Result: smartconfig.ParseSmartConfig("", false)}, nil
 	}
 }
 
 // 磁盘热拔插后，自动设置smartd
 func SmartReloadDisks() {
+	if !smartHotplugNeedsReload(os.Getenv("DEVNAME"), os.Getenv("SUBSYSTEM")) {
+		return
+	}
+	reader := inventory.New(inventory.SystemHost{})
+	manager := execution.New(reader, "/etc/quickstart/storage/tasks")
+	maint := maintenance.New(reader, manager, maintenance.Native{Reader: reader}, maintenance.StatePath)
+	if err := maint.WithLease(context.Background(), func(ctx context.Context) error { return smartReloadDisksWithOwner(ctx, maint) }); err != nil {
+		l.Warnln("SMART hotplug deferred", err)
+	}
+}
+
+var smartVirtualBlock = regexp.MustCompile(`^(dm-[0-9]+|loop[0-9]+(p[0-9]+)?)$`)
+
+// Partition add/change/remove cannot change SMART's whole-disk candidate list.
+// Match only known kernel partition names, including remove events whose sysfs
+// node is already gone. Unknown names keep the conservative existing reload.
+var smartPartitionBlock = regexp.MustCompile(`^((sd|hd|vd|xvd)[a-z]+[0-9]+|nvme[0-9]+n[0-9]+p[0-9]+|mmcblk[0-9]+p[0-9]+)$`)
+
+// These virtual devices cannot enter the existing SMART candidate list. Their
+// many boot events must not perform a full config write under the host lease.
+func smartHotplugNeedsReload(device, subsystem string) bool {
+	return subsystem != "block" || !(smartVirtualBlock.MatchString(device) || smartPartitionBlock.MatchString(device))
+}
+func smartReloadDisksWithOwner(ctx context.Context, maint *maintenance.Service) error {
 	old, err := SmartGetConfig(context.Background())
 	if err != nil || old == nil || old.Result == nil || old.Result.Global == nil {
-		return
+		return err
+	}
+	if err = maint.ProjectLegacy(ctx, old.Result); err != nil {
+		return err
 	}
 	devices, err := SmartGetList(context.Background())
 	if err != nil || devices == nil || devices.Result == nil {
-		return
+		return err
 	}
 	deviceConfigs := []*models.SmartConfigDevice{}
 	for _, disk := range devices.Result.Disks {
@@ -68,9 +100,7 @@ func SmartReloadDisks() {
 		deviceConfigs = append(deviceConfigs, &deviceConfig)
 	}
 	req := models.SmartConfigRequest{Global: old.Result.Global, Devices: deviceConfigs, Tasks: old.Result.Tasks}
-	if err := smartSetConfig(context.Background(), &req); err != nil {
-		l.Warnln("update smart config failed", err)
-	}
+	return maint.ConfigureLegacy(ctx, req, func() error { return smartSetConfig(ctx, &req) })
 }
 
 func smartSetConfig(ctx context.Context, req *models.SmartConfigRequest) error {

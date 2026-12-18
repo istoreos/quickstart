@@ -1,0 +1,43 @@
+{
+  "status": "stopped-preserve-original-gpt-task-and-real-results",
+  "phase": "observe",
+  "bootId": "011a66fe-bebf-4a7c-aedf-5d5e224f2634",
+  "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+  "diskKey": "serial:QS-M5-GPT-BATCH",
+  "applyCount": 0,
+  "checks": [],
+  "taskId": "7b084facf61eb93101a0942ad052faa27e636de799e29d78fa5aa4dcd3e945f0",
+  "observationLimitSeconds": 5400,
+  "task": {
+    "id": "7b084facf61eb93101a0942ad052faa27e636de799e29d78fa5aa4dcd3e945f0",
+    "state": "failed",
+    "error": "执行失败；已完成步骤不会自动回滚",
+    "steps": [
+      {
+        "name": "应用已确认的整份硬盘调整方案",
+        "state": "failed",
+        "error": "EDITOR_SCOPE_CHANGED: 资源或占用发生变化：nvme0n1p1"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "not-run"
+      },
+      {
+        "commandsSucceeded": 256,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "name": "完成全部分区变更并核对实际范围",
+        "state": "failed",
+        "error": "EDITOR_SCOPE_CHANGED: 资源或占用发生变化：nvme0n1p1"
+      },
+      {
+        "commandsSucceeded": 129,
+        "name": "应用已确认分区表变更",
+        "state": "succeeded"
+      }
+    ]
+  },
+  "error": "original task completed once without command/journal boundary failure"
+}

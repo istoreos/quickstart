@@ -1,0 +1,91 @@
+{
+  "status": "passed-E1-native-flow-on-2CPU-1GiB-extra2-only",
+  "authorization": "user-approved-E1-extra2-20261204",
+  "newVMCount": 1,
+  "resourceProfile": {
+    "vCPUs": 2,
+    "memoryMiB": 1024,
+    "heavyConcurrentLimit": 1
+  },
+  "passed": {
+    "components-continued": {
+      "status": "observed-native-components-only-root-admission-not-accepted",
+      "checks": 11
+    },
+    "prepare": {
+      "status": "passed-native-independent-data-preparation-only",
+      "checks": 7
+    },
+    "base": {
+      "status": "passed-new-immutable-native-base-boot-only",
+      "checks": 15
+    },
+    "enable-outcome": {
+      "status": "passed-native-SDK-managed-root-enable-and-independent-consumer-only",
+      "checks": 15
+    },
+    "points-outcome": {
+      "status": "passed-native-SDK-root-points-restore-and-independent-consumer-only",
+      "checks": 16
+    },
+    "exit": {
+      "status": "passed-native-SDK-maintenance-exit-and-independent-consumer-only",
+      "checks": 16
+    },
+    "reenter": {
+      "status": "passed-native-SDK-maintenance-reenter-and-independent-consumer-only",
+      "checks": 16
+    },
+    "normal": {
+      "status": "passed-extra1-native-normal-copy-only",
+      "checks": 11
+    },
+    "interrupt": {
+      "status": "passed-extra2-native-partial-copy-interruption-only",
+      "checks": 14
+    },
+    "resume": {
+      "status": "passed-extra2-native-partial-copy-resume-only",
+      "checks": 11
+    },
+    "boot-outcome": {
+      "status": "passed-extra2-native-copy-resume-ordinary-boot-only",
+      "checks": 12
+    }
+  },
+  "storageTaskCount": 15,
+  "originalFailedCopyTaskRetained": true,
+  "automaticStorageApplyRetries": 0,
+  "filesystemFormatsDuringResume": 0,
+  "manualDaemonStarts": 0,
+  "sandboxBusinessBoots": 4,
+  "ordinaryBootRequests": 1,
+  "injectedRsyncSTOP": 1,
+  "injectedRsyncKILL": 1,
+  "baselineUSR1Signals": 2,
+  "postTERMUSR1Signals": 0,
+  "negativePostTERMStackCaptured": false,
+  "old512MiBForcedKillCauseResolved": false,
+  "nativeStopOrTimeoutProductionChanges": 0,
+  "productionGoGuardWebChanges": 0,
+  "localPythonTests": 28,
+  "labGoObserverTests": 2,
+  "fullABrowserChecks": 0,
+  "prototypeChecks": 0,
+  "outerDeployments": 0,
+  "retainedHistoricalGuestsHostPaused": 35,
+  "guestRAMReclaimedClaim": false,
+  "resourceEvidence": "resource-summary.json",
+  "nextGate": "M5.3 E2 paired LightHost runtime and Incus ownership; read-only prerequisite done, native program exists but paired runtime/env/init missing; CanPlan=false",
+  "M5_3Complete": false,
+  "M5_4Complete": false,
+  "unverified": [
+    "512MiB forced-kill cause and fix",
+    "post-TERM blocked-state Go stack",
+    "minimum memory and large concurrent workload qualification",
+    "paired LightHost runtime/Incus native consumer onboarding",
+    "new SDK reset/commit combinations",
+    "full production A browser matrix and outer deployment",
+    "ARM/physical disks/power loss"
+  ]
+}

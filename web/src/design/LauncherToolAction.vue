@@ -1,5 +1,6 @@
 <template>
- <NetworkWidgetDialog :title="title" @close="$emit('close')">
+ <StorageSandboxDialogPrototype v-if="app.tool==='sandbox'" @close="$emit('close')" />
+ <NetworkWidgetDialog v-else :title="title" @close="$emit('close')">
   <div class="launcher-tool-action" :data-launcher-action="app.tool">
    <p class="launcher-action-notice">{{t('设计预览 · 原业务表单，配置仅为示例','Design preview · Original forms, sample settings')}}</p>
    <template v-if="unavailable"><p role="status">{{unavailable}}</p></template>
@@ -16,17 +17,16 @@ import {useNetworkStore,useSystemStore} from '../plugins/store'
 import Lan from '../components/action-netip/index.vue'
 import Dns from '../components/action-dns/index.vue'
 import Source from '../components/action-softwaresource/index.vue'
-import Sandbox from '../components/action-sandbox/index.vue'
-import SandboxEnvironment from '../components/action-sandboxenvironment/index.vue'
 import NetworkWidgetDialog from './NetworkWidgetDialog.vue'
-import {entryAvailability,launcherCatalogState} from './launcherCatalog'
+import StorageSandboxDialogPrototype from './StorageSandboxDialogPrototype.vue'
+import {entryAvailability} from './launcherCatalog'
 import type {HomeApplication} from './homeApplications'
 const props=defineProps<{app:HomeApplication}>(),emit=defineEmits<{(e:'close'):void}>()
 const english=window.vue_lang==='en',t=(zh:string,en:string)=>english?en:zh,system=useSystemStore(),network=useNetworkStore()
 const title=computed(()=>t(props.app.zh,props.app.en)),close=()=>emit('close')
 const unavailable=computed(()=>entryAvailability(props.app)!=='available'?entryAvailability(props.app)==='unsupported'?t('当前固件不支持此功能。','This firmware does not support this tool.'):t('功能状态暂不可用，请稍后重试。','Tool status is unavailable. Try again later.'):props.app.tool==='dns'&&!network.status?.proto?t('网络信息尚未就绪，请稍后重试。','Network details are not ready. Try again later.'):'')
-const forms:Record<string,any>={lan:markRaw(Lan),dns:markRaw(Dns),source:markRaw(Source),sandbox:markRaw(Sandbox)}
-const form=computed(()=>props.app.tool==='sandbox'&&launcherCatalogState.sandbox==='running'?markRaw(SandboxEnvironment):forms[props.app.tool||''])
+const forms:Record<string,any>={lan:markRaw(Lan),dns:markRaw(Dns),source:markRaw(Source)}
+const form=computed(()=>forms[props.app.tool||''])
 const destination=computed(()=>props.app.tool==='terminal'?`${window.quickstart_configs?.ttyd?.ssl?'https':'http'}://${window.location.hostname}:${window.quickstart_configs?.ttyd?.port||7681}/`:props.app.path)
 const autoCheck=ref(!window.quickstart_configs?.update?.disable),busy=ref(false),message=ref('');let alive=true
 async function setAuto(enable:boolean){if(busy.value)return;busy.value=true;message.value='';try{const response=await request.System.AutoCheckUpdate.POST({enable});if(response.data.error)throw new Error(response.data.error);autoCheck.value=enable;if(alive){window.quickstart_configs.update={...window.quickstart_configs.update,disable:!enable};message.value=t('示例设置已保存','Sample setting saved');if(enable)system.requestCheckUpdate()}}catch{message.value=t('保存失败，请重试','Could not save. Try again.')}finally{busy.value=false}}

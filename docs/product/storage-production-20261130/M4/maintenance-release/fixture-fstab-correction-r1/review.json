@@ -1,0 +1,22 @@
+{
+  "status": "passed-dedicated-fixture-stale-reference-disabled-only",
+  "scope": "Test fixture only; no production cleanup or rebind behavior added. Preserved referenced UUID and every other byte; only inherited absent overlay entry enabled flag changed from 1 to 0. Original private backup retained outside reports. No partition, root filesystem, original task or other configuration change.",
+  "beforeSHA256": "4410708d4f3e30ea1016e6486ed779e752987cc3d4a7306ede6044312fbec4fb",
+  "afterSHA256": "0e2422a4afb5b334b2d9563d9c883b60d29caf7be644b14158a03a4e6167dd23",
+  "staleUUID": "8fa0b1ff-56ab-4296-8796-87e776f3f19d",
+  "identity": [
+    "QS-M4-MAINT-20261201",
+    "QS-M4-MAINT-ROOT    ",
+    "eba0523d-52c5-4211-a61f-c02c87b252d3"
+  ],
+  "protectedProof": "b564b2d67fec47a6ffe9c721619d91ae5662137d7625fdc2671f54316dc01699  /overlay/upper/etc/quickstart/sandbox/root.json\n9ab2ba9cd0c9a667a31b3ab53ead47a6d48ce33c916e3483a80d29131c941589  /overlay/upper/etc/quickstart/storage/root-maintenance.json\n0223eb8b8b05d9e9cd6b264bcb1f36523ce0a4b5537c70f0cfff1be321709153  /overlay/upper/etc/quickstart/storage/root-points.json\n9ccf428c6a9131d4fef31aa1281140965c4067ad298635cf6a5c76b8e8597e38  /overlay/upper/etc/quickstart/storage/system-volumes.json\ne4fc3f2744fda4d944e9b76572e55017c14e2c4fe58418f759afc171ac2008d0  /mnt/f4a-independent/f4a-peer\n6553dfed6a720fbb6dd01328cdf10dbf4866a3a172c286f4bc9b03ec413640c5  /root/qs-f4a-root-data\n",
+  "checks": [
+    "exact dedicated source and same boot",
+    "stale UUID absent from native block facts",
+    "one enabled flag changed only; UUID retained",
+    "all root/point/registry/peer/base controls and data hashes retained"
+  ],
+  "storageApplyCount": 0,
+  "rootMounts": 0,
+  "rebootRequests": 0
+}

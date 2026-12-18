@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "channel": {
+    "enabled": true,
+    "configured": true,
+    "hasSecret": false,
+    "destination": "http://192.168.30.7:9219"
+  },
+  "events": [
+    {
+      "id": "a32e364e4a984c757a24134b26b511ebb23fa578cc07198f2fe24f498d338c50",
+      "binding": {
+        "id": "filesystem:ec641dd30ba5448497df299573b94534",
+        "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+      },
+      "kind": "mount-failed",
+      "message": "已登记应用挂载未就绪；应用保持受启动守卫保护",
+      "active": false,
+      "read": false,
+      "occurrence": 1,
+      "firstAt": "2026-11-23T00:22:47.607651419Z",
+      "changedAt": "2026-11-23T00:27:00.389992405Z",
+      "recoveredAt": "2026-11-23T00:27:00.389992405Z"
+    },
+    {
+      "id": "b724637f74e378ea35ed2da2486a24c07fcea019d2724f0db350c8a66df7d881",
+      "binding": {
+        "id": "md:bd4df286cba274455cbfd5766ab3b3a9",
+        "identity": "md:fc001faf-a704-d753-314b-657d4378f9da"
+      },
+      "kind": "md-degraded",
+      "message": "阵列成员缺失；查看成员及恢复资格",
+      "active": true,
+      "read": true,
+      "occurrence": 2,
+      "firstAt": "2026-11-23T00:27:00.389992405Z",
+      "changedAt": "2026-11-23T00:31:35.966322478Z"
+    }
+  ],
+  "aliases": [],
+  "deliveries": [
+    {
+      "id": "8bc64950cbe25e49cc3f1b97e8b1afdf",
+      "eventId": "a32e364e4a984c757a24134b26b511ebb23fa578cc07198f2fe24f498d338c50",
+      "occurrence": 1,
+      "transition": "active",
+      "state": "disabled",
+      "attempts": 0,
+      "createdAt": "2026-11-23T00:22:47.607651419Z",
+      "nextAt": "2026-11-23T00:22:47.607651419Z",
+      "updatedAt": "2026-11-23T00:22:47.607651419Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "9004f43ca73d202c4902c0bfdc264c50",
+      "eventId": "test",
+      "occurrence": 1,
+      "transition": "test",
+      "state": "accepted",
+      "attempts": 2,
+      "createdAt": "2026-11-23T00:23:00.760862322Z",
+      "nextAt": "2026-11-23T00:26:17.48616939Z",
+      "updatedAt": "2026-11-23T00:25:17.501896144Z",
+      "message": "接收方HTTP已确认；未证明最终送达"
+    },
+    {
+      "id": "ccfba77fbb35b2788e00a3baf86a2f0d",
+      "eventId": "test",
+      "occurrence": 1,
+      "transition": "test",
+      "state": "pending",
+      "attempts": 2,
+      "createdAt": "2026-11-23T00:26:55.790618317Z",
+      "nextAt": "2026-11-23T00:34:36.055114078Z",
+      "updatedAt": "2026-11-23T00:30:36.055113889Z",
+      "message": "投递失败或确认丢失；接收方可能已收到，以同一投递ID重试"
+    },
+    {
+      "id": "530290b4723580d3ebd59beb2e0143b5",
+      "eventId": "a32e364e4a984c757a24134b26b511ebb23fa578cc07198f2fe24f498d338c50",
+      "occurrence": 1,
+      "transition": "recovered",
+      "state": "accepted",
+      "attempts": 2,
+      "createdAt": "2026-11-23T00:27:00.389992405Z",
+      "nextAt": "2026-11-23T00:33:51.256430724Z",
+      "updatedAt": "2026-11-23T00:32:51.278951215Z",
+      "message": "接收方HTTP已确认；未证明最终送达"
+    },
+    {
+      "id": "759b8e69954ce55ddb9a0aaeeac1055b",
+      "eventId": "b724637f74e378ea35ed2da2486a24c07fcea019d2724f0db350c8a66df7d881",
+      "occurrence": 1,
+      "transition": "active",
+      "state": "accepted",
+      "attempts": 2,
+      "createdAt": "2026-11-23T00:27:00.389992405Z",
+      "nextAt": "2026-11-23T00:34:06.249632428Z",
+      "updatedAt": "2026-11-23T00:33:06.267654409Z",
+      "message": "接收方HTTP已确认；未证明最终送达"
+    },
+    {
+      "id": "8ebf459d5051da2845a62f9e365b90a8",
+      "eventId": "b724637f74e378ea35ed2da2486a24c07fcea019d2724f0db350c8a66df7d881",
+      "occurrence": 1,
+      "transition": "recovered",
+      "state": "disabled",
+      "attempts": 0,
+      "createdAt": "2026-11-23T00:29:51.136408472Z",
+      "nextAt": "2026-11-23T00:29:51.136408472Z",
+      "updatedAt": "2026-11-23T00:29:51.136408472Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "973fccd5e21bbfb2f666dd66c748448a",
+      "eventId": "test",
+      "occurrence": 1,
+      "transition": "test",
+      "state": "accepted",
+      "attempts": 2,
+      "createdAt": "2026-11-23T00:30:33.218951876Z",
+      "nextAt": "2026-11-23T00:34:21.169976193Z",
+      "updatedAt": "2026-11-23T00:33:21.189844897Z",
+      "message": "接收方HTTP已确认；未证明最终送达"
+    },
+    {
+      "id": "53ae3d391beae82932605879f6cdc2a9",
+      "eventId": "b724637f74e378ea35ed2da2486a24c07fcea019d2724f0db350c8a66df7d881",
+      "occurrence": 2,
+      "transition": "active",
+      "state": "pending",
+      "attempts": 1,
+      "createdAt": "2026-11-23T00:31:35.966322478Z",
+      "nextAt": "2026-11-23T00:33:35.996155519Z",
+      "updatedAt": "2026-11-23T00:31:35.996155332Z",
+      "message": "投递失败或确认丢失；接收方可能已收到，以同一投递ID重试"
+    }
+  ],
+  "sampledAt": "2026-11-23T00:33:06.23706425Z",
+  "observationState": "fresh"
+}

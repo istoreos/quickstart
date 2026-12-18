@@ -1,0 +1,40 @@
+{
+  "status": "failed",
+  "scope": "installed native Web",
+  "checks": [
+    "1440-light home files checks original file component only",
+    "1440-light home files hands off actual directory to existing file page",
+    "1440-light home files return retains home without reopening disk modal"
+  ],
+  "screens": [
+    "1440-light-home-files-handoff.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "storageApplyCount": 0,
+  "packageChecks": [
+    "luci-app-linkease"
+  ],
+  "packageResponses": [
+    {
+      "tag": "1440-light",
+      "status": 200,
+      "body": {
+        "result": {
+          "name": "luci-app-linkease",
+          "status": "installed"
+        }
+      }
+    }
+  ],
+  "fileAppStatus": "installed",
+  "handoffs": [
+    {
+      "tag": "1440-light",
+      "label": "home files",
+      "pathname": "/cgi-bin/luci/admin/services/linkease/file/",
+      "path": null
+    }
+  ],
+  "failure": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '查看硬盘 sdd', exact: true })\u001b[22m\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-ui-home-readonly.cjs:45:174"
+}

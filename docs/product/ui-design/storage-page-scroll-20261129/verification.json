@@ -1,0 +1,30 @@
+{
+  "status": "passed-design-only",
+  "baselineCommit": "fbb73f7",
+  "rootCause": "Parent and child captured each other's hidden overflow; nested teardown also restored stale hidden values out of order.",
+  "fix": "Each storage overlay releases an independent scroll-lock owner; only final release restores original value and CSS priority. Parent does not also own the disk drawer lock.",
+  "regressionChecks": 342,
+  "regressionScreens": 24,
+  "reports": [
+    "final-review/review.json",
+    "exit-regression-final/review.json"
+  ],
+  "originalURL": "/storage?tab=disks&review=pools&identity-scene=a&disk=sdb&presentation=1",
+  "originalURLAfter": "final-repro/result.json",
+  "before": [
+    "drawer-before/result.json",
+    "minimal-before/result.json"
+  ],
+  "partialFixFailed": "after/review.json",
+  "productionChanged": false,
+  "vmTouched": false,
+  "protectedHomeBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "sourceSha256": {
+    "storageScrollLockPrototype.ts": "cf47f821342d7274eb618ed218c29da9e466fd31e9c36b3791d2047a84e3f4d3",
+    "StorageWorkbenchPrototype.vue": "47a8ce555c92dd3699317ba0e7dc484d5ed689cbd7628f8c8b31de5fb40e28a5",
+    "StorageDiskFlowPrototype.vue": "795e932b9351c3b2f16f12047a92745ceb1d457526faa67260464c2dcc347388",
+    "StorageCarePrototype.vue": "096752db434572a24b28b59c94b114168f16bb63a4f8b4e16ee74137a88199c9",
+    "StorageDiskManagerPrototype.vue": "48d01a9819f42e6a8d8c779dddd28e0ec9d6ff6bb1c371442b6a6ca62c59c60f",
+    "StoragePoolsRefinementPrototype.vue": "34ad36e77e8136dc32075753cbc219338b76e53e632fa8b853e0180ac2ca5442"
+  }
+}

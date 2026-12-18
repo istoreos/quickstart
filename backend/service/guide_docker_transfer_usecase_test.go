@@ -9,7 +9,6 @@ import (
 	"testing"
 
 	"github.com/istoreos/quickstart/backend/models"
-	dockertransfer "github.com/istoreos/quickstart/backend/modules/guidestorage/dockertransfer"
 )
 
 type fakeGuideDockerTransferFacade struct {
@@ -47,41 +46,6 @@ func (reader *fakeGuideDockerTransferReader) ReadPartitionCandidates(ctx context
 	return reader.candidates, reader.candErr
 }
 
-type fakeGuideDockerTransferWriter struct {
-	validateTarget string
-	validateOrigin string
-	validateErr    error
-
-	transferTarget    string
-	transferForce     bool
-	transferOverwrite bool
-	transferOrigin    string
-	transferResult    *models.GuideDockerTransferResponseResult
-	transferErr       error
-
-	updatePath string
-	updateErr  error
-}
-
-func (writer *fakeGuideDockerTransferWriter) ValidateTargetPath(ctx context.Context, targetPath string, originPath string) error {
-	writer.validateTarget = targetPath
-	writer.validateOrigin = originPath
-	return writer.validateErr
-}
-
-func (writer *fakeGuideDockerTransferWriter) TransferPath(ctx context.Context, targetPath string, force bool, overwriteDir bool, originPath string) (*models.GuideDockerTransferResponseResult, error) {
-	writer.transferTarget = targetPath
-	writer.transferForce = force
-	writer.transferOverwrite = overwriteDir
-	writer.transferOrigin = originPath
-	return writer.transferResult, writer.transferErr
-}
-
-func (writer *fakeGuideDockerTransferWriter) UpdateDockerRootPath(ctx context.Context, path string) error {
-	writer.updatePath = path
-	return writer.updateErr
-}
-
 func TestGuideDockerTransferServiceBuildsPartitionListResponse(t *testing.T) {
 	service := GuideDockerTransferService{
 		reader: &fakeGuideDockerTransferReader{
@@ -104,94 +68,20 @@ func TestGuideDockerTransferServiceBuildsPartitionListResponse(t *testing.T) {
 	}
 }
 
-func TestGuideDockerTransferServiceTransferPreservesLegacyBranching(t *testing.T) {
-	writer := &fakeGuideDockerTransferWriter{}
-	service := GuideDockerTransferService{
-		reader: &fakeGuideDockerTransferReader{
-			root: &GuideDockerRootSnapshot{Path: "/mnt/origin/docker"},
-		},
-		writer: writer,
-	}
-
-	writer.transferResult = &models.GuideDockerTransferResponseResult{
-		Path:             "/mnt/new/docker",
-		EmptyPathWarning: true,
-	}
-	writer.transferErr = dockertransfer.ErrEmptyTargetDirectory
-	resp, err := service.Transfer(context.Background(), GuideDockerTransferInput{
-		Path:         "/mnt/new/docker",
-		Force:        false,
-		OverwriteDir: false,
-	})
-	if err != nil {
-		t.Fatalf("expected warning branch to return response without error, got %v", err)
-	}
-	if resp == nil || resp.Result == nil || !resp.Result.EmptyPathWarning || resp.Result.Path != "/mnt/new/docker" {
-		t.Fatalf("unexpected warning response: %#v", resp)
-	}
-	if writer.updatePath != "" {
-		t.Fatalf("docker root path should not update on warning branch: %q", writer.updatePath)
-	}
-
-	writer.transferResult = nil
-	writer.transferErr = nil
-	resp, err = service.Transfer(context.Background(), GuideDockerTransferInput{
-		Path:         "/mnt/new/docker",
-		Force:        true,
-		OverwriteDir: true,
-	})
-	if err != nil {
-		t.Fatalf("unexpected transfer success error: %v", err)
-	}
-	if resp == nil || resp.Result != nil {
-		t.Fatalf("expected empty success response, got %#v", resp)
-	}
-	if writer.validateTarget != "/mnt/new/docker" || writer.validateOrigin != "/mnt/origin/docker" {
-		t.Fatalf("unexpected validate delegation: target=%q origin=%q", writer.validateTarget, writer.validateOrigin)
-	}
-	if writer.transferTarget != "/mnt/new/docker" || !writer.transferForce || !writer.transferOverwrite || writer.transferOrigin != "/mnt/origin/docker" {
-		t.Fatalf("unexpected transfer delegation: %#v", writer)
-	}
-	if writer.updatePath != "/mnt/new/docker" {
-		t.Fatalf("expected docker root update, got %q", writer.updatePath)
+func TestLegacyDockerTransferCannotCopyOverwriteOrSwitchEvenWithForce(t *testing.T) {
+	service := newGuideDockerTransferService()
+	for _, input := range []GuideDockerTransferInput{{Path: "/mnt/new/docker"}, {Path: "/mnt/new/docker", Force: true, OverwriteDir: true}, {Path: "/mnt/new/docker", Force: true}} {
+		response, err := service.Transfer(context.Background(), input)
+		if err == nil || response != nil || !strings.Contains(err.Error(), "DOCKER_MIGRATION_PLAN_REQUIRED") {
+			t.Fatalf("unsafe legacy transfer: %+v %v", response, err)
+		}
 	}
 }
-
-func TestGuideDockerTransferServicePropagatesReaderAndWriterErrors(t *testing.T) {
-	rootErr := errors.New("root failed")
-	service := GuideDockerTransferService{
-		reader: &fakeGuideDockerTransferReader{
-			rootErr: rootErr,
-		},
-		writer: &fakeGuideDockerTransferWriter{},
-	}
-	if _, err := service.Transfer(context.Background(), GuideDockerTransferInput{Path: "/mnt/new/docker"}); !errors.Is(err, rootErr) {
-		t.Fatalf("expected root read error, got %v", err)
-	}
-
-	candidateErr := errors.New("candidates failed")
-	service.reader = &fakeGuideDockerTransferReader{candErr: candidateErr}
-	if _, err := service.GetPartitionList(context.Background()); !errors.Is(err, candidateErr) {
-		t.Fatalf("expected candidate read error, got %v", err)
-	}
-
-	validateErr := errors.New("validate failed")
-	service.reader = &fakeGuideDockerTransferReader{root: &GuideDockerRootSnapshot{Path: "/mnt/origin/docker"}}
-	service.writer = &fakeGuideDockerTransferWriter{validateErr: validateErr}
-	if _, err := service.Transfer(context.Background(), GuideDockerTransferInput{Path: "/mnt/new/docker"}); !errors.Is(err, validateErr) {
-		t.Fatalf("expected validate error, got %v", err)
-	}
-
-	transferErr := errors.New("copy failed")
-	service.writer = &fakeGuideDockerTransferWriter{transferErr: transferErr}
-	if _, err := service.Transfer(context.Background(), GuideDockerTransferInput{Path: "/mnt/new/docker"}); !errors.Is(err, transferErr) {
-		t.Fatalf("expected transfer error, got %v", err)
-	}
-
-	updateErr := errors.New("update failed")
-	service.writer = &fakeGuideDockerTransferWriter{updateErr: updateErr}
-	if _, err := service.Transfer(context.Background(), GuideDockerTransferInput{Path: "/mnt/new/docker"}); !errors.Is(err, updateErr) {
-		t.Fatalf("expected update error, got %v", err)
+func TestGuideDockerTransferPartitionListPropagatesReadErrors(t *testing.T) {
+	expected := errors.New("candidates failed")
+	service := GuideDockerTransferService{reader: &fakeGuideDockerTransferReader{candErr: expected}}
+	if _, err := service.GetPartitionList(context.Background()); !errors.Is(err, expected) {
+		t.Fatal(err)
 	}
 }
 

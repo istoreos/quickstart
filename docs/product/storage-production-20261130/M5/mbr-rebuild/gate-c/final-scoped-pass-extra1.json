@@ -1,0 +1,39 @@
+{
+  "status": "passed-scoped-M5.2-ordinary-MBR-rebuild-and-boot",
+  "productionCommit": "5305ac7e",
+  "authorization": "user explicitly granted one additional diagnostic round; readonly same already-observed boot only",
+  "observerBootId": "a527056d-48e0-42f7-882f-4d7515b1b274",
+  "localObserverRegression": {
+    "tests": 3,
+    "status": "passed",
+    "red": "observer-boundary-final-red-extra1.log",
+    "green": "observer-boundary-final-green-extra1.log"
+  },
+  "productionBrowser": {
+    "checks": 24,
+    "screens": 20
+  },
+  "independentNativeReadbackChecks": 20,
+  "originalFileReadonlyRetentionChecks": 6,
+  "preserveFileMountCycleChecks": 5,
+  "ordinaryBootChecks": 4,
+  "originalTasksVerified": 7,
+  "thisRoundWire": {
+    "scope": "one authorized readonly continuation of the same boot",
+    "storagePOSTCount": 0,
+    "rebootRequests": 0,
+    "remoteReadCalls": 10,
+    "inventoryGETs": 1,
+    "taskGETs": 7,
+    "authenticationCalls": 1
+  },
+  "previousFailedRoundsPreserved": true,
+  "productSourceChangedThisRound": false,
+  "productTestsReused": "same 5305ac7e backend full/race; frontend198/types and production builds, not rerun for Python observer-only change",
+  "notVerified": [
+    "native NTFS/exFAT, empty MBR/four-slot variants",
+    "formal package/firmware integration",
+    "full A, refresh-surviving unknown receipts",
+    "outer VM / ARM / physical disks"
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "status": "observed-normal-restore-not-interruption",
+  "checks": [
+    "original restore succeeded after real LV/FS observation",
+    "only selected A consumed and retained B record origin and UUID preserved",
+    "bulk file now exactly source A hash",
+    "original enable anchor independent data and immutable ROM hashes preserved",
+    "no injection proof; invalid fractional pre-root sleep captured"
+  ],
+  "taskId": "0be673d0259841de870adad4d21abad57761b2428b95f08fedb389547e2dbac6",
+  "bootId": "948b5550-93fb-444e-b3b2-3dfd773f7a5d",
+  "response": {
+    "pointId": "07caa213d14dd8573a04278b8e6d1334",
+    "bootId": "948b5550-93fb-444e-b3b2-3dfd773f7a5d",
+    "restoreState": "verified",
+    "cleanupState": "done",
+    "observation": {
+      "bootId": "948b5550-93fb-444e-b3b2-3dfd773f7a5d",
+      "lvUuid": "Cuftzp-Hljm-viTc-Isrx-Byxm-Ucqb-0PgwI2",
+      "vgUuid": "tsrYDV-e5JA-WXTj-VuwL-xUpT-9z4M-l0Yox3",
+      "fsUuid": "76c47f84-53a1-43bb-a623-32133c0b463d",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "253:4",
+        "filesystem": "ext4"
+      }
+    }
+  },
+  "pointRecords": {
+    "version": 1,
+    "records": [
+      {
+        "point": {
+          "id": "07caa213d14dd8573a04278b8e6d1334",
+          "sourceId": "e8071c7c53db511ed8707732",
+          "owner": "system",
+          "name": "F3h 中断验证 A",
+          "state": "used",
+          "consistency": "filesystem",
+          "scope": "root_overlay",
+          "createdAt": "2026-12-01T10:11:38.106029929Z"
+        },
+        "pool": {
+          "id": "87a2640a4b58d8592a6281fe",
+          "source": {
+            "key": "serial:QS-M4-INTERRUPT-ROOT",
+            "bytes": "8589934592",
+            "sector": "512"
+          },
+          "tag": "quickstart.87a2640a4b58d8592a6281fe",
+          "vgName": "qs_87a2640a4b58d8592a6281fe",
+          "poolName": "apps",
+          "pvUUID": "zsdncQ-3TfN-o9TO-KXJe-ff8l-fdSM-09ao3l",
+          "vgUUID": "tsrYDV-e5JA-WXTj-VuwL-xUpT-9z4M-l0Yox3",
+          "poolUUID": "uqYq22-sdTA-5e5R-vJLo-CjDN-BIXR-AOMbo6",
+          "state": "ready"
+        },
+        "volume": {
+          "id": "e8071c7c53db511ed8707732",
+          "state": "ready",
+          "reservationBytes": "4294967296",
+          "uuid": "Cuftzp-Hljm-viTc-Isrx-Byxm-Ucqb-0PgwI2",
+          "poolId": "87a2640a4b58d8592a6281fe",
+          "name": "vol_e8071c7c53db511ed8707732",
+          "purpose": "generic",
+          "fsUUID": "76c47f84-53a1-43bb-a623-32133c0b463d",
+          "initialization": "raw"
+        },
+        "snapshotUuid": "kFW0LZ-c2VR-q8lr-4m0T-hQMB-pprb-7vViwq",
+        "taskKey": "qs-point-c7fc0675592bba2553720b5f140b71e702af4e0136e73ad84009a529785fee5a",
+        "freezeState": "released",
+        "freezeMethod": "lvm",
+        "freezeBootId": "948b5550-93fb-444e-b3b2-3dfd773f7a5d",
+        "freezeMount": "/ext_overlay",
+        "freezeDevice": "253:4",
+        "freezeInode": "2",
+        "root": {
+          "taskId": "1c822af2e3328489ad5905acf1efca7aaa564b79897413a67e75b4081f1139b2",
+          "base": {
+            "version": 1,
+            "firmwareId": "ee0e6ada2c1a2d322c314f30da1296ac8e3f9c5750eea454f630f69ffba854cb",
+            "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+            "digest": "20a16235dc047fa6336cd16b19ea540313f1930937dd77458b3cc7efe55f2933",
+            "objects": 532,
+            "bytes": "99049173"
+          }
+        },
+        "deletion": {
+          "taskId": "0be673d0259841de870adad4d21abad57761b2428b95f08fedb389547e2dbac6",
+          "state": "done",
+          "restoreTaskId": "0be673d0259841de870adad4d21abad57761b2428b95f08fedb389547e2dbac6"
+        },
+        "runtime": {
+          "protocol": "quickstart-root-runtime-v1",
+          "backendSHA256": "e7e00f222bd509de5f85cb693f548db9ba58e77c17656df55c9c7985430c990d",
+          "guardSHA256": "3c9ef376a059ff2ab37fe5d9af5b311fd7e3f308ea6377f247de248dbf30d76c",
+          "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+          "webSHA256": "bc8365f9958f7d8a44781307ff98fe3434e0cc3594b026d59a4d7d4b9c8d46a0"
+        },
+        "restoration": {
+          "taskId": "0be673d0259841de870adad4d21abad57761b2428b95f08fedb389547e2dbac6",
+          "state": "done"
+        }
+      },
+      {
+        "point": {
+          "id": "54d3b1aa082ef0a36ca14ac7953abbc5",
+          "sourceId": "e8071c7c53db511ed8707732",
+          "owner": "system",
+          "name": "F3h 中断验证 B",
+          "state": "available",
+          "consistency": "filesystem",
+          "scope": "root_overlay",
+          "createdAt": "2026-12-01T10:12:00.93583717Z"
+        },
+        "pool": {
+          "id": "87a2640a4b58d8592a6281fe",
+          "source": {
+            "key": "serial:QS-M4-INTERRUPT-ROOT",
+            "bytes": "8589934592",
+            "sector": "512"
+          },
+          "tag": "quickstart.87a2640a4b58d8592a6281fe",
+          "vgName": "qs_87a2640a4b58d8592a6281fe",
+          "poolName": "apps",
+          "pvUUID": "zsdncQ-3TfN-o9TO-KXJe-ff8l-fdSM-09ao3l",
+          "vgUUID": "tsrYDV-e5JA-WXTj-VuwL-xUpT-9z4M-l0Yox3",
+          "poolUUID": "uqYq22-sdTA-5e5R-vJLo-CjDN-BIXR-AOMbo6",
+          "state": "ready"
+        },
+        "volume": {
+          "id": "e8071c7c53db511ed8707732",
+          "state": "ready",
+          "reservationBytes": "4294967296",
+          "uuid": "Cuftzp-Hljm-viTc-Isrx-Byxm-Ucqb-0PgwI2",
+          "poolId": "87a2640a4b58d8592a6281fe",
+          "name": "vol_e8071c7c53db511ed8707732",
+          "purpose": "generic",
+          "fsUUID": "76c47f84-53a1-43bb-a623-32133c0b463d",
+          "initialization": "raw"
+        },
+        "snapshotUuid": "iD5osH-N5GT-3yQ5-LLU6-SWWV-lwmw-ZB7Ina",
+        "taskKey": "qs-point-a5a28e305bd13ad00533ba7aa132a39364acb8f9364bcc1fa474c57bff85fcde",
+        "freezeState": "released",
+        "freezeMethod": "lvm",
+        "freezeBootId": "ebb36cab-4d01-489b-82a0-159807f2e5c4",
+        "freezeMount": "/ext_overlay",
+        "freezeDevice": "253:4",
+        "freezeInode": "2",
+        "root": {
+          "taskId": "1c822af2e3328489ad5905acf1efca7aaa564b79897413a67e75b4081f1139b2",
+          "base": {
+            "version": 1,
+            "firmwareId": "ee0e6ada2c1a2d322c314f30da1296ac8e3f9c5750eea454f630f69ffba854cb",
+            "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+            "digest": "20a16235dc047fa6336cd16b19ea540313f1930937dd77458b3cc7efe55f2933",
+            "objects": 532,
+            "bytes": "99049173"
+          }
+        },
+        "runtime": {
+          "protocol": "quickstart-root-runtime-v1",
+          "backendSHA256": "e7e00f222bd509de5f85cb693f548db9ba58e77c17656df55c9c7985430c990d",
+          "guardSHA256": "3c9ef376a059ff2ab37fe5d9af5b311fd7e3f308ea6377f247de248dbf30d76c",
+          "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+          "webSHA256": "bc8365f9958f7d8a44781307ff98fe3434e0cc3594b026d59a4d7d4b9c8d46a0"
+        }
+      }
+    ]
+  },
+  "proof": "8016f10003d4780ef4ee66c29efe832f2455b2f80c1444481073610b64d800f3  /overlay/upper/etc/quickstart/storage/tasks/1c822af2e3328489ad5905acf1efca7aaa564b79897413a67e75b4081f1139b2.json\n54df9987026c2b059e6eec255baa5740db23447d5360f5a485a5cfb1b2d3a240  /root/qs-f3-v2-anchor\ned1263f7f0bc672ed668e56d6cc87062acc5db9f87b3d41a280e38789fc470b4  /mnt/f3h-independent/f3h-independent\n10e8e939efd45f2aa842d91fc2b0d8de43862da09088ae2c5a534319e9869079  /rom/usr/share/quickstart/root-sandbox.json\n526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa  /rom/usr/libexec/quickstart-storage-guard\n",
+  "restoreApplyPosts": 0,
+  "cleanupApplyPosts": 0,
+  "rebootRequests": 0
+}

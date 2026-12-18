@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "remove indices 0 packs and undoes once",
+    "remove indices 1 packs and undoes once",
+    "remove indices 2 packs and undoes once",
+    "remove indices 0,1 packs and undoes once",
+    "remove indices 0,2 packs and undoes once",
+    "remove indices 0,1,2 packs and undoes once",
+    "screenshot case keeps existing EXT4 and Incus pool, last source can fill all 32 GiB",
+    "separate free ranges repack independently and retained filesystem stays intact",
+    "system free scope does not move or unmount protected partitions",
+    "mixed 1/4 MiB alignment retains sizes and only mandatory gaps",
+    "repacked adjacent boundary still changes only two drafts",
+    "unknown request or stale identity blocks compaction with original plan retained",
+    "random removals keep aligned budget and one-step undo"
+  ],
+  "failures": [],
+  "status": "passed-design-only"
+}

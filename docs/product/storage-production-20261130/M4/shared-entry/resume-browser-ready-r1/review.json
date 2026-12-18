@@ -1,0 +1,91 @@
+{
+  "status": "passed-awaiting-real-boot-verification",
+  "phase": "ready",
+  "checks": [
+    "page 1440 light: current failure and historical success, original owner, resume availability and return",
+    "page 1440 dark: current failure and historical success, original owner, resume availability and return",
+    "page 390 light: current failure and historical success, original owner, resume availability and return",
+    "page 390 dark: current failure and historical success, original owner, resume availability and return",
+    "home 1440 light: current failure and historical success, original owner, resume availability and return",
+    "home 1440 dark: current failure and historical success, original owner, resume availability and return",
+    "home 390 light: current failure and historical success, original owner, resume availability and return",
+    "home 390 dark: current failure and historical success, original owner, resume availability and return",
+    "all failed-state view and return paths preserve tasks and issue no apply",
+    "one explicit production resume applies the original EXT4 without formatting or duplicate submission"
+  ],
+  "screens": [
+    "page-1440-light.png",
+    "page-1440-dark.png",
+    "page-390-light.png",
+    "page-390-dark.png",
+    "home-1440-light.png",
+    "home-1440-dark.png",
+    "home-390-light.png",
+    "home-390-dark.png",
+    "home-mobile-resume-accepted.png"
+  ],
+  "errors": [],
+  "writes": [
+    "/cgi-bin/luci/istore/storage/v1/sandbox/apply/"
+  ],
+  "badges": [
+    {
+      "surface": "page",
+      "width": 1440,
+      "theme": "light",
+      "color": "rgb(154, 90, 28)",
+      "background": "rgb(255, 245, 230)"
+    },
+    {
+      "surface": "page",
+      "width": 1440,
+      "theme": "dark",
+      "color": "rgb(235, 189, 133)",
+      "background": "rgb(70, 55, 36)"
+    },
+    {
+      "surface": "page",
+      "width": 390,
+      "theme": "light",
+      "color": "rgb(154, 90, 28)",
+      "background": "rgb(255, 245, 230)"
+    },
+    {
+      "surface": "page",
+      "width": 390,
+      "theme": "dark",
+      "color": "rgb(235, 189, 133)",
+      "background": "rgb(70, 55, 36)"
+    },
+    {
+      "surface": "home",
+      "width": 1440,
+      "theme": "light",
+      "color": "rgb(154, 90, 28)",
+      "background": "rgb(255, 245, 230)"
+    },
+    {
+      "surface": "home",
+      "width": 1440,
+      "theme": "dark",
+      "color": "rgb(235, 189, 133)",
+      "background": "rgb(70, 55, 36)"
+    },
+    {
+      "surface": "home",
+      "width": 390,
+      "theme": "light",
+      "color": "rgb(154, 90, 28)",
+      "background": "rgb(255, 245, 230)"
+    },
+    {
+      "surface": "home",
+      "width": 390,
+      "theme": "dark",
+      "color": "rgb(235, 189, 133)",
+      "background": "rgb(70, 55, 36)"
+    }
+  ],
+  "acceptedTaskId": "880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be",
+  "beforeBootId": "d3f777d1-fb80-439f-98eb-95b708f68989"
+}

@@ -1,0 +1,689 @@
+{
+  "status": "passed-after-display-deployment-readonly",
+  "checks": [
+    "same dedicated VM source and original fallback boot",
+    "same failed original task retains interrupted/not-started result",
+    "actual base and interrupted original association remain protected",
+    "partial origin not mounted at any path",
+    "deployment changed only candidate bytes, not original task or protected state",
+    "fresh journal projection shows all original point identities without old display cache",
+    "all retained points remain unknown with original names and no recovery authority",
+    "all display source mutations remain blocked",
+    "enable preflight still refuses interrupted partial root",
+    "resume preflight still refuses interrupted partial root"
+  ],
+  "restoreApplyPosts": 0,
+  "cleanupApplyPosts": 0,
+  "rebootRequests": 0,
+  "partialRootMountRequests": 0,
+  "task": {
+    "id": "716c333af765e4a0302014d3374c0b7d68948fa0ce479ce1cb324d2b3a264123",
+    "digest": "5fdd30693664651eba5d4324e97cd1749049f12133f124b9c2bf247abe614148",
+    "plan": {
+      "request": {
+        "action": "recovery-restore",
+        "targets": [
+          {
+            "id": "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+            "mode": "maintain"
+          }
+        ],
+        "capabilities": [
+          "lvm",
+          "thin"
+        ],
+        "parameters": {
+          "rootSnapshotUuid": "aCxWWT-FXRG-QAH2-F1Ea-bUKg-b7dB-PBrM8N",
+          "rootBase": {
+            "version": 1,
+            "firmwareId": "1af6d1b1d9714a65ac6c5795867911c0e61e34df4fb1ad88c208c1a5337064db",
+            "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+            "digest": "d0ab833d485d9008a42020bfbed7eae5326c2eb128025cd221b4f64b2978065f",
+            "objects": 532,
+            "bytes": "99049175"
+          },
+          "rootTaskId": "2be3c2a9b63859d6413d5d53ff65b24a9513fb9bd26326a548ee62bba45768a0",
+          "rootBootId": "c12992f6-5425-49ed-9780-3eabc75149e4",
+          "draft": {
+            "owner": "system",
+            "sourceId": "4b0b987ba112de304c89023e",
+            "action": "restore",
+            "pointId": "19573fb7a9311b677418bf1065f004fe"
+          },
+          "source": {
+            "owner": "system",
+            "id": "4b0b987ba112de304c89023e",
+            "resourceId": "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+            "name": "系统沙箱",
+            "kind": "root_overlay",
+            "generation": 1,
+            "consistency": "filesystem",
+            "coverage": [
+              "当前系统沙箱根可写层"
+            ],
+            "exclusions": [
+              "基础区与外部启动控制",
+              "独立挂载的数据和应用卷",
+              "跨卷数据库一致性"
+            ],
+            "blockedActions": {
+              "cleanup": "ROOT_CLEANUP_NOT_PENDING: 当前没有已核实的待清理恢复点",
+              "clone": "ROOT_RECOVERY_CLONE_UNSUPPORTED"
+            }
+          },
+          "point": {
+            "id": "19573fb7a9311b677418bf1065f004fe",
+            "sourceId": "4b0b987ba112de304c89023e",
+            "owner": "system",
+            "name": "F3h 中断验证 A",
+            "state": "available",
+            "consistency": "filesystem",
+            "scope": "root_overlay",
+            "createdAt": "2026-12-01T10:45:07.000047844Z"
+          }
+        }
+      },
+      "check": {
+        "fingerprint": "93f62caf99bf7b3b6d03e460e424c06fbe94b1ee8a5cacd245c34ea51fe97278",
+        "lockKeys": [
+          "disk:951226a7d5f33b0fea2350db4017eac7",
+          "lv:0DOzvK-na73-8lXQ-ctde-2y7y-uL61-gzBeui",
+          "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+          "vg:oaxVws-DpYB-lJDS-OX9c-gox6-Ej0B-QIeK28"
+        ],
+        "resources": [
+          {
+            "id": "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+            "kind": "lv",
+            "name": "vol_4b0b987ba112de304c89023e",
+            "parents": [
+              "lv:0DOzvK-na73-8lXQ-ctde-2y7y-uL61-gzBeui"
+            ],
+            "owner": "system",
+            "currentPath": "/dev/dm-4",
+            "identity": {
+              "key": "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+              "reliable": true,
+              "uuid": "qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe"
+            },
+            "revision": "32921c65bec4d5413f2b2e917af55992",
+            "readState": "fresh",
+            "capacity": {
+              "blockBytes": "4294967296",
+              "filesystemBytes": null,
+              "usedBytes": null,
+              "availableBytes": null,
+              "metadataUsedPercent": null,
+              "dataUsedPercent": null,
+              "vgFreeBytes": null,
+              "source": "lvs",
+              "sampledAt": "2026-12-01T10:45:55.528582934Z"
+            },
+            "extent": null,
+            "consumers": [
+              {
+                "id": "mount:/ext_overlay",
+                "purpose": "挂载于 /ext_overlay"
+              },
+              {
+                "id": "app:sandbox:4b0b987ba112de304c89023e",
+                "purpose": "系统沙箱 · 启动与维护由沙箱模块管理"
+              }
+            ],
+            "operations": [
+              {
+                "name": "prepare",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "format",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "delete",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "mount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "unmount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "grow",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "create-volume",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              }
+            ],
+            "protected": true,
+            "readOnly": false,
+            "filesystem": "ext4",
+            "mounts": [
+              "/ext_overlay"
+            ],
+            "details": {
+              "blockType": "lvm",
+              "chunk_size": "0",
+              "discards": "passdown",
+              "dmName": "qs_51959777d34cb03df8c6c7c9-vol_4b0b987ba112de304c89023e",
+              "dmUUID": "LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28qEAfwGNLmndsa0YPGTUn9r7IkJBZnioe",
+              "filesystemUUID": "087f828d-f0e7-4cff-bed6-e4ec51b1f7ab",
+              "holdersState": "fresh",
+              "kernelName": "dm-4",
+              "logicalSectorBytes": "512",
+              "lv_attr": "Vwi-XXtz--",
+              "lv_health_status": "",
+              "lv_metadata_size": "",
+              "lv_role": "public,origin,thinorigin,multithinorigin",
+              "lv_tags": "quickstart.51959777d34cb03df8c6c7c9,quickstart.volume.4b0b987ba112de304c89023e",
+              "majorMinor": "253:4",
+              "mountRecords": "23 27 253:4 / /ext_overlay rw,noatime - ext4 /proc/self/fd/4 rw,stripe=16",
+              "mountState": "fresh",
+              "origin": "",
+              "physicalSectorBytes": "512",
+              "pool_lv": "apps",
+              "rootSandboxClaim": "4b0b987ba112de304c89023e",
+              "rootSandboxPhase": "active",
+              "rootSandboxTask": "2be3c2a9b63859d6413d5d53ff65b24a9513fb9bd26326a548ee62bba45768a0",
+              "seg_monitor": "",
+              "segtype": "thin",
+              "systemOwnershipState": "verified",
+              "systemPoolID": "51959777d34cb03df8c6c7c9",
+              "systemVolumeAutoMount": "false",
+              "systemVolumeID": "4b0b987ba112de304c89023e",
+              "systemVolumeInitialization": "raw",
+              "systemVolumeMountPoint": "",
+              "systemVolumePurpose": "generic",
+              "systemVolumeReason": "系统沙箱已预留；由沙箱模块核对启动和剩余步骤",
+              "systemVolumeReservationBytes": "4294967296",
+              "systemVolumeSampledAt": "2026-12-01T10:45:55.528582934Z",
+              "systemVolumeState": "application-referenced",
+              "vgUUID": "oaxVws-DpYB-lJDS-OX9c-gox6-Ej0B-QIeK28"
+            }
+          }
+        ]
+      },
+      "expiresAt": "2026-12-01T10:50:55.894863358Z"
+    },
+    "state": "failed",
+    "createdAt": "2026-12-01T10:45:56.348907691Z",
+    "updatedAt": "2026-12-01T10:48:21.601963048Z",
+    "steps": [
+      {
+        "name": "核实原根和恢复点，保存外部恢复意图",
+        "state": "succeeded"
+      },
+      {
+        "name": "等待真实重启和不可变入口恢复，尚未确认完成",
+        "state": "failed",
+        "error": "恢复未完成；当前为基础系统，原卷和恢复点保留，不能直接继续开启"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存原任务的离线恢复请求",
+        "state": "succeeded"
+      }
+    ],
+    "error": "恢复未完成；当前为基础系统，原卷和恢复点保留，不能直接继续开启",
+    "observedResources": [
+      {
+        "id": "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+        "kind": "lv",
+        "name": "vol_4b0b987ba112de304c89023e",
+        "parents": [
+          "lv:0DOzvK-na73-8lXQ-ctde-2y7y-uL61-gzBeui"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/dm-4",
+        "identity": {
+          "key": "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+          "reliable": true,
+          "uuid": "qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe"
+        },
+        "revision": "e7bd006cbafbd96d960449311d687165",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "4294967296",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lvs",
+          "sampledAt": "2026-12-01T10:48:21.187179202Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "app:sandbox:4b0b987ba112de304c89023e",
+            "purpose": "系统沙箱恢复尚未结束 · 由所属模块核对"
+          }
+        ],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "filesystem": "ext4",
+        "mounts": [],
+        "details": {
+          "blockType": "lvm",
+          "chunk_size": "0",
+          "discards": "passdown",
+          "dmName": "qs_51959777d34cb03df8c6c7c9-vol_4b0b987ba112de304c89023e",
+          "dmUUID": "LVM-oaxVwsDpYBlJDSOX9cgox6Ej0BQIeK28qEAfwGNLmndsa0YPGTUn9r7IkJBZnioe",
+          "filesystemUUID": "087f828d-f0e7-4cff-bed6-e4ec51b1f7ab",
+          "holdersState": "fresh",
+          "kernelName": "dm-4",
+          "logicalSectorBytes": "512",
+          "lv_attr": "Vwi-XXtz--",
+          "lv_health_status": "",
+          "lv_metadata_size": "",
+          "lv_role": "public,origin,thinorigin,multithinorigin",
+          "lv_tags": "quickstart.51959777d34cb03df8c6c7c9,quickstart.volume.4b0b987ba112de304c89023e",
+          "majorMinor": "253:4",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "origin": "",
+          "physicalSectorBytes": "512",
+          "pool_lv": "apps",
+          "rootRestorePhase": "interrupted",
+          "rootRestoreTask": "716c333af765e4a0302014d3374c0b7d68948fa0ce479ce1cb324d2b3a264123",
+          "rootSandboxClaim": "4b0b987ba112de304c89023e",
+          "rootSandboxPhase": "active",
+          "rootSandboxTask": "2be3c2a9b63859d6413d5d53ff65b24a9513fb9bd26326a548ee62bba45768a0",
+          "seg_monitor": "",
+          "segtype": "thin",
+          "systemOwnershipState": "verified",
+          "systemPoolID": "51959777d34cb03df8c6c7c9",
+          "systemVolumeAutoMount": "false",
+          "systemVolumeID": "4b0b987ba112de304c89023e",
+          "systemVolumeInitialization": "raw",
+          "systemVolumeMountPoint": "",
+          "systemVolumePurpose": "generic",
+          "systemVolumeReason": "系统沙箱已预留；由沙箱模块核对启动和剩余步骤",
+          "systemVolumeReservationBytes": "4294967296",
+          "systemVolumeSampledAt": "2026-12-01T10:48:21.187179202Z",
+          "systemVolumeState": "application-referenced",
+          "vgUUID": "oaxVws-DpYB-lJDS-OX9c-gox6-Ej0B-QIeK28"
+        }
+      },
+      {
+        "id": "filesystem:5a964c16672e646e5e834ffebb8dcd39",
+        "kind": "filesystem",
+        "name": "ext4",
+        "parents": [
+          "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/dm-4",
+        "identity": {
+          "key": "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+          "reliable": false,
+          "uuid": "087f828d-f0e7-4cff-bed6-e4ec51b1f7ab",
+          "reasonCode": "DUPLICATE_UUID"
+        },
+        "revision": "055c09c842c0dc6233a709907426ecf4",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "4294967296",
+          "filesystemBytes": "4294967296",
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk+ext4-superblock",
+          "sampledAt": "2026-12-01T10:48:21.187179202Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "app:sandbox:4b0b987ba112de304c89023e",
+            "purpose": "系统沙箱恢复尚未结束 · 由所属模块核对"
+          }
+        ],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "此操作尚未接入生产执行服务"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "filesystem": "ext4",
+        "mounts": [],
+        "details": {
+          "ext4GeometrySampledAt": "2026-12-01T10:48:21.187179202Z",
+          "ext4GeometrySource": "ext4-superblock",
+          "ext4GeometryState": "fresh",
+          "ext4OfflineResizeReady": "false",
+          "ext4SuperblockState": "1",
+          "kernelName": "dm-4",
+          "majorMinor": "253:4",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "rootRestorePhase": "interrupted",
+          "rootRestoreTask": "716c333af765e4a0302014d3374c0b7d68948fa0ce479ce1cb324d2b3a264123",
+          "rootSandboxClaim": "4b0b987ba112de304c89023e",
+          "rootSandboxPhase": "active",
+          "rootSandboxTask": "2be3c2a9b63859d6413d5d53ff65b24a9513fb9bd26326a548ee62bba45768a0"
+        }
+      }
+    ],
+    "observedReadState": "fresh",
+    "observedTopology": "481a73a7f8426912eee1fb1d68987fe7",
+    "response": {
+      "pointId": "19573fb7a9311b677418bf1065f004fe",
+      "bootId": "37bc072c-9083-406b-8650-87143d56055e",
+      "restoreState": "interrupted",
+      "cleanupState": "not-started"
+    }
+  },
+  "statusView": {
+    "state": "unknown",
+    "association": {
+      "name": "vol_4b0b987ba112de304c89023e",
+      "bytes": "4294967296",
+      "resourceId": "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+      "volumeId": "4b0b987ba112de304c89023e",
+      "taskId": "2be3c2a9b63859d6413d5d53ff65b24a9513fb9bd26326a548ee62bba45768a0",
+      "taskState": "unknown",
+      "phase": "active",
+      "reason": "原沙箱卷和恢复来源保留；请核对原恢复任务"
+    },
+    "restoration": {
+      "taskId": "716c333af765e4a0302014d3374c0b7d68948fa0ce479ce1cb324d2b3a264123",
+      "pointId": "19573fb7a9311b677418bf1065f004fe",
+      "rootTaskId": "2be3c2a9b63859d6413d5d53ff65b24a9513fb9bd26326a548ee62bba45768a0",
+      "sourceId": "4b0b987ba112de304c89023e",
+      "resourceId": "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+      "beforeBootId": "c12992f6-5425-49ed-9780-3eabc75149e4",
+      "phase": "interrupted",
+      "taskState": "failed"
+    },
+    "readState": "fresh",
+    "bootId": "37bc072c-9083-406b-8650-87143d56055e",
+    "sampledAt": "2026-12-01T12:06:45.595716877Z",
+    "current": {
+      "name": "sda3",
+      "path": "/dev/sda3",
+      "identityReliable": false,
+      "kind": "base",
+      "root": {
+        "upper": "/overlay/upper",
+        "work": "/overlay/work",
+        "lower": "/",
+        "mountPoint": "/overlay",
+        "device": "8:3",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+      "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+      "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "lvUuid": "",
+      "vgUuid": "",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": "2147483648",
+        "usedBytes": "238624768",
+        "availableBytes": "1780776960",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-12-01T12:06:45.595716877Z"
+      }
+    },
+    "candidates": [],
+    "reason": "ROOT_RESTORE_PENDING: 仅核对原恢复任务，其他沙箱修改暂停",
+    "enableReason": "ROOT_RESTORE_PENDING: 仅核对原恢复任务，其他沙箱修改暂停",
+    "resumeReason": "ROOT_RESTORE_PENDING: 仅核对原恢复任务，其他沙箱修改暂停",
+    "pointReason": "ROOT_RESTORE_PENDING: 仅核对原恢复任务，其他沙箱修改暂停",
+    "maintenanceReason": "ROOT_RESTORE_PENDING: 仅核对原恢复任务，其他沙箱修改暂停"
+  },
+  "proof": "c1dbea356c38fe6cc1137a7548edf020fcb8f718769b7238e2f011acbdd412a9  /overlay/upper/etc/quickstart/sandbox/root.json\n0a37096a2f739c7747b6dcc39022d0289c56dfe03dac79c2a5dc34ba18cd0a2f  /overlay/upper/etc/quickstart/storage/root-points.json\nf527f038d4e02dbc3356576f7aed7f6b03ccf749d95ce85ca07d7cc984a0a54f  /overlay/upper/etc/quickstart/storage/root-restore.json\nbd0052cc503667b74e28a06d489c18946ea1c1ce143fd9e23f86a247a8514ead  /overlay/upper/etc/quickstart/storage/system-volumes.json\n9a219f728c6b7a8a2cb4d2756f5afc93fab6f259b222ff549310516dc35e5628  /overlay/upper/etc/quickstart/storage/tasks/716c333af765e4a0302014d3374c0b7d68948fa0ce479ce1cb324d2b3a264123.json\n5566bd2f82f169318fe2f2fa8424733c69f54be5e77949aec30161c10382e6dc  /overlay/upper/etc/quickstart/storage/tasks/2be3c2a9b63859d6413d5d53ff65b24a9513fb9bd26326a548ee62bba45768a0.json\nb5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n54df9987026c2b059e6eec255baa5740db23447d5360f5a485a5cfb1b2d3a240  /root/qs-f3-v2-anchor\n46a1d71f260e2d14590c516d92ff077eefa2f89a20215b05b138c810bf9c2203  /rom/usr/share/quickstart/root-sandbox.json\n526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa  /rom/usr/libexec/quickstart-storage-guard\n3c9ef376a059ff2ab37fe5d9af5b311fd7e3f308ea6377f247de248dbf30d76c  /usr/libexec/quickstart-storage-guard\nbc8365f9958f7d8a44781307ff98fe3434e0cc3594b026d59a4d7d4b9c8d46a0  /www/luci-static/quickstart/index.js\n",
+  "backendSHA256": "abdf8791291971e1b1c876e10b9c612788933144b0d1b0654243586d516c8cb2",
+  "points": {
+    "sources": [
+      {
+        "owner": "system",
+        "id": "4b0b987ba112de304c89023e",
+        "resourceId": "lv:qEAfwG-NLmn-dsa0-YPGT-Un9r-7IkJ-BZnioe",
+        "name": "系统沙箱",
+        "kind": "root_overlay",
+        "generation": 1,
+        "consistency": "filesystem",
+        "coverage": [
+          "当前系统沙箱根可写层"
+        ],
+        "exclusions": [
+          "基础区与外部启动控制",
+          "独立挂载的数据和应用卷",
+          "跨卷数据库一致性"
+        ],
+        "reason": "ROOT_RESTORE_PENDING: 恢复中断，保留原卷与恢复点，仅核对原任务；当前恢复资格未核实",
+        "blockedActions": {
+          "backup": "ROOT_RESTORE_PENDING: 恢复中断，保留原卷与恢复点，仅核对原任务；当前恢复资格未核实",
+          "cleanup": "ROOT_RESTORE_PENDING: 恢复中断，保留原卷与恢复点，仅核对原任务；当前恢复资格未核实",
+          "clone": "ROOT_RESTORE_PENDING: 恢复中断，保留原卷与恢复点，仅核对原任务；当前恢复资格未核实",
+          "create": "ROOT_RESTORE_PENDING: 恢复中断，保留原卷与恢复点，仅核对原任务；当前恢复资格未核实",
+          "delete": "ROOT_RESTORE_PENDING: 恢复中断，保留原卷与恢复点，仅核对原任务；当前恢复资格未核实",
+          "inspect": "ROOT_RESTORE_PENDING: 恢复中断，保留原卷与恢复点，仅核对原任务；当前恢复资格未核实",
+          "restore": "ROOT_RESTORE_PENDING: 恢复中断，保留原卷与恢复点，仅核对原任务；当前恢复资格未核实"
+        }
+      }
+    ],
+    "points": [
+      {
+        "id": "19573fb7a9311b677418bf1065f004fe",
+        "sourceId": "4b0b987ba112de304c89023e",
+        "owner": "system",
+        "name": "F3h 中断验证 A",
+        "state": "unknown",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T10:45:07.000047844Z",
+        "reason": "ROOT_RESTORE_PENDING: 恢复中断，保留原卷与恢复点，仅核对原任务；当前恢复资格未核实"
+      },
+      {
+        "id": "22a259a09a3763705d5e879facdafa25",
+        "sourceId": "4b0b987ba112de304c89023e",
+        "owner": "system",
+        "name": "F3h 中断验证 B",
+        "state": "unknown",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T10:45:30.6979262Z",
+        "reason": "ROOT_RESTORE_PENDING: 恢复中断，保留原卷与恢复点，仅核对原任务；当前恢复资格未核实"
+      }
+    ],
+    "partial": false,
+    "retention": "手动保留，按所属模块限制；不会自动删除旧恢复点。快照仍依赖原存储，不能代替独立备份。",
+    "readState": "fresh",
+    "sampledAt": "2026-12-01T12:06:47.475351466Z"
+  }
+}

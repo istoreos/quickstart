@@ -1,0 +1,30 @@
+{
+  "scope": "development inside first optimization batch, not milestone acceptance",
+  "runs": [
+    {
+      "case": "fd original/v2/v3",
+      "result": "prewrite refusal before child launch; historic mount FD source misassociated with reader handle; fixed collector and retained regression",
+      "evidence": [
+        "fd-initial-rejection.json",
+        "fd-v2-current.json"
+      ]
+    },
+    {
+      "case": "range512 fd initial",
+      "result": "same prewrite source refusal; GPT fixture and preserved data retained",
+      "evidence": "vm-range-512-fd.json"
+    },
+    {
+      "case": "range512 fd-v2",
+      "result": "STORAGE_BUSY because two independent lab processes shared journal; no planned commands executed"
+    },
+    {
+      "case": "range512 fd-v3 first launch",
+      "result": "nil map assignment in additional filesystem UUID field capture; fixed initialization order; collector/storage tests then passed; still blank enrolled fixture resumed explicitly"
+    },
+    {
+      "case": "fd-v4",
+      "result": "passed actual pinned FD, rebind blocked, replacement hash preserved; extra sector/FS UUID checks subsequently strengthened and current binary retested"
+    }
+  ]
+}

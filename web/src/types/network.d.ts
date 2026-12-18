@@ -31,6 +31,19 @@ declare interface NetworkStatus {
     dnsReady?: boolean
 }
 
+declare interface NetworkInterfaceStatusItem {
+    name?: string
+    portName?: string
+    deviceNames?: string[]
+    firewallType?: string
+    ipv4Addr?: string
+    ipv6Addr?: string
+}
+
+declare interface NetworkInterfaceStatusResult {
+    interfaces: NetworkInterfaceStatusItem[]
+}
+
 // 设备信息
 declare interface NetworkDevice {
     name?: string //设备名称

@@ -1,0 +1,156 @@
+{
+  "status": "passed",
+  "checks": [
+    "exact final disposable guest boot, DMI and NVMe",
+    "original active root association retained",
+    "verified shared pool retains inherited root protection",
+    "same key returns original create-system-volume",
+    "actual task succeeded: create-system-volume",
+    "one new ordinary generic LV beside root",
+    "new EXT4 has exact independent mount",
+    "sentinel absent before owned creation",
+    "same key returns original unmount-system-volume",
+    "actual task succeeded: unmount-system-volume",
+    "normal unmount actually removed mount",
+    "same key returns original mount-system-volume",
+    "actual task succeeded: mount-system-volume",
+    "remount retains actual file, mode and UUID",
+    "generic root mutation refused: unmount-system-volume",
+    "generic root mutation refused: delete-system-volume",
+    "generic root mutation refused: grow-system-volume",
+    "legacy global owner rejects nas/sandbox",
+    "legacy global owner rejects nas/sandbox/commit",
+    "legacy global owner rejects nas/sandbox/reset",
+    "legacy global owner rejects nas/sandbox/exit",
+    "root and control association untouched throughout peer operations"
+  ],
+  "tasks": [
+    {
+      "id": "9769c16f28eba1a69aaafdd26fbf1661c4295ffb50c8efacf269111317342eb1",
+      "key": "m4c-peer-create-20261130-r1",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "68d9f28521b2e7cf8beb3a93f32b8db1e5270907ed81772b401a6118731744ea",
+      "key": "m4c-peer-unmount-20261130-r1",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：unmount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "dab04df474e0162bb9a397d4a2eaeb2fa947b5d55bbcbd79af3fbd6a0f338dca",
+      "key": "m4c-peer-remount-20261130-r1",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：mount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "peer": {
+    "resourceId": "lv:kLCoPp-2WvI-9jf2-MwUa-gw1H-sYmh-8BbSVk",
+    "filesystemId": "filesystem:e37577a1478f19d6926423380f2fd3b9",
+    "lvUuid": "kLCoPp-2WvI-9jf2-MwUa-gw1H-sYmh-8BbSVk",
+    "fsUuid": "3b49616a-1c7b-4258-b919-1fd57477c826",
+    "mountPoint": "/mnt/m4c-data"
+  },
+  "sentinel": "36dd1faa3318600cfe4364198fd260e3600ce5f5aab5af06f8b7d0b4a7d3f07c  /mnt/m4c-data/m4c-sentinel\n640 0 0",
+  "associationSHA256": "f3d1b18edfa70bf49f1db87ccfa241fe1ad23f471f74ab16dfc73fe60b11a35e"
+}

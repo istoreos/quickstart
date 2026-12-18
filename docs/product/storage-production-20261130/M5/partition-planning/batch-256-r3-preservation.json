@@ -1,0 +1,321 @@
+{
+  "status": "read-only-partial-stop-and-unrelated-data-preservation",
+  "checks": [
+    {
+      "name": "original third-round key identifies the same durably failed task",
+      "passed": true
+    },
+    {
+      "name": "one real partition after 128 removals and first creation",
+      "passed": true
+    },
+    {
+      "name": "no EXT4 formatting command recorded",
+      "passed": true
+    },
+    {
+      "name": "all 13 UI UUIDs and selected mount choices retained",
+      "passed": true
+    },
+    {
+      "name": "UI file SHA retained",
+      "passed": true
+    },
+    {
+      "name": "Docker registry and base generation unchanged",
+      "passed": true
+    },
+    {
+      "name": "managed root remains unassociated",
+      "passed": true
+    },
+    {
+      "name": "old completed 128-creation task remains byte-identical",
+      "passed": true
+    },
+    {
+      "name": "native primary/backup GPT CRCs agree and contain one partition",
+      "passed": true
+    },
+    {
+      "name": "all three frozen original backing SHA256 values unchanged",
+      "passed": true
+    }
+  ],
+  "taskId": "7b084facf61eb93101a0942ad052faa27e636de799e29d78fa5aa4dcd3e945f0",
+  "taskState": "failed",
+  "failedSteps": [
+    {
+      "name": "应用已确认的整份硬盘调整方案",
+      "state": "failed",
+      "error": "EDITOR_SCOPE_CHANGED: 资源或占用发生变化：nvme0n1p1"
+    },
+    {
+      "name": "完成全部分区变更并核对实际范围",
+      "state": "failed",
+      "error": "EDITOR_SCOPE_CHANGED: 资源或占用发生变化：nvme0n1p1"
+    }
+  ],
+  "successfulTableCommands": 129,
+  "formatCommands": 0,
+  "rebootRequests": 0,
+  "replayCount": 0,
+  "partialResources": [
+    {
+      "id": "partition:1c2d63f439158eaafac23e1c5becd986",
+      "kind": "partition",
+      "name": "nvme0n1p1",
+      "parents": [
+        "disk:de73a1bcba588ae95e5036de15e14135"
+      ],
+      "owner": "unknown",
+      "currentPath": "/dev/nvme0n1p1",
+      "identity": {
+        "key": "disk:de73a1bcba588ae95e5036de15e14135:e11fba0a-a7b2-4b4a-a012-c896bfb64656",
+        "reliable": true,
+        "uuid": "e11fba0a-a7b2-4b4a-a012-c896bfb64656"
+      },
+      "revision": "b0d85dcb0bfa62a5aa39e61cefb98600",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-12-02T11:38:04.276238648Z"
+      },
+      "extent": {
+        "startSector": "8192",
+        "lengthSectors": "32768",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [
+        {
+          "id": "mount:/mnt/nvme0n1-1",
+          "purpose": "挂载于 /mnt/nvme0n1-1"
+        }
+      ],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "ALREADY_MOUNTED: 请先处理现有挂载，不自动迁移使用位置"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: 目标或子资源仍挂载"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "UNALLOCATED_RANGE_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: 目标或子资源仍挂载"
+            }
+          ]
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "LVM_UNAVAILABLE",
+              "message": "LVM_LAYOUT_REQUIRED: 现有结构不能直接接管；请通过用途布局明确保留与清空范围"
+            }
+          ]
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: 目标或子资源仍挂载"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "transport": "nvme",
+      "mounts": [
+        "/mnt/nvme0n1-1"
+      ],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "b6ec38ea-8b9f-4b82-9919-ab09021b3c4d",
+        "holdersState": "fresh",
+        "kernelLength512": "32768",
+        "kernelName": "nvme0n1p1",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "8192",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:2",
+        "mountRecords": "33 26 259:2 / /mnt/nvme0n1-1 rw,relatime shared:3 - ext4 /dev/nvme0n1p1 rw",
+        "mountState": "fresh",
+        "partitionName": "quickstart",
+        "partitionNumber": "1"
+      }
+    },
+    {
+      "id": "filesystem:3b15694fccd6dcf47f30b2568e84bf4d",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "partition:1c2d63f439158eaafac23e1c5becd986"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/nvme0n1p1",
+      "identity": {
+        "key": "disk:de73a1bcba588ae95e5036de15e14135:e11fba0a-a7b2-4b4a-a012-c896bfb64656",
+        "reliable": true,
+        "uuid": "b6ec38ea-8b9f-4b82-9919-ab09021b3c4d"
+      },
+      "revision": "bbf41d3d0978fe85c55542951a8ce128",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": "16777216",
+        "usedBytes": "155648",
+        "availableBytes": "10190848",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-12-02T11:38:04.276238648Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/nvme0n1-1",
+          "purpose": "挂载于 /mnt/nvme0n1-1"
+        }
+      ],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "ALREADY_MOUNTED: 请先处理现有挂载，不自动迁移使用位置"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: 目标或子资源仍挂载"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "UNALLOCATED_RANGE_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: 目标或子资源仍挂载"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/nvme0n1-1"
+      ],
+      "details": {
+        "ext4GeometrySampledAt": "2026-12-02T11:38:04.276238648Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "false",
+        "ext4SuperblockState": "1",
+        "kernelName": "nvme0n1p1",
+        "majorMinor": "259:2",
+        "mountRecords": "33 26 259:2 / /mnt/nvme0n1-1 rw,relatime shared:3 - ext4 /dev/nvme0n1p1 rw",
+        "mountState": "fresh"
+      }
+    }
+  ],
+  "partialFilesystemUnexpectedlyMounted": true,
+  "uiFileSHA256": "408c3bbe65592c48a91c7d6516d46f414903cc297b6d6cf01208f17613c33915",
+  "configurationProof": "51f70abc444f01fa4eec778b22768eddfbcf78c203dd293b64b561c57a30d2a2  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "gptEntriesSHA256": "7688677f10ce800db5e72e1ef096a29fdf3815c1d213dbece31703f41bf19b6c",
+  "originalBackingHashes": {
+    "base": "286925a4243b19e287e805c785416d7f0a7a946ba690920892797d6a3a4d5423",
+    "batch": "296a3156aabc9e1939360840fe87c7cc19b4c53e17c8e6b367e1a06fc7e42984",
+    "ui": "08587a3503226a49b8739afba6a79783190995c042d6f0c330a988bd44ec0d49"
+  }
+}

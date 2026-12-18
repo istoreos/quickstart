@@ -5,6 +5,8 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
+	"github.com/istoreos/quickstart/backend/modules/storage/writeguard"
 	"github.com/istoreos/quickstart/backend/utils"
 )
 
@@ -33,6 +35,9 @@ func (svc *Service) Mount(ctx context.Context, devicePath string, mountPoint str
 		return errors.New("mount param missing," + "path:" + devicePath + " mountPoint:" + mountPoint)
 	}
 
+	if err := writeguard.ValidateMountDestination(inventory.Snapshot{}, devicePath, mountPoint); err != nil {
+		return err
+	}
 	commands := []string{
 		fmt.Sprintf("test -d %v || mkdir -p %v", utils.ShellQuote(mountPoint), utils.ShellQuote(mountPoint)),
 		fmt.Sprintf("busybox mount %v %v", utils.ShellQuote(devicePath), utils.ShellQuote(mountPoint)),

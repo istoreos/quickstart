@@ -1,0 +1,106 @@
+[   10.066409] Starting lvm2 during preinit
+[   10.369980]   Found volume group "qs_ff3e1229ecab42222047d575" using metadata type lvm2
+[   11.118955]   2 logical volume(s) in volume group "qs_ff3e1229ecab42222047d575" now active
+[   11.234987] mount_root: - mount overlayfs -
+[   11.322653] mount_root: overlay: filesystem ext4 found
+[   11.451152] e2fsck 1.47.0 (5-Feb-2023)
+[   12.412025] resize2fs 1.47.0 (5-Feb-2023)
+[   12.415627] The filesystem is already 524288 (4k) blocks long.  Nothing to do!
+[   12.415627] 
+[   12.661780] EXT4-fs (sda3): mounted filesystem aeff47af-c4e3-43a2-a78b-92f13cfe5655 r/w with ordered data mode. Quota mode: disabled.
+[   12.666446] mount_root: overlay: successfully mounted
+[   14.949693] SANDBOX_FILESYSTEM_CHANGED
+[   14.951766] mount_root: managed sandbox not prepared; use base without replaying legacy extroot
+[   15.218723] overlayfs: null uuid detected in lower fs '/', falling back to xino=off,index=off,nfs_export=off.
+[   15.495642] FAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[   15.504399] urandom-seed: Seeding with /etc/urandom.seed
+[   15.774695] procd: - early -
+[   16.353505] procd: - ubus -
+[   16.524392] procd: - init -
+[   17.259408] disable_kmod.group r8125
+[   17.276627] urngd: v1.0.2 started.
+[   17.279310] disable_kmod r8125
+[   17.300001] disable_kmod.group r8126
+[   17.305239] disable_kmod r8126
+[   17.309235] disable_kmod.group r8168
+[   17.324330] disable_kmod r8168
+[   17.521292] kmodloader: loading kernel modules from /etc/modules.d/*
+[   17.556913] ccp_crypto: Cannot load: there are no available CCPs
+[   17.788907] NET: Registered PF_ALG protocol family
+[   17.799155] MACsec IEEE 802.1AE
+[   17.805270] natsemi dp8381x driver, version 2.1, Sept 11, 2006
+[   17.805270]   originally by Donald Becker <becker@scyld.com>
+[   17.805270]   2.4.x kernel port by Jeff Garzik, Tjeerd Mulder
+[   17.818525] zram: Added device: zram0
+[   17.831557] async_tx: api initialized (async)
+[   17.850876] 9pnet: Installing 9P2000 support
+[   17.860478] FS-Cache: Loaded
+[   17.873258] CacheFiles: Loaded
+[   17.883209] aoe: AoE v85 initialised.
+[   17.886638] NET: Registered PF_ATMPVC protocol family
+[   17.888523] NET: Registered PF_ATMSVC protocol family
+[   17.894958] Key type dns_resolver registered
+[   17.900459] 9p: Installing v9fs 9p2000 file system support
+[   17.980722] Key type cifs.idmap registered
+[   18.043177] RPC: Registered named UNIX socket transport module.
+[   18.045124] RPC: Registered udp transport module.
+[   18.046759] RPC: Registered tcp transport module.
+[   18.048498] RPC: Registered tcp-with-tls transport module.
+[   18.050298] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[   18.069879] NET: Registered PF_KEY protocol family
+[   18.075863] Initializing XFRM netlink socket
+[   18.082415] Modular ISDN core version 1.1.29
+[   18.084086] NET: Registered PF_ISDN protocol family
+[   18.089907] mISDN: Layer-1-over-IP driver Rev. 2.00
+[   18.091713] 0 virtual devices registered
+[   18.097234] DSP module 2.0
+[   18.098697] mISDN_dsp: DSP clocks every 80 samples. This equals 1 jiffies.
+[   18.139948] tun: Universal TUN/TAP device driver, 1.6
+[   18.159098] mISDN: HFC-multi driver 2.03
+[   18.171968] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[   18.185179] l2tp_core: L2TP core driver, V2.0
+[   18.188972] l2tp_netlink: L2TP netlink interface
+[   18.203873] sctp: Hash tables configured (bind 256/256)
+[   18.207565] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[   18.213376] l2tp_eth: L2TP ethernet pseudowire support (L2TPv3)
+[   18.216979] l2tp_ip: L2TP IP encapsulation support (L2TPv3)
+[   18.219825] l2tp_ip6: L2TP IP encapsulation support for IPv6 (L2TPv3)
+[   18.225839] nat46: module (version 4c5beee236841724219598fabb1edc93d4f08ce5) loaded.
+[   18.236383] e100: Intel(R) PRO/100 Network Driver
+[   18.238270] e100: Copyright(c) 1999-2006 Intel Corporation
+[   18.243762] e1000: Intel(R) PRO/1000 Network Driver
+[   18.245830] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[   18.258934] ACPI: \_SB_.LNKD: Enabled at IRQ 10
+[   18.984907] e1000 0000:00:04.0 eth0: (PCI:33MHz:32-bit) 52:54:00:3d:0a:04
+[   18.987368] e1000 0000:00:04.0 eth0: Intel(R) PRO/1000 Network Connection
+[   19.004621] e1000e: Intel(R) PRO/1000 Network Driver
+[   19.006534] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[   19.031081] i40e: Intel(R) Ethernet Connection XL710 Network Driver
+[   19.033270] i40e: Copyright (c) 2013 - 2019 Intel Corporation.
+[   19.037120] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[   19.039771] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[   19.051876] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver
+[   19.054009] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[   19.058225] ixgbevf: Intel(R) 10 Gigabit PCI Express Virtual Function Network Driver
+[   19.060971] ixgbevf: Copyright (c) 2009 - 2024 Intel Corporation.
+[   19.063956] gre: GRE over IPv4 demultiplexor driver
+[   19.066334] ip_gre: GRE over IPv4 tunneling driver
+[   19.079915] ip6_gre: GRE over IPv6 tunneling driver
+[   19.430120] NFS: Registering the id_resolver key type
+[   19.432350] Key type id_resolver registered
+[   19.433924] Key type id_legacy registered
+[   19.459316] st: Version 20160209, fixed bufsize 32768, s/g segs 256
+[   19.553762] ppdev: user-space parallel port driver
+[   19.563072] i2c_dev: i2c /dev entries driver
+[   19.574064] mc: Linux media interface: v0.10
+[   19.586188] videodev: Linux video capture interface: v2.00
+[   19.594111] sd 0:0:0:0: Attached scsi generic sg0 type 0
+[   19.596808] sd 0:0:1:0: Attached scsi generic sg1 type 0
+[   19.608432] GACT probability on
+[   19.610154] Mirror/redirect action on
+[   19.613657] u32 classifier
+[   19.614680]     input device check on
+[   19.616018]     Actions configured
+[   19.626825] Simple TC action Loaded
+[   19.636708] ntfs3: Enabled Linux POSIX ACLs support
+[   19.647253] fuse: init (API version 7.39)

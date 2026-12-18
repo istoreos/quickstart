@@ -1,0 +1,47 @@
+{
+  "status": "passed-local-python-only",
+  "suites": [
+    {
+      "test": "scripts/firmware/root-sandbox-stage.test.py",
+      "exitCode": 0
+    },
+    {
+      "test": "scripts/firmware/native-package-image.test.py",
+      "exitCode": 0
+    },
+    {
+      "test": "scripts/ops/storage-consumer-package.test.py",
+      "exitCode": 0
+    },
+    {
+      "test": "scripts/firmware/compose-sandbox-lab.test.py",
+      "exitCode": 0
+    },
+    {
+      "test": "scripts/firmware/base-generation-provision.test.py",
+      "exitCode": 0
+    },
+    {
+      "test": "scripts/ops/storage-native-root.test.py",
+      "exitCode": 0,
+      "evidence": "d-points-outcome-r1/serial-regression-green.log",
+      "testCount": 2
+    }
+  ],
+  "testCount": 26,
+  "GoAndWebChanged": false,
+  "compileOutputSSD": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m5-native-root-python-check-20261203",
+  "syntaxCheckedFiles": [
+    "scripts/ops/storage-native-root-prepare.py",
+    "scripts/ops/storage-native-root-points-outcome.py",
+    "scripts/ops/storage-native-root-enable.py",
+    "scripts/ops/storage-native-root-points.py",
+    "scripts/ops/storage-native-root.test.py",
+    "scripts/ops/storage-native-root-maintenance.py",
+    "scripts/ops/storage-native-root-outcome.py",
+    "scripts/ops/storage-native-root-base.py",
+    "scripts/firmware/native-package-image.test.py",
+    "scripts/firmware/native-package-image.py",
+    "scripts/firmware/native-root-artifact.py"
+  ]
+}

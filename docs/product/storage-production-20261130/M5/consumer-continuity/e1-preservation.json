@@ -1,0 +1,37 @@
+{
+  "status": "passed-readonly-preservation-only-not-copy-interruption",
+  "checks": [
+    "same dedicated boot and root FS identity",
+    "all 128 source files bytes hardlinks mode and symlink unchanged",
+    "root association point restore maintenance and original enable task bytes identical",
+    "original configured data-root bytes unchanged since before refused second copy",
+    "new target exact EXT4 UUID and mount retained with zero fixture leaves",
+    "preceding normal migration succeeded and original refused migration failed retained",
+    "retained source nested overlay mount recorded without unmount"
+  ],
+  "bootId": "01c83dea-0521-46ea-bbff-b1eb1a119f45",
+  "rootTaskID": "f16caa313829bc47dbeb120f40ad5446c393a92e941e3ae0b6c5eb86bcd0d25a",
+  "rootFSUUID": "0e34ca15-ad8a-4db4-8996-25be0710ff61",
+  "sourceRoot": "/mnt/volume-42248b0c49fff99ee5db9ea1/docker",
+  "targetPath": "/mnt/volume-0ed0df0d87997f8a95112e49/docker",
+  "targetFSUUID": "c2809e04-3d6f-48d8-a2a8-475f5ed38322",
+  "targetFixtureFiles": 0,
+  "tasks": [
+    {
+      "id": "9ced8fe625294a4a1fbb45f5816c2b6b79f67742bc646f54982ffc640fd1cbb3",
+      "state": "succeeded"
+    },
+    {
+      "id": "301c9af5c3179c64129e1bf78582b072ae290aa5d92332443add54fe6227a5f9",
+      "state": "failed"
+    }
+  ],
+  "retainedNestedMounts": [
+    "131 133 0:39 / /mnt/volume-42248b0c49fff99ee5db9ea1/docker/overlay2/72ead08f64e223d8806a2b84f98090f5a47de6c7b3cc7e093f5f867a1e5c6d59/merged rw,relatime shared:5 - overlay overlay rw,lowerdir=/mnt/volume-42248b0c49fff99ee5db9ea1/docker/overlay2/l/OFXV22PRYJJDO7W6MIJ5YLMWHY:/mnt/volume-42248b0c49fff99ee5db9ea1/docker/overlay2/l/3QO7Y2XLEPGQPOOASS46E5ZTLX,upperdir=/mnt/volume-42248b0c49fff99ee5db9ea1/docker/overlay2/72ead08f64e223d8806a2b84f98090f5a47de6c7b3cc7e093f5f867a1e5c6d59/diff,workdir=/mnt/volume-42248b0c49fff99ee5db9ea1/docker/overlay2/72ead08f64e223d8806a2b84f98090f5a47de6c7b3cc7e093f5f867a1e5c6d59/work"
+  ],
+  "storageApplyCount": 0,
+  "signalCount": 0,
+  "serviceStarts": 0,
+  "rebootRequests": 0,
+  "unmountRequests": 0
+}

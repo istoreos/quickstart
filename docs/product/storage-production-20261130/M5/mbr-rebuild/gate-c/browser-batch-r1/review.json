@@ -1,0 +1,92 @@
+{
+  "status": "stopped-preserve-original-tasks-and-MBR-fixture",
+  "label": "batch",
+  "bootId": "2f846ed1-44fd-457d-ac9e-5132a6b2eb03",
+  "checks": [
+    "exact new boot, source identity, original MBR slots and mounted UUIDs fenced",
+    "1440-light real background refresh preserves target, confirmation DOM/focus and scroll",
+    "1440-light cancel exits with no unmount or layout effects",
+    "1440-dark real background refresh preserves target, confirmation DOM/focus and scroll",
+    "1440-dark cancel exits with no unmount or layout effects",
+    "390-light real background refresh preserves target, confirmation DOM/focus and scroll",
+    "390-light cancel exits with no unmount or layout effects",
+    "390-dark real background refresh preserves target, confirmation DOM/focus and scroll",
+    "390-dark cancel exits with no unmount or layout effects",
+    "unmount discarded acceptance resolves only the original key; one succeeded native task",
+    "actual preparation preserves old files, hardlinks/UUIDs and full filesystem bytes; readonly probe returns unmounted",
+    "all original deletions precede one explicit GPT draft; count/slider/name edits do not write MBR",
+    "cancel discard preserves GPT/create drafts and restores editing"
+  ],
+  "screens": [
+    "preparation-1440-light.png",
+    "acknowledged-1440-light.png",
+    "preparation-1440-dark.png",
+    "acknowledged-1440-dark.png",
+    "preparation-390-light.png",
+    "acknowledged-390-light.png",
+    "preparation-390-dark.png",
+    "acknowledged-390-dark.png",
+    "unmounted-mobile-dark.png",
+    "all-deletions-staged.png",
+    "gpt-draft-mobile-dark.png",
+    "discard-confirmation-mobile-dark.png"
+  ],
+  "errors": [],
+  "submissions": [
+    {
+      "kind": "unmount",
+      "key": "1b040868c03b21d19d90cbef3a009801",
+      "bytes": 14107,
+      "operations": 2,
+      "state": "acceptance-unknown",
+      "taskId": "ef744d38882aee81c5b7569e9911687d6ce599b46dabae5541d4c631986a55dc",
+      "acceptanceCode": 0,
+      "task": {
+        "id": "ef744d38882aee81c5b7569e9911687d6ce599b46dabae5541d4c631986a55dc",
+        "state": "succeeded",
+        "steps": [
+          {
+            "name": "核对MBR整盘实际卸载准备范围",
+            "state": "succeeded"
+          },
+          {
+            "name": "重新核对整份计划、来源及挂载位置",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p1 · 卸载文件系统（保留开机配置）",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p1 · 核实实际卸载结果",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p2 · 卸载文件系统（保留开机配置）",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme0n1p2 · 核实实际卸载结果",
+            "state": "succeeded"
+          },
+          {
+            "name": "读取执行后实际状态",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 2,
+            "name": "卸载实际文件系统",
+            "state": "succeeded"
+          }
+        ]
+      }
+    }
+  ],
+  "layoutApplyCount": 0,
+  "unmountApplyCount": 1,
+  "otherWriteCount": 0,
+  "preflights": 0,
+  "beforeConfiguration": "e7ff8bd470f95f132d9b48b4a3a899891bafbe3598f158b9335ce87bcb525ca9  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json",
+  "expectedFirstName": "MBR 与照片",
+  "failure": "locator.click: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-disk-manager]').getByRole('button', { name: '核对方案', exact: true })\u001b[22m\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-mbr-live.cjs:44:520"
+}

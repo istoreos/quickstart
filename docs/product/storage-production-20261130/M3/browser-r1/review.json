@@ -1,0 +1,111 @@
+{
+  "status": "failed",
+  "checks": [
+    "1440 light generic target selection, independent migration review and return without apply",
+    "1440 dark generic target selection, independent migration review and return without apply",
+    "390 light generic target selection, independent migration review and return without apply",
+    "390 dark generic target selection, independent migration review and return without apply",
+    "four read-only browser reviews preserve actual source files and data-root",
+    "final mobile confirmation accepts one durable task; closing UI does not cancel it"
+  ],
+  "screens": [
+    "docker-review-1440-light.png",
+    "docker-review-1440-dark.png",
+    "docker-review-390-light.png",
+    "docker-review-390-dark.png",
+    "docker-accepted-mobile-dark.png"
+  ],
+  "errors": [],
+  "preflights": [
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    }
+  ],
+  "tasks": [
+    {
+      "id": "478fea4d2ff28a2a87b4d83cbe206d4bd481ea961ae5f2799835a2f8700a19a7",
+      "state": "failed",
+      "steps": [
+        {
+          "name": "登记并核对本次迁移",
+          "state": "succeeded"
+        },
+        {
+          "name": "准备并核对目标UUID挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "停止Docker并确认所有写入停止",
+          "state": "failed",
+          "error": "DOCKER_STOP_NOT_CONFIRMED: 仍有daemon或容器进程，未开始复制"
+        },
+        {
+          "name": "复制Docker数据（保留原目录）",
+          "state": "not-run"
+        },
+        {
+          "name": "校验内容、硬链接与文件属性",
+          "state": "not-run"
+        },
+        {
+          "name": "原子切换单一data-root",
+          "state": "not-run"
+        },
+        {
+          "name": "核对后通过原生服务启动Docker",
+          "state": "not-run"
+        },
+        {
+          "name": "核对Docker实际目录与容器记录",
+          "state": "not-run"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ],
+      "error": "执行失败；已完成步骤不会自动回滚"
+    }
+  ],
+  "before": {
+    "containerID": "c6be8e2b844778fc51c78e8f5769fea15cd51c05df9fb2b31c1030ce6258adc0",
+    "imageID": "sha256:1b33e6056ba32fd317046f12efbd8574e38498453dc6620ed09763d56c40cce0",
+    "upper": "/mnt/m3-source/docker/overlay2/1c182fd555e6067e7f2e4351eee444c37072a97036b72565ccf291cebad4ff7c/diff",
+    "runtime": {
+      "path": "/mnt/m3-source/docker",
+      "configDigest": "093c5b287a1317215aa2a4bee26fa67217d7d0c38d566f228a7620686652eb8f",
+      "running": true,
+      "liveRestore": false,
+      "driver": "overlay2",
+      "bytes": "2222561",
+      "containers": 1,
+      "containerIds": [
+        "c6be8e2b844778fc51c78e8f5769fea15cd51c05df9fb2b31c1030ce6258adc0"
+      ]
+    },
+    "file": {
+      "sha256": "9c910023631f10076af99348ea1811a83529cec7600e2578f6c003faea70d76b",
+      "attributes": "640:1234:2345:2"
+    }
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: [{\"name\":\"登记并核对本次迁移\",\"state\":\"succeeded\"},{\"name\":\"准备并核对目标UUID挂载\",\"state\":\"succeeded\"},{\"name\":\"停止Docker并确认所有写入停止\",\"state\":\"failed\",\"error\":\"DOCKER_STOP_NOT_CONFIRMED: 仍有daemon或容器进程，未开始复制\"},{\"name\":\"复制Docker数据（保留原目录）\",\"state\":\"not-run\"},{\"name\":\"校验内容、硬链接与文件属性\",\"state\":\"not-run\"},{\"name\":\"原子切换单一data-root\",\"state\":\"not-run\"},{\"name\":\"核对后通过原生服务启动Docker\",\"state\":\"not-run\"},{\"name\":\"核对Docker实际目录与容器记录\",\"state\":\"not-run\"},{\"commandsSucceeded\":1,\"name\":\"原子保存UUID开机挂载\",\"state\":\"succeeded\"}]\n+ actual - expected\n\n+ 'failed'\n- 'succeeded'\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-docker-generic-live.cjs:30:247",
+  "failureBody": "首页\n›\n硬盘与存储\n硬盘与存储\n\n看清每块硬盘上的空间，保留现有文件，再按需创建分区、存储池或阵列。\n\n硬盘\n存储池\nRAID\n任务\n提醒待核实\n更多\n⌄\n存储池与卷 1 个存储池\n\n查看池中的卷，以及每个卷的容量和使用状态。\n\n应用存储\nLOOP0 · 940 MiB · 系统管理\n系统管理\n应用存储\n来源：LOOP0 ›\n创建卷\n更多 ⌄\n池容量\n940 MiB\n池实际占用\n5.3%\n卷\n5 个卷\nM2 raw\n容量上限\n64 MiB\n文件系统\next4\n未挂载\n挂载目录\n—\n挂载并保留文件\n⋯\nM2 format\n容量上限\n64 MiB\n文件系统\next4\n未挂载\n挂载目录\n—\n挂载并保留文件\n⋯\nM2 mount\n容量上限\n64 MiB\n文件系统\next4\n已挂载\n挂载目录\n/mnt/m2-generic-4e272682d10fe112-manual\n打开文件\n⋯\nM2 部分失败续作\n容量上限\n64 MiB\n文件系统\next4\n已挂载\n挂载目录\n/mnt/volume-bb4fac85a0196c6b2e2f943c\n打开文件\n⋯\nM3 Docker 迁移目标\n容量上限\n512 MiB\n文件系统\next4\n已挂载\n挂载目录\n/mnt/volume-07b9189ed1abf9128c0fb390\n打开文件\n⋯\n卷容量上限与池实际占用分别计算。\n了解空间 ›\n部分来源尚未读取"
+}

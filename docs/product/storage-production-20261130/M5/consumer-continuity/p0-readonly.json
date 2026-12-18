@@ -1,0 +1,26 @@
+{
+  "status": "passed-P0-readonly-source-ownership-and-package-baseline",
+  "quickstartCommit": "e1503d01",
+  "canonicalNasHead": "0ab76485a991cccd7fa04a6bfe101ecf4aaff239",
+  "canonicalLuCIHead": "4b5cec731597b60b9644635ca72983655d2aa58f",
+  "canonicalBuilderHead": "c1ce05078e1e37f52feed55340ef6c0f88b1a929",
+  "deployedBuilderRuntime": "runtime-03e39a514fa1",
+  "newIsolatedWorktrees": {
+    "nas": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/nas-packages-storage",
+    "builder": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/openwrt-sdk-builder-storage"
+  },
+  "existingLuCIDirtyFilesUntouched": true,
+  "writesToExistingVMs": 0,
+  "blockMountOwner": {
+    "package": "block-mount",
+    "version": "2024.07.14~408c2cc4-r1",
+    "path": "/etc/hotplug.d/block/10-mount"
+  },
+  "actualProductionSource": {
+    "serviceUnixFlagDefaultAlreadyMatches": true,
+    "canonicalGatewayUnixRootSessionFilter": true,
+    "runtimeReleaseAlreadyCarriesGuardAndSHA": true,
+    "feedPackageMissingGuardInstall": true
+  },
+  "next": "P1 same existing profile patch/SDK contract, guard from QuickStart package, hook from block-mount; no publish or old target deployment"
+}

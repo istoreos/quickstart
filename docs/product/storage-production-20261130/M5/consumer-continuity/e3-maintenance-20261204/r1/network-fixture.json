@@ -1,0 +1,25 @@
+{
+  "status": "passed-owned-single-NIC-base-fixture-only",
+  "bootId": "ebcdc09a-c6ac-4c55-9266-65d7855ceca3",
+  "configBefore": {
+    "network": "c5214c4839a003ea1fb6d1116ef1e14d01d7b7a89d93f0e8be45d993a3107b81",
+    "firewall": "86f4eb7956a0db1790e99c56d238dafeef9e7eb5aa54fc6dccb308b951942b4d"
+  },
+  "businessBefore": "492632ff409aee32d93eb50dcecca257c87b375cc0f0a6535dbd694aa6fc204f  /etc/config/dockerd\n2c6cf11098d9d50bc4508a6dfd960c3d8642c8bdfbedb744a10906d3c104f5b8  /etc/config/fstab\n21fe16eeb9070f760c3d4b6edc8493f8b49270645b50085045eb70adca09defb  /etc/quickstart/storage/root-base-generation.json\n",
+  "storageApplyCount": 0,
+  "manualReboots": 0,
+  "reloadRequests": 1,
+  "networkAfter": "ebcdc09a-c6ac-4c55-9266-65d7855ceca3\n6: eth0    inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0\\       valid_lft forever preferred_lft forever\n14: br-lan    inet 172.31.254.1/24 brd 172.31.254.255 scope global br-lan\\       valid_lft forever preferred_lft forever\ndefault via 10.0.2.2 dev eth0 proto static \n",
+  "configAfter": {
+    "network": "58789a131324cfda238d17f947fbb2a1e3e385d9f03bb7fd62e22b46cfc985ba",
+    "firewall": "56a6934b84f2e150b3500c63c9f8c1810cfc30578bfcaf92e2ad1f6bbff6c6b4"
+  },
+  "checks": [
+    "exact new guest boot retained",
+    "original network and firewall bytes stored privately",
+    "physical NAT WAN and LAN empty bridge",
+    "NAT peer only SSH/Web rules",
+    "base and effective configuration bytes equal",
+    "Docker fstab and base generation unchanged"
+  ]
+}

@@ -1,0 +1,65 @@
+/* Design only. Existing LuCI sidebar owns global navigation; this is an in-page tab strip. */
+.sw{container:storage-workbench / inline-size}
+.sw-layout{display:block}
+.sw-content{min-width:0}
+.sw-workspace-navigation{position:sticky;top:0;z-index:40;display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--sw-line);background:var(--sw-panel);border-radius:9px 9px 0 0;padding:7px 10px 0;margin-bottom:22px;min-width:0}
+.sw-workspace-navigation nav{display:flex;gap:8px;min-width:0}
+.sw .sw-workspace-navigation nav button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;border:0;border-radius:0;border-bottom:2px solid transparent;background:none;color:var(--sw-muted);padding:10px 14px;white-space:nowrap;font-size:13px}
+.sw .sw-workspace-navigation nav button.active{border-bottom-color:var(--sw-accent);color:var(--sw-accent);font-weight:600}
+/* Native disclosure keeps secondary tools out of the workspace navigation. */
+.sw details.sw-more{position:relative;flex-shrink:0;margin:0 0 5px;color:var(--sw-muted);font-size:12px}
+.sw-more>summary{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:7px 12px;cursor:pointer;list-style:none;border-radius:7px}
+.sw-more>summary::-webkit-details-marker{display:none}
+.sw-more[open]>summary,.sw-more>summary:hover{background:var(--sw-soft);color:var(--sw-text)}
+.sw-more-menu{position:absolute;right:0;top:calc(100% + 5px);z-index:60;width:180px;padding:5px;border:1px solid var(--sw-line);border-radius:9px;background:var(--sw-panel);box-shadow:0 8px 25px #14203320}
+.sw .sw-more-menu button{display:block;width:100%;min-height:44px;border:0;text-align:left;font-size:13px;background:transparent}
+.sw .sw-more-menu button:hover{background:var(--sw-soft)}
+.sw .sw-metrics>button.sw-attention-metric{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border:0;border-radius:0;background:transparent;padding:16px 22px;text-align:left}
+.sw .sw-attention-metric:hover{background:var(--sw-soft)}
+.sw-attention-metric>span{display:flex;align-items:center;gap:12px}
+.sw-attention-metric i{font-style:normal;color:var(--sw-muted)}
+.sw small.sw-nav-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:6px;background:var(--sw-tint);color:var(--sw-accent);font-size:10px;font-weight:600}
+.sw small.sw-nav-count.warning{background:var(--sw-warn);color:var(--sw-warn-text)}
+.sw-workspace-short{display:none}
+/* Resource selection stays inside its workspace instead of introducing a second sidebar. */
+.sw-pool-layout{grid-template-columns:1fr}
+.sw-pool-nav{display:flex;gap:9px;overflow-x:auto;padding-bottom:3px}
+.sw-pool-nav button{flex:0 0 auto;min-width:170px}
+.sw-workspace.focused{display:block}
+.sw-drive-nav{display:flex;overflow-x:auto;gap:8px;margin-bottom:16px;padding-bottom:3px}
+.sw-drive-nav button{min-width:150px;flex-shrink:0}
+@container storage-workbench (max-width:600px){
+ .sw-workspace-navigation{gap:4px;padding:2px 3px 0;margin-bottom:18px}
+ .sw-workspace-navigation nav{gap:0;flex:1}
+ .sw .sw-workspace-navigation nav button{flex:1;padding:10px 5px;font-size:14px;min-width:0;min-height:46px}
+ .sw-workspace-full{display:none}
+ .sw-workspace-short{display:inline}
+ .sw details.sw-more{margin-bottom:0}
+ .sw-more>summary{padding:6px;min-width:44px}
+ .sw .sw-metrics>button.sw-attention-metric{padding:13px 16px}
+ .sw .sw-section-title{margin-top:20px}
+}
+@media(max-width:760px){
+ .sw-heading{margin-bottom:20px}
+ .sw-heading h1{font-size:25px}
+ .sw-pool-nav button{min-width:160px;padding:12px}
+}
+
+.sw-smart-entry{color:var(--sw-accent);text-decoration:none;white-space:nowrap}
+
+/* Approved refinement: keep counts with resources, reserve prominence for active issues. */
+.sw-nav-tools{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.sw-refinement .sw-workspace-navigation{flex-wrap:wrap}
+.sw-refinement .sw-attention-entry{display:inline-flex;align-items:center;gap:7px;min-height:34px;margin-bottom:5px;padding:5px 10px;border:1px solid var(--sw-warn-text);background:var(--sw-warn);color:var(--sw-warn-text);font-size:12px;white-space:nowrap}
+.sw-attention-entry>span:first-child{font-weight:650}
+.sw-resource-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px}
+.sw-resource-count{font-size:12px;color:var(--sw-muted);font-weight:400}
+.sw .sw-file-count{display:inline;padding:0;min-height:28px;border:0;background:none;color:var(--sw-muted);font-size:12px}
+.sw .sw-file-count:hover{color:var(--sw-accent);text-decoration:underline}
+@container storage-workbench (max-width:600px){
+ .sw-nav-tools{gap:8px}
+ .sw-refinement .sw-workspace-navigation.has-attention nav{flex-basis:100%}
+ .sw-refinement .sw-workspace-navigation.has-attention .sw-nav-tools{margin-left:auto}
+ .sw-refinement .sw-attention-entry{margin-bottom:3px}
+ .sw-resource-heading{gap:4px 10px}
+}

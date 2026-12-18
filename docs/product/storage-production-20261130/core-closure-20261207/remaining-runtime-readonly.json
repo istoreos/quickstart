@@ -1,0 +1,169 @@
+{
+  "scope": "read-only readiness for K3/K4; no deployments/storage writes/reboots",
+  "machines": {
+    "outer": {
+      "bootMatches": true,
+      "memory": "              total        used        free      shared  buff/cache   available\nMem:        2009332      254896     1241316       14208      513120     1673640\nSwap:             0           0           0\n",
+      "tasks": 35,
+      "docker/": {
+        "canPlan": false,
+        "ready": false,
+        "reason": "APP_PATH_UNTRUSTED: config (uid=0 mode=40775)",
+        "resultKeys": [
+          "canPlan",
+          "runtime",
+          "handoff",
+          "ready",
+          "reason",
+          "recovery"
+        ]
+      },
+      "lighthost/": {
+        "state": null,
+        "ready": false,
+        "canPlan": false,
+        "reason": "LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先完成LightHost配套运行时安装",
+        "resultKeys": [
+          "state",
+          "ready",
+          "canPlan",
+          "reason",
+          "ownerURL",
+          "returnTo"
+        ]
+      },
+      "lighthost/locations/": {
+        "readState": "fresh",
+        "resultKeys": [
+          "readState",
+          "topologyRevision",
+          "capabilityRevision",
+          "canManage",
+          "minimumAvailableBytes",
+          "items"
+        ]
+      },
+      "sandbox/": {
+        "state": "unknown",
+        "readState": "unavailable",
+        "current": null,
+        "reason": "SANDBOX_ROOT_FILESYSTEM_UNKNOWN",
+        "enableReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+        "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+        "maintenanceReason": "SANDBOX_MAINTENANCE_REVIEW_REQUIRED: 每项维护需单独核对原卷与影响范围",
+        "resultKeys": [
+          "state",
+          "association",
+          "readState",
+          "bootId",
+          "sampledAt",
+          "current",
+          "candidates",
+          "reason",
+          "enableReason",
+          "resumeReason",
+          "pointReason",
+          "maintenanceReason",
+          "exitReason",
+          "reenterReason",
+          "releaseReason",
+          "resetReason",
+          "commitReason"
+        ]
+      }
+    },
+    "dedicated": {
+      "bootMatches": true,
+      "memory": "              total        used        free      shared  buff/cache   available\nMem:         998192      268788       46820       26632      682584      639864\nSwap:             0           0           0\n",
+      "tasks": 13,
+      "docker/": {
+        "canPlan": true,
+        "ready": true,
+        "reason": "",
+        "resultKeys": [
+          "canPlan",
+          "runtime",
+          "handoff",
+          "ready",
+          "reason",
+          "recovery"
+        ]
+      },
+      "lighthost/": {
+        "state": null,
+        "ready": false,
+        "canPlan": false,
+        "reason": "LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先完成LightHost配套运行时安装",
+        "resultKeys": [
+          "state",
+          "ready",
+          "canPlan",
+          "reason",
+          "ownerURL",
+          "returnTo"
+        ]
+      },
+      "lighthost/locations/": {
+        "unavailable": "HTTPError"
+      },
+      "sandbox/": {
+        "state": "running",
+        "readState": "fresh",
+        "current": {
+          "name": "vol_32ab736b0eb895c1cc3e4617",
+          "path": "/dev/dm-6",
+          "identityReliable": true,
+          "kind": "managed-lv",
+          "root": {
+            "upper": "/ext_overlay/upper",
+            "work": "/ext_overlay/work",
+            "lower": "/overlay/upper:/",
+            "mountPoint": "/ext_overlay",
+            "device": "253:6",
+            "filesystem": "ext4"
+          },
+          "filesystemId": "filesystem:a769123eb58480a56e728262893c8805",
+          "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA",
+          "uuid": "9117c421-ce6d-4700-9866-22052d741e3a",
+          "lvUuid": "T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA",
+          "vgUuid": "dwR1RY-OJ7w-Aj0u-W1Vs-pEsF-0EUx-ErubJA",
+          "capacity": {
+            "blockBytes": "4294967296",
+            "filesystemBytes": "4294967296",
+            "usedBytes": "4624384",
+            "availableBytes": "3907530752",
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk+ext4-superblock",
+            "sampledAt": "2026-12-07T02:47:28.014661681Z"
+          }
+        },
+        "reason": "",
+        "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+        "pointReason": "",
+        "maintenanceReason": "SANDBOX_MAINTENANCE_REVIEW_REQUIRED: 每项维护需单独核对原卷与影响范围",
+        "resultKeys": [
+          "state",
+          "association",
+          "maintenance",
+          "readState",
+          "bootId",
+          "sampledAt",
+          "current",
+          "candidates",
+          "reason",
+          "enableReason",
+          "resumeReason",
+          "pointReason",
+          "maintenanceReason",
+          "exitReason",
+          "reenterReason",
+          "releaseReason",
+          "resetReason",
+          "commitReason"
+        ]
+      }
+    }
+  }
+}

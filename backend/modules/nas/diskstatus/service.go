@@ -126,7 +126,7 @@ func BuildDiskInfo(disk *diskinventory.DiskInfo) (*models.NasDiskInfo, bool) {
 		PartLabelType: disk.Root.PType,
 		TranName:      disk.Root.TranName,
 	}
-	if len(disk.Root.TranName) > 0 {
+	if len(disk.Root.TranName) > 0 || disk.Root.IsQEMUVirtio {
 		diskInfo.IsExternalDisk = true
 	}
 	return diskInfo, true

@@ -1,0 +1,348 @@
+{
+  "status": "passed",
+  "checks": [
+    "1440 light four-MiB range/exact capacity, manual mount and fixed footer",
+    "1440 light cancel restores focus and page scrolling",
+    "1440 light optional name, raw summary, back and revoke issue no apply",
+    "1440 dark four-MiB range/exact capacity, manual mount and fixed footer",
+    "1440 dark cancel restores focus and page scrolling",
+    "1440 dark optional name, raw summary, back and revoke issue no apply",
+    "390 light four-MiB range/exact capacity, manual mount and fixed footer",
+    "actual background refresh retains phone draft, focus, scroll and mount policy",
+    "390 light cancel restores focus and page scrolling",
+    "390 light optional name, raw summary, back and revoke issue no apply",
+    "390 dark four-MiB range/exact capacity, manual mount and fixed footer",
+    "390 dark cancel restores focus and page scrolling",
+    "390 dark optional name, raw summary, back and revoke issue no apply",
+    "all draft and preflight paths leave real pool volumes unchanged",
+    "actual UI raw creation verifies result and selects new volume",
+    "actual UI raw next step reuses original LV and preserves filesystem identity",
+    "actual UI format creation verifies result and selects new volume",
+    "actual UI format next step reuses original LV and preserves filesystem identity",
+    "actual UI mount creation verifies result and selects new volume",
+    "dropped acceptance response finds original durable task without duplicate submission"
+  ],
+  "screens": [
+    "create-1440-light.png",
+    "review-1440-light.png",
+    "create-1440-dark.png",
+    "review-1440-dark.png",
+    "create-390-light.png",
+    "review-390-light.png",
+    "create-390-dark.png",
+    "review-390-dark.png",
+    "actual-raw-mobile.png",
+    "actual-next-raw-mobile.png",
+    "actual-format-mobile.png",
+    "actual-next-format-mobile.png",
+    "actual-mount-mobile.png"
+  ],
+  "errors": [],
+  "preflights": [
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    }
+  ],
+  "tasks": [
+    {
+      "id": "939b4a272e26142d541c8784cfd9bd9d1cbe83fa71391ad26127ecea88f8af99",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "0c90d9ac8abaad9b7601a2e534216563599edff4cd5517645d562e59fec291a3",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：initialize-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "bcd8212a4f113d78b6a20fc9acd6d1e26721d79864c909c02376312b11d7d8fb",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "9326d6e3aebbd59ce2fe7fd24102802c591bfd056ddb941fba3f8aea813d96ad",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：mount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "f1a16fcf17e36eae1d604fa46b44fbb8e4f69bd1666d9ef20ad67d99745cbf01",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "2d24f8f2e66912e304255f70c66b3693ecb574b11bd95e38f925b9e4aedec1ac",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "deploymentKind": "manual-payload",
+  "SDKQualified": false,
+  "unknownAcceptedID": "2d24f8f2e66912e304255f70c66b3693ecb574b11bd95e38f925b9e4aedec1ac",
+  "submissions": 6
+}

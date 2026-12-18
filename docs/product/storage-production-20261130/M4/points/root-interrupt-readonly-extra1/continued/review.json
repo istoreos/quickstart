@@ -1,0 +1,31 @@
+{
+  "status": "failed-preserve-original-partial-root-and-points",
+  "checks": [
+    "same dedicated VM serial and original interrupted boot",
+    "actual base and failed original restore retained",
+    "point histories unchanged since nine original partial-copy checks",
+    "independent generic EXT4 UUID and original mount registration retained"
+  ],
+  "bootId": "37bc072c-9083-406b-8650-87143d56055e",
+  "taskId": "716c333af765e4a0302014d3374c0b7d68948fa0ce479ce1cb324d2b3a264123",
+  "restoreApplyPosts": 0,
+  "cleanupApplyPosts": 0,
+  "rebootRequests": 0,
+  "rootMountRequests": 0,
+  "priorEvidence": "root-interrupt-http-outcome-r3/review.json",
+  "proofBefore": "c1dbea356c38fe6cc1137a7548edf020fcb8f718769b7238e2f011acbdd412a9  /overlay/upper/etc/quickstart/sandbox/root.json\n0a37096a2f739c7747b6dcc39022d0289c56dfe03dac79c2a5dc34ba18cd0a2f  /overlay/upper/etc/quickstart/storage/root-points.json\nf527f038d4e02dbc3356576f7aed7f6b03ccf749d95ce85ca07d7cc984a0a54f  /overlay/upper/etc/quickstart/storage/root-restore.json\nbd0052cc503667b74e28a06d489c18946ea1c1ce143fd9e23f86a247a8514ead  /overlay/upper/etc/quickstart/storage/system-volumes.json\n9a219f728c6b7a8a2cb4d2756f5afc93fab6f259b222ff549310516dc35e5628  /overlay/upper/etc/quickstart/storage/tasks/716c333af765e4a0302014d3374c0b7d68948fa0ce479ce1cb324d2b3a264123.json\n5566bd2f82f169318fe2f2fa8424733c69f54be5e77949aec30161c10382e6dc  /overlay/upper/etc/quickstart/storage/tasks/2be3c2a9b63859d6413d5d53ff65b24a9513fb9bd26326a548ee62bba45768a0.json\nb5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n54df9987026c2b059e6eec255baa5740db23447d5360f5a485a5cfb1b2d3a240  /root/qs-f3-v2-anchor\n46a1d71f260e2d14590c516d92ff077eefa2f89a20215b05b138c810bf9c2203  /rom/usr/share/quickstart/root-sandbox.json\n526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa  /rom/usr/libexec/quickstart-storage-guard\n",
+  "peer": {
+    "id": "a860473a7a24adcb0d1cd658",
+    "state": "ready",
+    "reservationBytes": "134217728",
+    "uuid": "1ZgVlf-3dHE-gKa7-JID3-qBLA-YCZF-LSjyoh",
+    "poolId": "51959777d34cb03df8c6c7c9",
+    "name": "vol_a860473a7a24adcb0d1cd658",
+    "purpose": "generic",
+    "fsUUID": "63c9afb6-ac8d-4e0f-aea0-eaa752121725",
+    "initialization": "mount",
+    "mountPoint": "/mnt/f3h-independent",
+    "autoMount": true
+  },
+  "error": "readonly views command rejected; captured stdout/stderr, preserve original state"
+}

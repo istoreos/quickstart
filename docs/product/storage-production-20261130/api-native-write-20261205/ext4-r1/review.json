@@ -1,0 +1,130 @@
+{
+  "status": "stopped-preserve-original-task-files-and-mount-state",
+  "target": "/dev/sdb",
+  "uuid": "e11d1614-8475-4674-9f21-9174c2085d5d",
+  "bootId": "f3429b87-f81b-4f98-92fa-38b52981b6de",
+  "formatCount": 0,
+  "partitionWriteCount": 0,
+  "storageApplyRequests": 3,
+  "checks": [
+    "busy-unmount: original-key repeat/query retains exact terminal task bytes",
+    "occupied normal unmount stops; actual mount and original fstab remain",
+    "normal-unmount: original-key repeat/query retains exact terminal task bytes",
+    "normal unmount confirmed in kernel; original boot mount configuration retained",
+    "retained-remount: original-key repeat/query retains exact terminal task bytes"
+  ],
+  "tasks": [
+    {
+      "label": "busy-unmount",
+      "id": "6f62c7506bf9a0df1eb1f864617e84874dbf242911f4b762be1849e3700e7a87",
+      "state": "failed",
+      "error": "执行失败；已完成步骤不会自动回滚",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 卸载文件系统（保留开机配置）",
+          "state": "failed",
+          "error": "device or resource busy"
+        },
+        {
+          "name": "sdb · 核实实际卸载结果",
+          "state": "not-run",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "not-run",
+          "error": ""
+        },
+        {
+          "name": "卸载实际文件系统",
+          "state": "failed",
+          "error": "device or resource busy"
+        }
+      ]
+    },
+    {
+      "label": "normal-unmount",
+      "id": "794a03d65eca0a018ea12202e69d21700ae603bc1c0ec736031d62f9c4f501ac",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 卸载文件系统（保留开机配置）",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 核实实际卸载结果",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "卸载实际文件系统",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "label": "retained-remount",
+      "id": "87abebdd52e3d1c5ae19d9bae1a1c9582f25e7c8946ea6aef424a3442603b058",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 核实EXT4类型与预期UUID",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 挂载并验证真实文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 按UUID保存并核对开机挂载",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "systemRebootRequests": 0,
+  "headerBefore": "fc70d10856935b2ede408776e65f9155a78f9d11803ecc22a740c3863021f016",
+  "error": ""
+}

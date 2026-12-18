@@ -1,0 +1,97 @@
+// Read-only browser check of the published three-partition design fixture.
+const { chromium } = require('/config/playwright-runner/node_modules/playwright')
+const assert = require('node:assert/strict')
+const fs = require('node:fs'), path = require('node:path')
+const out = path.resolve(process.env.QS_UI_OUT || '/tmp/qs-storage-scope-check')
+fs.mkdirSync(out, { recursive: true })
+const url = 'http://192.168.9.19:11000/storage?scenario=partition-scope&disk=sdd&part=sdd3&operation=adjust'
+const report = { url, checks: [], errors: [] }
+
+;(async () => {
+  const browser = await chromium.launch({ executablePath: '/config/.cache/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-linux64/chrome-headless-shell', args: ['--no-sandbox'] })
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: 'zh-CN' })
+  page.on('pageerror', error => report.errors.push(error.message))
+  try {
+    await page.goto(url)
+    const manager = page.locator('[data-disk-manager]'); await manager.waitFor()
+    assert.equal(await manager.getAttribute('data-editor-target'), 'SDD3')
+    await manager.locator('.de-current summary').click()
+    report.asset = await page.locator('script[src^="/assets/index-"]').first().getAttribute('src')
+    for (const id of ['sdd1', 'sdd2']) {
+      const row = manager.locator(`[data-current-part="${id}"]`)
+      assert.equal(await row.getAttribute('data-scope-locked'), 'true')
+      assert.match(await row.textContent(), /本次锁定并保留/)
+      const mapCell = manager.locator(`.de-map button[aria-label^="${id} ·"]`)
+      assert.equal(await mapCell.isDisabled(), true)
+      assert.match(await mapCell.innerText(), /🔒 锁定/)
+      assert.equal(await mapCell.evaluate(element => element.classList.contains('scope-locked')), true)
+      assert.equal(await mapCell.evaluate(element => element.querySelector('.de-map-state').getBoundingClientRect().bottom <= element.getBoundingClientRect().bottom), true)
+    }
+    assert.equal(await manager.locator('[data-current-part="sdd3"]').getAttribute('data-scope-locked'), null)
+    const selectedMap = manager.locator('.de-map button[aria-label^="sdd3 ·"]')
+    assert.equal(await selectedMap.getAttribute('aria-pressed'), 'true')
+    assert.match(await selectedMap.innerText(), /✓ 已选中/)
+    assert.equal(await selectedMap.evaluate(element => element.querySelector('.de-map-state').getBoundingClientRect().bottom <= element.getBoundingClientRect().bottom), true)
+    report.checks.push('sdd3 selection locks and preserves sdd1/sdd2 in this plan')
+    await page.screenshot({ path: path.join(out, 'selected-sdd3.png') })
+
+    await manager.getByRole('button', { name: '检查并开始调整' }).click()
+    await manager.locator('[data-current-part="sdd3"]').getByRole('button', { name: '安排删除' }).click()
+    await manager.locator('.de-preview').waitFor()
+    assert.equal(await manager.locator('.de-current').evaluate(element => element.open), false)
+    await manager.locator('.de-current summary').click()
+    const currentMap = manager.locator('.de-map button[aria-label^="sdd3 ·"]')
+    assert.match(await currentMap.innerText(), /sdd3.*已选中/s)
+    assert.doesNotMatch(await manager.locator('.de-map').innerText(), /应用后释放|新分区/)
+    report.checks.push('current layout retains the original selected partition while the plan changes below')
+    for (const id of ['sdd1', 'sdd2']) {
+      const cell = manager.locator('.de-preview .up-map-cell').filter({ hasText: id })
+      assert.match(await cell.innerText(), /本次锁定并保留/)
+      assert.equal(await cell.locator('button').first().isDisabled(), true)
+    }
+    assert.equal(await manager.locator('[data-draft]').count(), 0)
+    report.checks.push('releasing sdd3 keeps sibling preview cells locked and creates no implicit draft')
+
+    await manager.getByRole('button', { name: '增加新分区数量' }).click()
+    await manager.getByRole('button', { name: '增加新分区数量' }).click()
+    assert.equal(await manager.locator('[data-draft]').count(), 2)
+    assert.equal(await manager.locator('.de-preview').getByText('新建草稿 · 可编辑').count(), 2)
+    assert.equal(await currentMap.getAttribute('aria-pressed'), 'true')
+    assert.doesNotMatch(await manager.locator('.de-map').innerText(), /新分区/)
+    const first = manager.locator('[data-draft]').first()
+    await first.locator('.up-select').click()
+    await first.locator('.ac-advanced summary').click()
+    await first.locator('.up-name-field input').fill('新的文件分区')
+    await first.locator('.up-name-field input').blur()
+    assert.equal(await first.getAttribute('data-partition-name'), '新的文件分区')
+    report.checks.push('two new drafts inside the released extent are editable')
+    await page.screenshot({ path: path.join(out, 'two-editable-drafts.png') })
+
+    await manager.getByRole('button', { name: '核对方案' }).click()
+    const review = manager.locator('.de-review'); await review.waitFor()
+    for (const id of ['sdd1', 'sdd2']) assert.match(await review.innerText(), new RegExp(id + ' · 32 GiB · 本次锁定并保留'))
+    assert.match(await review.innerText(), /删除 sdd3/)
+    assert.match(await review.innerText(), /新的文件分区/)
+    report.checks.push('review lists preserved siblings and only sdd3 release plus new drafts')
+    await page.screenshot({ path: path.join(out, 'review.png') })
+
+    await page.goto(url)
+    await manager.waitFor()
+    await manager.getByRole('button', { name: '检查并开始调整' }).click()
+    await manager.locator('[data-current-part="sdd3"]').getByRole('button', { name: '安排删除' }).click()
+    await manager.getByRole('button', { name: '增加新分区数量' }).click()
+    await manager.getByRole('button', { name: '撤销上一步' }).click()
+    assert.equal(await manager.locator('[data-draft]').count(), 0)
+    await manager.getByRole('button', { name: '撤销上一步' }).click()
+    assert.equal(await manager.locator('[data-current-part="sdd3"] .de-pending').count(), 0)
+    assert.equal(await manager.locator('[data-current-part="sdd1"]').getAttribute('data-scope-locked'), 'true')
+    report.checks.push('undo removes dependent drafts and restores the original sdd3 state')
+
+    assert.deepEqual(report.errors, [])
+    report.status = 'passed'
+  } finally {
+    await browser.close()
+    fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n')
+  }
+  console.log(JSON.stringify({ status: report.status, asset: report.asset, checks: report.checks.length, errors: report.errors.length }))
+})().catch(error => { console.error(error.message); process.exitCode = 1 })

@@ -1,0 +1,139 @@
+{
+  "status": "first-partial-attempt-readonly-diagnosis",
+  "taskState": "failed",
+  "response": {
+    "action": "reset",
+    "bootId": "23ddfd4e-a838-4848-a05a-83d84f514a4b",
+    "rootTaskId": "0517306eb108f037c37285b50f2f7fcbad63e4cd359427c3d473f7ce14f5d7f8",
+    "resourceId": "lv:hFhBAL-RYGV-XbHh-629U-tmTa-XUAM-O4Nv0J",
+    "fsUuid": "3ae60396-355b-4423-b08e-781b7cd1e672",
+    "state": "failed"
+  },
+  "steps": [
+    {
+      "name": "核对原根并保存独立维护任务",
+      "state": "succeeded"
+    },
+    {
+      "name": "核实下一启动选择并等待新启动结果",
+      "state": "failed",
+      "error": "新启动未核实重置结果；保留原卷与恢复点，仅核对原任务，不自动重复清理或重启"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "保存独立维护意图，保留原沙箱归属",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "保存下一启动选择；不改原卷或恢复点",
+      "state": "succeeded"
+    }
+  ],
+  "intent": {
+    "version": 1,
+    "taskId": "1a10a0beb0b46a34338b5701da98eb20f5f04693f37ec30d0c046bd0742dbffe",
+    "action": "reset",
+    "root": {
+      "version": 1,
+      "phase": "active",
+      "taskId": "0517306eb108f037c37285b50f2f7fcbad63e4cd359427c3d473f7ce14f5d7f8",
+      "beforeBootId": "b37d5869-1078-4227-bf40-f9f3dc8742b8",
+      "observedBootId": "6e486c70-8191-46cb-9c67-ebdda4d6f482",
+      "firmwareId": "8841f76e5c998981f0cb50c26f3b66e4093cf5d9e45d53f86fdb1a45963387a7",
+      "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "pool": {
+        "id": "c60c397e243934066e503eb2",
+        "source": {
+          "key": "serial:QS-M4-CONFIG-ROOT",
+          "bytes": "8589934592",
+          "sector": "512"
+        },
+        "tag": "quickstart.c60c397e243934066e503eb2",
+        "vgName": "qs_c60c397e243934066e503eb2",
+        "poolName": "apps",
+        "pvUUID": "HcW6cp-iB7o-vYRh-E8bf-ccRG-Z39g-CJo67D",
+        "vgUUID": "nebPPX-6gx3-yDjh-Nryk-5p2K-3ab5-8PBXoj",
+        "poolUUID": "2kkg4f-gk13-eMjd-Rdqo-U5BE-8e7u-5IjTqC",
+        "state": "ready"
+      },
+      "volume": {
+        "id": "97b1d567aa680c31e0c4ad63",
+        "state": "ready",
+        "reservationBytes": "4294967296",
+        "uuid": "hFhBAL-RYGV-XbHh-629U-tmTa-XUAM-O4Nv0J",
+        "poolId": "c60c397e243934066e503eb2",
+        "name": "vol_97b1d567aa680c31e0c4ad63",
+        "purpose": "generic",
+        "fsUUID": "3ae60396-355b-4423-b08e-781b7cd1e672",
+        "initialization": "raw"
+      },
+      "updatedAt": "2026-12-02T00:33:27.448585605Z"
+    },
+    "beforeBootId": "6e486c70-8191-46cb-9c67-ebdda4d6f482",
+    "pointHistoryDigest": "1c75f9419e1cc5d57e9dda92b71f02125567774902303e433f0c062906c63d01",
+    "observedBootId": "23ddfd4e-a838-4848-a05a-83d84f514a4b",
+    "phase": "failed",
+    "updatedAt": "2026-12-02T00:36:21.999841475Z",
+    "reset": {
+      "binding": {
+        "base": {
+          "version": 1,
+          "firmwareId": "8841f76e5c998981f0cb50c26f3b66e4093cf5d9e45d53f86fdb1a45963387a7",
+          "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+          "digest": "414ee8ce3f0ed895249528aa9e1c843845f84254fe01f81a274610df8e040c70",
+          "objects": 537,
+          "bytes": "99615958"
+        },
+        "runtime": {
+          "protocol": "quickstart-root-runtime-v1",
+          "backendSHA256": "6abfee19cf07413f6fda949af28bfd4795e5a835fc31f1b6930e7d5a268bab38",
+          "guardSHA256": "6dada79a704b7527650aa9cf73c9a674832c40b03f27419e3cf848067dbabd23",
+          "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+          "webSHA256": "72c061bc35052fa2f0d2650c1d48c93b3b44ca3f98b38ac1fef16be4f8cce592"
+        },
+        "mountConfig": {
+          "version": 1,
+          "sha256": "8f134c3f221def55edaf28239b26d28bcfb839fcbc8d81cc69161dc5ba5740e4"
+        }
+      },
+      "phase": "rejected",
+      "bootId": "23ddfd4e-a838-4848-a05a-83d84f514a4b"
+    }
+  },
+  "kernelReasons": [
+    "[    8.095743] mount_root: managed sandbox not prepared; use base without replaying legacy extroot"
+  ],
+  "current": {
+    "name": "sda3",
+    "path": "/dev/sda3",
+    "identityReliable": false,
+    "kind": "base",
+    "root": {
+      "upper": "/overlay/upper",
+      "work": "/overlay/work",
+      "lower": "/",
+      "mountPoint": "/overlay",
+      "device": "8:3",
+      "filesystem": "ext4"
+    },
+    "filesystemId": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+    "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+    "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "lvUuid": "",
+    "vgUuid": "",
+    "capacity": {
+      "blockBytes": "2147483648",
+      "filesystemBytes": "2147483648",
+      "usedBytes": "194043904",
+      "availableBytes": "1825357824",
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk+ext4-superblock",
+      "sampledAt": "2026-12-02T00:38:12.390577101Z"
+    }
+  },
+  "proofFiles": "present:qs-reset-partial-fixture\nabsent:qs-reset-partial-writing.json\nabsent:qs-reset-partial-kill.txt\n",
+  "zeroAdditionalApply": true
+}

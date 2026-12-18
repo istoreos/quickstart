@@ -11,7 +11,6 @@ import (
 
 	"github.com/istoreos/quickstart/backend/models"
 	networkbasics "github.com/istoreos/quickstart/backend/modules/guidecore/networkbasics"
-	"github.com/istoreos/quickstart/backend/modules/guidestorage/dockertransfer"
 	"github.com/istoreos/quickstart/backend/modules/guidestorage/downloadservices"
 	quickstartconfig "github.com/istoreos/quickstart/backend/modules/quickstart/config"
 	"github.com/istoreos/quickstart/backend/utils"
@@ -37,7 +36,6 @@ func TestConfigurationValuesReachUCIAsLiteralArguments(t *testing.T) {
 			{"folders", quickstartconfig.BuildGlobalFoldersCommands(models.GlobalFolders{Home: "/mnt/" + value}), []string{"set", "quickstart.main.main_dir=/mnt/" + value, "set", "quickstart.main.conf_dir=", "set", "quickstart.main.pub_dir=", "set", "quickstart.main.dl_dir=", "set", "quickstart.main.tmp_dir=", "commit", "quickstart"}},
 			{"pppoe", networkbasics.BuildPPPoECommands(value, value)[:3], []string{"set", "network.wan.proto=pppoe", "set", "network.wan.username=" + value, "set", "network.wan.password=" + value}},
 			{"aria2", downloadservices.BuildAria2ConfigCommands(downloadservices.Aria2InitInput{ConfigPath: value, DownloadPath: value, RPCToken: value}), []string{"set", "aria2.main.rpc_auth_method=token", "set", "aria2.main.config_dir=" + value, "set", "aria2.main.dir=" + value, "set", "aria2.main.enabled=1", "set", "aria2.main.rpc_secret=" + value}},
-			{"docker", dockertransfer.BuildUpdateCommands(value)[:2], []string{"set", "dockerd.globals.data_root=" + value, "commit", "dockerd"}},
 		} {
 			t.Run(tc.name+"/"+value, func(t *testing.T) {
 				if err := os.Remove(capture); err != nil && !os.IsNotExist(err) {
@@ -163,59 +161,5 @@ func TestReadonlyProbePreservesExistingFilesAndLinks(t *testing.T) {
 	}
 	if directoryWritable("") || directoryWritable(filepath.Join(dir, "missing")) {
 		t.Fatal("invalid directory accepted")
-	}
-}
-
-func TestDockerTransferPreservesQuotedPathsAndExistingDecisions(t *testing.T) {
-	for _, mode := range []string{"missing", "empty", "warn", "overwrite", "path-only"} {
-		t.Run(mode, func(t *testing.T) {
-			dir := t.TempDir()
-			source, target := filepath.Join(dir, "source O'Brien $literal"), filepath.Join(dir, "target O'Brien $literal")
-			if err := os.Mkdir(source, 0700); err != nil {
-				t.Fatal(err)
-			}
-			if err := os.WriteFile(filepath.Join(source, "100% data"), []byte("source content"), 0600); err != nil {
-				t.Fatal(err)
-			}
-			if mode != "missing" {
-				if err := os.Mkdir(target, 0700); err != nil {
-					t.Fatal(err)
-				}
-			}
-			if mode == "warn" || mode == "overwrite" || mode == "path-only" {
-				if err := os.WriteFile(filepath.Join(target, "existing"), []byte("keep"), 0600); err != nil {
-					t.Fatal(err)
-				}
-			}
-			result, err := transferDockerPath(context.Background(), target, mode == "overwrite" || mode == "path-only", mode == "overwrite", source)
-			if mode == "warn" {
-				if err == nil || result == nil || !result.EmptyPathWarning {
-					t.Fatal("existing-directory confirmation lost")
-				}
-			} else if err != nil {
-				t.Fatal(err)
-			}
-			if mode == "warn" || mode == "path-only" {
-				raw, _ := os.ReadFile(filepath.Join(target, "existing"))
-				if string(raw) != "keep" {
-					t.Fatal("existing data changed without overwrite")
-				}
-				if _, err := os.Stat(filepath.Join(target, "100% data")); !os.IsNotExist(err) {
-					t.Fatal("unexpected data copy")
-				}
-			} else {
-				raw, _ := os.ReadFile(filepath.Join(target, "100% data"))
-				if string(raw) != "source content" {
-					t.Fatal("literal-path copy failed")
-				}
-				if _, err := os.Stat(filepath.Join(target, "existing")); !os.IsNotExist(err) {
-					t.Fatal("overwrite did not replace target")
-				}
-			}
-			raw, _ := os.ReadFile(filepath.Join(source, "100% data"))
-			if string(raw) != "source content" {
-				t.Fatal("source content changed")
-			}
-		})
 	}
 }

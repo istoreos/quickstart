@@ -1,0 +1,42 @@
+{
+  "status": "stopped-preserve-new-consumer-package-VM",
+  "checks": [
+    "new DMI boot and exact two consumer NVMe serials",
+    "base boot without an activated managed root",
+    "bounded root-owned package install parents",
+    "trusted package install parents",
+    "native opkg dependency and conflict dry run",
+    "one native package installation returned success",
+    "native Docker stopped before disposable source fixture preparation"
+  ],
+  "packageInstallRequests": 1,
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "rootRuntimeQualified": false,
+  "bootId": "f8de2de0-f239-459c-b7f9-73ded52ec912",
+  "sshPort": 27372,
+  "webPort": 27380,
+  "dmi": "QS-M5-CONSUMER-20261203",
+  "controlBefore": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\nd72d31bc39d47347158fb5dd7b9fbc98971b277bbd0f0dbb37070e30edca04f2  /etc/quickstart/storage/docker.json\n",
+  "installParentsBefore": [
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:775:directory",
+    "0:775:directory",
+    "0:775:directory",
+    "0:775:directory"
+  ],
+  "installParentsAfter": [
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory"
+  ],
+  "packageInstallState": "returned-success",
+  "dockerdPIDsAfterNativePostinst": "",
+  "error": ""
+}

@@ -1,0 +1,2758 @@
+{
+  "status": "passed-real-128-partition-gpt-ext4-readback",
+  "phase": "observe",
+  "bootId": "d33b5142-f063-4ec4-914e-4ef443bc7ada",
+  "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+  "diskKey": "serial:QS-M5-GPT-BATCH",
+  "applyCount": 0,
+  "checks": [
+    "original task completed once without command/journal boundary failure",
+    "real inventory has exactly 128 partitions and original disk identity",
+    "all 128 exact names sizes starts signed EXT4 UUIDs and unmounted results match",
+    "independent native GPT primary/backup header and entry CRCs agree",
+    "all kernel inventory entries independently match actual GPT UUIDs names and geometry",
+    "all 128 UUIDs have a durable disabled policy; other control files unchanged",
+    "old completed original 128-creation task remains byte-identical"
+  ],
+  "taskId": "2c0fcdaa092761990fc287f0f63c956042efca151f0953241f6df463d6170f37",
+  "observationLimitSeconds": 5400,
+  "task": {
+    "id": "2c0fcdaa092761990fc287f0f63c956042efca151f0953241f6df463d6170f37",
+    "state": "succeeded",
+    "error": null,
+    "steps": [
+      {
+        "name": "应用已确认的整份硬盘调整方案",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 128,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "完成全部分区变更并核对实际范围",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 384,
+        "name": "应用已确认分区表变更",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "完成全部文件系统准备",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "交接所选应用与主机用途",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "核对文件系统与所选挂载结果",
+        "state": "succeeded"
+      }
+    ]
+  },
+  "partitions": [
+    {
+      "number": 1,
+      "resourceId": "partition:8be27a6a038d6f8cee18c2365f2b527a",
+      "fsResourceId": "filesystem:0256c40cd058816990c34e1adb2e5973",
+      "path": "/dev/nvme0n1p1",
+      "partUUID": "9ac6e00f-e92a-48b1-9ddf-dd90b4571edd",
+      "fsUUID": "6ab4c874-922d-403b-bc62-10ecda5abc05",
+      "startSector": "8192",
+      "bytes": "16777216",
+      "name": "M5 分区 1"
+    },
+    {
+      "number": 2,
+      "resourceId": "partition:afcab3d3e581e26137c32644c76d84a6",
+      "fsResourceId": "filesystem:64a4bda3aa6898efc577f506a5dec643",
+      "path": "/dev/nvme0n1p2",
+      "partUUID": "dbde668a-7a4b-497d-a6f8-101ddc34978e",
+      "fsUUID": "272ff462-bdb4-4750-9555-5820337b4986",
+      "startSector": "40960",
+      "bytes": "16777216",
+      "name": "M5 分区 2"
+    },
+    {
+      "number": 3,
+      "resourceId": "partition:f45f0cb03f8558732e676faa907c8521",
+      "fsResourceId": "filesystem:f208e64ce156b131c76a8e2900599913",
+      "path": "/dev/nvme0n1p3",
+      "partUUID": "8d38df99-480f-4276-82b6-feddbeb14aa7",
+      "fsUUID": "bdd283ba-0cc6-4e59-97ac-bb67bdea50cd",
+      "startSector": "73728",
+      "bytes": "16777216",
+      "name": "M5 分区 3"
+    },
+    {
+      "number": 4,
+      "resourceId": "partition:636b35eefb06d6c898d5c9d7c4f4bfc7",
+      "fsResourceId": "filesystem:7187221a2198c786d4c8365d094940f1",
+      "path": "/dev/nvme0n1p4",
+      "partUUID": "c869915e-f90e-4f59-8693-51684297b396",
+      "fsUUID": "59ca057f-e013-4deb-b55e-e59b7879fad1",
+      "startSector": "106496",
+      "bytes": "16777216",
+      "name": "M5 分区 4"
+    },
+    {
+      "number": 5,
+      "resourceId": "partition:fae1cbf6cbd15ab445b4d1d99c04af2c",
+      "fsResourceId": "filesystem:be9759e9b7ace871a0967ace9df4684f",
+      "path": "/dev/nvme0n1p5",
+      "partUUID": "99b0a7b3-ad55-4c56-98a4-492bc7a2a86c",
+      "fsUUID": "5df1a02a-67df-4f5f-883c-00531f8d7d0c",
+      "startSector": "139264",
+      "bytes": "16777216",
+      "name": "M5 分区 5"
+    },
+    {
+      "number": 6,
+      "resourceId": "partition:1d2e5b9cb153a3525ffc1f54afec112c",
+      "fsResourceId": "filesystem:3c31321327a512e41b881cabda53fb12",
+      "path": "/dev/nvme0n1p6",
+      "partUUID": "342c2d5e-41d0-40b4-bae5-6f830a64e49c",
+      "fsUUID": "a21bd469-b88f-4133-b9f6-6c3a4f2d5944",
+      "startSector": "172032",
+      "bytes": "16777216",
+      "name": "M5 分区 6"
+    },
+    {
+      "number": 7,
+      "resourceId": "partition:36f73a41dc3032e6456c6f41b60139de",
+      "fsResourceId": "filesystem:0d3ecdaaa1d68d26797b76b7e92c3f57",
+      "path": "/dev/nvme0n1p7",
+      "partUUID": "850d1719-320e-4d1e-b661-73a30ce6d933",
+      "fsUUID": "07c5fe92-4dd7-4952-b422-4706bd72e6f2",
+      "startSector": "204800",
+      "bytes": "16777216",
+      "name": "M5 分区 7"
+    },
+    {
+      "number": 8,
+      "resourceId": "partition:0b4679cdf11000274d6e971d0437c663",
+      "fsResourceId": "filesystem:37bded0341fc626c52a3a268e8cf9824",
+      "path": "/dev/nvme0n1p8",
+      "partUUID": "5bf7e464-a9cc-44e6-b69e-e6cc7f7c96a5",
+      "fsUUID": "7eb02baa-4904-4e56-b90a-32a71865cb92",
+      "startSector": "237568",
+      "bytes": "16777216",
+      "name": "M5 分区 8"
+    },
+    {
+      "number": 9,
+      "resourceId": "partition:f8fe21d59e7aa7d055d95201399af637",
+      "fsResourceId": "filesystem:00693f37df75c166667cf987acdcddbc",
+      "path": "/dev/nvme0n1p9",
+      "partUUID": "81e57c6b-e8b2-46cc-8b26-67cc42fcad0d",
+      "fsUUID": "3fe8c4b5-0827-4a44-a1b8-b0aa8949d675",
+      "startSector": "270336",
+      "bytes": "16777216",
+      "name": "M5 分区 9"
+    },
+    {
+      "number": 10,
+      "resourceId": "partition:3b1f648d3311389bc726fa94cba3a16d",
+      "fsResourceId": "filesystem:fe84f57dfd2f682024e1bb9c62146ed5",
+      "path": "/dev/nvme0n1p10",
+      "partUUID": "45384043-44d1-4fd1-8c9d-3e7f1e4c194f",
+      "fsUUID": "1282e593-1635-44b4-86b6-ae66892bb2bf",
+      "startSector": "303104",
+      "bytes": "16777216",
+      "name": "M5 分区 10"
+    },
+    {
+      "number": 11,
+      "resourceId": "partition:df0b971e8e96619aa8edd5920ec95db8",
+      "fsResourceId": "filesystem:a7aeeb70481749e9df6c61f98ddc49f5",
+      "path": "/dev/nvme0n1p11",
+      "partUUID": "e15630f7-eb3d-4c14-842d-efc47ed58b57",
+      "fsUUID": "00374eb9-202e-4eb8-a7d8-e48ad89a5db3",
+      "startSector": "335872",
+      "bytes": "16777216",
+      "name": "M5 分区 11"
+    },
+    {
+      "number": 12,
+      "resourceId": "partition:4b296d98340a02c66e077eaff6423822",
+      "fsResourceId": "filesystem:7a7a99f9738e1227fa85a54e31555d7f",
+      "path": "/dev/nvme0n1p12",
+      "partUUID": "d0f1cfbe-3e89-4c48-b3f6-fc43dc535359",
+      "fsUUID": "9e8e6980-b938-4d18-8c2d-9fe107f386d3",
+      "startSector": "368640",
+      "bytes": "16777216",
+      "name": "M5 分区 12"
+    },
+    {
+      "number": 13,
+      "resourceId": "partition:1ce809be4498a860da15077236b304a0",
+      "fsResourceId": "filesystem:a5b15f91ab015ce26df05dedc0a67679",
+      "path": "/dev/nvme0n1p13",
+      "partUUID": "abd4dc04-b3fe-4e0a-9dbb-89abb4185d95",
+      "fsUUID": "b4634ddb-dfa4-4c54-b734-8c5b336fad8f",
+      "startSector": "401408",
+      "bytes": "16777216",
+      "name": "M5 分区 13"
+    },
+    {
+      "number": 14,
+      "resourceId": "partition:8b2f6e9288d10f1915170eca4f97a668",
+      "fsResourceId": "filesystem:a8dbe797b091274c66a5a6c950253d06",
+      "path": "/dev/nvme0n1p14",
+      "partUUID": "b28073a6-01a9-4665-86e0-b514f46c1cce",
+      "fsUUID": "022c13f1-c7ef-4193-b258-dcb07d0b6cec",
+      "startSector": "434176",
+      "bytes": "16777216",
+      "name": "M5 分区 14"
+    },
+    {
+      "number": 15,
+      "resourceId": "partition:e255ae3620a00b62ea07c4780d0dd432",
+      "fsResourceId": "filesystem:fd659efb4a34fd785c69174774355baf",
+      "path": "/dev/nvme0n1p15",
+      "partUUID": "754ab05a-df11-46e9-9d06-be0464932605",
+      "fsUUID": "665960f4-884c-4711-aaed-d123ef4ca8bc",
+      "startSector": "466944",
+      "bytes": "16777216",
+      "name": "M5 分区 15"
+    },
+    {
+      "number": 16,
+      "resourceId": "partition:1f12f2e38c293ef1389afda205c9f554",
+      "fsResourceId": "filesystem:854dbb9ebb20739c329161a7c023b028",
+      "path": "/dev/nvme0n1p16",
+      "partUUID": "f21e3beb-80ae-4c7d-aa21-664c4cac4052",
+      "fsUUID": "4e75b015-1e43-495a-89b5-c9947dd9d390",
+      "startSector": "499712",
+      "bytes": "16777216",
+      "name": "M5 分区 16"
+    },
+    {
+      "number": 17,
+      "resourceId": "partition:72ce007a8e22e4e03492175763a1c115",
+      "fsResourceId": "filesystem:7b18d8da95beea0e0d4ca1dd2463c032",
+      "path": "/dev/nvme0n1p17",
+      "partUUID": "6837b005-f2d6-4cdf-ad00-0a9d20b2224b",
+      "fsUUID": "e5ba4a5b-caa9-45ff-a083-7bdb2993dd4f",
+      "startSector": "532480",
+      "bytes": "16777216",
+      "name": "M5 分区 17"
+    },
+    {
+      "number": 18,
+      "resourceId": "partition:3252289d760f330ecaf3b29d9c7eeac9",
+      "fsResourceId": "filesystem:48dfd49311b10a4d458d12aca48a2605",
+      "path": "/dev/nvme0n1p18",
+      "partUUID": "eb180361-7f44-4f5e-96b2-4268ae732332",
+      "fsUUID": "91f13aea-a9a4-46a6-bc48-31e5d684dbfb",
+      "startSector": "565248",
+      "bytes": "16777216",
+      "name": "M5 分区 18"
+    },
+    {
+      "number": 19,
+      "resourceId": "partition:7a88c69656dd6d67faf235e25aee3904",
+      "fsResourceId": "filesystem:90030e248ee4fdc86554fe06ce4aef32",
+      "path": "/dev/nvme0n1p19",
+      "partUUID": "1df43113-bd6e-42ca-833b-e70a7552edb7",
+      "fsUUID": "d90efd89-94a8-43a6-a3b1-261fb1616433",
+      "startSector": "598016",
+      "bytes": "16777216",
+      "name": "M5 分区 19"
+    },
+    {
+      "number": 20,
+      "resourceId": "partition:832c62f99838c0fb341da05d4eb79e99",
+      "fsResourceId": "filesystem:d1d6a07ca58af444001db35461e27427",
+      "path": "/dev/nvme0n1p20",
+      "partUUID": "fc4e7332-de5f-422f-8224-54566d971fab",
+      "fsUUID": "639fa124-5969-4350-9eba-c48b6f301404",
+      "startSector": "630784",
+      "bytes": "16777216",
+      "name": "M5 分区 20"
+    },
+    {
+      "number": 21,
+      "resourceId": "partition:92321b94ed89979a6ae9087b13e39481",
+      "fsResourceId": "filesystem:4ecc0886628a48b56b6f2e1f98879e9a",
+      "path": "/dev/nvme0n1p21",
+      "partUUID": "b80527b2-fee1-4662-8d24-1a23770bd072",
+      "fsUUID": "f9ff4a1a-0c75-451f-af5f-aeff4129d2bc",
+      "startSector": "663552",
+      "bytes": "16777216",
+      "name": "M5 分区 21"
+    },
+    {
+      "number": 22,
+      "resourceId": "partition:0bc6f6f09cb44fb773ba508d48cd0849",
+      "fsResourceId": "filesystem:5a44b74fb0075cd9ce2bc37bc36a923b",
+      "path": "/dev/nvme0n1p22",
+      "partUUID": "e743aca5-7ee1-4884-ab9e-7e4505eed5df",
+      "fsUUID": "bd20f5d5-49e1-4b9d-a331-5d0e9b61ef2a",
+      "startSector": "696320",
+      "bytes": "16777216",
+      "name": "M5 分区 22"
+    },
+    {
+      "number": 23,
+      "resourceId": "partition:27de8c57b9bfee6b39dbdc5ee06eccaa",
+      "fsResourceId": "filesystem:f10cbe09e8481f66161a0bf69f818f64",
+      "path": "/dev/nvme0n1p23",
+      "partUUID": "fe813ead-2607-4554-b2a2-2a804d85aa86",
+      "fsUUID": "bdef7f6c-078f-4720-8a15-7e7b0d5eb00c",
+      "startSector": "729088",
+      "bytes": "16777216",
+      "name": "M5 分区 23"
+    },
+    {
+      "number": 24,
+      "resourceId": "partition:ae2acc7f346cab7fb40701a652610209",
+      "fsResourceId": "filesystem:a9ed574204ba7fffeeaed4d361a2f21c",
+      "path": "/dev/nvme0n1p24",
+      "partUUID": "68dbe431-5aae-4b6b-b6f9-d50bd75968a7",
+      "fsUUID": "08bb50e0-b24e-4276-a4a0-08b1bebd0c01",
+      "startSector": "761856",
+      "bytes": "16777216",
+      "name": "M5 分区 24"
+    },
+    {
+      "number": 25,
+      "resourceId": "partition:9676e9959136ccb2f0de8aa8052646a7",
+      "fsResourceId": "filesystem:abf4b83b021ef2579bbb78817eb44bbd",
+      "path": "/dev/nvme0n1p25",
+      "partUUID": "1e169b6b-3d1a-4ebb-9b99-c926082e41d1",
+      "fsUUID": "edc146a7-6945-4919-95da-555ff67831e3",
+      "startSector": "794624",
+      "bytes": "16777216",
+      "name": "M5 分区 25"
+    },
+    {
+      "number": 26,
+      "resourceId": "partition:a1cefcc918e861a96f67e9c7de5b0820",
+      "fsResourceId": "filesystem:d5391d5e95d0b6ae6ec241fc892ae57b",
+      "path": "/dev/nvme0n1p26",
+      "partUUID": "b84645e4-5924-4280-abea-a2c1cf8491be",
+      "fsUUID": "2d66b497-5843-444a-9ede-7c466b734bc5",
+      "startSector": "827392",
+      "bytes": "16777216",
+      "name": "M5 分区 26"
+    },
+    {
+      "number": 27,
+      "resourceId": "partition:9dfacf43cdd1b7f8e8ef0d32fbf9ff56",
+      "fsResourceId": "filesystem:f8a54b865a4ac53f88d9bb2a7416555f",
+      "path": "/dev/nvme0n1p27",
+      "partUUID": "34674b35-40d8-498f-b0f0-c3e15249cdfa",
+      "fsUUID": "989c5c2a-e48c-49d0-b5f5-0c265523bcf1",
+      "startSector": "860160",
+      "bytes": "16777216",
+      "name": "M5 分区 27"
+    },
+    {
+      "number": 28,
+      "resourceId": "partition:70d0c6aef225371a5c65a85844c94f97",
+      "fsResourceId": "filesystem:b8df806624723da186408ef610ec1080",
+      "path": "/dev/nvme0n1p28",
+      "partUUID": "7f870b2f-d7e3-4058-8f08-a11ccbac1253",
+      "fsUUID": "48dda451-ade2-4fd7-9ced-cda08a5a584b",
+      "startSector": "892928",
+      "bytes": "16777216",
+      "name": "M5 分区 28"
+    },
+    {
+      "number": 29,
+      "resourceId": "partition:8565a7dd7f268853d9d0c6b3163742ad",
+      "fsResourceId": "filesystem:7060d5bcfc72ef2afa371c612db66761",
+      "path": "/dev/nvme0n1p29",
+      "partUUID": "68d5eb58-f5fe-4ba1-9d06-c4ce576aba98",
+      "fsUUID": "6dd5fdc1-8ed5-436f-8cbd-1fba944a8fff",
+      "startSector": "925696",
+      "bytes": "16777216",
+      "name": "M5 分区 29"
+    },
+    {
+      "number": 30,
+      "resourceId": "partition:d8e5054d1e211e0997c99998c302e594",
+      "fsResourceId": "filesystem:0b5bb40842fc3e610f1e175a4e3722c7",
+      "path": "/dev/nvme0n1p30",
+      "partUUID": "58559f5f-ad9a-4981-aea6-112113e24f91",
+      "fsUUID": "b183737e-b221-4907-99b1-6994c345979c",
+      "startSector": "958464",
+      "bytes": "16777216",
+      "name": "M5 分区 30"
+    },
+    {
+      "number": 31,
+      "resourceId": "partition:2f3673253a3c8c537748d5efe245d52c",
+      "fsResourceId": "filesystem:33ded45cbd79a3ae1a5e22e713c2e611",
+      "path": "/dev/nvme0n1p31",
+      "partUUID": "d45f6311-e552-48a6-a33b-4608927c8bcd",
+      "fsUUID": "35012c13-7a3d-43c2-a00c-a12d48eca684",
+      "startSector": "991232",
+      "bytes": "16777216",
+      "name": "M5 分区 31"
+    },
+    {
+      "number": 32,
+      "resourceId": "partition:8425c7243aa48d82ab17553d03a0a26f",
+      "fsResourceId": "filesystem:4058cf54959bd3fcc3700ad41a25028d",
+      "path": "/dev/nvme0n1p32",
+      "partUUID": "922077a5-bcfa-44e6-81f9-4fbfc8732740",
+      "fsUUID": "28bf9512-1088-448e-9d59-465246e9fd82",
+      "startSector": "1024000",
+      "bytes": "16777216",
+      "name": "M5 分区 32"
+    },
+    {
+      "number": 33,
+      "resourceId": "partition:dbcb3bcfc56c0a2d978dfb91f94af062",
+      "fsResourceId": "filesystem:eb03bce28ee82a0995622e08ad71c771",
+      "path": "/dev/nvme0n1p33",
+      "partUUID": "3817f2e2-eff7-42cb-b31c-6b3009689f55",
+      "fsUUID": "ca2b40ae-58f2-48b5-91ae-aa24f36d1205",
+      "startSector": "1056768",
+      "bytes": "16777216",
+      "name": "M5 分区 33"
+    },
+    {
+      "number": 34,
+      "resourceId": "partition:64514574dfeb73c892b547a3a68e15ba",
+      "fsResourceId": "filesystem:2abbcd28553d31e92cf738355070aa6e",
+      "path": "/dev/nvme0n1p34",
+      "partUUID": "66241394-0f2c-41e1-8276-d7f74eaae9f6",
+      "fsUUID": "c8908771-ba45-4e85-8f82-78903c50bb99",
+      "startSector": "1089536",
+      "bytes": "16777216",
+      "name": "M5 分区 34"
+    },
+    {
+      "number": 35,
+      "resourceId": "partition:638c5361f93aa0dd9731ede422ef657c",
+      "fsResourceId": "filesystem:4538bd985777990e76f19c3014580698",
+      "path": "/dev/nvme0n1p35",
+      "partUUID": "34634abd-cb4d-461b-a0e9-0d6d6b58c184",
+      "fsUUID": "b4d8717d-4d50-44be-8143-685043d7282b",
+      "startSector": "1122304",
+      "bytes": "16777216",
+      "name": "M5 分区 35"
+    },
+    {
+      "number": 36,
+      "resourceId": "partition:538e1740af65c538de44e2fc2e926112",
+      "fsResourceId": "filesystem:569f132322cdd01c5652cde21c29e61f",
+      "path": "/dev/nvme0n1p36",
+      "partUUID": "6329f896-54e5-4c97-8622-c9e0ec293f62",
+      "fsUUID": "67ebc396-3688-46b1-a63e-42bb6a101933",
+      "startSector": "1155072",
+      "bytes": "16777216",
+      "name": "M5 分区 36"
+    },
+    {
+      "number": 37,
+      "resourceId": "partition:c28b0a6bcebe71f2ffb60e494c0c0315",
+      "fsResourceId": "filesystem:e874109d5634167968f4a56e6c020f69",
+      "path": "/dev/nvme0n1p37",
+      "partUUID": "afb398c1-3f5c-4ac8-91ce-1481b67c1822",
+      "fsUUID": "0ed98be8-1105-43f8-a539-65b92dd7558a",
+      "startSector": "1187840",
+      "bytes": "16777216",
+      "name": "M5 分区 37"
+    },
+    {
+      "number": 38,
+      "resourceId": "partition:194402e11fe8191ca6cf5fa78c9de314",
+      "fsResourceId": "filesystem:10b89f66638c1e03753abde612034d55",
+      "path": "/dev/nvme0n1p38",
+      "partUUID": "266d7d23-4644-4d36-b823-f2c4926a91c7",
+      "fsUUID": "2dd01ff7-b929-4a56-b7db-4ce92dbae23e",
+      "startSector": "1220608",
+      "bytes": "16777216",
+      "name": "M5 分区 38"
+    },
+    {
+      "number": 39,
+      "resourceId": "partition:0bc623044cfa534658241058f8caee57",
+      "fsResourceId": "filesystem:2c829c1015a08aed3a5bd5f693b22ba9",
+      "path": "/dev/nvme0n1p39",
+      "partUUID": "aa7f7fdf-2dd3-414b-83b7-5e4a677b8a10",
+      "fsUUID": "8b430f44-dfb4-4c26-970e-432583ffe0bb",
+      "startSector": "1253376",
+      "bytes": "16777216",
+      "name": "M5 分区 39"
+    },
+    {
+      "number": 40,
+      "resourceId": "partition:9b71a31864ffd85f68f27ef1eee88df3",
+      "fsResourceId": "filesystem:5f31bf880ee59eec1a5753379d083b0b",
+      "path": "/dev/nvme0n1p40",
+      "partUUID": "234325cb-806a-4527-9889-e9c4836deb91",
+      "fsUUID": "65eb8016-1306-4619-b14b-51a90a9dd536",
+      "startSector": "1286144",
+      "bytes": "16777216",
+      "name": "M5 分区 40"
+    },
+    {
+      "number": 41,
+      "resourceId": "partition:3c35370ac27c9918513b520b9af5feec",
+      "fsResourceId": "filesystem:2044d9b224a7d681cebdf5fb3f93afa6",
+      "path": "/dev/nvme0n1p41",
+      "partUUID": "dd7952d8-cf75-431a-b841-6645940219d0",
+      "fsUUID": "b8a937b0-50dc-4860-976e-b07eedc3b8bb",
+      "startSector": "1318912",
+      "bytes": "16777216",
+      "name": "M5 分区 41"
+    },
+    {
+      "number": 42,
+      "resourceId": "partition:90785607d4202119b38cbd7b380e79c2",
+      "fsResourceId": "filesystem:2b8b01de25735f7c6000346b34790fb6",
+      "path": "/dev/nvme0n1p42",
+      "partUUID": "d1d7b0d5-0948-427f-9f38-55ae08589ec9",
+      "fsUUID": "3337797f-21e1-4330-918f-a14542d1e369",
+      "startSector": "1351680",
+      "bytes": "16777216",
+      "name": "M5 分区 42"
+    },
+    {
+      "number": 43,
+      "resourceId": "partition:0a09b03d5ae329e54f756c589dd9c3af",
+      "fsResourceId": "filesystem:f3d607e43c04e419984e4bd7e233285e",
+      "path": "/dev/nvme0n1p43",
+      "partUUID": "b8bddfbb-fdca-4e68-9005-4cf945da31d9",
+      "fsUUID": "87739d0f-02ac-45e4-a872-ae17277ef9e0",
+      "startSector": "1384448",
+      "bytes": "16777216",
+      "name": "M5 分区 43"
+    },
+    {
+      "number": 44,
+      "resourceId": "partition:13915727d39214fb32777c31c0aeaddc",
+      "fsResourceId": "filesystem:fb634b2f716ae5dafdf7a3ede7731581",
+      "path": "/dev/nvme0n1p44",
+      "partUUID": "a7f1d281-609f-4c95-91e7-8d5842c1316a",
+      "fsUUID": "7736c17a-c02e-40d0-9c14-914374f1015d",
+      "startSector": "1417216",
+      "bytes": "16777216",
+      "name": "M5 分区 44"
+    },
+    {
+      "number": 45,
+      "resourceId": "partition:1229d7dedbfe18e6037218dbdbf36472",
+      "fsResourceId": "filesystem:ce3043085c1d9c49a37631d775d92238",
+      "path": "/dev/nvme0n1p45",
+      "partUUID": "8712424d-fdfc-4497-a39b-94f89ddb7ed1",
+      "fsUUID": "d42060bf-ab76-4c84-8616-d490e2b8c814",
+      "startSector": "1449984",
+      "bytes": "16777216",
+      "name": "M5 分区 45"
+    },
+    {
+      "number": 46,
+      "resourceId": "partition:583daf5997b55427f0595d0f73bafeab",
+      "fsResourceId": "filesystem:ccafce874874a99055588b68c84af226",
+      "path": "/dev/nvme0n1p46",
+      "partUUID": "3803e17b-8eb1-4d6d-b655-25a14428ba04",
+      "fsUUID": "7e009733-5ead-4792-9bd0-2ebc6378a767",
+      "startSector": "1482752",
+      "bytes": "16777216",
+      "name": "M5 分区 46"
+    },
+    {
+      "number": 47,
+      "resourceId": "partition:e87a6f4b6297864301363b76689dcccf",
+      "fsResourceId": "filesystem:ab43e0b51d2ce61783e1d04496a5e5ff",
+      "path": "/dev/nvme0n1p47",
+      "partUUID": "3593abbf-3182-4a01-9afe-3a43d5d7b769",
+      "fsUUID": "340f790c-377a-449e-8be8-4588f0ed4e6e",
+      "startSector": "1515520",
+      "bytes": "16777216",
+      "name": "M5 分区 47"
+    },
+    {
+      "number": 48,
+      "resourceId": "partition:df13a020a8ef6d89d7041d7b79293bff",
+      "fsResourceId": "filesystem:70e1ed88cdb14e31f8a95f95f2f015fa",
+      "path": "/dev/nvme0n1p48",
+      "partUUID": "ff6f81a3-178f-4c35-81b9-7d53a8c05389",
+      "fsUUID": "79ee3bfb-d2f6-480c-9af4-bca985c7da70",
+      "startSector": "1548288",
+      "bytes": "16777216",
+      "name": "M5 分区 48"
+    },
+    {
+      "number": 49,
+      "resourceId": "partition:7c360e0c79b7e0ea882c04e898d5bcee",
+      "fsResourceId": "filesystem:dede9ba095d5965970cbc2ba86aa84f3",
+      "path": "/dev/nvme0n1p49",
+      "partUUID": "8a216d5e-3c39-4715-93ba-879d345f1e02",
+      "fsUUID": "4b5ce7e6-35be-4256-9818-ff440c7e5482",
+      "startSector": "1581056",
+      "bytes": "16777216",
+      "name": "M5 分区 49"
+    },
+    {
+      "number": 50,
+      "resourceId": "partition:9d5bcb3116d6c1532614441ef123304d",
+      "fsResourceId": "filesystem:b055a5dfd877b318117c586b1f285a78",
+      "path": "/dev/nvme0n1p50",
+      "partUUID": "3e64347d-d872-4b78-ae67-89676ba3c93f",
+      "fsUUID": "60da7d71-ff4e-4833-8cba-caac2ae9bc97",
+      "startSector": "1613824",
+      "bytes": "16777216",
+      "name": "M5 分区 50"
+    },
+    {
+      "number": 51,
+      "resourceId": "partition:9a01e0275086ace86bc1c866189fd35d",
+      "fsResourceId": "filesystem:fdacb02261e49728dc5a164e9a77eeb6",
+      "path": "/dev/nvme0n1p51",
+      "partUUID": "e74fc4b6-e517-4a8d-b44f-6624e3d46df2",
+      "fsUUID": "0c0c8e73-8fe0-4d84-9483-5746e2ad61cf",
+      "startSector": "1646592",
+      "bytes": "16777216",
+      "name": "M5 分区 51"
+    },
+    {
+      "number": 52,
+      "resourceId": "partition:fb3498bb1f3116dc1d05b8ba13db8c88",
+      "fsResourceId": "filesystem:482aad6f56b21d0ea6ca9eb190bbe79b",
+      "path": "/dev/nvme0n1p52",
+      "partUUID": "880d5a00-36d8-415e-ad14-0a270ce1a30b",
+      "fsUUID": "ec34d1c8-e239-4662-8a98-ad25adf1b5fc",
+      "startSector": "1679360",
+      "bytes": "16777216",
+      "name": "M5 分区 52"
+    },
+    {
+      "number": 53,
+      "resourceId": "partition:da8bbccfc18ca40d01080d2fbe89fb6c",
+      "fsResourceId": "filesystem:ba92d91c931211ecf872f1019bc1dae6",
+      "path": "/dev/nvme0n1p53",
+      "partUUID": "4f80022e-11cc-4c21-84c6-bedcf59f993b",
+      "fsUUID": "1c51e709-b0ec-4cc5-bd94-321aa4fb4ede",
+      "startSector": "1712128",
+      "bytes": "16777216",
+      "name": "M5 分区 53"
+    },
+    {
+      "number": 54,
+      "resourceId": "partition:78062a49d5c0caf7619be5e231419ba7",
+      "fsResourceId": "filesystem:ef4f21c29ee0a3482d8ab83d20fb1ef0",
+      "path": "/dev/nvme0n1p54",
+      "partUUID": "a3b75d10-cbb2-4949-888f-d1ebc886af64",
+      "fsUUID": "9949685c-d545-42e5-b5ef-4ef08cb366e4",
+      "startSector": "1744896",
+      "bytes": "16777216",
+      "name": "M5 分区 54"
+    },
+    {
+      "number": 55,
+      "resourceId": "partition:baca8600bbfa27565d2d23031ea55fa7",
+      "fsResourceId": "filesystem:aa7056d8722167f857205e767e0f7c6f",
+      "path": "/dev/nvme0n1p55",
+      "partUUID": "d023cac1-50f5-4628-801d-db5882fb969d",
+      "fsUUID": "4868cae6-a4d8-4533-9766-f6a16e5ba22d",
+      "startSector": "1777664",
+      "bytes": "16777216",
+      "name": "M5 分区 55"
+    },
+    {
+      "number": 56,
+      "resourceId": "partition:07bdd55fc6a669a5ec0e48823fc4a862",
+      "fsResourceId": "filesystem:e2e49f1f63b91ae8ad3782dfdcf44e49",
+      "path": "/dev/nvme0n1p56",
+      "partUUID": "c335c647-7100-4ac5-b7a8-eb7907becf29",
+      "fsUUID": "2cc9fc34-38bd-4e6c-885a-9dfcde96833f",
+      "startSector": "1810432",
+      "bytes": "16777216",
+      "name": "M5 分区 56"
+    },
+    {
+      "number": 57,
+      "resourceId": "partition:0b20a482a97d81b3dfc4c9242f998492",
+      "fsResourceId": "filesystem:e31fef2c3158c28b50655e1937050e86",
+      "path": "/dev/nvme0n1p57",
+      "partUUID": "ded67e8f-a297-43b8-bdce-c61f283e6b94",
+      "fsUUID": "9e0ae49d-79e6-40c0-a658-bbe602c54639",
+      "startSector": "1843200",
+      "bytes": "16777216",
+      "name": "M5 分区 57"
+    },
+    {
+      "number": 58,
+      "resourceId": "partition:dd7bab69862fd07dbef1f782a0b82400",
+      "fsResourceId": "filesystem:43af62ba5099a58d732ced5632662334",
+      "path": "/dev/nvme0n1p58",
+      "partUUID": "e02e2565-21c5-4c12-a7cd-bc84ca57d00e",
+      "fsUUID": "ef6fc841-3266-4ede-bffa-2c4a09e9d35d",
+      "startSector": "1875968",
+      "bytes": "16777216",
+      "name": "M5 分区 58"
+    },
+    {
+      "number": 59,
+      "resourceId": "partition:f5e7d56b8a24a00c03bbf88300039cc8",
+      "fsResourceId": "filesystem:a26e3b741ed6406dfe4c0d8eb2e90de8",
+      "path": "/dev/nvme0n1p59",
+      "partUUID": "0344767f-97e2-46d4-9c51-a7e2de863e3f",
+      "fsUUID": "34891010-9834-4189-8746-28dafaf572f8",
+      "startSector": "1908736",
+      "bytes": "16777216",
+      "name": "M5 分区 59"
+    },
+    {
+      "number": 60,
+      "resourceId": "partition:ee3d09d87f296a5aca87bbddbb3313c7",
+      "fsResourceId": "filesystem:72c7427668ab51876dda9be99e0aa40d",
+      "path": "/dev/nvme0n1p60",
+      "partUUID": "4cda1562-0ff7-425d-8076-281d4173bfc7",
+      "fsUUID": "d9be09ec-3757-4b80-8ae4-6bc1461f307d",
+      "startSector": "1941504",
+      "bytes": "16777216",
+      "name": "M5 分区 60"
+    },
+    {
+      "number": 61,
+      "resourceId": "partition:b0317456f4aa32c669685606d3177400",
+      "fsResourceId": "filesystem:1d8620648b2e0f95c8b99fe950e762b6",
+      "path": "/dev/nvme0n1p61",
+      "partUUID": "44c314f6-534a-4a75-ad5d-f230e1fd39fa",
+      "fsUUID": "0b58e8fd-22c5-4ffb-aa5d-8326dd71fcc8",
+      "startSector": "1974272",
+      "bytes": "16777216",
+      "name": "M5 分区 61"
+    },
+    {
+      "number": 62,
+      "resourceId": "partition:159e60e76ed81a92fa06335f55a09aba",
+      "fsResourceId": "filesystem:f970d68f5d1a9530a6c2d78c259ad996",
+      "path": "/dev/nvme0n1p62",
+      "partUUID": "47840138-4125-4672-9f85-7f86b015b897",
+      "fsUUID": "c46c89c1-580a-402f-8459-6864b1873cfd",
+      "startSector": "2007040",
+      "bytes": "16777216",
+      "name": "M5 分区 62"
+    },
+    {
+      "number": 63,
+      "resourceId": "partition:656a876c71f62216751e684bd2540ffa",
+      "fsResourceId": "filesystem:9d7ed1ec815835e0208d11cbb4b7c5ce",
+      "path": "/dev/nvme0n1p63",
+      "partUUID": "4705816a-f681-4c1b-b874-2992347084e0",
+      "fsUUID": "9f57e2b6-c6af-41c7-9711-29b36ddb35bc",
+      "startSector": "2039808",
+      "bytes": "16777216",
+      "name": "M5 分区 63"
+    },
+    {
+      "number": 64,
+      "resourceId": "partition:50513f03481a5fc76b71ae6dbb18726e",
+      "fsResourceId": "filesystem:d53d35a460fb84e602eedfb6e41d3a8f",
+      "path": "/dev/nvme0n1p64",
+      "partUUID": "de5a1e45-682d-4873-868d-b55e717d3172",
+      "fsUUID": "76bb7fa0-36fe-4d15-a1b0-843e3de4f378",
+      "startSector": "2072576",
+      "bytes": "16777216",
+      "name": "M5 分区 64"
+    },
+    {
+      "number": 65,
+      "resourceId": "partition:c19f5c7890e19f646a4e56a38b9f4c24",
+      "fsResourceId": "filesystem:2d1c7547a8f78830fbda0ff765996852",
+      "path": "/dev/nvme0n1p65",
+      "partUUID": "8c7b5468-5607-46e3-9e8f-ac4c4a530b81",
+      "fsUUID": "33e6d5cb-494d-4e4e-b86e-190b24573418",
+      "startSector": "2105344",
+      "bytes": "16777216",
+      "name": "M5 分区 65"
+    },
+    {
+      "number": 66,
+      "resourceId": "partition:08b6db7b1a1bf6fc915ac9956ed9edb5",
+      "fsResourceId": "filesystem:ea8bd021c2fd0953c78676bcdffaccfa",
+      "path": "/dev/nvme0n1p66",
+      "partUUID": "6f2815ac-cb2e-4bad-82a1-c617f50a8573",
+      "fsUUID": "7eaae77e-849e-4747-ad97-2d676acc1ad4",
+      "startSector": "2138112",
+      "bytes": "16777216",
+      "name": "M5 分区 66"
+    },
+    {
+      "number": 67,
+      "resourceId": "partition:d47f10a3c509f6c5d3bc8223ad463c78",
+      "fsResourceId": "filesystem:817510ed91ec8452026b0957f603ed00",
+      "path": "/dev/nvme0n1p67",
+      "partUUID": "26d4bacb-2883-4925-8800-af387d30e757",
+      "fsUUID": "86789070-3c90-4b54-b3fa-285a6bf54012",
+      "startSector": "2170880",
+      "bytes": "16777216",
+      "name": "M5 分区 67"
+    },
+    {
+      "number": 68,
+      "resourceId": "partition:937cc55e98bc670b6a801fe0751798ec",
+      "fsResourceId": "filesystem:e03526349085a1635fb8ac7b68b951c4",
+      "path": "/dev/nvme0n1p68",
+      "partUUID": "6451b77b-a5b9-4853-9474-0460cfd5f2e3",
+      "fsUUID": "855c4ac1-242a-4328-92ba-2d6c969b27d8",
+      "startSector": "2203648",
+      "bytes": "16777216",
+      "name": "M5 分区 68"
+    },
+    {
+      "number": 69,
+      "resourceId": "partition:1bf8f1886e730f53a9d422293321ccfe",
+      "fsResourceId": "filesystem:799fd32dbf054dcb10ea168636b1e571",
+      "path": "/dev/nvme0n1p69",
+      "partUUID": "77c75ba8-17c2-4678-abdf-799796cfc917",
+      "fsUUID": "cab5cb0c-8e54-4637-8f1c-238a22822b3e",
+      "startSector": "2236416",
+      "bytes": "16777216",
+      "name": "M5 分区 69"
+    },
+    {
+      "number": 70,
+      "resourceId": "partition:6e057ee23d33fbba2f5bbc501d61af4d",
+      "fsResourceId": "filesystem:b9b54085160f699ac72fd6a3f7879b25",
+      "path": "/dev/nvme0n1p70",
+      "partUUID": "566ba9bc-1ac3-42db-b2ac-1dfcf5332cf1",
+      "fsUUID": "6ec4dbc9-1007-4a08-a7f4-a1dceb1e4e57",
+      "startSector": "2269184",
+      "bytes": "16777216",
+      "name": "M5 分区 70"
+    },
+    {
+      "number": 71,
+      "resourceId": "partition:00aff81ba42ea8d0bb79c3a18f4be87c",
+      "fsResourceId": "filesystem:f95e948ceefaeff187636be5338a5d10",
+      "path": "/dev/nvme0n1p71",
+      "partUUID": "0d64143a-89ad-4828-8ad1-c05645f15099",
+      "fsUUID": "ffd6ab87-5e89-437e-a60f-5f99957024f5",
+      "startSector": "2301952",
+      "bytes": "16777216",
+      "name": "M5 分区 71"
+    },
+    {
+      "number": 72,
+      "resourceId": "partition:a01d14b0ac47d1ff60e9e5cd730f9239",
+      "fsResourceId": "filesystem:3681a5266ea579bc221c3b4516d50a32",
+      "path": "/dev/nvme0n1p72",
+      "partUUID": "5401c214-26e2-4115-a911-b0d08cbc7562",
+      "fsUUID": "9a9ff3e9-06a4-4fbe-ab4a-f4ed30488552",
+      "startSector": "2334720",
+      "bytes": "16777216",
+      "name": "M5 分区 72"
+    },
+    {
+      "number": 73,
+      "resourceId": "partition:4735c56d2942d34ea7558a28be6414fb",
+      "fsResourceId": "filesystem:bb082a42aec4fc1148c5cd1329ff0540",
+      "path": "/dev/nvme0n1p73",
+      "partUUID": "9fc46b8d-618e-4a36-9679-cab5e2b81458",
+      "fsUUID": "97773d77-21b6-4dde-bd13-3788fb1af30b",
+      "startSector": "2367488",
+      "bytes": "16777216",
+      "name": "M5 分区 73"
+    },
+    {
+      "number": 74,
+      "resourceId": "partition:eeac4fb589820697f732a97eba9b14a7",
+      "fsResourceId": "filesystem:0d884fa28e7a47ac3b1101b39a097afa",
+      "path": "/dev/nvme0n1p74",
+      "partUUID": "f57854da-cd5e-4eb9-908d-e1d94082e1d1",
+      "fsUUID": "62e45906-4122-4ebd-8205-20af31a5bf38",
+      "startSector": "2400256",
+      "bytes": "16777216",
+      "name": "M5 分区 74"
+    },
+    {
+      "number": 75,
+      "resourceId": "partition:db37d91b57d34cf16c62163dc472b143",
+      "fsResourceId": "filesystem:6355161af668b046ca12f63e9d9bf2e0",
+      "path": "/dev/nvme0n1p75",
+      "partUUID": "d7f949a2-7c03-48d1-9234-44e5a5fd749c",
+      "fsUUID": "0f9ec684-be34-4ed1-9525-c0565339115f",
+      "startSector": "2433024",
+      "bytes": "16777216",
+      "name": "M5 分区 75"
+    },
+    {
+      "number": 76,
+      "resourceId": "partition:b71c7907eb3841ce653a4e859af158f0",
+      "fsResourceId": "filesystem:5f45bc746b1aee4eb5d644628d6f6c92",
+      "path": "/dev/nvme0n1p76",
+      "partUUID": "7b78dc11-ea54-4d9d-84b9-d592ef9011ff",
+      "fsUUID": "cbff0e4d-3bc4-478f-a54c-bdfdca5b25db",
+      "startSector": "2465792",
+      "bytes": "16777216",
+      "name": "M5 分区 76"
+    },
+    {
+      "number": 77,
+      "resourceId": "partition:1acccd42689740266455aa0b347d541c",
+      "fsResourceId": "filesystem:1c6c0ccb94271f996495445ff46c440e",
+      "path": "/dev/nvme0n1p77",
+      "partUUID": "d3f357a8-fc45-4a95-996d-eef69f118c6f",
+      "fsUUID": "eee0d57c-356d-4f1d-aa0d-9b6da31f9af1",
+      "startSector": "2498560",
+      "bytes": "16777216",
+      "name": "M5 分区 77"
+    },
+    {
+      "number": 78,
+      "resourceId": "partition:c926f4f1ac8424babe5c2bfb1b03ffe4",
+      "fsResourceId": "filesystem:b06adde10f7ab86b563f2442db77b716",
+      "path": "/dev/nvme0n1p78",
+      "partUUID": "4d9ab708-cac1-457c-aa32-26c38fd685ba",
+      "fsUUID": "43b953ff-c82a-4188-b40c-3c4659b7c44f",
+      "startSector": "2531328",
+      "bytes": "16777216",
+      "name": "M5 分区 78"
+    },
+    {
+      "number": 79,
+      "resourceId": "partition:a3b45ac2cb29a1a90746dc4bccb87a6f",
+      "fsResourceId": "filesystem:8d33e7ccc73531b8125991d1a141f5e9",
+      "path": "/dev/nvme0n1p79",
+      "partUUID": "a68abe10-6427-40ab-905e-50cc76501c6b",
+      "fsUUID": "84ae3ba5-b9bc-4a22-88e4-6dc594526fda",
+      "startSector": "2564096",
+      "bytes": "16777216",
+      "name": "M5 分区 79"
+    },
+    {
+      "number": 80,
+      "resourceId": "partition:a756bb28471fc71dc436d73b27475b63",
+      "fsResourceId": "filesystem:db23ee51e16615660597ce3966d320a3",
+      "path": "/dev/nvme0n1p80",
+      "partUUID": "576ef907-7503-413d-b4cc-428f66dd3669",
+      "fsUUID": "5aba5480-235e-457e-9bdd-f5a89844d9b2",
+      "startSector": "2596864",
+      "bytes": "16777216",
+      "name": "M5 分区 80"
+    },
+    {
+      "number": 81,
+      "resourceId": "partition:86ebb81953f5048a005a1ec079ad558d",
+      "fsResourceId": "filesystem:c39c860a7b300477d9bea43213949e3b",
+      "path": "/dev/nvme0n1p81",
+      "partUUID": "a6512423-3f02-4ba1-bfc3-583baf8d3624",
+      "fsUUID": "f31bb8b4-ecaf-4424-831e-d990ea62500a",
+      "startSector": "2629632",
+      "bytes": "16777216",
+      "name": "M5 分区 81"
+    },
+    {
+      "number": 82,
+      "resourceId": "partition:4604a3de6bbfda8c14032a1f37a5aa20",
+      "fsResourceId": "filesystem:3b1a613c964ee7ed6cea16cd5c8a42b4",
+      "path": "/dev/nvme0n1p82",
+      "partUUID": "626b779a-22c8-4c29-8ba4-dad170b5f67b",
+      "fsUUID": "2ad939f4-3528-4e56-83de-326e21606aba",
+      "startSector": "2662400",
+      "bytes": "16777216",
+      "name": "M5 分区 82"
+    },
+    {
+      "number": 83,
+      "resourceId": "partition:4eddc16fde605c6bc80a075dcd81c451",
+      "fsResourceId": "filesystem:c26bb500c4ae799a119168203aee51b5",
+      "path": "/dev/nvme0n1p83",
+      "partUUID": "7595ac9e-8ea7-4f2d-a702-5428b819569d",
+      "fsUUID": "2eb4e72f-6139-48d0-a0ad-dab8636456e0",
+      "startSector": "2695168",
+      "bytes": "16777216",
+      "name": "M5 分区 83"
+    },
+    {
+      "number": 84,
+      "resourceId": "partition:61d7f8bab3b01dc6575732f28135d3ef",
+      "fsResourceId": "filesystem:40c63f88d42007f20b34295826c1976a",
+      "path": "/dev/nvme0n1p84",
+      "partUUID": "09ad6fab-e7d7-4543-9514-a7638e366608",
+      "fsUUID": "068659ed-22e3-4ebf-9040-0df53b84450b",
+      "startSector": "2727936",
+      "bytes": "16777216",
+      "name": "M5 分区 84"
+    },
+    {
+      "number": 85,
+      "resourceId": "partition:06a1c7c01a2a3eed827d16ed87efa168",
+      "fsResourceId": "filesystem:e9ead9f53de457c9806eb874987be9d9",
+      "path": "/dev/nvme0n1p85",
+      "partUUID": "503df9cb-33ed-4748-b0fc-3c64bdd1782f",
+      "fsUUID": "7912469a-18d4-4096-832a-e356c7155dc1",
+      "startSector": "2760704",
+      "bytes": "16777216",
+      "name": "M5 分区 85"
+    },
+    {
+      "number": 86,
+      "resourceId": "partition:ab4477dd12d72cb5d8fb0ec862cd9a1c",
+      "fsResourceId": "filesystem:33c0e541ba0bae2653cb4346ecba823d",
+      "path": "/dev/nvme0n1p86",
+      "partUUID": "f07e64ca-f2b0-4747-88f2-d07514bf4c95",
+      "fsUUID": "f381d76c-d8df-4211-a236-2e070ef5f965",
+      "startSector": "2793472",
+      "bytes": "16777216",
+      "name": "M5 分区 86"
+    },
+    {
+      "number": 87,
+      "resourceId": "partition:16f0dd64c2639794b1a0fe78d32c2f39",
+      "fsResourceId": "filesystem:7fae77a61986a7aa732d4218b55033b1",
+      "path": "/dev/nvme0n1p87",
+      "partUUID": "394cc968-514e-4cd2-8566-242df653b3e8",
+      "fsUUID": "2f77b8f1-dc6c-4b44-9419-ead67c1296d6",
+      "startSector": "2826240",
+      "bytes": "16777216",
+      "name": "M5 分区 87"
+    },
+    {
+      "number": 88,
+      "resourceId": "partition:fd2c857ea2b1bcc9dbe036dcae3c348f",
+      "fsResourceId": "filesystem:678bb8c7c06cc078ed0578d6acf9d80e",
+      "path": "/dev/nvme0n1p88",
+      "partUUID": "c6e6b3f0-ac5b-435a-8f4e-eb053b2fde51",
+      "fsUUID": "bb3da71a-75d3-4823-80d0-c5b633d794c1",
+      "startSector": "2859008",
+      "bytes": "16777216",
+      "name": "M5 分区 88"
+    },
+    {
+      "number": 89,
+      "resourceId": "partition:07e077a0100a4835603e5143581349f0",
+      "fsResourceId": "filesystem:3486373f918d3a31f44ae13bcdca3bac",
+      "path": "/dev/nvme0n1p89",
+      "partUUID": "78d053b5-95fb-4197-a961-b13b492d7be9",
+      "fsUUID": "85f5fcf9-ec09-4a9d-a9db-dc2258f17523",
+      "startSector": "2891776",
+      "bytes": "16777216",
+      "name": "M5 分区 89"
+    },
+    {
+      "number": 90,
+      "resourceId": "partition:448f68fa1ad65feafd70da0e3930635f",
+      "fsResourceId": "filesystem:b32a6c055b5d483e32f3c2be5c318085",
+      "path": "/dev/nvme0n1p90",
+      "partUUID": "2bad4338-e2b2-4d76-927c-e9648be0c23d",
+      "fsUUID": "221ac8b4-ed1b-4433-945e-089b9300de35",
+      "startSector": "2924544",
+      "bytes": "16777216",
+      "name": "M5 分区 90"
+    },
+    {
+      "number": 91,
+      "resourceId": "partition:83a67ac4d1cd70fc1444a01e548eede0",
+      "fsResourceId": "filesystem:338d75868d8ca9afc8613da627322169",
+      "path": "/dev/nvme0n1p91",
+      "partUUID": "a66c0763-0e74-4c93-a33a-96468336e77b",
+      "fsUUID": "5748987f-5a68-464b-8fc5-4788729325ab",
+      "startSector": "2957312",
+      "bytes": "16777216",
+      "name": "M5 分区 91"
+    },
+    {
+      "number": 92,
+      "resourceId": "partition:8274cbf36707ecffbcacd08caee0e016",
+      "fsResourceId": "filesystem:f2475f8066d426489112789f7667d9c0",
+      "path": "/dev/nvme0n1p92",
+      "partUUID": "bac4a70a-f5de-4bae-be9e-c2442b13ca06",
+      "fsUUID": "4b94872e-8e78-4889-b179-2daa9808bea2",
+      "startSector": "2990080",
+      "bytes": "16777216",
+      "name": "M5 分区 92"
+    },
+    {
+      "number": 93,
+      "resourceId": "partition:cc945c683207002ebacbf3da49cd3801",
+      "fsResourceId": "filesystem:644c27e9aec47f857ecf4f89de3afb32",
+      "path": "/dev/nvme0n1p93",
+      "partUUID": "674f8ffc-ffec-48aa-bf1f-186b5d6dfb7d",
+      "fsUUID": "14e4a81c-1a2b-49df-943a-ca6693bfa349",
+      "startSector": "3022848",
+      "bytes": "16777216",
+      "name": "M5 分区 93"
+    },
+    {
+      "number": 94,
+      "resourceId": "partition:24148d265160538a0e847f27b8c4bcbe",
+      "fsResourceId": "filesystem:e153472ac9c2aa22ffcef45f3f64063f",
+      "path": "/dev/nvme0n1p94",
+      "partUUID": "3d331c4d-ee7b-4e46-8565-f124ed9239ee",
+      "fsUUID": "388e171b-e337-41c1-8ad5-abdc8a588368",
+      "startSector": "3055616",
+      "bytes": "16777216",
+      "name": "M5 分区 94"
+    },
+    {
+      "number": 95,
+      "resourceId": "partition:5804bef78e7b3e3a6bb41ad43f169135",
+      "fsResourceId": "filesystem:a93ce86414c682f66ed55e5dbc8b509e",
+      "path": "/dev/nvme0n1p95",
+      "partUUID": "3e71f45e-b3b6-4494-9166-5a104ab12cbf",
+      "fsUUID": "1fcbefca-f7a5-4222-a768-1b73dc34db5d",
+      "startSector": "3088384",
+      "bytes": "16777216",
+      "name": "M5 分区 95"
+    },
+    {
+      "number": 96,
+      "resourceId": "partition:4c45faf16ef2ac04a563b46f7907a2b3",
+      "fsResourceId": "filesystem:b661ff927be46e272198797ed204f387",
+      "path": "/dev/nvme0n1p96",
+      "partUUID": "a1ddf826-483c-40bf-9628-7041e4311772",
+      "fsUUID": "f4f27a97-a6fe-4709-8025-2a0c4c6ce306",
+      "startSector": "3121152",
+      "bytes": "16777216",
+      "name": "M5 分区 96"
+    },
+    {
+      "number": 97,
+      "resourceId": "partition:44e74e5c49d6b48bdccb52a781a22b5f",
+      "fsResourceId": "filesystem:f1a291dec5066d97a10996f36452d15c",
+      "path": "/dev/nvme0n1p97",
+      "partUUID": "75f434fe-0f67-4401-889b-355004c4386b",
+      "fsUUID": "0edec622-90f5-48b2-bc03-fae559f65c54",
+      "startSector": "3153920",
+      "bytes": "16777216",
+      "name": "M5 分区 97"
+    },
+    {
+      "number": 98,
+      "resourceId": "partition:c27d57497664fe96ce95aba9db1a57b8",
+      "fsResourceId": "filesystem:c00d7a6e52c7b15de7f292a536cf9eef",
+      "path": "/dev/nvme0n1p98",
+      "partUUID": "310369aa-d487-4f89-8b5c-a07bc22efffc",
+      "fsUUID": "bb844e35-b19e-44a3-a869-14e9a2c9eeed",
+      "startSector": "3186688",
+      "bytes": "16777216",
+      "name": "M5 分区 98"
+    },
+    {
+      "number": 99,
+      "resourceId": "partition:79a45c9774905a2ed33e29ae26b117e1",
+      "fsResourceId": "filesystem:a2bb209c2dbd8e59128353384f8f5fc3",
+      "path": "/dev/nvme0n1p99",
+      "partUUID": "f1564676-a864-4217-9172-57efcf6f916d",
+      "fsUUID": "b36afa22-dca3-40b3-971a-b373792c21c7",
+      "startSector": "3219456",
+      "bytes": "16777216",
+      "name": "M5 分区 99"
+    },
+    {
+      "number": 100,
+      "resourceId": "partition:632a6958d8c7cba4730b5ed6c97862e3",
+      "fsResourceId": "filesystem:ceea5e8b11fecaa1a0c11441f4913ff7",
+      "path": "/dev/nvme0n1p100",
+      "partUUID": "eab0e233-cb30-40fd-a5cc-ce6e7da7fed0",
+      "fsUUID": "c18ef549-ff1b-42b4-a6c2-4ac29d3e23cc",
+      "startSector": "3252224",
+      "bytes": "16777216",
+      "name": "M5 分区 100"
+    },
+    {
+      "number": 101,
+      "resourceId": "partition:2acc2e1ada3be41ee0ac2f2280c43c00",
+      "fsResourceId": "filesystem:20dcaf710fa73bd2ef13a2e26d84bc06",
+      "path": "/dev/nvme0n1p101",
+      "partUUID": "3c69977f-7306-4f67-b104-083b229b4d99",
+      "fsUUID": "a717db56-f23d-4629-a775-0c8c733af533",
+      "startSector": "3284992",
+      "bytes": "16777216",
+      "name": "M5 分区 101"
+    },
+    {
+      "number": 102,
+      "resourceId": "partition:c8745ebc7b3d9ab40d842009be483ac2",
+      "fsResourceId": "filesystem:14ae06e66ea543b88f2098df298b3a66",
+      "path": "/dev/nvme0n1p102",
+      "partUUID": "d52b0d2e-d94b-4882-955d-887b5d3bd245",
+      "fsUUID": "f1210414-f837-482a-964d-06da3201c793",
+      "startSector": "3317760",
+      "bytes": "16777216",
+      "name": "M5 分区 102"
+    },
+    {
+      "number": 103,
+      "resourceId": "partition:258cf2808eae10cb0eb63f9436c9e7fc",
+      "fsResourceId": "filesystem:9a5649d99a7759e1cacc6149d4cac078",
+      "path": "/dev/nvme0n1p103",
+      "partUUID": "d95a9f69-a3ad-42c2-9027-8d46067b2206",
+      "fsUUID": "cc29344a-d673-459e-a6b4-6783eae5e909",
+      "startSector": "3350528",
+      "bytes": "16777216",
+      "name": "M5 分区 103"
+    },
+    {
+      "number": 104,
+      "resourceId": "partition:680bc9226a853055ca4ca5c313823b3f",
+      "fsResourceId": "filesystem:b338149598628221ea5badedfa45807d",
+      "path": "/dev/nvme0n1p104",
+      "partUUID": "07b9198e-92cd-43e0-94b9-0d33ef35cea8",
+      "fsUUID": "a93aaa79-3210-4c02-9e9c-0aa5b4806ff7",
+      "startSector": "3383296",
+      "bytes": "16777216",
+      "name": "M5 分区 104"
+    },
+    {
+      "number": 105,
+      "resourceId": "partition:d419ab250d4e5900765b2a2928aa764c",
+      "fsResourceId": "filesystem:36b331e4dd644df11c7729e73d745cde",
+      "path": "/dev/nvme0n1p105",
+      "partUUID": "d4d0369d-0ba9-404a-8958-822adcfc99e7",
+      "fsUUID": "09961107-ff75-4758-b646-9a1eb7dac0be",
+      "startSector": "3416064",
+      "bytes": "16777216",
+      "name": "M5 分区 105"
+    },
+    {
+      "number": 106,
+      "resourceId": "partition:386bf67e4151a0fd3d21083e57db284e",
+      "fsResourceId": "filesystem:ab49f95365422842ba97a07af249c116",
+      "path": "/dev/nvme0n1p106",
+      "partUUID": "c64d3523-68a9-4804-82c9-7872a2029941",
+      "fsUUID": "7949507d-bc35-4db9-9af7-002c39ce4fe0",
+      "startSector": "3448832",
+      "bytes": "16777216",
+      "name": "M5 分区 106"
+    },
+    {
+      "number": 107,
+      "resourceId": "partition:2f1a485ae1d4eadc3ed038e7f91c140c",
+      "fsResourceId": "filesystem:f7aa76c6d0445547957fd29751d0e702",
+      "path": "/dev/nvme0n1p107",
+      "partUUID": "fee05fe0-85f1-4fc6-98a1-1281a5f1f0fd",
+      "fsUUID": "8285e97f-9ac7-425a-b722-4cc5e0409ca3",
+      "startSector": "3481600",
+      "bytes": "16777216",
+      "name": "M5 分区 107"
+    },
+    {
+      "number": 108,
+      "resourceId": "partition:6cdb127572611a31de7cc6fd277723f5",
+      "fsResourceId": "filesystem:28b4ef6742c64c0af1eabb1cd179d5e6",
+      "path": "/dev/nvme0n1p108",
+      "partUUID": "3cf571ce-cb07-4fef-bfa0-1ef8d18d19ce",
+      "fsUUID": "98d9f839-5726-49a6-bfa8-17dbad0e6782",
+      "startSector": "3514368",
+      "bytes": "16777216",
+      "name": "M5 分区 108"
+    },
+    {
+      "number": 109,
+      "resourceId": "partition:648011517328daf90e65341713f500f2",
+      "fsResourceId": "filesystem:441340ede3bbc4af40943a361caba96f",
+      "path": "/dev/nvme0n1p109",
+      "partUUID": "3abd0c61-e995-4608-9733-75b1fb77a5f2",
+      "fsUUID": "25fdf5b5-f3a0-4f36-bf4a-c2fa2577ade1",
+      "startSector": "3547136",
+      "bytes": "16777216",
+      "name": "M5 分区 109"
+    },
+    {
+      "number": 110,
+      "resourceId": "partition:43206580529c1bf5beacda1f7599c608",
+      "fsResourceId": "filesystem:7bf6073e6f9fdd9c3553b7136aed3e4f",
+      "path": "/dev/nvme0n1p110",
+      "partUUID": "624aa3f2-3148-4683-be24-719be952415d",
+      "fsUUID": "dd9aa63f-e267-409f-9032-54f23ebc13a0",
+      "startSector": "3579904",
+      "bytes": "16777216",
+      "name": "M5 分区 110"
+    },
+    {
+      "number": 111,
+      "resourceId": "partition:7a8acfaed83448fba0b162b298cb316e",
+      "fsResourceId": "filesystem:d3cf84fe09658208a75c3390cef8bd98",
+      "path": "/dev/nvme0n1p111",
+      "partUUID": "fef91cd3-f4d4-4ca0-ae91-d228de6f7aa2",
+      "fsUUID": "2aaffdd1-8c84-4215-a9bb-a4ab472c940d",
+      "startSector": "3612672",
+      "bytes": "16777216",
+      "name": "M5 分区 111"
+    },
+    {
+      "number": 112,
+      "resourceId": "partition:d346dbe85ad32a83bebcb1e5770fa4e7",
+      "fsResourceId": "filesystem:6ec0dfa416506216acd39ce66f94aeb5",
+      "path": "/dev/nvme0n1p112",
+      "partUUID": "943b98c0-7750-4410-8f68-3b08251d9e35",
+      "fsUUID": "62ee1e20-ceca-47b5-8c92-6842cdab7083",
+      "startSector": "3645440",
+      "bytes": "16777216",
+      "name": "M5 分区 112"
+    },
+    {
+      "number": 113,
+      "resourceId": "partition:a7fb59598130f0de68049d2a5174b213",
+      "fsResourceId": "filesystem:177acab8807c4533cb7266d616b2a6b7",
+      "path": "/dev/nvme0n1p113",
+      "partUUID": "03b66319-e682-48cc-a5c0-992c96a3a86e",
+      "fsUUID": "ed48ded8-a34d-4e73-a77d-2415acb7326d",
+      "startSector": "3678208",
+      "bytes": "16777216",
+      "name": "M5 分区 113"
+    },
+    {
+      "number": 114,
+      "resourceId": "partition:c83e089e332c01ff04b06437041522d8",
+      "fsResourceId": "filesystem:4efa0b1235d76245672aec76bd36c7d1",
+      "path": "/dev/nvme0n1p114",
+      "partUUID": "e1630d66-fe12-4d98-9a18-0ab524969196",
+      "fsUUID": "ad449c6e-7824-4519-9e77-1c23c3424782",
+      "startSector": "3710976",
+      "bytes": "16777216",
+      "name": "M5 分区 114"
+    },
+    {
+      "number": 115,
+      "resourceId": "partition:a74846ea8d03426b1c4abfced11fd3d1",
+      "fsResourceId": "filesystem:992cbb48ee26dee580f6707e05f46a0e",
+      "path": "/dev/nvme0n1p115",
+      "partUUID": "945837d1-1b5d-4d0b-8a3d-92bf2d5ca446",
+      "fsUUID": "f231512c-68e5-43af-9547-6393a178ab83",
+      "startSector": "3743744",
+      "bytes": "16777216",
+      "name": "M5 分区 115"
+    },
+    {
+      "number": 116,
+      "resourceId": "partition:c80ffb65e80833b65a87dc2a3c5985a2",
+      "fsResourceId": "filesystem:d2957ecd3e7779870f8379c1ff8c043c",
+      "path": "/dev/nvme0n1p116",
+      "partUUID": "db92fcd2-a1fa-4ac4-94ee-facfcef64732",
+      "fsUUID": "125b7147-be63-46d1-95b9-9fbc848992e3",
+      "startSector": "3776512",
+      "bytes": "16777216",
+      "name": "M5 分区 116"
+    },
+    {
+      "number": 117,
+      "resourceId": "partition:729b943b596d0e4a3a4cb1822f1b55c9",
+      "fsResourceId": "filesystem:e48990cfda86426d443c3b70e874ae15",
+      "path": "/dev/nvme0n1p117",
+      "partUUID": "01027e33-4d97-4cef-a436-9a3103d11f1e",
+      "fsUUID": "993c3f2f-c6c0-4219-8116-d9c9dd5e282d",
+      "startSector": "3809280",
+      "bytes": "16777216",
+      "name": "M5 分区 117"
+    },
+    {
+      "number": 118,
+      "resourceId": "partition:1a5356fb11fe79bd7b304a5f2d4c2dc9",
+      "fsResourceId": "filesystem:e34d192bd35d291b91179b2a279c0f8f",
+      "path": "/dev/nvme0n1p118",
+      "partUUID": "dbcaa525-e3de-4e7f-a723-51adc6223cdb",
+      "fsUUID": "e646ee30-b3a5-4093-b9a1-b0dfaa04a6ed",
+      "startSector": "3842048",
+      "bytes": "16777216",
+      "name": "M5 分区 118"
+    },
+    {
+      "number": 119,
+      "resourceId": "partition:2db6001dc67d08a0aa3c8f5b03b27222",
+      "fsResourceId": "filesystem:e0cbafb8c98fba478c9d076a9a5b78bc",
+      "path": "/dev/nvme0n1p119",
+      "partUUID": "a438119c-1e6b-4287-af15-c2de848b2344",
+      "fsUUID": "e367a682-c8be-4963-9e71-0b9917e210c8",
+      "startSector": "3874816",
+      "bytes": "16777216",
+      "name": "M5 分区 119"
+    },
+    {
+      "number": 120,
+      "resourceId": "partition:a079cf7cad825575b84ab53a33c53889",
+      "fsResourceId": "filesystem:614ef3cffe609cc5b73426a08317ba4e",
+      "path": "/dev/nvme0n1p120",
+      "partUUID": "fe05b018-1e0f-4208-8492-27083fe9f557",
+      "fsUUID": "a49d7b6b-0a10-4912-815e-8b215a9f3f61",
+      "startSector": "3907584",
+      "bytes": "16777216",
+      "name": "M5 分区 120"
+    },
+    {
+      "number": 121,
+      "resourceId": "partition:5d0d2600d96bf25d9a7865a9d976942c",
+      "fsResourceId": "filesystem:bf755018c908b5c5f3b789e8cd73b013",
+      "path": "/dev/nvme0n1p121",
+      "partUUID": "50cf65d1-738d-4444-a1a1-8df49e244479",
+      "fsUUID": "04456294-fcf0-4a19-8493-9e2a4b7ffd84",
+      "startSector": "3940352",
+      "bytes": "16777216",
+      "name": "M5 分区 121"
+    },
+    {
+      "number": 122,
+      "resourceId": "partition:3a29f7deacb7a03931f58c3b7b3e79c1",
+      "fsResourceId": "filesystem:9f2aff061e876b60f0ff45e281bc9914",
+      "path": "/dev/nvme0n1p122",
+      "partUUID": "32dd6a9b-0479-4dde-a97a-aef2c35f4f06",
+      "fsUUID": "0f6409f9-920c-4654-a18e-9152fdadc717",
+      "startSector": "3973120",
+      "bytes": "16777216",
+      "name": "M5 分区 122"
+    },
+    {
+      "number": 123,
+      "resourceId": "partition:18d791186bc1b7d7834f7d323943ed05",
+      "fsResourceId": "filesystem:c0ae145c0588f7564e5edaa03a6a0f22",
+      "path": "/dev/nvme0n1p123",
+      "partUUID": "f14ec55e-a573-465d-86ce-f2eecd2919b2",
+      "fsUUID": "d976b224-21a5-41b5-adfa-cd49f55cfa46",
+      "startSector": "4005888",
+      "bytes": "16777216",
+      "name": "M5 分区 123"
+    },
+    {
+      "number": 124,
+      "resourceId": "partition:acd59aec9f63410bfe76cb4052d646b4",
+      "fsResourceId": "filesystem:c93d3a90320f68a37f66e5797b929b96",
+      "path": "/dev/nvme0n1p124",
+      "partUUID": "3c40ab98-c367-4247-b358-bf03b75a707a",
+      "fsUUID": "4c48453a-61d3-40ec-a1e6-c260ab9554b4",
+      "startSector": "4038656",
+      "bytes": "16777216",
+      "name": "M5 分区 124"
+    },
+    {
+      "number": 125,
+      "resourceId": "partition:e720eec6addb30b3c88da8600dbd917f",
+      "fsResourceId": "filesystem:e4d7989623efd6c5e7aa4c745c08ae78",
+      "path": "/dev/nvme0n1p125",
+      "partUUID": "7172cd02-1634-46b1-b4ff-955318cfa02c",
+      "fsUUID": "ed7694fc-da20-4b5a-9946-c47001a14a4c",
+      "startSector": "4071424",
+      "bytes": "16777216",
+      "name": "M5 分区 125"
+    },
+    {
+      "number": 126,
+      "resourceId": "partition:01580241948e91f87caa72d9ef01b65a",
+      "fsResourceId": "filesystem:b6c5d1030cdaf50fa394fb033feb0a1b",
+      "path": "/dev/nvme0n1p126",
+      "partUUID": "445eee45-5370-4b2b-963c-30b38a3a2411",
+      "fsUUID": "194756c6-cb79-4521-a447-86feb9796ece",
+      "startSector": "4104192",
+      "bytes": "16777216",
+      "name": "M5 分区 126"
+    },
+    {
+      "number": 127,
+      "resourceId": "partition:37c5c819e74073498f47c09776941c4e",
+      "fsResourceId": "filesystem:feefa701bad0a28778beb34bc1a7565d",
+      "path": "/dev/nvme0n1p127",
+      "partUUID": "a8df741d-2ac2-4a31-aa89-ac02c5ce61e1",
+      "fsUUID": "59f813f3-a94e-4872-9b1d-cd1a5f2a0570",
+      "startSector": "4136960",
+      "bytes": "16777216",
+      "name": "M5 分区 127"
+    },
+    {
+      "number": 128,
+      "resourceId": "partition:9091e3b3d20f3f18bf409e4acde9e429",
+      "fsResourceId": "filesystem:63f87379775db0bd1dba3285d4ed5dfa",
+      "path": "/dev/nvme0n1p128",
+      "partUUID": "d02d898d-f3da-480b-98a7-7052a480d529",
+      "fsUUID": "f8928637-846a-495f-896f-b52ba20b89e9",
+      "startSector": "4169728",
+      "bytes": "16777216",
+      "name": "M5 分区 128"
+    }
+  ],
+  "configurationProof": "307cd7950b52d18874abab25b7c61f6534bd7f4d268671b962f996e025f349f5  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "gptEntriesSHA256": "5ea2e7e22bd895227c180df5973160c45f6bd980a519cda46060d69f08870ffa",
+  "originalApplyCount": 1,
+  "originalHistoryProof": "6cd23bf303b571d9bdf759735978eff5c3ce49ac551a96e0ce49cc5a79b35f1c  /overlay/upper/etc/quickstart/storage/tasks/205eb254b86dcab5f5f5e5b350630c2352544c568fa7127500dfec8296bf61ee.json\n"
+}

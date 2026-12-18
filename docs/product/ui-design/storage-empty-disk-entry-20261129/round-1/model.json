@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "known GPT whole free disk selects as whole and offers direct create",
+    "gpt-empty offers initialization without inventing source deletion",
+    "gpt-empty-mbr offers initialization without inventing source deletion",
+    "already GPT creates only partitions, never rebuilds the table",
+    "partial free extents and protected system disk never expand selection to whole",
+    "gpt-mbr is not blank just because no mount is available",
+    "gpt-system is not blank just because no mount is available",
+    "gpt-whole-ext4 is not blank just because no mount is available",
+    "gpt-extended is not blank just because no mount is available",
+    "gpt-hybrid is not blank just because no mount is available",
+    "gpt-damaged is not blank just because no mount is available",
+    "gpt-unknown is not blank just because no mount is available",
+    "gpt-managed is not blank just because no mount is available",
+    "gpt-raw is not blank just because no mount is available",
+    "missing table/signature proof never becomes a blank disk",
+    "overlap, gap, out-of-bounds, nonfinite and incomplete coverage remain nonblank",
+    "GPT metadata margins and adjacent free records are still one unallocated disk",
+    "missing identity or tools disables the action without erasing known layout",
+    "storage registrations prevent shortcut even without a displayed owner",
+    "new pool registration invalidates whole-disk plan before final apply",
+    "discard retains original empty table and free geometry"
+  ],
+  "failures": [],
+  "status": "passed-design-only"
+}

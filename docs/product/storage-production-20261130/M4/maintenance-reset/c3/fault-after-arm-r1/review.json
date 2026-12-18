@@ -1,0 +1,65 @@
+{
+  "status": "failed",
+  "scope": "production-built UI with real GET API through write-denying loopback proxy; no failed-VM deployment",
+  "lab": "after-arm",
+  "checks": [
+    "unchanged failed original task, real base fallback and unmounted root; candidate bundle independently identified"
+  ],
+  "screens": [
+    "page-1440-light-query-only.png"
+  ],
+  "errors": [
+    "No related RPC reply",
+    "No related RPC reply",
+    "No related RPC reply"
+  ],
+  "storagePosts": [],
+  "taskReads": [
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+    "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165"
+  ],
+  "deniedWrites": [
+    {
+      "method": "POST",
+      "path": "/ubus/"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/admin/ubus"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/admin/ubus"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/admin/ubus"
+    }
+  ],
+  "proofBefore": "eddd9580-243a-4c55-b921-7d9a12986a04\nc8b46efa41c5b5eb0680d0a931dd0f6b39fa4320f25d9ec8bf6519278b53e98e  /overlay/upper/etc/quickstart/sandbox/root.json\n781769d35e014714d2af2b063094063bb07e2d686a3a84df7dc19f85ea913bfb  /overlay/upper/etc/quickstart/storage/root-points.json\n3bdcbdcad19f01a9149bba54e97aa78fffcbcdc7bec25c0384306c61926125f6  /overlay/upper/etc/quickstart/storage/root-maintenance.json\n8af3ef3c5ed57104da57fdcf50cd434a8eaf5f4a99fe2cb99d4e0e30218a086e  /overlay/upper/etc/quickstart/storage/system-volumes.json\n995d6340a220c69a0edab48780911187315678eb8f60a7819a22096cfc03a935  /overlay/upper/etc/quickstart/storage/tasks/1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165.json\n72c061bc35052fa2f0d2650c1d48c93b3b44ca3f98b38ac1fef16be4f8cce592  /www/luci-static/quickstart/index.js\n858bef2ad9ca7a9f7eecc0a6df62d0d9e7b4773afc30214f39f9207abc842511  /etc/config/fstab\n",
+  "rootSHA256Before": "bb7b39935fc2ae97ce0cf2ad0214d552ce06c6f44f8d923bfb140925ba10c81d",
+  "candidateIndexSHA256": "aa9f77411ad66b52b16160fc8ef8d66c7530e8796b5a908d7f6d3a9cf8e43c8f",
+  "failure": "locator.click: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-storage-detail]').locator('footer').getByRole('button', { name: '返回', exact: true })\u001b[22m\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-reset-fault-ui-review.cjs:49:174",
+  "pageText": "重置未完成，原卷与恢复点保留。仅核对原任务，不直接启用或重复清理。\n\n原维护任务与核对记录\n\n原维护任务：1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165\n\n查看原维护任务\n\n新启动未核实重置结果；保留原卷与恢复点，仅核对原任务，不自动重复清理或重启\n\n维护未完成\n存储卷\nF3v2 系统沙箱 · 4 GiB\n所属\n应用存储池\n文件系统\n由系统核实原卷\n挂载\n基础系统运行 · 沙箱卷未启用\n\n保留原沙箱与维护任务，正在核对实际结果\n\n恢复点\n0 个\nF4c 重置前 B\n12/02 00:12\n已保留 · 退出或维护期间不可使用\n恢复\n⋯\nF4c 重置前 A\n12/02 00:12\n已保留 · 退出或维护期间不可使用\n恢复\n⋯\n\n退出或维护期间保留恢复点，暂不能使用。\n\n更多维护\n保护范围与技术信息"
+}

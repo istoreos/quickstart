@@ -1,0 +1,176 @@
+{
+  "status": "passed-native-anonymous-lvm",
+  "phase": "lvm",
+  "round": 2,
+  "bootId": "c32b39b6-bba2-4e52-b2ee-7f2b0f2c5c16",
+  "tasks": [
+    {
+      "label": "finish-only-filesystem-grow",
+      "id": "020824a23f7d0d5ac9ded19dcfef95ceeb0906cec5a26d35d59a04b0d2c53ae1",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "系统卷操作：grow-system-filesystem",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "单独在线扩展已核实的EXT4文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "label": "unmount-original-volume",
+      "id": "322a622ff7d39c94b4474c7ca1de21c30cb2409ab5b94c8298fb3d30a29f9232",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "系统卷操作：unmount-system-volume",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "卸载实际文件系统",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "label": "remount-original-volume",
+      "id": "6490c897f7f8595a79f4061b6b989292b5175ac80ba60452d5fc9d363d9a6b0e",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "系统卷操作：mount-system-volume",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "label": "final-unmount-original-volume",
+      "id": "aeab2817c019e275bccd2eb663981a926f88bdd2ada9168ea4303d2b9b53b3e6",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "系统卷操作：unmount-system-volume",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "卸载实际文件系统",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "label": "delete-original-volume",
+      "id": "ad66762927b3c9acdb8aa346ddcb86b0ed78f6ef1f6c0eb8ce562e17f8459eae",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "系统卷操作：delete-system-volume",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "删除无使用者的已登记LV",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "partial grow keeps original mounted EXT4/file/UUID: LV 256MiB, filesystem 128MiB",
+    "finish-only-filesystem-grow: exact original task/key/terminal bytes on repeat",
+    "filesystem-only recovery: same block size, UUID/file/hardlink; failed task retained",
+    "unmount-original-volume: exact original task/key/terminal bytes on repeat",
+    "remount-original-volume: exact original task/key/terminal bytes on repeat",
+    "remount original EXT4 without formatting preserves UUID and content",
+    "final-unmount-original-volume: exact original task/key/terminal bytes on repeat",
+    "delete-original-volume: exact original task/key/terminal bytes on repeat",
+    "explicit native unmount precedes deletion; original pool retained",
+    "system/boot/runtime disk UUIDs and network/Docker configuration unchanged",
+    "all preexisting task bytes retained"
+  ],
+  "newSubmissions": 5,
+  "sameKeyPosts": 5,
+  "systemReboots": 0,
+  "pool": {
+    "id": "62ba0d9f7879a3a1ed089a08",
+    "pvUUID": "Jx7xQh-VLY4-yF7E-F6Vk-FgW3-4Uit-ZoJ1bZ",
+    "vgUUID": "50kTx2-4gqL-mJT7-qHg3-XhUC-n1VE-1qkIq4",
+    "poolUUID": "QjZvxq-iuo6-JkUN-2fkF-2fYw-nRfl-ZzJkYD"
+  },
+  "deletedVolume": {
+    "uuid": "afN0DX-1n1K-9lSe-GSsf-BTOj-uQp0-Ggz3zs",
+    "filesystemUUID": "cbdaca50-7da7-412d-9c79-f2a495e4856d",
+    "sentinelSHA256": "63fb6240d67dd22fed0ca462a951a4706747c424a47a3d5028ec3dacdbae43b2"
+  },
+  "retainedPool": true
+}

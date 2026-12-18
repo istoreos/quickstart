@@ -1,0 +1,101 @@
+{
+  "status": "failed-fault-injection-normal-completion-preserved",
+  "round": 2,
+  "bootId": "9d8f66bc-57b4-475e-b8a4-36857fb1b38f",
+  "taskId": "458bf30c8e5455709e7cb02f7459bb21ddcf2d615acbf813ad2dfc7bded78655",
+  "taskState": "succeeded",
+  "intent": {
+    "version": 1,
+    "taskId": "458bf30c8e5455709e7cb02f7459bb21ddcf2d615acbf813ad2dfc7bded78655",
+    "action": "commit",
+    "root": {
+      "version": 1,
+      "phase": "active",
+      "taskId": "9f237c202701001973e5541b2cc536c1581d215a9964e112cb52e9aa8ae5a775",
+      "beforeBootId": "3388226e-4d5b-4814-aa1e-d14b0346ec8d",
+      "observedBootId": "4f6f3363-c85e-4358-b0fd-d8d1e4dd6c29",
+      "firmwareId": "b772ada34e8a3de391a8292defdde4b0d4181fbc4302ace53ba914db46861b86",
+      "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "pool": {
+        "id": "ba7db794c5225d293986fbf4",
+        "source": {
+          "key": "serial:QS-M4-COMMIT-ROOT",
+          "bytes": "8589934592",
+          "sector": "512"
+        },
+        "tag": "quickstart.ba7db794c5225d293986fbf4",
+        "vgName": "qs_ba7db794c5225d293986fbf4",
+        "poolName": "apps",
+        "pvUUID": "7CJ9o6-DLaw-nJX6-njsp-eavj-tML9-dSeIz0",
+        "vgUUID": "mDwtJn-twYA-32PY-k8fV-72VV-sk81-Mjo1go",
+        "poolUUID": "zFpfR5-blqN-Qmzu-3o3P-rfFK-gzXn-sVNMG3",
+        "state": "ready"
+      },
+      "volume": {
+        "id": "ce09ae6903306fe57f06c043",
+        "state": "ready",
+        "reservationBytes": "4294967296",
+        "uuid": "4dAPqh-NEiJ-I9vv-Ufax-3daN-4ID6-hPMxQX",
+        "poolId": "ba7db794c5225d293986fbf4",
+        "name": "vol_ce09ae6903306fe57f06c043",
+        "purpose": "generic",
+        "fsUUID": "3499c378-9da1-4f86-bc55-d15b8ff3fb90",
+        "initialization": "raw"
+      },
+      "updatedAt": "2026-12-02T08:04:00.01186758Z"
+    },
+    "beforeBootId": "4f6f3363-c85e-4358-b0fd-d8d1e4dd6c29",
+    "pointHistoryDigest": "8918c4b8c02df4ebc5db2a35621bcbed6b65360ed2caf36afcc05bd65ebe898e",
+    "observedBootId": "9d8f66bc-57b4-475e-b8a4-36857fb1b38f",
+    "phase": "done",
+    "updatedAt": "2026-12-02T08:11:40.151972613Z",
+    "commit": {
+      "binding": {
+        "base": {
+          "version": 1,
+          "firmwareId": "b772ada34e8a3de391a8292defdde4b0d4181fbc4302ace53ba914db46861b86",
+          "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+          "digest": "f2f9864cff43095dfc0bdedaedcf6943ec86bc0f3a07f2e57c92e2544091b3ab",
+          "objects": 866,
+          "bytes": "72041689"
+        },
+        "runtime": {
+          "protocol": "quickstart-root-runtime-v1",
+          "backendSHA256": "0f5322b4d7b999e8ace82a55c8b6a380ff47b0b99d8cdc33a5d8191c728cc27b",
+          "guardSHA256": "1c48011552e8bf7795aaf6781d984015bd497fcfa3a55bac784897ab0e09595e",
+          "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+          "webSHA256": "f85d27ac8d457e6d376806c48e283ad2db55d9621a47536ea3c27bf4910d70cf"
+        },
+        "currentFstabSHA256": "4039f5d0b75285a25d912d21fb6c42284010a671a38b883c19f6f3a4109731b8"
+      },
+      "phase": "prepared",
+      "bootId": "9d8f66bc-57b4-475e-b8a4-36857fb1b38f",
+      "progress": {
+        "sourceSHA256": "37a061436fc60729c276c1ac2048bcf92efd03dcf7f89d521925b1d9718ec6f1",
+        "targetSHA256": "0847910560c42690ca665556cde0e36d0f07456e546df292f154038c0b8ccea3",
+        "resultBase": {
+          "version": 1,
+          "firmwareId": "b772ada34e8a3de391a8292defdde4b0d4181fbc4302ace53ba914db46861b86",
+          "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+          "digest": "22cfa07584c98f52495f4a1e7a42b0ad04d542a23b04a8e449613371e85e7a38",
+          "objects": 4967,
+          "bytes": "72141039"
+        },
+        "objects": 4967,
+        "verifiedObjects": 4967
+      },
+      "cleanup": {
+        "objects": 4637,
+        "removedObjects": 4637,
+        "manifestSHA256": "5ed53be01f7bdb07e28aa056bc8b09c8de45fba96b25c0815f0d181ab692d638"
+      }
+    }
+  },
+  "storageApplyCount": 1,
+  "furtherApplyCount": 0,
+  "diagnosis": "Immutable pre-root BusyBox rejects fractional sleep and read timeout; no usleep applet. Polling budget exhausted before requested effect; no qualified SIGKILL proof.",
+  "controlSHA256": "c8e3cff55d782c285cffc20248bd34bfc7220be98947f015dde9f15ee63cb9da  /overlay/upper/etc/quickstart/storage/root-maintenance.json\n8918c4b8c02df4ebc5db2a35621bcbed6b65360ed2caf36afcc05bd65ebe898e  /overlay/upper/etc/quickstart/storage/root-points.json\n4b8449359da63e7b28cc95a3af6ce22443f813a75075898c6c4d3cbed05d5394  /overlay/upper/etc/quickstart/storage/system-volumes.json\n2c1c6e4136ffbf7163a51a81e166e6d24aa4c503fed18c9029dd6df3acf84fa1  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n234cc693bf55dbfddf9c88097ac08445a533c506c438d5ae11e63e293ae5fc96  /overlay/upper/etc/quickstart/storage/tasks/458bf30c8e5455709e7cb02f7459bb21ddcf2d615acbf813ad2dfc7bded78655.json\n",
+  "mountinfo": "15 27 8:2 / /rom ro,relatime - squashfs /dev/root ro,errors=continue\n16 27 0:16 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw\n17 27 0:17 / /sys rw,nosuid,nodev,noexec,relatime - sysfs sysfs rw\n18 17 0:18 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup2 rw,nsdelegate\n21 27 0:21 / /tmp rw,nosuid,nodev,noatime - tmpfs tmpfs rw\n22 27 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw\n23 27 253:4 / /ext_overlay rw,noatime - ext4 /proc/self/fd/4 rw,stripe=16\n27 1 0:22 / / rw,noatime - overlay overlayfs:/overlay rw,lowerdir=/overlay/upper:/,upperdir=/ext_overlay/upper,workdir=/ext_overlay/work,redirect_dir=nofollow,xino=off\n28 27 8:3 /upper/etc/quickstart/storage /etc/quickstart/storage rw,relatime - ext4 /dev/sda3 rw\n29 27 0:26 / /mnt rw,relatime shared:1 - tmpfs tmpfs rw,size=4096k\n30 27 8:1 / /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro\n31 30 8:1 /boot /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro\n20 27 0:20 / /dev rw,nosuid,noexec,noatime - tmpfs tmpfs rw,size=512k,mode=755\n32 20 0:27 / /dev/pts rw,nosuid,noexec,noatime - devpts devpts rw,mode=600,ptmxmode=000\n19 17 0:5 / /sys/kernel/debug rw,nosuid,nodev,noexec,noatime - debugfs debugfs rw\n33 17 0:19 / /sys/fs/bpf rw,nosuid,nodev,noexec,noatime - bpf bpffs rw,mode=700\n34 29 253:5 / /mnt/f4c-after rw,relatime shared:2 - ext4 /dev/dm-5 rw,stripe=16\n35 29 253:6 / /mnt/f4c-new rw,relatime shared:3 - ext4 /dev/dm-6 rw,stripe=16\n37 21 0:32 / /tmp/lib/lxcfs rw,nosuid,nodev,relatime - fuse.lxcfs lxcfs rw,user_id=0,group_id=0,allow_other\n39 16 0:37 / /proc/fs/nfsd rw,relatime - nfsd nfsd rw\n40 21 0:21 /run/netns /tmp/run/netns rw,nosuid,nodev,noatime shared:4 - tmpfs tmpfs rw\n41 40 0:4 net:[4026532316] /tmp/run/netns/dhns rw shared:5 - nsfs nsfs rw\n",
+  "imagesPreserved": true,
+  "ordinaryPoweroffRequested": true
+}

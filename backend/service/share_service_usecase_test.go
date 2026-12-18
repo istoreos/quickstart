@@ -12,6 +12,11 @@ import (
 type fakeShareServiceFacade struct {
 	listResult []*models.ShareServiceInfo
 	err        error
+	listErr    error
+	createErr  error
+	ensureErr  error
+	updateErr  error
+	deleteErr  error
 
 	createInput shareservice.CreateInput
 	ensureInput shareservice.CreateInput
@@ -20,26 +25,41 @@ type fakeShareServiceFacade struct {
 }
 
 func (svc *fakeShareServiceFacade) List(ctx context.Context) ([]*models.ShareServiceInfo, error) {
+	if svc.listErr != nil {
+		return nil, svc.listErr
+	}
 	return svc.listResult, svc.err
 }
 
 func (svc *fakeShareServiceFacade) Create(ctx context.Context, input shareservice.CreateInput) error {
 	svc.createInput = input
+	if svc.createErr != nil {
+		return svc.createErr
+	}
 	return svc.err
 }
 
 func (svc *fakeShareServiceFacade) Ensure(ctx context.Context, input shareservice.CreateInput) error {
 	svc.ensureInput = input
+	if svc.ensureErr != nil {
+		return svc.ensureErr
+	}
 	return svc.err
 }
 
 func (svc *fakeShareServiceFacade) Update(ctx context.Context, input shareservice.UpdateInput) error {
 	svc.updateInput = input
+	if svc.updateErr != nil {
+		return svc.updateErr
+	}
 	return svc.err
 }
 
 func (svc *fakeShareServiceFacade) Delete(ctx context.Context, input shareservice.DeleteInput) error {
 	svc.deleteInput = input
+	if svc.deleteErr != nil {
+		return svc.deleteErr
+	}
 	return svc.err
 }
 

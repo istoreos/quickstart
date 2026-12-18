@@ -1,29 +1,16 @@
 package dockertransfer
 
 import (
-	"errors"
-	"fmt"
 	"strconv"
 
 	"github.com/istoreos/quickstart/backend/models"
-	"github.com/istoreos/quickstart/backend/utils"
 )
-
-var ErrEmptyTargetDirectory = errors.New("目标路径不为空")
 
 type PartitionCandidate struct {
 	MountPoint string
 	Filesystem string
 	SizeBytes  uint64
 	Path       string
-}
-
-func BuildUpdateCommands(path string) []string {
-	return []string{
-		fmt.Sprintf("uci set dockerd.globals.data_root=%v", utils.ShellQuote(path)),
-		"uci commit dockerd",
-		"/etc/init.d/dockerd restart",
-	}
 }
 
 func BuildPartitionCandidates(disks []*models.NasDiskInfo) []*PartitionCandidate {
@@ -50,11 +37,4 @@ func BuildPartitionCandidates(disks []*models.NasDiskInfo) []*PartitionCandidate
 		}
 	}
 	return candidates
-}
-
-func BuildEmptyTargetDirectoryWarning(path string) (*models.GuideDockerTransferResponseResult, error) {
-	return &models.GuideDockerTransferResponseResult{
-		Path:             path,
-		EmptyPathWarning: true,
-	}, ErrEmptyTargetDirectory
 }

@@ -1,0 +1,81 @@
+{
+  "id": "5feddb7d-8d7b-4e03-958e-99078ccd870a",
+  "hostname": "iStoreOS",
+  "architecture": "x86_64",
+  "release": {
+    "releaseId": "0.3.0-r87",
+    "apiVersion": "v1",
+    "schemaMinor": 0
+  },
+  "health": {
+    "status": "healthy",
+    "reasons": null
+  },
+  "capabilities": {
+    "environment.system_container": {
+      "status": "supported",
+      "reason": "incus_binary_present"
+    },
+    "environment.virtual_machine": {
+      "status": "supported",
+      "reason": "vm_ready",
+      "observedAt": "2026-11-23T09:35:50.157026756Z"
+    },
+    "network.shared_lan": {
+      "status": "supported",
+      "reason": "shared_lan_ready"
+    },
+    "resource.cpu": {
+      "status": "supported",
+      "reason": "incus_binary_present"
+    },
+    "resource.memory": {
+      "status": "supported",
+      "reason": "incus_binary_present"
+    },
+    "resource.swap": {
+      "status": "unknown",
+      "reason": "host_swap_accounting_unavailable"
+    },
+    "storage.ext4_dir": {
+      "status": "unsupported",
+      "reason": "ext4_dir_not_active"
+    },
+    "storage.root_disk_quota": {
+      "status": "unsupported",
+      "reason": "ext4_dir_quota_unsupported"
+    },
+    "vm.windows_installer": {
+      "status": "unsupported",
+      "reason": "vm_runtime_incompatible"
+    }
+  },
+  "vmReadiness": {
+    "availability": "available",
+    "kernel": "ready",
+    "runtime": "ready",
+    "accelerator": "ready",
+    "network": "ready",
+    "storage": "ready",
+    "agent": "ready",
+    "productPolicy": "preview",
+    "reasons": [
+      "vm_ready"
+    ],
+    "observedAt": "2026-11-23T09:35:50.157026756Z"
+  },
+  "recovery": {
+    "currentReleaseId": "0.3.0-r87",
+    "transactionStatus": "unavailable",
+    "rollbackAvailable": false,
+    "reason": "rollback_metadata_unavailable"
+  },
+  "runtimeStorage": {
+    "pool": "qs_host_8912884757e627c3",
+    "driver": "lvm",
+    "totalBytes": 2134900736,
+    "usedBytes": 222670146,
+    "availableBytes": 1912230590
+  },
+  "observedAt": "2026-11-23T09:35:50.157026756Z"
+}

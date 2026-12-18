@@ -1,0 +1,25 @@
+15 27 8:2 / /rom ro,relatime - squashfs /dev/root ro,errors=continue
+16 27 0:16 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw
+17 27 0:17 / /sys rw,nosuid,nodev,noexec,relatime - sysfs sysfs rw
+18 17 0:18 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup2 rw,nsdelegate
+21 27 0:21 / /tmp rw,nosuid,nodev,noatime - tmpfs tmpfs rw
+22 27 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw
+23 27 253:6 / /ext_overlay rw,noatime - ext4 /proc/self/fd/4 rw,stripe=16
+27 1 0:22 / / rw,noatime - overlay overlayfs:/overlay rw,lowerdir=/overlay/upper:/,upperdir=/ext_overlay/upper,workdir=/ext_overlay/work,redirect_dir=nofollow,uuid=on,xino=off
+28 27 8:3 /upper/etc/quickstart/storage /etc/quickstart/storage rw,relatime - ext4 /dev/sda3 rw
+29 27 0:26 / /mnt rw,relatime shared:1 - tmpfs tmpfs rw,size=4096k
+30 27 8:1 / /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+31 30 8:1 /boot /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+20 27 0:20 / /dev rw,nosuid,noexec,noatime - tmpfs tmpfs rw,size=512k,mode=755
+32 20 0:27 / /dev/pts rw,nosuid,noexec,noatime - devpts devpts rw,mode=600,ptmxmode=000
+19 17 0:5 / /sys/kernel/debug rw,nosuid,nodev,noexec,noatime - debugfs debugfs rw
+33 17 0:19 / /sys/fs/bpf rw,nosuid,nodev,noexec,noatime - bpf bpffs rw,mode=700
+34 29 9:1 / /mnt/data_md1 rw,relatime shared:2 - ext4 /dev/md1 rw
+35 29 253:4 / /mnt/volume-7927cd0d5211b6ca558f8ea5 rw,relatime shared:3 - ext4 /dev/dm-4 rw,stripe=16
+36 29 253:5 / /mnt/volume-361643bffe6bfd9e304df5fd rw,relatime shared:4 - ext4 /dev/dm-5 rw,stripe=16
+38 21 0:32 / /tmp/lib/lxcfs rw,nosuid,nodev,relatime - fuse.lxcfs lxcfs rw,user_id=0,group_id=0,allow_other
+40 16 0:37 / /proc/fs/nfsd rw,relatime - nfsd nfsd rw
+44 36 0:38 / /mnt/volume-361643bffe6bfd9e304df5fd/docker/overlay2/21b73e33437e5bba3dea95dde3859db416f841f33e10bc675611e7247b0d1bac/merged rw,relatime shared:5 - overlay overlay rw,lowerdir=/mnt/volume-361643bffe6bfd9e304df5fd/docker/overlay2/l/B46PWLGTW54YSJFDMOAFXTXK3H:/mnt/volume-361643bffe6bfd9e304df5fd/docker/overlay2/l/6VVJACPHICRMGRCTUL3FXHGESI,upperdir=/mnt/volume-361643bffe6bfd9e304df5fd/docker/overlay2/21b73e33437e5bba3dea95dde3859db416f841f33e10bc675611e7247b0d1bac/diff,workdir=/mnt/volume-361643bffe6bfd9e304df5fd/docker/overlay2/21b73e33437e5bba3dea95dde3859db416f841f33e10bc675611e7247b0d1bac/work
+149 21 0:4 net:[4026532413] /tmp/run/docker/netns/e3a2495edcfc rw - nsfs nsfs rw
+45 21 0:21 /run/netns /tmp/run/netns rw,nosuid,nodev,noatime shared:6 - tmpfs tmpfs rw
+59 45 0:4 net:[4026532529] /tmp/run/netns/dhns rw shared:7 - nsfs nsfs rw

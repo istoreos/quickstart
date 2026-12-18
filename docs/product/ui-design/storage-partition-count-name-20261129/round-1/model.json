@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "name validation permits optional, CJK, quoted and boundary Unicode; rejects control and malformed Unicode",
+    "name typing is one gesture, updates preview only and undo restores untouched draft",
+    "explicit split retains original ID, name and purpose and leaves other drafts byte-for-byte unchanged",
+    "split rejects too small or stale target atomically",
+    "remove compacts names with same sizes, undo restores IDs, purpose and names",
+    "invalid name blocks apply without any layout writes",
+    "name survives final memory apply but does not become mount path, filesystem label, VG or pool name",
+    "system free extent still preserves protected siblings while naming new partition"
+  ],
+  "failures": [],
+  "status": "passed-design-only"
+}

@@ -2,6 +2,8 @@ package service
 
 import (
 	"context"
+	"github.com/istoreos/quickstart/backend/modules/storage/dockerapp"
+	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
 
 	"github.com/istoreos/quickstart/backend/utils"
 )
@@ -12,7 +14,17 @@ type GuideDockerRuntimeWriter interface {
 }
 
 var runGuideDockerStart = func(ctx context.Context) error {
-	_, err := utils.BatchOutputCmd(ctx, "/etc/init.d/dockerd start", 0)
+	store := dockerapp.Store{Path: dockerapp.StatePath}
+	_, raw, err := store.Load()
+	if err != nil {
+		return err
+	}
+	if len(raw) > 0 {
+		if err = dockerapp.GuardReady(ctx, store, dockerapp.Native{Reader: inventory.New(inventory.SystemHost{})}); err != nil {
+			return err
+		}
+	}
+	_, err = utils.BatchOutputCmd(ctx, "/etc/init.d/dockerd start", 0)
 	return err
 }
 

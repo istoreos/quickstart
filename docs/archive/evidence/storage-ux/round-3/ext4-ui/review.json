@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "scope": "production Vue; archived native bounds/impact replay, explicit fixture eligibility, all writes mocked",
+  "checks": [
+    "加入格式化计划与关闭抽屉不发送执行请求",
+    "最终确认包含身份范围，错误名称与取消均不执行",
+    "响应丢失后保留提交标识，刷新只查询，不自动重放",
+    "不完整预检响应不可确认应用",
+    "已有 EXT4 保留文件挂载仍作为主要操作且不要求 LVM"
+  ],
+  "errors": [],
+  "posts": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/apply/",
+      "idempotencyKey": "cc1e1ce70514a73b739a1c0a6779d609"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/submission/cancel/"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/"
+    }
+  ],
+  "lookups": [
+    "cc1e1ce70514a73b739a1c0a6779d609",
+    "cc1e1ce70514a73b739a1c0a6779d609"
+  ]
+}

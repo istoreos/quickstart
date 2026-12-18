@@ -2,106 +2,102 @@ package service
 
 import (
 	"context"
-	"fmt"
-	"strconv"
-	"time"
+	"errors"
+	"strings"
 
 	"github.com/istoreos/quickstart/backend/modules/raid/writeflow"
-	"github.com/istoreos/quickstart/backend/utils"
+	"github.com/istoreos/quickstart/backend/modules/storage/raidexec"
 )
 
-type raidWriteFlowStore struct{}
-
-func newRaidWriteFlowService() *writeflow.Service {
-	return writeflow.NewService(raidWriteFlowStore{})
+type raidWriteFlowStore struct {
+	session *raidexec.Session
 }
 
+func newRaidWriteFlowService(session *raidexec.Session) *writeflow.Service {
+	return writeflow.NewService(&raidWriteFlowStore{session: session})
+}
 func (store raidWriteFlowStore) ReadDisk(ctx context.Context, name string) (*writeflow.Disk, error) {
-	disk, err := get_disk_info(name)
+	snapshot, err := store.session.Snapshot(ctx)
 	if err != nil {
 		return nil, err
 	}
-	partitions := make([]writeflow.Partition, 0, len(disk.Childrens))
-	for _, part := range disk.Childrens {
-		partitions = append(partitions, writeflow.Partition{
-			MountPoint: part.MountPoint,
-			Path:       part.Path,
-			IsRaidOn:   part.IsRaidOn,
-		})
+	path := name
+	if !strings.HasPrefix(path, "/dev/") {
+		path = "/dev/" + name
 	}
-	return &writeflow.Disk{
-		Path:       disk.Path,
-		Partitions: partitions,
-	}, nil
+	for _, r := range snapshot.Resources {
+		if r.Kind != "disk" || r.CurrentPath != path {
+			continue
+		}
+		disk := &writeflow.Disk{Path: path, Partitions: []writeflow.Partition{}}
+		for _, part := range snapshot.Resources {
+			if part.Kind != "partition" || len(part.Parents) != 1 || part.Parents[0] != r.ID {
+				continue
+			}
+			mount := ""
+			if len(part.Mounts) > 0 {
+				mount = part.Mounts[0]
+			}
+			disk.Partitions = append(disk.Partitions, writeflow.Partition{Path: part.CurrentPath, MountPoint: mount, IsRaidOn: part.Filesystem == "linux_raid_member"})
+		}
+		return disk, nil
+	}
+	return nil, errors.New("RAID_DISK_NOT_FOUND")
 }
-
-func (store raidWriteFlowStore) Unmount(ctx context.Context, mountPoint string) error {
-	return Unmount(mountPoint)
+func (store raidWriteFlowStore) Unmount(ctx context.Context, target string) error {
+	return store.session.Unmount(ctx, target)
 }
-
 func (store raidWriteFlowStore) Erase(ctx context.Context, path string) error {
-	return Erase(path)
+	return store.session.Erase(ctx, path)
+}
+func (store raidWriteFlowStore) MakeRaidPart(ctx context.Context, path string) (string, error) {
+	return store.session.MakeRaidPart(ctx, path)
 }
 
-func (store raidWriteFlowStore) MakeRaidPart(ctx context.Context, path string) error {
-	return makeRaidPart(path)
-}
-
-func (store raidWriteFlowStore) WaitAfterPartition(ctx context.Context) {
-	time.Sleep(time.Second)
-}
-
-func (store raidWriteFlowStore) WaitAfterCreate(ctx context.Context) {
-	time.Sleep(time.Second)
-}
-
+// The session already waits for and verifies actual kernel transitions.
+func (store raidWriteFlowStore) WaitAfterPartition(context.Context) {}
+func (store raidWriteFlowStore) WaitAfterCreate(context.Context)    {}
 func (store raidWriteFlowStore) FindFreeMd(min int) int {
-	return findFreeMd(min)
+	return (raidMdadmConfigStore{}).FindFreeMd(min)
+}
+func (store raidWriteFlowStore) RunCreate(ctx context.Context, path, level string, members []string) error {
+	return store.session.CreateArray(ctx, path, level, members)
+}
+func (store raidWriteFlowStore) GenerateMdadmConfig(ctx context.Context, removedUUID string) error {
+	if _, err := store.session.Snapshot(ctx); err != nil {
+		return err
+	}
+	return newRaidMdadmConfigService().Generate(ctx, removedUUID)
+}
+func (store raidWriteFlowStore) ArrayUUID(ctx context.Context, path string) (string, error) {
+	return store.session.ArrayUUID(ctx, path)
+}
+func (store raidWriteFlowStore) UnmountMountPath(ctx context.Context, target string) error {
+	return store.session.Unmount(ctx, target)
+}
+func (store raidWriteFlowStore) RunDelete(ctx context.Context, path string, members []string) error {
+	return store.session.Delete(ctx, path, members)
 }
 
-func (store raidWriteFlowStore) RunCreate(ctx context.Context, command string) error {
-	return utils.BatchRun(ctx, []string{command}, 0)
+// The verified stop lets the kernel/udev retire its node. Never unlink a public
+// path that may have been reused by another block instance.
+func (store raidWriteFlowStore) RemoveDeletedDevice(context.Context, string) {}
+func (store raidWriteFlowStore) ActiveDeviceCount(ctx context.Context, path string) (uint64, error) {
+	return store.session.ActiveDeviceCount(ctx, path)
+}
+func (store raidWriteFlowStore) RunAdd(ctx context.Context, path, member string) (string, error) {
+	return store.session.Add(ctx, path, member)
+}
+func (store raidWriteFlowStore) Grow(ctx context.Context, path string, count uint64) error {
+	return store.session.Grow(ctx, path, count)
+}
+func (store raidWriteFlowStore) RunRemove(ctx context.Context, path, member string) error {
+	return store.session.Remove(ctx, path, member)
+}
+func (store raidWriteFlowStore) RunRecover(ctx context.Context, path, member string) error {
+	return store.session.Recover(ctx, path, member)
 }
 
-func (store raidWriteFlowStore) CleanupCreatedDevice(ctx context.Context, path string) {
-	utils.BatchOutputCmd(ctx, fmt.Sprintf("rm -f %v", path), 0)
-}
-
-func (store raidWriteFlowStore) GenerateMdadmConfig(ctx context.Context) error {
-	return gen_mdadm_config()
-}
-
-func (store raidWriteFlowStore) UnmountMountPath(ctx context.Context, mountPath string) error {
-	return utils.BatchRun(ctx, []string{fmt.Sprintf("umount '%v'", mountPath)}, 0)
-}
-
-func (store raidWriteFlowStore) RunDelete(ctx context.Context, commands []string) error {
-	return utils.BatchRun(ctx, commands, 0)
-}
-
-func (store raidWriteFlowStore) RemoveDeletedDevice(ctx context.Context, path string) {
-	utils.BatchOutputCmd(ctx, fmt.Sprintf("rm %v", path), 0)
-}
-
-func (store raidWriteFlowStore) ActiveDeviceCount(ctx context.Context, path string) uint64 {
-	detail := mddetail(path)
-	count, _ := strconv.ParseUint(detail["Active Devices"], 10, 8)
-	return count
-}
-
-func (store raidWriteFlowStore) RunAdd(ctx context.Context, command string) (string, error) {
-	_, stderr, err := utils.BatchOutErr(ctx, []string{command}, 0)
-	return stderr, err
-}
-
-func (store raidWriteFlowStore) Grow(ctx context.Context, command string) {
-	utils.BatchOutputCmd(ctx, command, 0)
-}
-
-func (store raidWriteFlowStore) RunRemove(ctx context.Context, commands []string) error {
-	return utils.BatchRun(ctx, commands, 10)
-}
-
-func (store raidWriteFlowStore) RunRecover(ctx context.Context, commands []string) error {
-	return utils.BatchRun(ctx, commands, 0)
+func (store *raidWriteFlowStore) CheckCreateDestination(ctx context.Context, path string) error {
+	return store.session.CheckCreateDestination(ctx, path)
 }

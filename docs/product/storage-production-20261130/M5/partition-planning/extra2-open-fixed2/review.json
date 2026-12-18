@@ -1,0 +1,82 @@
+{
+  "status": "native-loop-probe-completed",
+  "mode": "fixed2",
+  "binarySHA256": "0c2024cb3feb4036f648438b0ce30dc7d99431031c1dc65b8988053d3007e96f",
+  "bootId": "1589ba74-ac10-4626-b892-a9570f4694f8",
+  "nativeBatchLayoutApplyCount": 0,
+  "rebootCount": 0,
+  "exitCode": 0,
+  "events": 276,
+  "terminal": [
+    {
+      "at": "2026-12-02T14:34:28.772477247Z",
+      "error": "",
+      "event": "terminal",
+      "id": "d9bd2bf7fa7f97e290d81ecd9dd280c126708a081df5b6abd857706495670e8f",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "\u5e94\u7528\u5df2\u786e\u8ba4\u7684\u6574\u4efd\u786c\u76d8\u8c03\u6574\u65b9\u6848",
+          "state": "succeeded"
+        },
+        {
+          "name": "\u8bfb\u53d6\u6267\u884c\u540e\u5b9e\u9645\u72b6\u6001",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "\u539f\u5b50\u4fdd\u5b58UUID\u5f00\u673a\u6302\u8f7d",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "\u5b8c\u6210\u5168\u90e8\u5206\u533a\u53d8\u66f4\u5e76\u6838\u5bf9\u5b9e\u9645\u8303\u56f4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "\u5e94\u7528\u5df2\u786e\u8ba4\u5206\u533a\u8868\u53d8\u66f4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "\u5b8c\u6210\u5168\u90e8\u6587\u4ef6\u7cfb\u7edf\u51c6\u5907",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "\u4ea4\u63a5\u6240\u9009\u5e94\u7528\u4e0e\u4e3b\u673a\u7528\u9014",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "\u6838\u5bf9\u6587\u4ef6\u7cfb\u7edf\u4e0e\u6240\u9009\u6302\u8f7d\u7ed3\u679c",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "args": [
+        "--script",
+        "/dev/loop4",
+        "rm",
+        "1"
+      ],
+      "at": "2026-12-02T14:34:26.764812921Z",
+      "error": "",
+      "event": "command",
+      "ms": 3019,
+      "tool": "parted"
+    }
+  ],
+  "nodeAfterCommand": [
+    {
+      "at": "2026-12-02T14:34:26.764838349Z",
+      "event": "node-after-command",
+      "exists": false,
+      "path": "/dev/loop4p1"
+    }
+  ]
+}

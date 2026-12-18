@@ -1,0 +1,2459 @@
+{
+  "status": "failed",
+  "target": "http://192.168.30.7",
+  "checks": [
+    "new dedicated 128 MiB registered image; identity checked; no existing user disk selected",
+    "actual protected system disk cannot enter whole-disk editing; isolated scope/retained GPT covered by backend tests",
+    "new dedicated 128 MiB registered image; identity checked; no existing user disk selected",
+    "actual protected system disk cannot enter whole-disk editing; isolated scope/retained GPT covered by backend tests"
+  ],
+  "tasks": [
+    {
+      "id": "85272384e612ca78137956e962ce5768e0c0854e6cd5e40e6618883def77554d",
+      "digest": "91d76eed5a98a73219b6e172a7146f6c44f437b1350fe2b7e58b962c8d7197f2",
+      "plan": {
+        "request": {
+          "action": "loop-image",
+          "targets": [
+            {
+              "id": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+              "mode": "use"
+            }
+          ],
+          "capabilities": null,
+          "parameters": {
+            "action": "create",
+            "image": {
+              "id": "b421c45e3706464d4d0b45ec11980568",
+              "name": "DS05 safe editor VM acceptance",
+              "purpose": "test",
+              "path": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img",
+              "bytes": "134217728",
+              "inode": "0",
+              "parentInode": "0",
+              "carrier": {
+                "resourceId": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+                "identity": "disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+                "uuid": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4",
+                "mountPoint": "/mnt/quickstart-m07-3d0a-files",
+                "mountRoot": "/",
+                "ancestry": [
+                  "disk:896589e32caca3f77eab46b853cfb729|test-image:6250417da686c11ea8df13e32e1919eb",
+                  "filesystem:79b05130b72d9b2eb5efb289f0ca97f8|disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+                  "partition:981f9c22366bea578367e84e3960fc30|disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9"
+                ],
+                "rootInode": "2"
+              },
+              "created": true,
+              "readOnly": false,
+              "autoAttach": true,
+              "phase": "detached"
+            },
+            "previous": "049fabd2c92c120a0dbd470e49987d7b7007b13f47243320d1636066772af4aa",
+            "allocation": "reserved"
+          }
+        },
+        "check": {
+          "fingerprint": "a44d361a769bb8026572a8e9428ea29dd35daa01aaa486f70a789527ad2e52c5",
+          "lockKeys": [
+            "disk:896589e32caca3f77eab46b853cfb729",
+            "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+            "partition:981f9c22366bea578367e84e3960fc30"
+          ],
+          "resources": [
+            {
+              "id": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+              "kind": "filesystem",
+              "name": "ext4",
+              "parents": [
+                "partition:981f9c22366bea578367e84e3960fc30"
+              ],
+              "owner": "system",
+              "currentPath": "/dev/loop37p1",
+              "identity": {
+                "key": "disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+                "reliable": true,
+                "uuid": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4"
+              },
+              "revision": "bbd70c9e2af1dc94104936b485e10bd6",
+              "readState": "fresh",
+              "capacity": {
+                "blockBytes": "536870912",
+                "filesystemBytes": "536870912",
+                "usedBytes": "159744",
+                "availableBytes": "473137152",
+                "metadataUsedPercent": null,
+                "dataUsedPercent": null,
+                "vgFreeBytes": null,
+                "source": "lsblk+ext4-superblock",
+                "sampledAt": "2026-11-26T05:31:17.025145716Z"
+              },
+              "extent": null,
+              "consumers": [
+                {
+                  "id": "mount:/mnt/quickstart-m07-3d0a-files",
+                  "purpose": "挂载于 /mnt/quickstart-m07-3d0a-files"
+                }
+              ],
+              "operations": [
+                {
+                  "name": "prepare",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "format",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "delete",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "mount",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "unmount",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "grow",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "create-volume",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                }
+              ],
+              "protected": false,
+              "readOnly": false,
+              "filesystem": "ext4",
+              "mounts": [
+                "/mnt/quickstart-m07-3d0a-files"
+              ],
+              "details": {
+                "ext4GeometrySampledAt": "2026-11-26T05:31:17.025145716Z",
+                "ext4GeometrySource": "ext4-superblock",
+                "ext4GeometryState": "fresh",
+                "ext4OfflineResizeReady": "false",
+                "ext4SuperblockState": "1",
+                "kernelName": "loop37p1",
+                "majorMinor": "259:48",
+                "mountState": "fresh"
+              }
+            }
+          ]
+        },
+        "expiresAt": "2026-11-26T05:36:17.875396899Z",
+        "signature": "7076d3f467538ed976fc71c3d790cc5a11a76bfe3b20f2175d126bf3dc1b3a0f"
+      },
+      "state": "succeeded",
+      "createdAt": "2026-11-26T05:31:18.832910503Z",
+      "updatedAt": "2026-11-26T05:31:20.803931206Z",
+      "steps": [
+        {
+          "name": "新建镜像并关联",
+          "state": "succeeded"
+        },
+        {
+          "name": "核对镜像与内核最终状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "新建镜像并关联",
+          "state": "succeeded"
+        }
+      ],
+      "observedResources": [
+        {
+          "id": "partition:981f9c22366bea578367e84e3960fc30",
+          "kind": "partition",
+          "name": "loop37p1",
+          "parents": [
+            "disk:896589e32caca3f77eab46b853cfb729"
+          ],
+          "owner": "unknown",
+          "currentPath": "/dev/loop37p1",
+          "identity": {
+            "key": "disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+            "reliable": true,
+            "uuid": "a2d7f6fc-911c-42a2-910e-1405c743edc9"
+          },
+          "revision": "9914fde2803bf1b3219e93cf20fd12a4",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "536870912",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk",
+            "sampledAt": "2026-11-26T05:31:19.869395237Z"
+          },
+          "extent": {
+            "startSector": "2048",
+            "lengthSectors": "1048576",
+            "logicalSectorBytes": "512"
+          },
+          "consumers": [
+            {
+              "id": "mount:/mnt/quickstart-m07-3d0a-files",
+              "purpose": "挂载于 /mnt/quickstart-m07-3d0a-files"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [
+            "/mnt/quickstart-m07-3d0a-files"
+          ],
+          "details": {
+            "blockType": "part",
+            "filesystemUUID": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4",
+            "holdersState": "fresh",
+            "kernelLength512": "1048576",
+            "kernelName": "loop37p1",
+            "kernelRangeState": "fresh",
+            "kernelStart512": "2048",
+            "logicalSectorBytes": "512",
+            "majorMinor": "259:48",
+            "mountState": "fresh",
+            "partitionNumber": "1"
+          }
+        },
+        {
+          "id": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+          "kind": "filesystem",
+          "name": "ext4",
+          "parents": [
+            "partition:981f9c22366bea578367e84e3960fc30"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/loop37p1",
+          "identity": {
+            "key": "disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+            "reliable": true,
+            "uuid": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4"
+          },
+          "revision": "bbd70c9e2af1dc94104936b485e10bd6",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "536870912",
+            "filesystemBytes": "536870912",
+            "usedBytes": "134377472",
+            "availableBytes": "338919424",
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk+ext4-superblock",
+            "sampledAt": "2026-11-26T05:31:19.869395237Z"
+          },
+          "extent": null,
+          "consumers": [
+            {
+              "id": "mount:/mnt/quickstart-m07-3d0a-files",
+              "purpose": "挂载于 /mnt/quickstart-m07-3d0a-files"
+            },
+            {
+              "id": "app:loopdisk:b421c45e3706464d4d0b45ec11980568",
+              "purpose": "文件虚拟磁盘：DS05 safe editor VM acceptance",
+              "destination": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [
+            "/mnt/quickstart-m07-3d0a-files"
+          ],
+          "details": {
+            "ext4GeometrySampledAt": "2026-11-26T05:31:19.869395237Z",
+            "ext4GeometrySource": "ext4-superblock",
+            "ext4GeometryState": "fresh",
+            "ext4OfflineResizeReady": "false",
+            "ext4SuperblockState": "1",
+            "kernelName": "loop37p1",
+            "majorMinor": "259:48",
+            "mountState": "fresh"
+          }
+        }
+      ],
+      "observedReadState": "fresh",
+      "observedTopology": "53cba91f3ebea08444785efebe0cb5c2",
+      "response": {
+        "id": "b421c45e3706464d4d0b45ec11980568",
+        "name": "DS05 safe editor VM acceptance",
+        "purpose": "test",
+        "path": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img",
+        "bytes": "134217728",
+        "inode": "14",
+        "parentInode": "13",
+        "carrier": {
+          "resourceId": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+          "identity": "disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+          "uuid": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4",
+          "mountPoint": "/mnt/quickstart-m07-3d0a-files",
+          "mountRoot": "/",
+          "ancestry": [
+            "disk:896589e32caca3f77eab46b853cfb729|test-image:6250417da686c11ea8df13e32e1919eb",
+            "filesystem:79b05130b72d9b2eb5efb289f0ca97f8|disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+            "partition:981f9c22366bea578367e84e3960fc30|disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9"
+          ],
+          "rootInode": "2"
+        },
+        "created": true,
+        "readOnly": false,
+        "autoAttach": true,
+        "phase": "attached"
+      }
+    },
+    {
+      "id": "c13017b2fbc1847f933f33739d093e13c0ad3033d7dcac1b613f716031a54b8b",
+      "digest": "0cc4678fdfe4f83a5781d84723d8268ece5d93a1abd2a84a150f4b4b3b11a093",
+      "plan": {
+        "request": {
+          "action": "ordinary-editor-layout",
+          "targets": [
+            {
+              "id": "disk:d76d70d5b0f408e7aa391f62525ff53e",
+              "mode": "erase"
+            }
+          ],
+          "capabilities": [
+            "ext4",
+            "ext4-mount",
+            "mount",
+            "partition",
+            "persistent-mount"
+          ],
+          "parameters": {
+            "scope": {
+              "diskId": "disk:d76d70d5b0f408e7aa391f62525ff53e",
+              "baseline": "9a377476613aa2a730d06000d04ca62d5078f29bcb60ac7a8b3c87e7609b4085"
+            },
+            "parent": {
+              "id": "disk:d76d70d5b0f408e7aa391f62525ff53e",
+              "kind": "disk",
+              "name": "loop44",
+              "parents": [],
+              "owner": "unknown",
+              "currentPath": "/dev/loop44",
+              "identity": {
+                "key": "file-image:b421c45e3706464d4d0b45ec11980568",
+                "reliable": true
+              },
+              "revision": "9d50b7305d669c0b4b3e4a5a8fe4730d",
+              "readState": "fresh",
+              "capacity": {
+                "blockBytes": "134217728",
+                "filesystemBytes": null,
+                "usedBytes": null,
+                "availableBytes": null,
+                "metadataUsedPercent": null,
+                "dataUsedPercent": null,
+                "vgFreeBytes": null,
+                "source": "lsblk",
+                "sampledAt": "2026-11-26T05:39:19.19296767Z"
+              },
+              "extent": null,
+              "consumers": [],
+              "operations": [
+                {
+                  "name": "prepare",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "format",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "delete",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "mount",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "unmount",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "grow",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "create-volume",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                }
+              ],
+              "protected": false,
+              "readOnly": false,
+              "mounts": [],
+              "details": {
+                "blockType": "loop",
+                "filesystemUUID": "",
+                "holdersState": "fresh",
+                "imageCarrier": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+                "imageID": "b421c45e3706464d4d0b45ec11980568",
+                "imageName": "DS05 safe editor VM acceptance",
+                "imagePath": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img",
+                "imagePurpose": "test",
+                "kernelName": "loop44",
+                "logicalSectorBytes": "512",
+                "majorMinor": "7:44",
+                "mountState": "fresh",
+                "physicalSectorBytes": "512"
+              }
+            },
+            "before": {
+              "diskGUID": "",
+              "sector": 512,
+              "total": 262144,
+              "first": 34,
+              "last": 262110,
+              "entryStart": 2,
+              "backupEntries": 262111,
+              "count": 128,
+              "entrySize": 128,
+              "digest": "empty:4952bdf85d581c04bfbc3a3cd1f5ff61d4654c916f23b4e2e01ea97cbd8cee3e"
+            },
+            "beforeEntries": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "original": [
+              {
+                "id": "disk:d76d70d5b0f408e7aa391f62525ff53e",
+                "kind": "disk",
+                "name": "loop44",
+                "parents": [],
+                "owner": "unknown",
+                "currentPath": "/dev/loop44",
+                "identity": {
+                  "key": "file-image:b421c45e3706464d4d0b45ec11980568",
+                  "reliable": true
+                },
+                "revision": "9d50b7305d669c0b4b3e4a5a8fe4730d",
+                "readState": "fresh",
+                "capacity": {
+                  "blockBytes": "134217728",
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "lsblk",
+                  "sampledAt": "2026-11-26T05:39:19.19296767Z"
+                },
+                "extent": null,
+                "consumers": [],
+                "operations": [
+                  {
+                    "name": "prepare",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "format",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "delete",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "mount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "unmount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "grow",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "create-volume",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "此操作尚未接入生产执行服务"
+                      }
+                    ]
+                  }
+                ],
+                "protected": false,
+                "readOnly": false,
+                "mounts": [],
+                "details": {
+                  "blockType": "loop",
+                  "filesystemUUID": "",
+                  "holdersState": "fresh",
+                  "imageCarrier": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+                  "imageID": "b421c45e3706464d4d0b45ec11980568",
+                  "imageName": "DS05 safe editor VM acceptance",
+                  "imagePath": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img",
+                  "imagePurpose": "test",
+                  "kernelName": "loop44",
+                  "logicalSectorBytes": "512",
+                  "majorMinor": "7:44",
+                  "mountState": "fresh",
+                  "physicalSectorBytes": "512"
+                }
+              }
+            ],
+            "usage": [
+              {
+                "kind": "app",
+                "app": "dockerd",
+                "path": "/mnt/mise-runtime/docker"
+              },
+              {
+                "kind": "app",
+                "app": "lighthost",
+                "path": "/mnt/quickstart-m07-3d0a/lighthost"
+              },
+              {
+                "kind": "app",
+                "app": "samba4",
+                "path": "/mnt/vio4-0"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "1234-abcd",
+                "target": "/boot",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "2ac1fa54-566d88a4-5838f13f-ec43954e",
+                "target": "/rom",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "312ccce2-cad9-4a07-a471-2313743dd0b6",
+                "target": "/mnt/vio3-1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "8fa0b1ff-56ab-4296-8796-87e776f3f19d",
+                "target": "/overlay",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "fcdbaed1-5b92-4dd6-920b-c27fd7ee1906",
+                "target": "/mnt/quickstart-m03-3d0a-smoke",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "09444096-c0f6-4046-bc39-2e8e0cc3d5d4",
+                "target": "/mnt/quickstart-m03-3d0a-range-512-files",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "efd3353c-d6aa-4e48-a225-b4fb60eabe03",
+                "target": "/mnt/quickstart-m03-3d0a-range-4096-files",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "d78908a9-c30f-483b-a495-21f0c8cc1040",
+                "target": "/mnt/quickstart-m03-3d0a-fault-mount",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "124ab7b9-24ad-4525-8c7e-55972618ef8c",
+                "target": "/mnt/quickstart-m03-3d0a-range-512-final-files",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "9328b419-8262-4b07-9b71-57eee9b2401e",
+                "target": "/mnt/quickstart-m03-3d0a-range-4096-final-files",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "269a5e49-d885-436b-90a8-380c79028bde",
+                "target": "/mnt/quickstart-m03-3d0a-range-512-fd-v3-files",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "7f40a11d-1a7e-47c1-a4a0-0f8f173b84a5",
+                "target": "/mnt/quickstart-m03-3d0a-range-4096-fd-files",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "d7aab22c-48ca-47a0-9097-7cf7acfa1bc8",
+                "target": "/mnt/quickstart-m03-3d0a-range-512-bound-files",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "1806a596-70b3-43db-a295-9e61538dbef3",
+                "target": "/mnt/quickstart-m03-3d0a-range-4096-bound-files",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "0e0e187b-3832-466d-aaee-1edf08d5d75c",
+                "target": "/mnt/quickstart-m04-3d0a-filesystem",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "ebb6f1a8-1d3e-4817-8218-35f0579f7a30",
+                "target": "/mnt/quickstart-m04-3d0a-filesystem",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "f78788f4-99c0-418f-92fc-e8129b738591",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "329d48f6-8fb1-4b31-9390-596054c62c24",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "c911ffff-1368-4bae-aa07-419b6ed68bd0",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "8189fe06-f3af-4066-aca0-4d675179628d",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "3c896436-7968-4241-bd79-344760a22816",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "9ae2da6b-4c8d-479e-b738-847df7c95e45",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "256e0fb4-2d26-45b6-b805-e69d7d901377",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "b3527b52-6123-4ead-8555-721c08dc728a",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "9ce30fff-c54d-438d-84a5-c823b2ee95ae",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "53d76510-82f3-4f40-9093-1d8e2ba1bc38",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "4ebda19c-136e-45ad-bd02-77f5bc162d4b",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "b4947cb3-9da6-4148-bdd0-d4b29e09a47b",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "f535e9c3-7137-4d73-9b10-6546a44845aa",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "642f8476-d7e8-44d4-89a8-11b15778d925",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "341ce104-e608-4135-8398-7139b363f314",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "5a567a75-e7c6-4352-8dcc-0f0b58b91ef1",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "b328c765-7c1e-41d5-8c01-3ce9aaaed015",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "c1c30491-5ce6-4535-af4b-7b91de28ff27",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "4fd6f071-231e-41e1-975b-caba9f5c63e5",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "eb21d04c-bf5e-473b-8b86-8b5cf8feed26",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "d3bdbd78-4b95-49a0-b6f6-369d615430cd",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "2fb0577a-c8aa-498b-b7f7-faa31a8a428b",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "4a08d6b5-e25b-4063-be0f-0568422685ee",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "fec877fc-ae81-4b7d-bae5-5d73327b0d44",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "ebd008c4-e9dd-4275-bd92-e23089953a7a",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "6d20f76e-7312-46cd-a818-db387c8ab8f3",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "843d68be-ec5b-40ab-a97c-b7f923273823",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "e272916b-c903-400e-bb0b-792b7b1eea1e",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "96a8704a-c5e3-455b-b391-cd4bd1435f74",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "76d9f09d-9604-4a4a-8f03-803f82596c6d",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "b37f6565-d923-4661-b3c4-ae5bb13cb87c",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "837a1f4e-862e-4cd9-abff-61e5495897d5",
+                "target": "/mnt/m05-3d0a-purpose-layout-512",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "5934369d-11f5-4edd-bce3-52c6974724b8",
+                "target": "/mnt/m05-3d0a-purpose-scoped-512",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "c3e139bb-ca30-4d3b-bce6-58f7c8ceb2ae",
+                "target": "/mnt/m05-3d0a-purpose-layout-4k",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+                "target": "/mnt/m05-3d0a-purpose-free-4k",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "868da966-ed17-444e-8f42-61a1437bb77b",
+                "target": "/mnt/m05-3d0a-purpose-layout-verified-4k",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "e9be945c-7a07-47d0-a1d5-b05d71f3161d",
+                "target": "/mnt/quickstart-docker-e9be945c-7a07-47d0-a1d5-b05d71f3161d",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+                "target": "/mnt/quickstart-m07-3d0a",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4",
+                "target": "/mnt/quickstart-m07-3d0a-files",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "5fc935a0-bf87-49cd-b62c-56a5aaf690f4",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "dddbcb59-1869-4d17-893a-154e1bc83ce3",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "e3ef05fd-ffa7-4c1d-a3b2-2c6ab2b19ffc",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "91d7cc3a-d9d9-4233-b3d6-b8b42d68dd4b",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "08ed560b-6009-4751-9f07-5595194ee5d0",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "a595115f-1bb2-43b0-8a97-9893e03a8aff",
+                "target": "/mnt/data_md1",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "f371c867-d169-436f-b560-58dc3f4f482d",
+                "target": "/mnt/mise-runtime",
+                "optionsHash": "a9d7544819e1d07030e76bb76d70c6c5"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "880c5f2e-d7c2-444a-9437-669f88eb69ea",
+                "target": "/mnt/quickstart-ds01-20261126T043818-first",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              },
+              {
+                "kind": "fstab",
+                "uuid": "298dc10f-12e6-4ffc-8f6c-108356833dd4",
+                "target": "/mnt/quickstart-ds01-20261126T043818-second",
+                "optionsHash": "12ae32cb1ec02d01eda3581b127c1fee"
+              }
+            ],
+            "usageRevision": "a7a3addd7ea28f8e1396101b1bab3255",
+            "operations": [
+              {
+                "id": "a35e135da8fcfb998e33f30cebca1c95",
+                "kind": "create",
+                "bounds": {
+                  "start": "2048",
+                  "end": "67583"
+                },
+                "bytes": "33554432",
+                "number": 1,
+                "expectedPath": "/dev/loop44p1",
+                "mountPoint": "/mnt/qs-ds05-b421c45e-one",
+                "fsUUID": "57d7d83d-dcdd-4efd-b12b-b4738405888b",
+                "oldUUIDs": [],
+                "dependsOn": [],
+                "purpose": "files"
+              },
+              {
+                "id": "da478be448c8416a4273a50f2d09828c",
+                "kind": "create",
+                "bounds": {
+                  "start": "67584",
+                  "end": "100351"
+                },
+                "bytes": "16777216",
+                "number": 2,
+                "expectedPath": "/dev/loop44p2",
+                "mountPoint": "/mnt/qs-ds05-b421c45e-two",
+                "fsUUID": "be3df5de-365f-4322-bbf8-e30adeba69ac",
+                "oldUUIDs": [],
+                "dependsOn": [],
+                "purpose": "files"
+              }
+            ]
+          }
+        },
+        "check": {
+          "fingerprint": "17bb319aa8c659573961bf2de44c163b979305c10e589d7696fdd7226b4b9418",
+          "lockKeys": [
+            "disk:d76d70d5b0f408e7aa391f62525ff53e"
+          ],
+          "resources": [
+            {
+              "id": "disk:d76d70d5b0f408e7aa391f62525ff53e",
+              "kind": "disk",
+              "name": "loop44",
+              "parents": [],
+              "owner": "unknown",
+              "currentPath": "/dev/loop44",
+              "identity": {
+                "key": "file-image:b421c45e3706464d4d0b45ec11980568",
+                "reliable": true
+              },
+              "revision": "9d50b7305d669c0b4b3e4a5a8fe4730d",
+              "readState": "fresh",
+              "capacity": {
+                "blockBytes": "134217728",
+                "filesystemBytes": null,
+                "usedBytes": null,
+                "availableBytes": null,
+                "metadataUsedPercent": null,
+                "dataUsedPercent": null,
+                "vgFreeBytes": null,
+                "source": "lsblk",
+                "sampledAt": "2026-11-26T05:39:19.19296767Z"
+              },
+              "extent": null,
+              "consumers": [],
+              "operations": [
+                {
+                  "name": "prepare",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "format",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "delete",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "mount",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "unmount",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "grow",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "create-volume",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                }
+              ],
+              "protected": false,
+              "readOnly": false,
+              "mounts": [],
+              "details": {
+                "blockType": "loop",
+                "filesystemUUID": "",
+                "holdersState": "fresh",
+                "imageCarrier": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+                "imageID": "b421c45e3706464d4d0b45ec11980568",
+                "imageName": "DS05 safe editor VM acceptance",
+                "imagePath": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img",
+                "imagePurpose": "test",
+                "kernelName": "loop44",
+                "logicalSectorBytes": "512",
+                "majorMinor": "7:44",
+                "mountState": "fresh",
+                "physicalSectorBytes": "512"
+              }
+            }
+          ]
+        },
+        "expiresAt": "2026-11-26T05:43:51.101179476Z",
+        "signature": "167fd75ab85d5f5325501798d61753967371704cb364c67751be95f19311d23b"
+      },
+      "state": "failed",
+      "createdAt": "2026-11-26T05:39:21.724841614Z",
+      "updatedAt": "2026-11-26T05:39:52.790431669Z",
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "failed",
+          "error": "EXT4格式化: exit status 1; mke2fs 1.47.0 (5-Feb-2023)\n/proc/self/fd/5 is apparently in use by the system; will not make a filesystem here!"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "not-run"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 3,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "name": "完成全部文件系统准备",
+          "state": "failed",
+          "error": "EXT4格式化: exit status 1; mke2fs 1.47.0 (5-Feb-2023)\n/proc/self/fd/5 is apparently in use by the system; will not make a filesystem here!"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop44p1 · 格式化已确认文件区为EXT4",
+          "state": "failed",
+          "error": "EXT4格式化: exit status 1; mke2fs 1.47.0 (5-Feb-2023)\n/proc/self/fd/5 is apparently in use by the system; will not make a filesystem here!"
+        },
+        {
+          "name": "EXT4格式化",
+          "state": "failed",
+          "error": "EXT4格式化: exit status 1; mke2fs 1.47.0 (5-Feb-2023)\n/proc/self/fd/5 is apparently in use by the system; will not make a filesystem here!"
+        }
+      ],
+      "error": "执行失败；已完成步骤不会自动回滚",
+      "observedResources": [
+        {
+          "id": "disk:d76d70d5b0f408e7aa391f62525ff53e",
+          "kind": "disk",
+          "name": "loop44",
+          "parents": [],
+          "owner": "unknown",
+          "currentPath": "/dev/loop44",
+          "identity": {
+            "key": "file-image:b421c45e3706464d4d0b45ec11980568",
+            "reliable": true
+          },
+          "revision": "798bcd813ac5f0bd63fbdf6b5bfa8670",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "134217728",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk",
+            "sampledAt": "2026-11-26T05:39:51.915439248Z"
+          },
+          "extent": null,
+          "consumers": [],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "partitionTable": "gpt",
+          "mounts": [],
+          "details": {
+            "blockType": "loop",
+            "filesystemUUID": "",
+            "holdersState": "fresh",
+            "imageCarrier": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+            "imageID": "b421c45e3706464d4d0b45ec11980568",
+            "imageName": "DS05 safe editor VM acceptance",
+            "imagePath": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img",
+            "imagePurpose": "test",
+            "kernelName": "loop44",
+            "logicalSectorBytes": "512",
+            "majorMinor": "7:44",
+            "mountState": "fresh",
+            "physicalSectorBytes": "512"
+          }
+        },
+        {
+          "id": "partition:9f574318ee7e74f4198d10eb8d8fe94d",
+          "kind": "partition",
+          "name": "loop44p1",
+          "parents": [
+            "disk:d76d70d5b0f408e7aa391f62525ff53e"
+          ],
+          "owner": "unknown",
+          "currentPath": "/dev/loop44p1",
+          "identity": {
+            "key": "disk:d76d70d5b0f408e7aa391f62525ff53e:ce5d7f56-4aab-4236-8bfe-d136568421df",
+            "reliable": true,
+            "uuid": "ce5d7f56-4aab-4236-8bfe-d136568421df"
+          },
+          "revision": "715b0c0b961f7e8cbe4241caaada0bc2",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "33554432",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk",
+            "sampledAt": "2026-11-26T05:39:51.915439248Z"
+          },
+          "extent": {
+            "startSector": "2048",
+            "lengthSectors": "65536",
+            "logicalSectorBytes": "512"
+          },
+          "consumers": [],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "mounts": [],
+          "details": {
+            "blockType": "part",
+            "filesystemUUID": "",
+            "holdersState": "fresh",
+            "kernelLength512": "65536",
+            "kernelName": "loop44p1",
+            "kernelRangeState": "fresh",
+            "kernelStart512": "2048",
+            "logicalSectorBytes": "512",
+            "majorMinor": "259:60",
+            "mountState": "fresh",
+            "partitionNumber": "1"
+          }
+        },
+        {
+          "id": "partition:a922aa87f5c00db9162dcddd99a2c6e1",
+          "kind": "partition",
+          "name": "loop44p2",
+          "parents": [
+            "disk:d76d70d5b0f408e7aa391f62525ff53e"
+          ],
+          "owner": "unknown",
+          "currentPath": "/dev/loop44p2",
+          "identity": {
+            "key": "disk:d76d70d5b0f408e7aa391f62525ff53e:dd31f250-fb5a-4f31-b8ec-5549a6a21ad1",
+            "reliable": true,
+            "uuid": "dd31f250-fb5a-4f31-b8ec-5549a6a21ad1"
+          },
+          "revision": "0e81f7d5ef70128fb34fe499249e1c05",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "16777216",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk",
+            "sampledAt": "2026-11-26T05:39:51.915439248Z"
+          },
+          "extent": {
+            "startSector": "67584",
+            "lengthSectors": "32768",
+            "logicalSectorBytes": "512"
+          },
+          "consumers": [],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "mounts": [],
+          "details": {
+            "blockType": "part",
+            "filesystemUUID": "",
+            "holdersState": "fresh",
+            "kernelLength512": "32768",
+            "kernelName": "loop44p2",
+            "kernelRangeState": "fresh",
+            "kernelStart512": "67584",
+            "logicalSectorBytes": "512",
+            "majorMinor": "259:61",
+            "mountState": "fresh",
+            "partitionNumber": "2"
+          }
+        },
+        {
+          "id": "range:66b90df89f3a40234719b0080cdc8a30",
+          "kind": "unallocated-range",
+          "name": "未分配空间",
+          "parents": [
+            "disk:d76d70d5b0f408e7aa391f62525ff53e"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/loop44",
+          "identity": {
+            "key": "file-image:b421c45e3706464d4d0b45ec11980568",
+            "reliable": true
+          },
+          "revision": "8159b65d06971f09610f64749244526f",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "1031168",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "parted",
+            "sampledAt": "2026-11-26T05:39:51.915439248Z"
+          },
+          "extent": {
+            "startSector": "34",
+            "lengthSectors": "2014",
+            "logicalSectorBytes": "512"
+          },
+          "consumers": [],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "mounts": []
+        },
+        {
+          "id": "range:910312960cf4317c361c972ec1caed41",
+          "kind": "unallocated-range",
+          "name": "未分配空间",
+          "parents": [
+            "disk:d76d70d5b0f408e7aa391f62525ff53e"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/loop44",
+          "identity": {
+            "key": "file-image:b421c45e3706464d4d0b45ec11980568",
+            "reliable": true
+          },
+          "revision": "f2bdd1ed0cbe1a31976b74bcb06382cc",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "82820608",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "parted",
+            "sampledAt": "2026-11-26T05:39:51.915439248Z"
+          },
+          "extent": {
+            "startSector": "100352",
+            "lengthSectors": "161759",
+            "logicalSectorBytes": "512"
+          },
+          "consumers": [],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "mounts": []
+        }
+      ],
+      "observedReadState": "fresh",
+      "observedTopology": "9b0280addfa6ce84017d2ea35b28262d"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/plans/",
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/plans/",
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/plans/",
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/plans/",
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/plans/",
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/layout/apply/",
+      "method": "POST"
+    }
+  ],
+  "baselineDisks": [
+    {
+      "id": "disk:da3f3cade88a3236a8fa0b9c997ad56d",
+      "path": "/dev/loop0",
+      "identity": {
+        "key": "test-image:b53a09bf998b7ebd1ba804fe813be7e0",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:4502cab0f335b2d610cdd747f70ad530",
+      "path": "/dev/loop1",
+      "identity": {
+        "key": "test-image:106902959bc592066724bce7e85d1423",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:0b7eabc54d572fae8a8b59b6cd32050e",
+      "path": "/dev/loop2",
+      "identity": {
+        "key": "test-image:e55dd4474acf44bb66e6e2f5095b54d1",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:805fa87ec501249ac1734cd42a080c08",
+      "path": "/dev/loop3",
+      "identity": {
+        "key": "test-image:cf5021bb408cba2269b275a8f13b55be",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:8271d742a6f87627dfa04de10a873c4d",
+      "path": "/dev/loop4",
+      "identity": {
+        "key": "test-image:d411013734d873c2148792648fbd7c58",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:d781d5b74e9b5ccead6f0005cd9466d3",
+      "path": "/dev/loop5",
+      "identity": {
+        "key": "test-image:8e9008dda72f23bdf5c1ff285c1aa8a4",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:632b415bc3aeeadb8fc643f8b27e70c3",
+      "path": "/dev/loop6",
+      "identity": {
+        "key": "test-image:e6a6d0650a142f59d48be409501a3c69",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:49b03adbaeb9fda16485dcfd8913364a",
+      "path": "/dev/loop7",
+      "identity": {
+        "key": "test-image:362c7bf652195999cb49e7d42e0441f5",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:49969311d107973b19d2576d0ce92e6b",
+      "path": "/dev/loop8",
+      "identity": {
+        "key": "test-image:04142b0632388b12feacec076dbac864",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:94b51475fe9caad0e82c8fd6ac1a362b",
+      "path": "/dev/loop9",
+      "identity": {
+        "key": "test-image:86c75e5d1a5812c7bd0c3d916113f80e",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:796d2f265f754f819a4e5dcf71832bde",
+      "path": "/dev/loop10",
+      "identity": {
+        "key": "test-image:df1a5ca3adf3979d0865e8c867f340c2",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:bb7d43cf19714f6d2372bc8781594f8d",
+      "path": "/dev/loop11",
+      "identity": {
+        "key": "test-image:a1bb197785f4e3259cf23383fb0e74df",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:e2f5df53bf75f21526a31ba466ea309b",
+      "path": "/dev/loop12",
+      "identity": {
+        "key": "test-image:685df623420b0b7e9ad8321b74d554ef",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:80ddc12065551824e0042e54172163a1",
+      "path": "/dev/loop13",
+      "identity": {
+        "key": "test-image:8f46cefc3a6e78fe27c460d258e93eea",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:fd0bc6b02f8c044cb96480599ac490f5",
+      "path": "/dev/loop14",
+      "identity": {
+        "key": "test-image:78df79560ae8778f77f566bf98e120b3",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:35c91106480b270ba024ef7a8f1e714c",
+      "path": "/dev/loop15",
+      "identity": {
+        "key": "test-image:0a747defb6b001c788ee04b862a3d95e",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:98d3647a21d62493735a02ccd809eb57",
+      "path": "/dev/loop16",
+      "identity": {
+        "key": "test-image:baccbef442dc3f418cba070ffbefe753",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:2aa9163bdd1725c8cfb063cc8b3957b4",
+      "path": "/dev/loop17",
+      "identity": {
+        "key": "test-image:7a9d98d470f37bed8f779f6bb11b99cb",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:d002949ae838bf86e54084b03b384858",
+      "path": "/dev/loop18",
+      "identity": {
+        "key": "test-image:6de40e1f1f1c657b60b31d4f6dbd1916",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:16469e0a1a33376d9b3b308c1824ebd2",
+      "path": "/dev/loop19",
+      "identity": {
+        "key": "test-image:0b33d0be504dee9b54fcbb93b3ba7360",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:afb7dbbc840a572b0a54e4a3e39a4392",
+      "path": "/dev/loop20",
+      "identity": {
+        "key": "test-image:df5ff748beafb884328f476ec1776c81",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:204f8d67425305d5bf5b503ab4e780dc",
+      "path": "/dev/loop21",
+      "identity": {
+        "key": "test-image:1d96e8e317418de28fa3e2640f97bb42",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:a6b1daa1f6658ca88dccaaf69bcddaf1",
+      "path": "/dev/loop22",
+      "identity": {
+        "key": "test-image:420a2242a315adff66826d379d0b32df",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:a2908bc02200943c2c0f28515a6261f6",
+      "path": "/dev/loop23",
+      "identity": {
+        "key": "test-image:c4a1c80051f75981e00ebb2c35a947dc",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:85705365d70c20f935ad67e0dba52cbd",
+      "path": "/dev/loop24",
+      "identity": {
+        "key": "test-image:5ce5f553e4238cf019be2cd61d17341a",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:a9bf9ca3dea27a54fa43489b8a570c3c",
+      "path": "/dev/loop25",
+      "identity": {
+        "key": "test-image:180909ac1d2518c0306131a7802d9db9",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:bb5b149a35454e2e3161b9decb956722",
+      "path": "/dev/loop26",
+      "identity": {
+        "key": "test-image:60b538fe03bff41d342fe4502d375919",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:149574b0d9eaf8b28bc5fedb82c02812",
+      "path": "/dev/loop27",
+      "identity": {
+        "key": "test-image:32b21350205b36fe060f11eeadbdee11",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:693a0beb37506c3351f57315540b58db",
+      "path": "/dev/loop28",
+      "identity": {
+        "key": "test-image:0d2c618f1127ad5b42e94590c4e53bd3",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:57b5f28927e2fef7b38e7143fa967a79",
+      "path": "/dev/loop29",
+      "identity": {
+        "key": "test-image:a11fd804721f8327f32dbdaa91342f97",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:82074e3dee58947f9d9b4b1475be90db",
+      "path": "/dev/loop30",
+      "identity": {
+        "key": "test-image:2c2702a80dfa03188cbf45fafc6ee51f",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:2ef52e525bdd6d6a5a19bca48de44c4b",
+      "path": "/dev/loop31",
+      "identity": {
+        "key": "test-image:ec9b54073dd79cd7e8d8e40ceef52a6d",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:8f7f831ee9ae124fc34538b4a18b9281",
+      "path": "/dev/loop32",
+      "identity": {
+        "key": "test-image:12dbb780e898e9349664ad0099f4c3ca",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:8d44e32e96fb59046d4b98dada56940d",
+      "path": "/dev/loop33",
+      "identity": {
+        "key": "test-image:e70830c1cf2fea8d356f01088aac6b51",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:023c36d69b61ce40746d44dc807e0541",
+      "path": "/dev/loop34",
+      "identity": {
+        "key": "test-image:258e593a8523de5c853704ac0c1dadb5",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:ba632372bba4d3ebe068e737d479d82b",
+      "path": "/dev/loop35",
+      "identity": {
+        "key": "test-image:5ddcca594d9db5063e134268d08a4f47",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:e1239f9147791e9c4e00c9e5aa90dd35",
+      "path": "/dev/loop36",
+      "identity": {
+        "key": "test-image:0a4455078566bb7d91473a296fe01496",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:896589e32caca3f77eab46b853cfb729",
+      "path": "/dev/loop37",
+      "identity": {
+        "key": "test-image:6250417da686c11ea8df13e32e1919eb",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:1b82acbe1cd3a9a7b205665defd23d15",
+      "path": "/dev/loop38",
+      "identity": {
+        "key": "test-image:8aec958ee2d5b258170aab04a2a49539",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:7c818c6042e05223a0e79b38b2a138e8",
+      "path": "/dev/loop39",
+      "identity": {
+        "key": "test-image:c1d7b6d4a7cb88bb6e84f99bfade74ab",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:997200ed37fb7b1e43418df6dd9e6534",
+      "path": "/dev/loop40",
+      "identity": {
+        "key": "test-image:97443c8fe0f0eb29edf4b5d5d24f61c8",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:934497e151dd55bedc63b8aae2195b59",
+      "path": "/dev/loop41",
+      "identity": {
+        "key": "test-image:ae1cbcc78b059adeb4379bde4c2f883f",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:399ac246a4ed9a3709ec23b437b7215d",
+      "path": "/dev/loop42",
+      "identity": {
+        "key": "test-image:797492f6f98d29cc4502b1986c9b202c",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:2007f7fee6b1fb9fae581dfe699aa4ea",
+      "path": "/dev/loop43",
+      "identity": {
+        "key": "test-image:cd66d175e90aa9cd39f6f485c5846fcb",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:d76d70d5b0f408e7aa391f62525ff53e",
+      "path": "/dev/loop44",
+      "identity": {
+        "key": "file-image:b421c45e3706464d4d0b45ec11980568",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:aa287e39dbf7705d48500bb53ed0fc3e",
+      "path": "/dev/loop45",
+      "identity": {
+        "key": "test-image:66d18d870cc655d30258a0fcaf03c741",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:f42810e0bf51a8d433d74b68b8ab84f5",
+      "path": "/dev/sda",
+      "identity": {
+        "key": "/dev/sda",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:1c63315ffab47b0e0a9133af875939a1",
+      "path": "/dev/sdb",
+      "identity": {
+        "key": "/dev/sdb",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:d40df4259cca31161ae74a49f959aff7",
+      "path": "/dev/sdc",
+      "identity": {
+        "key": "/dev/sdc",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      }
+    },
+    {
+      "id": "disk:04da68cc3a097fc4b302966bb1194211",
+      "path": "/dev/sdd",
+      "identity": {
+        "key": "/dev/sdd",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      }
+    }
+  ],
+  "imageID": "b421c45e3706464d4d0b45ec11980568",
+  "imagePath": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img",
+  "device": "/dev/loop44",
+  "identity": {
+    "key": "file-image:b421c45e3706464d4d0b45ec11980568",
+    "reliable": true
+  },
+  "dirs": [
+    "/mnt/qs-ds05-b421c45e-one",
+    "/mnt/qs-ds05-b421c45e-two"
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: [{\"name\":\"应用已确认的整份硬盘调整方案\",\"state\":\"failed\",\"error\":\"EXT4格式化: exit status 1; mke2fs 1.47.0 (5-Feb-2023)\\n/proc/self/fd/5 is apparently in use by the system; will not make a filesystem here!\"},{\"name\":\"读取执行后实际状态\",\"state\":\"not-run\"},{\"commandsSucceeded\":1,\"name\":\"完成全部分区变更并核对实际范围\",\"state\":\"succeeded\"},{\"commandsSucceeded\":3,\"name\":\"应用已确认分区表变更\",\"state\":\"succeeded\"},{\"name\":\"完成全部文件系统准备\",\"state\":\"failed\",\"error\":\"EXT4格式化: exit status 1; mke2fs 1.47.0 (5-Feb-2023)\\n/proc/self/fd/5 is apparently in use by the system; will not make a filesystem here!\"},{\"commandsSucceeded\":1,\"name\":\"重新核对整份计划、来源及挂载位置\",\"state\":\"succeeded\"},{\"name\":\"loop44p1 · 格式化已确认文件区为EXT4\",\"state\":\"failed\",\"error\":\"EXT4格式化: exit status 1; mke2fs 1.47.0 (5-Feb-2023)\\n/proc/self/fd/5 is apparently in use by the system; will not make a filesystem here!\"},{\"name\":\"EXT4格式化\",\"state\":\"failed\",\"error\":\"EXT4格式化: exit status 1; mke2fs 1.47.0 (5-Feb-2023)\\n/proc/self/fd/5 is apparently in use by the system; will not make a filesystem here!\"}]\n+ actual - expected\n\n+ 'failed'\n- 'succeeded'\n\n    at wait (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-editor-live.cjs:14:166)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-editor-live.cjs:36:674"
+}

@@ -1,0 +1,34 @@
+{
+  "status": "passed-cold-boot-no-association",
+  "scope": "actual cold boot/no association only; no reset",
+  "checks": [
+    "new dedicated VM DMI",
+    "actual new boot",
+    "actual immutable firmware/kernel/dependencies audited",
+    "immutable expected reset protocol manifest",
+    "new restore protocol executes from ROM",
+    "no root association or restore intent",
+    "actual base root with no external root",
+    "base EXT4 UUID retained",
+    "exact actual target remains blank",
+    "no-association prepare returns 10",
+    "probe preserves configs and no association",
+    "v5 initial base generation retained from owned artifact"
+  ],
+  "bootId": "2a988f98-2bfd-46af-a1d9-cc089f793d7e",
+  "firmware": {
+    "firmwareId": "e3e73f142967b9ed056da0827ab444045fa070fb18c2a15b55eabb9aa93e69fd",
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1"
+  },
+  "observedRootSerial": "QS-M4-COMMIT-ROOT",
+  "observedLsblkSerial": "QS-M4-COMMIT-ROOT   ",
+  "initialGeneration": {
+    "version": 1,
+    "kind": "initial",
+    "firmwareId": "e3e73f142967b9ed056da0827ab444045fa070fb18c2a15b55eabb9aa93e69fd",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "taskId": "e3e73f142967b9ed056da0827ab444045fa070fb18c2a15b55eabb9aa93e69fd"
+  },
+  "seconds": 30.41
+}

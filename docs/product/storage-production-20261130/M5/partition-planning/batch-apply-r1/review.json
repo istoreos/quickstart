@@ -1,0 +1,1941 @@
+{
+  "status": "accepted-original-128-partition-task",
+  "phase": "apply",
+  "bootId": "6a8e16c8-1f8b-4eaa-a008-f99e1002c9a1",
+  "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+  "diskKey": "serial:QS-M5-GPT-BATCH",
+  "applyCount": 1,
+  "checks": [
+    "same reliable blank dedicated disk, zero partitions and no filesystem",
+    "read-only inspection grants ready without an unmount shortcut",
+    "signed real plan contains exactly all 128 names and four-MiB ranges",
+    "preflight leaves actual primary/backup table bytes and configuration unchanged"
+  ],
+  "key": "m5-gpt-batch-128-20261202-r1",
+  "taskId": "205eb254b86dcab5f5f5e5b350630c2352544c568fa7127500dfec8296bf61ee",
+  "operations": [
+    {
+      "id": "new-0",
+      "kind": "create",
+      "bounds": {
+        "start": "8192",
+        "end": "40959"
+      },
+      "bytes": "16777216",
+      "number": 1,
+      "expectedPath": "/dev/nvme0n1p1",
+      "fsUUID": "b6ec38ea-8b9f-4b82-9919-ab09021b3c4d",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 1",
+      "noMount": true
+    },
+    {
+      "id": "new-1",
+      "kind": "create",
+      "bounds": {
+        "start": "40960",
+        "end": "73727"
+      },
+      "bytes": "16777216",
+      "number": 2,
+      "expectedPath": "/dev/nvme0n1p2",
+      "fsUUID": "06e7a14f-0850-4d57-9e20-fc90903a8b31",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 2",
+      "noMount": true
+    },
+    {
+      "id": "new-2",
+      "kind": "create",
+      "bounds": {
+        "start": "73728",
+        "end": "106495"
+      },
+      "bytes": "16777216",
+      "number": 3,
+      "expectedPath": "/dev/nvme0n1p3",
+      "fsUUID": "bb5ba871-b619-4502-8d24-5ea5b2fe2fef",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 3",
+      "noMount": true
+    },
+    {
+      "id": "new-3",
+      "kind": "create",
+      "bounds": {
+        "start": "106496",
+        "end": "139263"
+      },
+      "bytes": "16777216",
+      "number": 4,
+      "expectedPath": "/dev/nvme0n1p4",
+      "fsUUID": "63c43fcd-4518-478a-b34f-5859d384c4b1",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 4",
+      "noMount": true
+    },
+    {
+      "id": "new-4",
+      "kind": "create",
+      "bounds": {
+        "start": "139264",
+        "end": "172031"
+      },
+      "bytes": "16777216",
+      "number": 5,
+      "expectedPath": "/dev/nvme0n1p5",
+      "fsUUID": "6ea07414-db72-4aae-8936-aee2fd6c32c6",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 5",
+      "noMount": true
+    },
+    {
+      "id": "new-5",
+      "kind": "create",
+      "bounds": {
+        "start": "172032",
+        "end": "204799"
+      },
+      "bytes": "16777216",
+      "number": 6,
+      "expectedPath": "/dev/nvme0n1p6",
+      "fsUUID": "f3befc48-f8ec-4e57-a529-4a26ef7a1c53",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 6",
+      "noMount": true
+    },
+    {
+      "id": "new-6",
+      "kind": "create",
+      "bounds": {
+        "start": "204800",
+        "end": "237567"
+      },
+      "bytes": "16777216",
+      "number": 7,
+      "expectedPath": "/dev/nvme0n1p7",
+      "fsUUID": "a820b72b-41ca-442a-a0b7-4090656d0b03",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 7",
+      "noMount": true
+    },
+    {
+      "id": "new-7",
+      "kind": "create",
+      "bounds": {
+        "start": "237568",
+        "end": "270335"
+      },
+      "bytes": "16777216",
+      "number": 8,
+      "expectedPath": "/dev/nvme0n1p8",
+      "fsUUID": "f75852b4-832f-4b14-a653-8b9dfcb3b271",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 8",
+      "noMount": true
+    },
+    {
+      "id": "new-8",
+      "kind": "create",
+      "bounds": {
+        "start": "270336",
+        "end": "303103"
+      },
+      "bytes": "16777216",
+      "number": 9,
+      "expectedPath": "/dev/nvme0n1p9",
+      "fsUUID": "4c7b2514-65c7-4f81-9614-d3d8282b5a4b",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 9",
+      "noMount": true
+    },
+    {
+      "id": "new-9",
+      "kind": "create",
+      "bounds": {
+        "start": "303104",
+        "end": "335871"
+      },
+      "bytes": "16777216",
+      "number": 10,
+      "expectedPath": "/dev/nvme0n1p10",
+      "fsUUID": "acf6c5ad-99d1-4b88-9b7e-a2828cb0d9bc",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 10",
+      "noMount": true
+    },
+    {
+      "id": "new-10",
+      "kind": "create",
+      "bounds": {
+        "start": "335872",
+        "end": "368639"
+      },
+      "bytes": "16777216",
+      "number": 11,
+      "expectedPath": "/dev/nvme0n1p11",
+      "fsUUID": "cc465a0c-1c49-432d-8ec7-8ecf48a1eda7",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 11",
+      "noMount": true
+    },
+    {
+      "id": "new-11",
+      "kind": "create",
+      "bounds": {
+        "start": "368640",
+        "end": "401407"
+      },
+      "bytes": "16777216",
+      "number": 12,
+      "expectedPath": "/dev/nvme0n1p12",
+      "fsUUID": "9b5c1800-9959-4640-99f0-a4b98f4a7406",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 12",
+      "noMount": true
+    },
+    {
+      "id": "new-12",
+      "kind": "create",
+      "bounds": {
+        "start": "401408",
+        "end": "434175"
+      },
+      "bytes": "16777216",
+      "number": 13,
+      "expectedPath": "/dev/nvme0n1p13",
+      "fsUUID": "e5616033-5da1-49e6-a7ac-c298c61194d6",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 13",
+      "noMount": true
+    },
+    {
+      "id": "new-13",
+      "kind": "create",
+      "bounds": {
+        "start": "434176",
+        "end": "466943"
+      },
+      "bytes": "16777216",
+      "number": 14,
+      "expectedPath": "/dev/nvme0n1p14",
+      "fsUUID": "ef7acfd4-0d50-4d1e-880c-79177bbbac94",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 14",
+      "noMount": true
+    },
+    {
+      "id": "new-14",
+      "kind": "create",
+      "bounds": {
+        "start": "466944",
+        "end": "499711"
+      },
+      "bytes": "16777216",
+      "number": 15,
+      "expectedPath": "/dev/nvme0n1p15",
+      "fsUUID": "48322748-326f-44ec-af23-320a282e4643",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 15",
+      "noMount": true
+    },
+    {
+      "id": "new-15",
+      "kind": "create",
+      "bounds": {
+        "start": "499712",
+        "end": "532479"
+      },
+      "bytes": "16777216",
+      "number": 16,
+      "expectedPath": "/dev/nvme0n1p16",
+      "fsUUID": "62439109-3cf0-4ece-83f4-9c464390d73b",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 16",
+      "noMount": true
+    },
+    {
+      "id": "new-16",
+      "kind": "create",
+      "bounds": {
+        "start": "532480",
+        "end": "565247"
+      },
+      "bytes": "16777216",
+      "number": 17,
+      "expectedPath": "/dev/nvme0n1p17",
+      "fsUUID": "f238ae1d-a184-4598-8ffb-09488600f677",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 17",
+      "noMount": true
+    },
+    {
+      "id": "new-17",
+      "kind": "create",
+      "bounds": {
+        "start": "565248",
+        "end": "598015"
+      },
+      "bytes": "16777216",
+      "number": 18,
+      "expectedPath": "/dev/nvme0n1p18",
+      "fsUUID": "c74bc91b-9c14-437f-86a4-a110d264de86",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 18",
+      "noMount": true
+    },
+    {
+      "id": "new-18",
+      "kind": "create",
+      "bounds": {
+        "start": "598016",
+        "end": "630783"
+      },
+      "bytes": "16777216",
+      "number": 19,
+      "expectedPath": "/dev/nvme0n1p19",
+      "fsUUID": "4aa76f96-4cf6-401c-92a2-ca34436ed9b0",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 19",
+      "noMount": true
+    },
+    {
+      "id": "new-19",
+      "kind": "create",
+      "bounds": {
+        "start": "630784",
+        "end": "663551"
+      },
+      "bytes": "16777216",
+      "number": 20,
+      "expectedPath": "/dev/nvme0n1p20",
+      "fsUUID": "ddd8730c-81b4-43c0-bc67-f72a1d86e5d8",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 20",
+      "noMount": true
+    },
+    {
+      "id": "new-20",
+      "kind": "create",
+      "bounds": {
+        "start": "663552",
+        "end": "696319"
+      },
+      "bytes": "16777216",
+      "number": 21,
+      "expectedPath": "/dev/nvme0n1p21",
+      "fsUUID": "972a1700-cb0c-454f-93af-e97f9e352878",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 21",
+      "noMount": true
+    },
+    {
+      "id": "new-21",
+      "kind": "create",
+      "bounds": {
+        "start": "696320",
+        "end": "729087"
+      },
+      "bytes": "16777216",
+      "number": 22,
+      "expectedPath": "/dev/nvme0n1p22",
+      "fsUUID": "4d358fbf-c999-4297-a698-836c30d49eb8",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 22",
+      "noMount": true
+    },
+    {
+      "id": "new-22",
+      "kind": "create",
+      "bounds": {
+        "start": "729088",
+        "end": "761855"
+      },
+      "bytes": "16777216",
+      "number": 23,
+      "expectedPath": "/dev/nvme0n1p23",
+      "fsUUID": "cae408f8-e76f-45ad-ab3f-62600d6df388",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 23",
+      "noMount": true
+    },
+    {
+      "id": "new-23",
+      "kind": "create",
+      "bounds": {
+        "start": "761856",
+        "end": "794623"
+      },
+      "bytes": "16777216",
+      "number": 24,
+      "expectedPath": "/dev/nvme0n1p24",
+      "fsUUID": "7485b23b-d3b4-4f2d-b1d3-e1843e148c8f",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 24",
+      "noMount": true
+    },
+    {
+      "id": "new-24",
+      "kind": "create",
+      "bounds": {
+        "start": "794624",
+        "end": "827391"
+      },
+      "bytes": "16777216",
+      "number": 25,
+      "expectedPath": "/dev/nvme0n1p25",
+      "fsUUID": "3a3f3f84-67b6-46e7-861f-9d7e1b55a6f9",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 25",
+      "noMount": true
+    },
+    {
+      "id": "new-25",
+      "kind": "create",
+      "bounds": {
+        "start": "827392",
+        "end": "860159"
+      },
+      "bytes": "16777216",
+      "number": 26,
+      "expectedPath": "/dev/nvme0n1p26",
+      "fsUUID": "c7786dda-5f38-477d-8a1b-d7639a5759a0",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 26",
+      "noMount": true
+    },
+    {
+      "id": "new-26",
+      "kind": "create",
+      "bounds": {
+        "start": "860160",
+        "end": "892927"
+      },
+      "bytes": "16777216",
+      "number": 27,
+      "expectedPath": "/dev/nvme0n1p27",
+      "fsUUID": "76034520-b91f-4cc1-9c72-80a23f5e7070",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 27",
+      "noMount": true
+    },
+    {
+      "id": "new-27",
+      "kind": "create",
+      "bounds": {
+        "start": "892928",
+        "end": "925695"
+      },
+      "bytes": "16777216",
+      "number": 28,
+      "expectedPath": "/dev/nvme0n1p28",
+      "fsUUID": "eb40a4bc-e936-4206-b465-3a63fd5b926e",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 28",
+      "noMount": true
+    },
+    {
+      "id": "new-28",
+      "kind": "create",
+      "bounds": {
+        "start": "925696",
+        "end": "958463"
+      },
+      "bytes": "16777216",
+      "number": 29,
+      "expectedPath": "/dev/nvme0n1p29",
+      "fsUUID": "fd97742e-f096-49a5-b9bd-1b7306127d82",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 29",
+      "noMount": true
+    },
+    {
+      "id": "new-29",
+      "kind": "create",
+      "bounds": {
+        "start": "958464",
+        "end": "991231"
+      },
+      "bytes": "16777216",
+      "number": 30,
+      "expectedPath": "/dev/nvme0n1p30",
+      "fsUUID": "4a3ac22a-8776-4d1d-a99d-0d7fd1806cc8",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 30",
+      "noMount": true
+    },
+    {
+      "id": "new-30",
+      "kind": "create",
+      "bounds": {
+        "start": "991232",
+        "end": "1023999"
+      },
+      "bytes": "16777216",
+      "number": 31,
+      "expectedPath": "/dev/nvme0n1p31",
+      "fsUUID": "dcff56db-ab17-4ca2-81d9-b5d66943d75c",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 31",
+      "noMount": true
+    },
+    {
+      "id": "new-31",
+      "kind": "create",
+      "bounds": {
+        "start": "1024000",
+        "end": "1056767"
+      },
+      "bytes": "16777216",
+      "number": 32,
+      "expectedPath": "/dev/nvme0n1p32",
+      "fsUUID": "417befa4-af44-41b9-9c33-426306b1fd38",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 32",
+      "noMount": true
+    },
+    {
+      "id": "new-32",
+      "kind": "create",
+      "bounds": {
+        "start": "1056768",
+        "end": "1089535"
+      },
+      "bytes": "16777216",
+      "number": 33,
+      "expectedPath": "/dev/nvme0n1p33",
+      "fsUUID": "a0fe3450-343d-4c8d-9d59-3c604b17b0bc",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 33",
+      "noMount": true
+    },
+    {
+      "id": "new-33",
+      "kind": "create",
+      "bounds": {
+        "start": "1089536",
+        "end": "1122303"
+      },
+      "bytes": "16777216",
+      "number": 34,
+      "expectedPath": "/dev/nvme0n1p34",
+      "fsUUID": "4496dd70-eb4d-48ac-96f7-0fd2a28eeef7",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 34",
+      "noMount": true
+    },
+    {
+      "id": "new-34",
+      "kind": "create",
+      "bounds": {
+        "start": "1122304",
+        "end": "1155071"
+      },
+      "bytes": "16777216",
+      "number": 35,
+      "expectedPath": "/dev/nvme0n1p35",
+      "fsUUID": "7ec2f905-2f18-418b-b52e-fd13acd0cc1c",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 35",
+      "noMount": true
+    },
+    {
+      "id": "new-35",
+      "kind": "create",
+      "bounds": {
+        "start": "1155072",
+        "end": "1187839"
+      },
+      "bytes": "16777216",
+      "number": 36,
+      "expectedPath": "/dev/nvme0n1p36",
+      "fsUUID": "75cc3428-6a05-4ad6-bfc2-cc55970b798d",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 36",
+      "noMount": true
+    },
+    {
+      "id": "new-36",
+      "kind": "create",
+      "bounds": {
+        "start": "1187840",
+        "end": "1220607"
+      },
+      "bytes": "16777216",
+      "number": 37,
+      "expectedPath": "/dev/nvme0n1p37",
+      "fsUUID": "e81b5c9d-008b-4a20-8924-7c89c7074617",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 37",
+      "noMount": true
+    },
+    {
+      "id": "new-37",
+      "kind": "create",
+      "bounds": {
+        "start": "1220608",
+        "end": "1253375"
+      },
+      "bytes": "16777216",
+      "number": 38,
+      "expectedPath": "/dev/nvme0n1p38",
+      "fsUUID": "8058bc6f-817d-4f94-886e-9ccc3b5b30a8",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 38",
+      "noMount": true
+    },
+    {
+      "id": "new-38",
+      "kind": "create",
+      "bounds": {
+        "start": "1253376",
+        "end": "1286143"
+      },
+      "bytes": "16777216",
+      "number": 39,
+      "expectedPath": "/dev/nvme0n1p39",
+      "fsUUID": "4a7057ef-8a61-4514-b0e5-92af8a930e86",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 39",
+      "noMount": true
+    },
+    {
+      "id": "new-39",
+      "kind": "create",
+      "bounds": {
+        "start": "1286144",
+        "end": "1318911"
+      },
+      "bytes": "16777216",
+      "number": 40,
+      "expectedPath": "/dev/nvme0n1p40",
+      "fsUUID": "889f3515-2479-4a51-9e4a-3a7fd557dbe1",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 40",
+      "noMount": true
+    },
+    {
+      "id": "new-40",
+      "kind": "create",
+      "bounds": {
+        "start": "1318912",
+        "end": "1351679"
+      },
+      "bytes": "16777216",
+      "number": 41,
+      "expectedPath": "/dev/nvme0n1p41",
+      "fsUUID": "4bf7fb9a-cb87-4b39-aff0-6c5b742df0c9",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 41",
+      "noMount": true
+    },
+    {
+      "id": "new-41",
+      "kind": "create",
+      "bounds": {
+        "start": "1351680",
+        "end": "1384447"
+      },
+      "bytes": "16777216",
+      "number": 42,
+      "expectedPath": "/dev/nvme0n1p42",
+      "fsUUID": "151742aa-9621-4e6c-bca6-bf2efd836d8f",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 42",
+      "noMount": true
+    },
+    {
+      "id": "new-42",
+      "kind": "create",
+      "bounds": {
+        "start": "1384448",
+        "end": "1417215"
+      },
+      "bytes": "16777216",
+      "number": 43,
+      "expectedPath": "/dev/nvme0n1p43",
+      "fsUUID": "4819420d-b11d-4dc2-a6ae-dd0484d969f9",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 43",
+      "noMount": true
+    },
+    {
+      "id": "new-43",
+      "kind": "create",
+      "bounds": {
+        "start": "1417216",
+        "end": "1449983"
+      },
+      "bytes": "16777216",
+      "number": 44,
+      "expectedPath": "/dev/nvme0n1p44",
+      "fsUUID": "28d02d21-a51b-4b11-a833-b9043d3cb304",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 44",
+      "noMount": true
+    },
+    {
+      "id": "new-44",
+      "kind": "create",
+      "bounds": {
+        "start": "1449984",
+        "end": "1482751"
+      },
+      "bytes": "16777216",
+      "number": 45,
+      "expectedPath": "/dev/nvme0n1p45",
+      "fsUUID": "a3815c50-38a6-44a3-9a1c-20431508f345",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 45",
+      "noMount": true
+    },
+    {
+      "id": "new-45",
+      "kind": "create",
+      "bounds": {
+        "start": "1482752",
+        "end": "1515519"
+      },
+      "bytes": "16777216",
+      "number": 46,
+      "expectedPath": "/dev/nvme0n1p46",
+      "fsUUID": "c4abdc88-b1ea-4db4-acb0-6ad858258132",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 46",
+      "noMount": true
+    },
+    {
+      "id": "new-46",
+      "kind": "create",
+      "bounds": {
+        "start": "1515520",
+        "end": "1548287"
+      },
+      "bytes": "16777216",
+      "number": 47,
+      "expectedPath": "/dev/nvme0n1p47",
+      "fsUUID": "96da2561-d2e9-44dd-9d4f-0f210962793a",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 47",
+      "noMount": true
+    },
+    {
+      "id": "new-47",
+      "kind": "create",
+      "bounds": {
+        "start": "1548288",
+        "end": "1581055"
+      },
+      "bytes": "16777216",
+      "number": 48,
+      "expectedPath": "/dev/nvme0n1p48",
+      "fsUUID": "b4d3a66b-4017-4397-af94-cb1895b2c5c3",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 48",
+      "noMount": true
+    },
+    {
+      "id": "new-48",
+      "kind": "create",
+      "bounds": {
+        "start": "1581056",
+        "end": "1613823"
+      },
+      "bytes": "16777216",
+      "number": 49,
+      "expectedPath": "/dev/nvme0n1p49",
+      "fsUUID": "7f013fac-76b1-47ff-b4c1-594d367387d9",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 49",
+      "noMount": true
+    },
+    {
+      "id": "new-49",
+      "kind": "create",
+      "bounds": {
+        "start": "1613824",
+        "end": "1646591"
+      },
+      "bytes": "16777216",
+      "number": 50,
+      "expectedPath": "/dev/nvme0n1p50",
+      "fsUUID": "7f8dd2d3-2024-4e0c-b964-2f193825ad5b",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 50",
+      "noMount": true
+    },
+    {
+      "id": "new-50",
+      "kind": "create",
+      "bounds": {
+        "start": "1646592",
+        "end": "1679359"
+      },
+      "bytes": "16777216",
+      "number": 51,
+      "expectedPath": "/dev/nvme0n1p51",
+      "fsUUID": "ad5e8907-2eb9-433d-9f08-715bc7b9da50",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 51",
+      "noMount": true
+    },
+    {
+      "id": "new-51",
+      "kind": "create",
+      "bounds": {
+        "start": "1679360",
+        "end": "1712127"
+      },
+      "bytes": "16777216",
+      "number": 52,
+      "expectedPath": "/dev/nvme0n1p52",
+      "fsUUID": "8fc3f804-a063-49b2-aa1e-d78fd3ef338d",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 52",
+      "noMount": true
+    },
+    {
+      "id": "new-52",
+      "kind": "create",
+      "bounds": {
+        "start": "1712128",
+        "end": "1744895"
+      },
+      "bytes": "16777216",
+      "number": 53,
+      "expectedPath": "/dev/nvme0n1p53",
+      "fsUUID": "49d33021-b05a-4412-8f74-8e8cbc7acaba",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 53",
+      "noMount": true
+    },
+    {
+      "id": "new-53",
+      "kind": "create",
+      "bounds": {
+        "start": "1744896",
+        "end": "1777663"
+      },
+      "bytes": "16777216",
+      "number": 54,
+      "expectedPath": "/dev/nvme0n1p54",
+      "fsUUID": "3cde5744-8d22-427e-85b0-0a0789956388",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 54",
+      "noMount": true
+    },
+    {
+      "id": "new-54",
+      "kind": "create",
+      "bounds": {
+        "start": "1777664",
+        "end": "1810431"
+      },
+      "bytes": "16777216",
+      "number": 55,
+      "expectedPath": "/dev/nvme0n1p55",
+      "fsUUID": "5280452a-e254-4811-ac76-8522aee17ff6",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 55",
+      "noMount": true
+    },
+    {
+      "id": "new-55",
+      "kind": "create",
+      "bounds": {
+        "start": "1810432",
+        "end": "1843199"
+      },
+      "bytes": "16777216",
+      "number": 56,
+      "expectedPath": "/dev/nvme0n1p56",
+      "fsUUID": "2e1fd46f-9532-472c-a8a3-c0586d623428",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 56",
+      "noMount": true
+    },
+    {
+      "id": "new-56",
+      "kind": "create",
+      "bounds": {
+        "start": "1843200",
+        "end": "1875967"
+      },
+      "bytes": "16777216",
+      "number": 57,
+      "expectedPath": "/dev/nvme0n1p57",
+      "fsUUID": "f213e88a-95fc-44a2-b39d-d61ba6e0d879",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 57",
+      "noMount": true
+    },
+    {
+      "id": "new-57",
+      "kind": "create",
+      "bounds": {
+        "start": "1875968",
+        "end": "1908735"
+      },
+      "bytes": "16777216",
+      "number": 58,
+      "expectedPath": "/dev/nvme0n1p58",
+      "fsUUID": "4b45f974-2c5e-44fd-93d8-caf3eea362ff",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 58",
+      "noMount": true
+    },
+    {
+      "id": "new-58",
+      "kind": "create",
+      "bounds": {
+        "start": "1908736",
+        "end": "1941503"
+      },
+      "bytes": "16777216",
+      "number": 59,
+      "expectedPath": "/dev/nvme0n1p59",
+      "fsUUID": "760074be-b828-46a6-8011-ce399a5e2625",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 59",
+      "noMount": true
+    },
+    {
+      "id": "new-59",
+      "kind": "create",
+      "bounds": {
+        "start": "1941504",
+        "end": "1974271"
+      },
+      "bytes": "16777216",
+      "number": 60,
+      "expectedPath": "/dev/nvme0n1p60",
+      "fsUUID": "0dc70b65-80b0-409d-bf7c-09b034fcf18c",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 60",
+      "noMount": true
+    },
+    {
+      "id": "new-60",
+      "kind": "create",
+      "bounds": {
+        "start": "1974272",
+        "end": "2007039"
+      },
+      "bytes": "16777216",
+      "number": 61,
+      "expectedPath": "/dev/nvme0n1p61",
+      "fsUUID": "032cc028-785a-45f6-84ed-1d1fbb0fe03b",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 61",
+      "noMount": true
+    },
+    {
+      "id": "new-61",
+      "kind": "create",
+      "bounds": {
+        "start": "2007040",
+        "end": "2039807"
+      },
+      "bytes": "16777216",
+      "number": 62,
+      "expectedPath": "/dev/nvme0n1p62",
+      "fsUUID": "074450e2-61ab-40f6-895a-937833658e96",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 62",
+      "noMount": true
+    },
+    {
+      "id": "new-62",
+      "kind": "create",
+      "bounds": {
+        "start": "2039808",
+        "end": "2072575"
+      },
+      "bytes": "16777216",
+      "number": 63,
+      "expectedPath": "/dev/nvme0n1p63",
+      "fsUUID": "89d24600-3587-4c5c-b3bb-23bc1237963d",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 63",
+      "noMount": true
+    },
+    {
+      "id": "new-63",
+      "kind": "create",
+      "bounds": {
+        "start": "2072576",
+        "end": "2105343"
+      },
+      "bytes": "16777216",
+      "number": 64,
+      "expectedPath": "/dev/nvme0n1p64",
+      "fsUUID": "1b07ab83-a9a5-4a31-ab22-d633b5f1cc02",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 64",
+      "noMount": true
+    },
+    {
+      "id": "new-64",
+      "kind": "create",
+      "bounds": {
+        "start": "2105344",
+        "end": "2138111"
+      },
+      "bytes": "16777216",
+      "number": 65,
+      "expectedPath": "/dev/nvme0n1p65",
+      "fsUUID": "d33d0bfd-938e-42ca-a070-1ee97f57111d",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 65",
+      "noMount": true
+    },
+    {
+      "id": "new-65",
+      "kind": "create",
+      "bounds": {
+        "start": "2138112",
+        "end": "2170879"
+      },
+      "bytes": "16777216",
+      "number": 66,
+      "expectedPath": "/dev/nvme0n1p66",
+      "fsUUID": "fb30b68b-17d8-4515-8598-9e8121b5c492",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 66",
+      "noMount": true
+    },
+    {
+      "id": "new-66",
+      "kind": "create",
+      "bounds": {
+        "start": "2170880",
+        "end": "2203647"
+      },
+      "bytes": "16777216",
+      "number": 67,
+      "expectedPath": "/dev/nvme0n1p67",
+      "fsUUID": "61c52be2-5dfe-4a4e-975d-cabbd43e4a94",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 67",
+      "noMount": true
+    },
+    {
+      "id": "new-67",
+      "kind": "create",
+      "bounds": {
+        "start": "2203648",
+        "end": "2236415"
+      },
+      "bytes": "16777216",
+      "number": 68,
+      "expectedPath": "/dev/nvme0n1p68",
+      "fsUUID": "5c070132-2280-43fe-b95f-fba50cf18135",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 68",
+      "noMount": true
+    },
+    {
+      "id": "new-68",
+      "kind": "create",
+      "bounds": {
+        "start": "2236416",
+        "end": "2269183"
+      },
+      "bytes": "16777216",
+      "number": 69,
+      "expectedPath": "/dev/nvme0n1p69",
+      "fsUUID": "dba830d4-60d8-4140-916e-0957db8a589c",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 69",
+      "noMount": true
+    },
+    {
+      "id": "new-69",
+      "kind": "create",
+      "bounds": {
+        "start": "2269184",
+        "end": "2301951"
+      },
+      "bytes": "16777216",
+      "number": 70,
+      "expectedPath": "/dev/nvme0n1p70",
+      "fsUUID": "5bc0ebc7-cc98-4b9b-a608-3ed37b75a43b",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 70",
+      "noMount": true
+    },
+    {
+      "id": "new-70",
+      "kind": "create",
+      "bounds": {
+        "start": "2301952",
+        "end": "2334719"
+      },
+      "bytes": "16777216",
+      "number": 71,
+      "expectedPath": "/dev/nvme0n1p71",
+      "fsUUID": "1cbc70f6-4c2a-483d-9bb1-b185a3d2277a",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 71",
+      "noMount": true
+    },
+    {
+      "id": "new-71",
+      "kind": "create",
+      "bounds": {
+        "start": "2334720",
+        "end": "2367487"
+      },
+      "bytes": "16777216",
+      "number": 72,
+      "expectedPath": "/dev/nvme0n1p72",
+      "fsUUID": "67aa9ece-7aa1-4742-a91a-d2db205ace21",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 72",
+      "noMount": true
+    },
+    {
+      "id": "new-72",
+      "kind": "create",
+      "bounds": {
+        "start": "2367488",
+        "end": "2400255"
+      },
+      "bytes": "16777216",
+      "number": 73,
+      "expectedPath": "/dev/nvme0n1p73",
+      "fsUUID": "c6d8424e-3a66-4bed-a2c4-53ed8446cdc6",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 73",
+      "noMount": true
+    },
+    {
+      "id": "new-73",
+      "kind": "create",
+      "bounds": {
+        "start": "2400256",
+        "end": "2433023"
+      },
+      "bytes": "16777216",
+      "number": 74,
+      "expectedPath": "/dev/nvme0n1p74",
+      "fsUUID": "eb1a5648-7c8d-463e-95bc-59f8e16bcacf",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 74",
+      "noMount": true
+    },
+    {
+      "id": "new-74",
+      "kind": "create",
+      "bounds": {
+        "start": "2433024",
+        "end": "2465791"
+      },
+      "bytes": "16777216",
+      "number": 75,
+      "expectedPath": "/dev/nvme0n1p75",
+      "fsUUID": "de9ad01c-2ac9-40cc-a5fe-0a19ed5e4941",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 75",
+      "noMount": true
+    },
+    {
+      "id": "new-75",
+      "kind": "create",
+      "bounds": {
+        "start": "2465792",
+        "end": "2498559"
+      },
+      "bytes": "16777216",
+      "number": 76,
+      "expectedPath": "/dev/nvme0n1p76",
+      "fsUUID": "2b7d023a-2698-4c52-a582-5009cd8ce263",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 76",
+      "noMount": true
+    },
+    {
+      "id": "new-76",
+      "kind": "create",
+      "bounds": {
+        "start": "2498560",
+        "end": "2531327"
+      },
+      "bytes": "16777216",
+      "number": 77,
+      "expectedPath": "/dev/nvme0n1p77",
+      "fsUUID": "802300f9-c43e-4aa6-b2ce-97139b1ba487",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 77",
+      "noMount": true
+    },
+    {
+      "id": "new-77",
+      "kind": "create",
+      "bounds": {
+        "start": "2531328",
+        "end": "2564095"
+      },
+      "bytes": "16777216",
+      "number": 78,
+      "expectedPath": "/dev/nvme0n1p78",
+      "fsUUID": "f16505bc-6a87-49b1-9efa-275ad66198f5",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 78",
+      "noMount": true
+    },
+    {
+      "id": "new-78",
+      "kind": "create",
+      "bounds": {
+        "start": "2564096",
+        "end": "2596863"
+      },
+      "bytes": "16777216",
+      "number": 79,
+      "expectedPath": "/dev/nvme0n1p79",
+      "fsUUID": "b54c872e-893a-4f9a-aad5-8eee1e6f6562",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 79",
+      "noMount": true
+    },
+    {
+      "id": "new-79",
+      "kind": "create",
+      "bounds": {
+        "start": "2596864",
+        "end": "2629631"
+      },
+      "bytes": "16777216",
+      "number": 80,
+      "expectedPath": "/dev/nvme0n1p80",
+      "fsUUID": "4b4d4fdf-7fe5-41be-963a-b594ccbd6fa7",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 80",
+      "noMount": true
+    },
+    {
+      "id": "new-80",
+      "kind": "create",
+      "bounds": {
+        "start": "2629632",
+        "end": "2662399"
+      },
+      "bytes": "16777216",
+      "number": 81,
+      "expectedPath": "/dev/nvme0n1p81",
+      "fsUUID": "bf90ed87-6213-4f02-98a9-fe93283acd59",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 81",
+      "noMount": true
+    },
+    {
+      "id": "new-81",
+      "kind": "create",
+      "bounds": {
+        "start": "2662400",
+        "end": "2695167"
+      },
+      "bytes": "16777216",
+      "number": 82,
+      "expectedPath": "/dev/nvme0n1p82",
+      "fsUUID": "65d0c26c-0988-47cf-a7d4-15f71b96b4c6",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 82",
+      "noMount": true
+    },
+    {
+      "id": "new-82",
+      "kind": "create",
+      "bounds": {
+        "start": "2695168",
+        "end": "2727935"
+      },
+      "bytes": "16777216",
+      "number": 83,
+      "expectedPath": "/dev/nvme0n1p83",
+      "fsUUID": "43d8841f-29eb-4a2c-aa69-9d54a3251647",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 83",
+      "noMount": true
+    },
+    {
+      "id": "new-83",
+      "kind": "create",
+      "bounds": {
+        "start": "2727936",
+        "end": "2760703"
+      },
+      "bytes": "16777216",
+      "number": 84,
+      "expectedPath": "/dev/nvme0n1p84",
+      "fsUUID": "e6f559f1-a985-4bdd-8fee-1e216073e713",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 84",
+      "noMount": true
+    },
+    {
+      "id": "new-84",
+      "kind": "create",
+      "bounds": {
+        "start": "2760704",
+        "end": "2793471"
+      },
+      "bytes": "16777216",
+      "number": 85,
+      "expectedPath": "/dev/nvme0n1p85",
+      "fsUUID": "9cd35410-0fc7-437e-8f05-0a2be1c9fdd4",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 85",
+      "noMount": true
+    },
+    {
+      "id": "new-85",
+      "kind": "create",
+      "bounds": {
+        "start": "2793472",
+        "end": "2826239"
+      },
+      "bytes": "16777216",
+      "number": 86,
+      "expectedPath": "/dev/nvme0n1p86",
+      "fsUUID": "45b68eb2-c8ff-4fa5-9b42-84e25026c21d",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 86",
+      "noMount": true
+    },
+    {
+      "id": "new-86",
+      "kind": "create",
+      "bounds": {
+        "start": "2826240",
+        "end": "2859007"
+      },
+      "bytes": "16777216",
+      "number": 87,
+      "expectedPath": "/dev/nvme0n1p87",
+      "fsUUID": "322f0218-7463-47d4-a9a9-9a2b076067aa",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 87",
+      "noMount": true
+    },
+    {
+      "id": "new-87",
+      "kind": "create",
+      "bounds": {
+        "start": "2859008",
+        "end": "2891775"
+      },
+      "bytes": "16777216",
+      "number": 88,
+      "expectedPath": "/dev/nvme0n1p88",
+      "fsUUID": "94dac124-d665-4597-a473-90036719b16f",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 88",
+      "noMount": true
+    },
+    {
+      "id": "new-88",
+      "kind": "create",
+      "bounds": {
+        "start": "2891776",
+        "end": "2924543"
+      },
+      "bytes": "16777216",
+      "number": 89,
+      "expectedPath": "/dev/nvme0n1p89",
+      "fsUUID": "d8cda71f-08ca-41d1-803d-6d46f7ba6bc3",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 89",
+      "noMount": true
+    },
+    {
+      "id": "new-89",
+      "kind": "create",
+      "bounds": {
+        "start": "2924544",
+        "end": "2957311"
+      },
+      "bytes": "16777216",
+      "number": 90,
+      "expectedPath": "/dev/nvme0n1p90",
+      "fsUUID": "47f7d267-c5a5-479b-8e79-ac43e406fb79",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 90",
+      "noMount": true
+    },
+    {
+      "id": "new-90",
+      "kind": "create",
+      "bounds": {
+        "start": "2957312",
+        "end": "2990079"
+      },
+      "bytes": "16777216",
+      "number": 91,
+      "expectedPath": "/dev/nvme0n1p91",
+      "fsUUID": "232f2caf-0db1-4e23-89cd-4f8f6d7601a5",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 91",
+      "noMount": true
+    },
+    {
+      "id": "new-91",
+      "kind": "create",
+      "bounds": {
+        "start": "2990080",
+        "end": "3022847"
+      },
+      "bytes": "16777216",
+      "number": 92,
+      "expectedPath": "/dev/nvme0n1p92",
+      "fsUUID": "5696a7ed-6358-41e3-bc43-fb694d8e009b",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 92",
+      "noMount": true
+    },
+    {
+      "id": "new-92",
+      "kind": "create",
+      "bounds": {
+        "start": "3022848",
+        "end": "3055615"
+      },
+      "bytes": "16777216",
+      "number": 93,
+      "expectedPath": "/dev/nvme0n1p93",
+      "fsUUID": "2e0ebbd4-5320-4fb7-bacd-907952247079",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 93",
+      "noMount": true
+    },
+    {
+      "id": "new-93",
+      "kind": "create",
+      "bounds": {
+        "start": "3055616",
+        "end": "3088383"
+      },
+      "bytes": "16777216",
+      "number": 94,
+      "expectedPath": "/dev/nvme0n1p94",
+      "fsUUID": "8c50d551-4b5b-4e87-b3ad-6ea08fb62c59",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 94",
+      "noMount": true
+    },
+    {
+      "id": "new-94",
+      "kind": "create",
+      "bounds": {
+        "start": "3088384",
+        "end": "3121151"
+      },
+      "bytes": "16777216",
+      "number": 95,
+      "expectedPath": "/dev/nvme0n1p95",
+      "fsUUID": "b7f63e4a-e632-4809-b1b7-951d7441e832",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 95",
+      "noMount": true
+    },
+    {
+      "id": "new-95",
+      "kind": "create",
+      "bounds": {
+        "start": "3121152",
+        "end": "3153919"
+      },
+      "bytes": "16777216",
+      "number": 96,
+      "expectedPath": "/dev/nvme0n1p96",
+      "fsUUID": "36952777-c519-44c2-81e9-56c4f87d32ee",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 96",
+      "noMount": true
+    },
+    {
+      "id": "new-96",
+      "kind": "create",
+      "bounds": {
+        "start": "3153920",
+        "end": "3186687"
+      },
+      "bytes": "16777216",
+      "number": 97,
+      "expectedPath": "/dev/nvme0n1p97",
+      "fsUUID": "1ca4965e-49d1-4cd8-8545-16791a2a26f5",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 97",
+      "noMount": true
+    },
+    {
+      "id": "new-97",
+      "kind": "create",
+      "bounds": {
+        "start": "3186688",
+        "end": "3219455"
+      },
+      "bytes": "16777216",
+      "number": 98,
+      "expectedPath": "/dev/nvme0n1p98",
+      "fsUUID": "0720612a-752d-4b9e-95cf-d35df1d5b346",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 98",
+      "noMount": true
+    },
+    {
+      "id": "new-98",
+      "kind": "create",
+      "bounds": {
+        "start": "3219456",
+        "end": "3252223"
+      },
+      "bytes": "16777216",
+      "number": 99,
+      "expectedPath": "/dev/nvme0n1p99",
+      "fsUUID": "7546516c-700a-4096-a044-0885b78c0928",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 99",
+      "noMount": true
+    },
+    {
+      "id": "new-99",
+      "kind": "create",
+      "bounds": {
+        "start": "3252224",
+        "end": "3284991"
+      },
+      "bytes": "16777216",
+      "number": 100,
+      "expectedPath": "/dev/nvme0n1p100",
+      "fsUUID": "489e4f9c-e8b9-496a-924a-e6cfc42b9640",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 100",
+      "noMount": true
+    },
+    {
+      "id": "new-100",
+      "kind": "create",
+      "bounds": {
+        "start": "3284992",
+        "end": "3317759"
+      },
+      "bytes": "16777216",
+      "number": 101,
+      "expectedPath": "/dev/nvme0n1p101",
+      "fsUUID": "3a1c906f-c304-4871-8106-477e21829412",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 101",
+      "noMount": true
+    },
+    {
+      "id": "new-101",
+      "kind": "create",
+      "bounds": {
+        "start": "3317760",
+        "end": "3350527"
+      },
+      "bytes": "16777216",
+      "number": 102,
+      "expectedPath": "/dev/nvme0n1p102",
+      "fsUUID": "499bf8a4-d0cf-406c-a15b-0272ff9f762f",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 102",
+      "noMount": true
+    },
+    {
+      "id": "new-102",
+      "kind": "create",
+      "bounds": {
+        "start": "3350528",
+        "end": "3383295"
+      },
+      "bytes": "16777216",
+      "number": 103,
+      "expectedPath": "/dev/nvme0n1p103",
+      "fsUUID": "c35273cd-0bfa-41cd-8d98-d695df3f1748",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 103",
+      "noMount": true
+    },
+    {
+      "id": "new-103",
+      "kind": "create",
+      "bounds": {
+        "start": "3383296",
+        "end": "3416063"
+      },
+      "bytes": "16777216",
+      "number": 104,
+      "expectedPath": "/dev/nvme0n1p104",
+      "fsUUID": "722437b7-0f07-46d9-8c24-bc68ed20b6b3",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 104",
+      "noMount": true
+    },
+    {
+      "id": "new-104",
+      "kind": "create",
+      "bounds": {
+        "start": "3416064",
+        "end": "3448831"
+      },
+      "bytes": "16777216",
+      "number": 105,
+      "expectedPath": "/dev/nvme0n1p105",
+      "fsUUID": "1db143b6-b7f2-4d54-90b2-2f84bb01514f",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 105",
+      "noMount": true
+    },
+    {
+      "id": "new-105",
+      "kind": "create",
+      "bounds": {
+        "start": "3448832",
+        "end": "3481599"
+      },
+      "bytes": "16777216",
+      "number": 106,
+      "expectedPath": "/dev/nvme0n1p106",
+      "fsUUID": "e5813fdb-06bc-40d5-adf6-c0ffa3fd6d21",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 106",
+      "noMount": true
+    },
+    {
+      "id": "new-106",
+      "kind": "create",
+      "bounds": {
+        "start": "3481600",
+        "end": "3514367"
+      },
+      "bytes": "16777216",
+      "number": 107,
+      "expectedPath": "/dev/nvme0n1p107",
+      "fsUUID": "02969f4f-9242-4794-b485-4bfacadd31fc",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 107",
+      "noMount": true
+    },
+    {
+      "id": "new-107",
+      "kind": "create",
+      "bounds": {
+        "start": "3514368",
+        "end": "3547135"
+      },
+      "bytes": "16777216",
+      "number": 108,
+      "expectedPath": "/dev/nvme0n1p108",
+      "fsUUID": "b00da618-2824-43f9-9477-976377edb142",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 108",
+      "noMount": true
+    },
+    {
+      "id": "new-108",
+      "kind": "create",
+      "bounds": {
+        "start": "3547136",
+        "end": "3579903"
+      },
+      "bytes": "16777216",
+      "number": 109,
+      "expectedPath": "/dev/nvme0n1p109",
+      "fsUUID": "46c97ae8-2620-4ad5-8e6d-480053998b2a",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 109",
+      "noMount": true
+    },
+    {
+      "id": "new-109",
+      "kind": "create",
+      "bounds": {
+        "start": "3579904",
+        "end": "3612671"
+      },
+      "bytes": "16777216",
+      "number": 110,
+      "expectedPath": "/dev/nvme0n1p110",
+      "fsUUID": "0a901e52-c2c7-4b08-ae87-d63f48d3ef62",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 110",
+      "noMount": true
+    },
+    {
+      "id": "new-110",
+      "kind": "create",
+      "bounds": {
+        "start": "3612672",
+        "end": "3645439"
+      },
+      "bytes": "16777216",
+      "number": 111,
+      "expectedPath": "/dev/nvme0n1p111",
+      "fsUUID": "5fa71048-d704-4f19-999e-377091b9f740",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 111",
+      "noMount": true
+    },
+    {
+      "id": "new-111",
+      "kind": "create",
+      "bounds": {
+        "start": "3645440",
+        "end": "3678207"
+      },
+      "bytes": "16777216",
+      "number": 112,
+      "expectedPath": "/dev/nvme0n1p112",
+      "fsUUID": "b6a205e6-fa40-414a-ab27-a42c39ee37ce",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 112",
+      "noMount": true
+    },
+    {
+      "id": "new-112",
+      "kind": "create",
+      "bounds": {
+        "start": "3678208",
+        "end": "3710975"
+      },
+      "bytes": "16777216",
+      "number": 113,
+      "expectedPath": "/dev/nvme0n1p113",
+      "fsUUID": "e226e5e2-50d4-4296-8137-f5e532c29a24",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 113",
+      "noMount": true
+    },
+    {
+      "id": "new-113",
+      "kind": "create",
+      "bounds": {
+        "start": "3710976",
+        "end": "3743743"
+      },
+      "bytes": "16777216",
+      "number": 114,
+      "expectedPath": "/dev/nvme0n1p114",
+      "fsUUID": "2c3e42cf-a324-4502-b669-de4486992ccb",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 114",
+      "noMount": true
+    },
+    {
+      "id": "new-114",
+      "kind": "create",
+      "bounds": {
+        "start": "3743744",
+        "end": "3776511"
+      },
+      "bytes": "16777216",
+      "number": 115,
+      "expectedPath": "/dev/nvme0n1p115",
+      "fsUUID": "b4f5362c-76d2-47dd-9c9d-6ae41cfc097e",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 115",
+      "noMount": true
+    },
+    {
+      "id": "new-115",
+      "kind": "create",
+      "bounds": {
+        "start": "3776512",
+        "end": "3809279"
+      },
+      "bytes": "16777216",
+      "number": 116,
+      "expectedPath": "/dev/nvme0n1p116",
+      "fsUUID": "299f413f-2615-4014-93a2-3084deb448e7",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 116",
+      "noMount": true
+    },
+    {
+      "id": "new-116",
+      "kind": "create",
+      "bounds": {
+        "start": "3809280",
+        "end": "3842047"
+      },
+      "bytes": "16777216",
+      "number": 117,
+      "expectedPath": "/dev/nvme0n1p117",
+      "fsUUID": "c33e0c0d-d776-4174-b685-0a9f38a0c071",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 117",
+      "noMount": true
+    },
+    {
+      "id": "new-117",
+      "kind": "create",
+      "bounds": {
+        "start": "3842048",
+        "end": "3874815"
+      },
+      "bytes": "16777216",
+      "number": 118,
+      "expectedPath": "/dev/nvme0n1p118",
+      "fsUUID": "a26661ee-9299-4154-afdb-2ff2975e3aee",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 118",
+      "noMount": true
+    },
+    {
+      "id": "new-118",
+      "kind": "create",
+      "bounds": {
+        "start": "3874816",
+        "end": "3907583"
+      },
+      "bytes": "16777216",
+      "number": 119,
+      "expectedPath": "/dev/nvme0n1p119",
+      "fsUUID": "2c0a1c3b-2b1c-4e6b-bac9-6fdbb143252b",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 119",
+      "noMount": true
+    },
+    {
+      "id": "new-119",
+      "kind": "create",
+      "bounds": {
+        "start": "3907584",
+        "end": "3940351"
+      },
+      "bytes": "16777216",
+      "number": 120,
+      "expectedPath": "/dev/nvme0n1p120",
+      "fsUUID": "5a311578-6a20-4586-b77a-c21adf9c277c",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 120",
+      "noMount": true
+    },
+    {
+      "id": "new-120",
+      "kind": "create",
+      "bounds": {
+        "start": "3940352",
+        "end": "3973119"
+      },
+      "bytes": "16777216",
+      "number": 121,
+      "expectedPath": "/dev/nvme0n1p121",
+      "fsUUID": "d45c0124-9ab7-41d0-819f-2239905f07d1",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 121",
+      "noMount": true
+    },
+    {
+      "id": "new-121",
+      "kind": "create",
+      "bounds": {
+        "start": "3973120",
+        "end": "4005887"
+      },
+      "bytes": "16777216",
+      "number": 122,
+      "expectedPath": "/dev/nvme0n1p122",
+      "fsUUID": "ea75e45c-8afc-42b1-942a-35b237ffb657",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 122",
+      "noMount": true
+    },
+    {
+      "id": "new-122",
+      "kind": "create",
+      "bounds": {
+        "start": "4005888",
+        "end": "4038655"
+      },
+      "bytes": "16777216",
+      "number": 123,
+      "expectedPath": "/dev/nvme0n1p123",
+      "fsUUID": "20b1bcea-bddb-4c8e-9ddc-70c2a48f829d",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 123",
+      "noMount": true
+    },
+    {
+      "id": "new-123",
+      "kind": "create",
+      "bounds": {
+        "start": "4038656",
+        "end": "4071423"
+      },
+      "bytes": "16777216",
+      "number": 124,
+      "expectedPath": "/dev/nvme0n1p124",
+      "fsUUID": "5ac31e7b-36f3-4bda-8afd-6da8ee42779b",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 124",
+      "noMount": true
+    },
+    {
+      "id": "new-124",
+      "kind": "create",
+      "bounds": {
+        "start": "4071424",
+        "end": "4104191"
+      },
+      "bytes": "16777216",
+      "number": 125,
+      "expectedPath": "/dev/nvme0n1p125",
+      "fsUUID": "c2ddff8b-0eaf-4677-bdbb-c726707d055c",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 125",
+      "noMount": true
+    },
+    {
+      "id": "new-125",
+      "kind": "create",
+      "bounds": {
+        "start": "4104192",
+        "end": "4136959"
+      },
+      "bytes": "16777216",
+      "number": 126,
+      "expectedPath": "/dev/nvme0n1p126",
+      "fsUUID": "9cb2bf9e-7b12-488f-8cf5-9a9eeaa63f60",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 126",
+      "noMount": true
+    },
+    {
+      "id": "new-126",
+      "kind": "create",
+      "bounds": {
+        "start": "4136960",
+        "end": "4169727"
+      },
+      "bytes": "16777216",
+      "number": 127,
+      "expectedPath": "/dev/nvme0n1p127",
+      "fsUUID": "c2e78b61-fa00-497d-b817-f3446cb9a8e8",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 127",
+      "noMount": true
+    },
+    {
+      "id": "new-127",
+      "kind": "create",
+      "bounds": {
+        "start": "4169728",
+        "end": "4202495"
+      },
+      "bytes": "16777216",
+      "number": 128,
+      "expectedPath": "/dev/nvme0n1p128",
+      "fsUUID": "206ab474-fff1-4e7e-87ad-68e966420216",
+      "alignmentMiB": 4,
+      "partitionName": "M5 分区 128",
+      "noMount": true
+    }
+  ],
+  "configurationProof": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "boundarySHA256Before": "5bc703857c55bcb7558710bf96d6c4af548974e8d615ee6b30b9f78af98b9055",
+  "acceptedState": "queued"
+}

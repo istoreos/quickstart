@@ -4,196 +4,171 @@ import (
 	"context"
 	"errors"
 	"reflect"
+	"strings"
 	"testing"
 )
 
+const uuid1 = "11111111:22222222:33333333:44444444"
+const uuid2 = "aaaaaaaa:bbbbbbbb:cccccccc:dddddddd"
+
 type fakeStore struct {
-	arrays       []string
-	scanOutput   string
-	uuidOutput   string
-	freeMd       []int
-	loadErr      error
-	deleteErr    error
-	scanErr      error
-	uuidErr      error
-	addErr       error
-	nextFreeCall int
-	events       []string
+	arrays                                                                    []Array
+	scanOutput, uuidOutput                                                    string
+	scanErr, uuidErr, currentErr, updateErr, enableErr, restartErr, verifyErr error
+	freeMd                                                                    []int
+	next                                                                      int
+	events                                                                    []string
+	upserts                                                                   []Array
+	removed                                                                   string
 }
 
-func (store *fakeStore) LoadConfig(ctx context.Context) error {
-	store.events = append(store.events, "load")
-	return store.loadErr
+func (s *fakeStore) Current(context.Context) ([]Array, error) {
+	s.events = append(s.events, "current")
+	return s.arrays, s.currentErr
 }
-
-func (store *fakeStore) Arrays(ctx context.Context) []string {
-	store.events = append(store.events, "arrays")
-	return store.arrays
+func (s *fakeStore) Scan(context.Context) (string, error) {
+	s.events = append(s.events, "scan")
+	return s.scanOutput, s.scanErr
 }
-
-func (store *fakeStore) DeleteFirstArray(ctx context.Context) error {
-	store.events = append(store.events, "delete")
-	return store.deleteErr
+func (s *fakeStore) DiscoverMemberUUIDs(context.Context) (string, error) {
+	s.events = append(s.events, "uuids")
+	return s.uuidOutput, s.uuidErr
 }
-
-func (store *fakeStore) Scan(ctx context.Context) (string, error) {
-	store.events = append(store.events, "scan")
-	return store.scanOutput, store.scanErr
-}
-
-func (store *fakeStore) DiscoverMemberUUIDs(ctx context.Context) (string, error) {
-	store.events = append(store.events, "uuids")
-	return store.uuidOutput, store.uuidErr
-}
-
-func (store *fakeStore) FindFreeMd(min int) int {
-	store.events = append(store.events, "find")
-	if store.nextFreeCall >= len(store.freeMd) {
+func (s *fakeStore) FindFreeMd(int) int {
+	s.events = append(s.events, "find")
+	if s.next >= len(s.freeMd) {
 		return -1
 	}
-	value := store.freeMd[store.nextFreeCall]
-	store.nextFreeCall++
-	return value
+	n := s.freeMd[s.next]
+	s.next++
+	return n
 }
-
-func (store *fakeStore) AddArray(ctx context.Context, device string, uuid string) error {
-	store.events = append(store.events, "add:"+device+":"+uuid)
-	return store.addErr
-}
-
-func (store *fakeStore) Commit(ctx context.Context) {
-	store.events = append(store.events, "commit")
-}
-
-func (store *fakeStore) Enable(ctx context.Context) {
-	store.events = append(store.events, "enable")
-}
-
-func (store *fakeStore) Restart(ctx context.Context) {
-	store.events = append(store.events, "restart")
-}
-
-func TestGenerateRebuildsConfigFromMdadmScan(t *testing.T) {
-	t.Parallel()
-
-	store := &fakeStore{
-		arrays: []string{"old0", "old1"},
-		scanOutput: "ARRAY /dev/md1 metadata=1.2 UUID=uuid-1 name=one\n" +
-			"ignored line\n" +
-			"ARRAY /dev/md2 metadata=1.2 UUID=uuid-2 name=two\n",
+func (s *fakeStore) Update(_ context.Context, a []Array, r string) error {
+	s.events = append(s.events, "update")
+	if s.updateErr != nil {
+		return s.updateErr
 	}
-
+	s.upserts = append([]Array(nil), a...)
+	s.removed = r
+	return nil
+}
+func (s *fakeStore) Enable(context.Context) error {
+	s.events = append(s.events, "enable")
+	return s.enableErr
+}
+func (s *fakeStore) Restart(context.Context) error {
+	s.events = append(s.events, "restart")
+	return s.restartErr
+}
+func (s *fakeStore) VerifyActive(_ context.Context, uuids []string) error {
+	s.events = append(s.events, "verify-active")
+	return s.verifyErr
+}
+func TestGenerateValidatesScanBeforeAtomicUpdate(t *testing.T) {
+	store := &fakeStore{scanOutput: "ARRAY /dev/md1 metadata=1.2 UUID=" + uuid1 + " name=one\n# comment\nARRAY /dev/md2 UUID=" + uuid2}
 	if err := NewService(store).Generate(context.Background()); err != nil {
-		t.Fatalf("Generate returned error: %v", err)
+		t.Fatal(err)
 	}
-
-	want := []string{
-		"load",
-		"arrays",
-		"delete",
-		"delete",
-		"scan",
-		"add:/dev/md1:uuid-1",
-		"add:/dev/md2:uuid-2",
-		"commit",
-		"enable",
-	}
-	if !reflect.DeepEqual(store.events, want) {
-		t.Fatalf("unexpected events:\nwant=%#v\ngot=%#v", want, store.events)
+	if !reflect.DeepEqual(store.events, []string{"scan", "current", "update", "enable"}) || len(store.upserts) != 2 {
+		t.Fatal(store.events, store.upserts)
 	}
 }
-
-func TestGenerateWrapsStoreErrors(t *testing.T) {
-	t.Parallel()
-
-	cases := []struct {
-		name string
-		init func(*fakeStore)
-		want string
-	}{
-		{name: "load", init: func(s *fakeStore) { s.loadErr = errors.New("failed") }, want: "获取mdadm配置文件失败"},
-		{name: "delete", init: func(s *fakeStore) { s.arrays = []string{"old"}; s.deleteErr = errors.New("failed") }, want: "删除mdadm配置失败"},
-		{name: "scan", init: func(s *fakeStore) { s.scanErr = errors.New("failed") }, want: "mdadm -Ds 命令出错"},
-		{name: "add", init: func(s *fakeStore) {
-			s.scanOutput = "ARRAY /dev/md1 metadata=1.2 UUID=uuid-1"
-			s.addErr = errors.New("failed")
-		}, want: "添加mdadm配置失败"},
-	}
-
-	for _, tc := range cases {
-		store := &fakeStore{}
-		tc.init(store)
-		err := NewService(store).Generate(context.Background())
-		if err == nil || err.Error() != tc.want {
-			t.Fatalf("%s: unexpected error want=%q got=%v", tc.name, tc.want, err)
+func TestInvalidOrFailedScanDoesNotChangeConfiguration(t *testing.T) {
+	for _, store := range []*fakeStore{{scanErr: errors.New("read failed")}, {scanOutput: "ARRAY /dev/md1 UUID=invalid"}, {scanOutput: "unexpected producer output"}, {scanOutput: "ARRAY /dev/md1 UUID=" + uuid1 + "\nARRAY /dev/md1 UUID=" + uuid2}} {
+		if err := NewService(store).Generate(context.Background()); err == nil || !reflect.DeepEqual(store.events, []string{"scan"}) {
+			t.Fatal(err, store.events)
 		}
 	}
 }
-
-func TestAutoFixRebuildsConfigFromDiscoveredUUIDs(t *testing.T) {
-	t.Parallel()
-
-	store := &fakeStore{
-		arrays:     []string{"old"},
-		uuidOutput: "uuid-1\nuuid-2",
-		freeMd:     []int{0, 2},
+func TestConfigurationAndServiceFailuresAreNotSuccessful(t *testing.T) {
+	for _, stage := range []string{"update", "enable", "restart"} {
+		cause := errors.New("injected " + stage)
+		store := &fakeStore{scanOutput: "ARRAY /dev/md1 UUID=" + uuid1, uuidOutput: uuid1, freeMd: []int{1}}
+		var err error
+		switch stage {
+		case "update":
+			store.updateErr = cause
+			err = NewService(store).Generate(context.Background())
+		case "enable":
+			store.enableErr = cause
+			err = NewService(store).Generate(context.Background())
+		case "restart":
+			store.restartErr = cause
+			err = NewService(store).AutoFix(context.Background())
+		}
+		if !errors.Is(err, cause) || store.events[len(store.events)-1] != stage {
+			t.Fatal(stage, err, store.events)
+		}
 	}
-
+}
+func TestAutofixPreservesExistingUUIDPositionsAndDeduplicatesDiscovery(t *testing.T) {
+	store := &fakeStore{arrays: []Array{{Device: "/dev/md3", UUID: uuid1}}, uuidOutput: uuid1 + "\n" + uuid2 + "\n" + uuid1 + "\n", freeMd: []int{4}}
 	if err := NewService(store).AutoFix(context.Background()); err != nil {
-		t.Fatalf("AutoFix returned error: %v", err)
+		t.Fatal(err)
 	}
-
-	want := []string{
-		"uuids",
-		"load",
-		"arrays",
-		"delete",
-		"find",
-		"add:/dev/md0:uuid-1",
-		"find",
-		"add:/dev/md2:uuid-2",
-		"commit",
-		"restart",
+	if !reflect.DeepEqual(store.upserts, []Array{{Device: "/dev/md3", UUID: uuid1}, {Device: "/dev/md4", UUID: uuid2}}) {
+		t.Fatal(store.upserts)
 	}
-	if !reflect.DeepEqual(store.events, want) {
-		t.Fatalf("unexpected events:\nwant=%#v\ngot=%#v", want, store.events)
+	if !reflect.DeepEqual(store.events, []string{"uuids", "current", "find", "update", "restart", "verify-active"}) {
+		t.Fatal(store.events)
+	}
+}
+func TestAutofixRejectsEmptyInvalidAndInsufficientSlotsWithoutWrites(t *testing.T) {
+	for _, store := range []*fakeStore{{uuidOutput: "\n"}, {uuidOutput: "invalid"}, {uuidOutput: uuid1 + "\n" + uuid2, freeMd: []int{0, -1}}, {uuidErr: errors.New("block info failed")}, {uuidOutput: uuid1, currentErr: errors.New("config failed")}} {
+		if err := NewService(store).AutoFix(context.Background()); err == nil {
+			t.Fatal("bad discovery accepted")
+		}
+		for _, event := range store.events {
+			if event == "update" || event == "restart" {
+				t.Fatal("failed discovery mutated configuration", store.events)
+			}
+		}
+	}
+}
+func TestUUIDRepresentationsNormalizeWithoutChangingIdentity(t *testing.T) {
+	normalized, err := NormalizeUUID("11111111-2222-2222-3333-333344444444")
+	if err != nil || normalized != uuid1 {
+		t.Fatal(normalized, err)
+	}
+	for _, value := range []string{"", "uuid-1", "11111111:22222222:33333333:4444444g", "/dev/md0; reboot"} {
+		if _, err = NormalizeUUID(value); err == nil {
+			t.Fatal(value)
+		}
+	}
+	if _, err = NormalizeArray(Array{Device: "/dev/sda", UUID: uuid1}); err == nil {
+		t.Fatal("physical disk was accepted as MD output")
+	}
+}
+func TestGeneratePassesOnlyConfirmedRemovalUUID(t *testing.T) {
+	store := &fakeStore{}
+	if err := NewService(store).Generate(context.Background(), strings.ReplaceAll(uuid1, ":", "")); err != nil || store.removed != uuid1 {
+		t.Fatal(err, store.removed)
 	}
 }
 
-func TestAutoFixStopsWhenNoMdDeviceIsAvailable(t *testing.T) {
-	t.Parallel()
-
-	store := &fakeStore{
-		uuidOutput: "uuid-1\nuuid-2",
-		freeMd:     []int{-1},
+func TestGenerateKeepsSavedNamedDeviceForExistingActiveUUID(t *testing.T) {
+	store := &fakeStore{arrays: []Array{{Device: "/dev/md/data", UUID: uuid1}}, scanOutput: "ARRAY /dev/md127 UUID=" + uuid1 + "\nARRAY /dev/md2 UUID=" + uuid2}
+	if err := NewService(store).Generate(context.Background()); err != nil {
+		t.Fatal(err)
 	}
-
-	if err := NewService(store).AutoFix(context.Background()); err != nil {
-		t.Fatalf("AutoFix returned error: %v", err)
+	if !reflect.DeepEqual(store.upserts, []Array{{Device: "/dev/md/data", UUID: uuid1}, {Device: "/dev/md2", UUID: uuid2}}) {
+		t.Fatal("scan changed an existing saved path", store.upserts)
 	}
-
-	want := []string{"uuids", "load", "arrays", "find", "commit", "restart"}
-	if !reflect.DeepEqual(store.events, want) {
-		t.Fatalf("unexpected events:\nwant=%#v\ngot=%#v", want, store.events)
+}
+func TestAutofixZeroExitWithMissingActualArrayReportsPartialCompletion(t *testing.T) {
+	cause := errors.New("expected UUID absent in kernel")
+	store := &fakeStore{uuidOutput: uuid1, freeMd: []int{2}, verifyErr: cause}
+	err := NewService(store).AutoFix(context.Background())
+	if !errors.Is(err, cause) || !strings.Contains(err.Error(), "PARTIAL_RAID_AUTOFIX") || len(store.upserts) != 1 || store.events[len(store.events)-1] != "verify-active" {
+		t.Fatal(err, store.events, store.upserts)
 	}
 }
 
-func TestAutoFixWrapsErrors(t *testing.T) {
-	t.Parallel()
-
-	uuidStore := &fakeStore{uuidErr: errors.New("failed")}
-	err := NewService(uuidStore).AutoFix(context.Background())
-	if err == nil || err.Error() != "获取raid分区信息失败" {
-		t.Fatalf("unexpected uuid error: %v", err)
-	}
-
-	addStore := &fakeStore{
-		uuidOutput: "uuid-1",
-		freeMd:     []int{0},
-		addErr:     errors.New("failed"),
-	}
-	err = NewService(addStore).AutoFix(context.Background())
-	if err == nil || err.Error() != "添加mdadm配置失败" {
-		t.Fatalf("unexpected add error: %v", err)
+func TestGeneratePreservesConfigurationWhenCurrentReadFailsAfterValidScan(t *testing.T) {
+	cause := errors.New("saved configuration unreadable")
+	store := &fakeStore{scanOutput: "ARRAY /dev/md2 UUID=" + uuid1, currentErr: cause}
+	err := NewService(store).Generate(context.Background())
+	if !errors.Is(err, cause) || !reflect.DeepEqual(store.events, []string{"scan", "current"}) {
+		t.Fatal(err, store.events)
 	}
 }

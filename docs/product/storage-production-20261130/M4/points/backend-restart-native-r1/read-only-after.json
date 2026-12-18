@@ -1,0 +1,79 @@
+{
+  "task": {
+    "id": "98e74cb507772c7a3290097303d0c98fa03b0d7a5845d162e9c34903715ea34a",
+    "state": "succeeded",
+    "steps": [
+      {
+        "name": "由所属模块执行并核对恢复点结果",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "所属模块操作已接收：be46be0391a46dcb322d1a972add70db",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "创建当前根卷的只读恢复点并核实解除",
+        "state": "succeeded"
+      }
+    ],
+    "response": {
+      "point": {
+        "id": "be46be0391a46dcb322d1a972add70db",
+        "sourceId": "419e0beb65c70cd1f323772d",
+        "owner": "system",
+        "name": "重启对账前",
+        "state": "available",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T03:34:45.786358846Z"
+      }
+    }
+  },
+  "points": [
+    {
+      "id": "59c05fc474a7dd734110e44caade4adc",
+      "state": "available",
+      "consistency": "filesystem",
+      "freezeState": "released"
+    },
+    {
+      "id": "f7bd0c181eebfb802965a860f99f9bb0",
+      "state": "available",
+      "consistency": "filesystem",
+      "freezeState": "released"
+    },
+    {
+      "id": "0fc89cf38ce5e5d86ba136b86c0655f0",
+      "state": "available",
+      "consistency": "filesystem",
+      "freezeState": "released"
+    },
+    {
+      "id": "8ef6af654245ac35aba2db9f78b24dae",
+      "state": "unverified",
+      "consistency": "unknown",
+      "freezeState": "recovered"
+    },
+    {
+      "id": "7694a04a7f11e86852b94bf9a2c3f9a6",
+      "state": "available",
+      "consistency": "filesystem",
+      "freezeState": "released"
+    },
+    {
+      "id": "98fd14b90bf069c91021a17a94e0036c",
+      "state": "available",
+      "consistency": "filesystem",
+      "freezeState": "released"
+    },
+    {
+      "id": "be46be0391a46dcb322d1a972add70db",
+      "state": "available",
+      "consistency": "filesystem",
+      "freezeState": "released"
+    }
+  ],
+  "canonicalLockIdentity": "2051:431:0:600\n2051:431:0:600"
+}

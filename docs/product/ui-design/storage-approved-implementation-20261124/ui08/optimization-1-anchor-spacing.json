@@ -1,0 +1,147 @@
+{
+  "scope": "same design model projected into an explicitly simulated production inventory; not real-device qualification",
+  "checks": [
+    "1440/light: same-data navigation/pool anchors within 12px; direct selection; explicit volume table/cards; focused detail; 3 background reads preserve exact node/value/selection/focus/geometry",
+    "1440/dark: same-data navigation/pool anchors within 12px; direct selection; explicit volume table/cards; focused detail; 3 background reads preserve exact node/value/selection/focus/geometry"
+  ],
+  "comparisons": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "expected": [
+        {
+          "x": 237,
+          "y": 216.78125,
+          "width": 1166,
+          "height": 57
+        },
+        {
+          "x": 237,
+          "y": 368.78125,
+          "width": 1166,
+          "height": 75.390625
+        },
+        {
+          "x": 237,
+          "y": 464.171875,
+          "width": 1166,
+          "height": 577.5625
+        }
+      ],
+      "actual": [
+        {
+          "x": 237,
+          "y": 216.78125,
+          "width": 1166,
+          "height": 57
+        },
+        {
+          "x": 237,
+          "y": 368.96875,
+          "width": 1166,
+          "height": 81.796875
+        },
+        {
+          "x": 237,
+          "y": 470.765625,
+          "width": 1166,
+          "height": 584.546875
+        }
+      ],
+      "differences": "Application reference is labelled readiness-unverified instead of inventing application runtime readiness."
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "expected": [
+        {
+          "x": 237,
+          "y": 216.78125,
+          "width": 1166,
+          "height": 57
+        },
+        {
+          "x": 237,
+          "y": 368.78125,
+          "width": 1166,
+          "height": 75.390625
+        },
+        {
+          "x": 237,
+          "y": 464.171875,
+          "width": 1166,
+          "height": 577.5625
+        }
+      ],
+      "actual": [
+        {
+          "x": 237,
+          "y": 216.78125,
+          "width": 1166,
+          "height": 57
+        },
+        {
+          "x": 237,
+          "y": 368.96875,
+          "width": 1166,
+          "height": 81.796875
+        },
+        {
+          "x": 237,
+          "y": 470.765625,
+          "width": 1166,
+          "height": 584.546875
+        }
+      ],
+      "differences": "Application reference is labelled readiness-unverified instead of inventing application runtime readiness."
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "expected": [
+        {
+          "x": 225,
+          "y": 216.78125,
+          "width": 518,
+          "height": 49
+        },
+        {
+          "x": 225,
+          "y": 356.78125,
+          "width": 518,
+          "height": 75.390625
+        },
+        {
+          "x": 225,
+          "y": 452.171875,
+          "width": 518,
+          "height": 567.5625
+        }
+      ],
+      "actual": [
+        {
+          "x": 225,
+          "y": 216.78125,
+          "width": 518,
+          "height": 57
+        },
+        {
+          "x": 225,
+          "y": 368.96875,
+          "width": 518,
+          "height": 81.796875
+        },
+        {
+          "x": 225,
+          "y": 470.765625,
+          "width": 518,
+          "height": 768.515625
+        }
+      ],
+      "differences": "Application reference is labelled readiness-unverified instead of inventing application runtime readiness."
+    }
+  ],
+  "errors": [],
+  "status": "failed",
+  "failure": "AssertionError [ERR_ASSERTION]: anchor y 768/1: 356.78125 vs 368.96875\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-approved-ui-review.cjs:16:1632"
+}

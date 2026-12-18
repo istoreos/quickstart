@@ -1,0 +1,24 @@
+{
+  "status": "readonly-next-gate-runtime-prerequisites-only",
+  "facts": "incus:/usr/bin/incus\nincusd:/usr/sbin/incusd\nlxc:lighthost\nincus - 6.0.6-r3\nlighthost - 0.3.0-r88\nlighthost-dhcp-release - 2.90-r1\nlighthost-qemu-firmware - 202302-r2\nlighthost-spice-console - 0.3.0-r87\nlighthost-ui - 0.3.0-r87.2\n",
+  "packageInstalls": 0,
+  "storageApplies": 0,
+  "consumerAcceptance": false,
+  "contractFacts": "absent:/etc/lighthost/runtime.env\n-rwxr-xr-x    1 root     root         10494 Oct 15 22:35 /etc/init.d/lighthost\nabsent:/etc/init.d/lighthost-incus\nabsent:/var/run/lighthost/http.sock\nabsent:/var/run/lighthost/storage.sock\n",
+  "interpretation": "native Incus and old LightHost packages exist; paired management runtime and owner protocol must be verified separately",
+  "productionStatus": {
+    "state": null,
+    "ready": false,
+    "canPlan": false,
+    "reason": "LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先完成LightHost配套运行时安装",
+    "ownerURL": "/apps/lighthost/",
+    "returnTo": "/storage?tab=pools"
+  },
+  "pairedRuntimeQualified": false,
+  "nativeBinariesPresent": true,
+  "missing": [
+    "/etc/lighthost/runtime.env",
+    "/etc/init.d/lighthost-incus"
+  ],
+  "nextGate": "owner runtime package and onboarding protocol; generic page must stay disabled until qualified"
+}

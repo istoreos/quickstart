@@ -1,0 +1,75 @@
+{
+  "status": "stopped-third-round-readonly-evidence-only",
+  "checks": {
+    "sameBoot": true,
+    "rootUnchanged": true,
+    "pointsUnchanged": true,
+    "registryUnchanged": true,
+    "controlBytesUnchanged": true,
+    "maintenanceAbsent": true,
+    "fixtureBytesPreserved": true,
+    "filesPreserved": true
+  },
+  "sandboxStatus": {
+    "state": "running",
+    "association": {
+      "name": "vol_c163425bbd3f928127d26ece",
+      "bytes": "4294967296",
+      "resourceId": "lv:Hvbagu-ybyp-771U-uavu-JZG9-LHNP-o629Fg",
+      "volumeId": "c163425bbd3f928127d26ece",
+      "taskId": "073292e7708fbd9c56ca5c96b67667b62116cf8141a5618d7689662fb8bb50a5",
+      "taskState": "succeeded",
+      "phase": "active",
+      "reason": "当前启动与原沙箱卷已核实"
+    },
+    "readState": "fresh",
+    "bootId": "0017af7f-4ae8-4dc9-8327-b9db1be558cd",
+    "sampledAt": "2026-12-01T23:54:00.16379167Z",
+    "current": {
+      "name": "vol_c163425bbd3f928127d26ece",
+      "path": "/dev/dm-4",
+      "identityReliable": true,
+      "kind": "managed-lv",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "253:4",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:4ce689fbac9b3fcb1b83f82cb1373a3f",
+      "resourceId": "lv:Hvbagu-ybyp-771U-uavu-JZG9-LHNP-o629Fg",
+      "uuid": "9d4c5426-e374-432e-ad66-6bfd93c26718",
+      "lvUuid": "Hvbagu-ybyp-771U-uavu-JZG9-LHNP-o629Fg",
+      "vgUuid": "kT020t-jMXb-4rgy-NFMw-39o2-gL4r-nW48ir",
+      "capacity": {
+        "blockBytes": "4294967296",
+        "filesystemBytes": "4294967296",
+        "usedBytes": "1572864",
+        "availableBytes": "3910582272",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-12-01T23:54:00.16379167Z"
+      }
+    },
+    "candidates": [],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+    "resumeReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+    "pointReason": "",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 重置与回写尚未开放",
+    "exitReason": "",
+    "reenterReason": "SANDBOX_REENTER_UNAVAILABLE: 当前后端或固件尚未核实重新开启能力",
+    "releaseReason": "SANDBOX_RELEASE_UNAVAILABLE: 当前后端尚未核实解除关联能力",
+    "resetReason": "FSTAB_PENDING_UNKNOWN: 无法核对未提交的挂载变更"
+  },
+  "configurationHashes": "64a5e510ecb619cc5c033f55a81240a9dd0f771a946d216b623aa38479eae286  /etc/config/fstab\ndd4af2c6e75dcb3959af6ef24228ce6ec5aa12bde966098bcedb0480a82217c5  /overlay/upper/etc/config/fstab\n",
+  "controlProof": "3e042ea0dacba051990dade06e0abef78df74ad0fa5eb936fd3ce50c6be611b9  /overlay/upper/etc/quickstart/storage/root-points.json\n499b3e1dd63f45ab3e6b697e954dcf8ea59db5c2a5fb7b9a0470af2a659b0aa2  /overlay/upper/etc/quickstart/storage/system-volumes.json\n1d3d737f79d8fa2aac9176d473ac1b1440c740e121fe597cb2963b3e92a90381  /overlay/upper/etc/quickstart/storage/tasks/073292e7708fbd9c56ca5c96b67667b62116cf8141a5618d7689662fb8bb50a5.json\nf856ace62177f1c77efafc971a217c729365c8949c79ebd1969e71109e3ed7a2  /rom/usr/share/quickstart/root-sandbox.json\n6dada79a704b7527650aa9cf73c9a674832c40b03f27419e3cf848067dbabd23  /rom/usr/libexec/quickstart-storage-guard\n2fa8c4441f65de84c5e8aa431ed655990bfd4cbe5983c64c6919ad75dee3a9c1  /ext_overlay/.quickstart-root.json\n",
+  "fileProof": "f26a91a0285ebf92c53040f9a9eb1f0e0728ed17cf31ee6a4201e384ce5a6dd2  /root/qs-f4c-root-change\nf26a91a0285ebf92c53040f9a9eb1f0e0728ed17cf31ee6a4201e384ce5a6dd2  /root/qs-f4c-root-link\n8baeaa42d9cf51f8639e2a62405a16c5d4d3624cb5815ed0feba6a180bfce0ff  /mnt/f4c-before/f4c-peer\nf0da08c5acc8731fbb9c4c7dcd2d90f4219f8492eec2d0cb67cff87191c6b205  /mnt/f4c-new/f4c-new-peer\n",
+  "resetApplyCount": 0,
+  "rebootRequests": 0,
+  "scope": "invalid syntax fixture preserved; no fixture restoration, plan retry or source writes after failure"
+}

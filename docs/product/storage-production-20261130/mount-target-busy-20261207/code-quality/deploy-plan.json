@@ -1,0 +1,14 @@
+{
+  "installer": "scripts/ops/install-candidate-remote.sh",
+  "orchestrator": "scripts/ops/storage-mount-naming-install.py",
+  "orchestratorSHA256": "5527d54d137c09a2b4440ccef15f68b0c9874a9652337d8283727585c4eededd",
+  "overrides": {
+    "OUT = ROOT / 'install-r1'": "OUT = ROOT / 'code-quality/deploy-r1'",
+    "BIN = WORK / 'mount-target-busy-20261207/bin'": "BIN = WORK / 'mount-target-busy-20261207/bin-45399118'",
+    "installed_manifest['git_sha'].startswith('6d210d92')": "installed_manifest['git_sha'].startswith('2f285d2d')"
+  },
+  "candidateSource": "45399118",
+  "expectedInstalledSource": "2f285d2d",
+  "taskCount": 36,
+  "scope": "same canonical paired installation under global writer lock; preserve current Web and storage baseline; no SDK, storage apply or reboot"
+}

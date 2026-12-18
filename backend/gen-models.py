@@ -1,3 +1,11 @@
+import sys
+if '--storage' in sys.argv:
+    from pathlib import Path
+    import subprocess
+    subprocess.run([sys.executable, str(Path(__file__).with_name('gen-storage-models.py')),
+                    *[v for v in sys.argv[1:] if v != '--storage']], check=True)
+    raise SystemExit(0)
+
 from os import walk, system, remove, path, environ
 import codecs
 
@@ -45,7 +53,7 @@ for p in path_to_remove:
     if path.exists(mypath + p):
         remove(mypath + "/unix_drive_do_mount.go")
 
-path_to_ignore = {"file_basic_sort.go"}
+path_to_ignore = {"file_basic_sort.go", "storage.gen.go"}
 
 f = []
 for (dirpath, dirnames, filenames) in walk(mypath):

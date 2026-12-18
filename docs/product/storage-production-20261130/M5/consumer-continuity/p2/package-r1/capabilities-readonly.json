@@ -1,0 +1,440 @@
+{
+  "status": "readonly-post-native-package-upgrade-capabilities",
+  "storageApplyCount": 0,
+  "disks": [
+    {
+      "id": "disk:f42810e0bf51a8d433d74b68b8ab84f5",
+      "currentPath": "/dev/sda",
+      "identity": {
+        "key": "/dev/sda",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "protected": true,
+      "protectionReasons": null,
+      "readState": "fresh",
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_LAYOUT_REQUIRED: 重新规划整盘需明确整盘清空与分区表影响"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "FILESYSTEM_IDENTITY_UNKNOWN: 子文件系统UUID未核实"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "RANGE_UNKNOWN: 实际扇区范围尚未核实"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "RANGE_UNKNOWN: 实际扇区范围尚未核实"
+            }
+          ]
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "LVM_UNAVAILABLE",
+              "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+            }
+          ]
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "SYSTEM_PROTECTED",
+              "message": "SYSTEM_PROTECTED: 系统使用中的范围受保护"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disk:16b3afac2bcb453184a2051b421655d0",
+      "currentPath": "/dev/nvme1n1",
+      "identity": {
+        "key": "serial:QS-M5-CONSUMER-UI",
+        "reliable": true,
+        "serial": "QS-M5-CONSUMER-UI"
+      },
+      "protected": false,
+      "protectionReasons": null,
+      "readState": "fresh",
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "prepare",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": true,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "id": "disk:1c3bbaf39ac943320d0942670b40fd86",
+      "currentPath": "/dev/nvme0n1",
+      "identity": {
+        "key": "serial:QS-M5-CONSUMER-BATCH",
+        "reliable": true,
+        "serial": "QS-M5-CONSUMER-BATCH"
+      },
+      "protected": false,
+      "protectionReasons": null,
+      "readState": "fresh",
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "prepare",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": true,
+          "reasons": []
+        }
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "feature": "partition",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "ext4",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "ext4grow",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "mount",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "persistent-mount",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "lvm",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "raid",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "smart",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "smart-monitor",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "sandbox",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "lighthost",
+      "state": "unknown",
+      "reasonCode": "OWNER_NOT_READY",
+      "message": "LightHost 已安装，所有者服务尚未就绪",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "lvm-file-lock",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "本机VG文件锁已核实；LV扩容在同一VG锁内核对UUID并执行",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "ext4-mount",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "内核已报告EXT4文件系统",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "ext4-online-grow",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "内核已报告EXT4在线扩容能力；操作前仍核实文件系统和权限",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "files-ui",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "sharing-ui",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "thin",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "内核已报告 thin-pool target",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "thin-check",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已核实LVM配置的thin元数据检查工具",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "thin-size",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "thin-monitor",
+      "state": "missing",
+      "reasonCode": "THIN_MONITOR_MISSING",
+      "message": "未检测到thin-pool事件监控进程；不能承诺自动扩展",
+      "nextAction": "核对目标固件的LVM监控组件",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "raid:linear",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "内核已加载该 RAID personality",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "raid:raid0",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "内核已加载该 RAID personality",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "raid:raid1",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "内核已加载该 RAID personality",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "raid:raid5",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "内核已加载该 RAID personality",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "raid:raid6",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "内核已加载该 RAID personality",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "raid:raid10",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "内核已加载该 RAID personality",
+      "sampledAt": "2026-12-03T01:30:55.067724798Z"
+    },
+    {
+      "feature": "authorization",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "当前会话获准管理存储",
+      "sampledAt": "2026-12-03T01:30:55.420096902Z"
+    }
+  ]
+}

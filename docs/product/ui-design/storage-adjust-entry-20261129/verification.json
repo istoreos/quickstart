@@ -1,0 +1,93 @@
+{
+  "status": "passed-design-only-awaiting-human-review",
+  "optimizationCount": 2,
+  "cycles": 3,
+  "scope": "5180 A memory prototype only; no production deployment or physical/VM disk writes",
+  "browser": {
+    "main": {
+      "status": "passed-design-only",
+      "checks": 308,
+      "screens": 32,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "round-3/review.json"
+    },
+    "names": {
+      "status": "passed-design-only",
+      "checks": 268,
+      "screens": 28,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "name-regression/review.json"
+    },
+    "exit": {
+      "status": "passed-design-only",
+      "checks": 184,
+      "screens": 16,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "exit-regression-final/review.json"
+    },
+    "home": {
+      "status": "passed-design-only",
+      "checks": 164,
+      "screens": 20,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "home-regression/review.json"
+    },
+    "selection": {
+      "status": "passed-design-only",
+      "checks": 440,
+      "screens": 36,
+      "errors": [],
+      "network": [],
+      "failures": [],
+      "evidence": "selection-regression/review.json"
+    }
+  },
+  "models": {
+    "scope": {
+      "checks": 13,
+      "failures": [],
+      "evidence": "round-1/model.json"
+    },
+    "names": {
+      "checks": 8,
+      "failures": [],
+      "evidence": "name-model/model.json"
+    }
+  },
+  "totalBrowserChecks": 1364,
+  "totalScreens": 132,
+  "totalModelGroups": 21,
+  "typecheck": "passed",
+  "designBuild": "passed",
+  "diffWhitespaceCheck": "passed",
+  "protectedHomeGitBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "sourceSha256": {
+    "StorageDiskScopePrototype.vue": "061c762d84df5ea5d6e4af1d0e6fcd3937082c6a966706a8b04dec3cb7b1b2d6",
+    "StorageDiskFlowPrototype.vue": "0f0bf2952f251743de21ea50582eab17dfbd49b3b578a3da2668e999d2278514",
+    "StorageDiskManagerPrototype.vue": "eccbfb8ff494553dfdb49f839ed6ee952e14bc370853055b00d1361e3125b799",
+    "storageDiskEditorPrototype.ts": "ee2d8031e8697eb8b1739db9d9196b822b8acc793a4030ec9e7939e337733f44",
+    "StorageHomeSummaryPrototype.vue": "b291daacbf51f29aaeacc8f56ff76122a790ae7da933d42aaa648d3430e9b5d7"
+  },
+  "manualVisualReview": [
+    "round-3/unmount-failed-390-light.png",
+    "round-3/SDB-select-space-390-dark.png",
+    "round-3/unmount-failed-1440-light.png",
+    "round-2/ordinary-choose-operation-1440-light.png"
+  ],
+  "notes": [
+    "Initial failed browser checks read hidden collapsed content, used unformatted capacity labels and supplied duplicate scene parameters; all artifacts preserved.",
+    "Round-2 automation passed but manual review found the mobile unmount error could be hidden under the fixed footer. Round-3 checks error position and source layout folding.",
+    "Names, selection, home regressions and model checks ran before the last presentation/focus refinement; no underlying qualification or executor logic changed afterward. Exit regression reran against the final build.",
+    "Object restrictions are shared between selection and preparation. Pinned scopes cannot fall back to whole-disk or switch to siblings.",
+    "LightHost uses an existing design handoff inside the same dialog; no real owner release or Incus modification is simulated.",
+    "Live kernel partition-table reread and real storage protocol qualification are explicitly out of scope."
+  ]
+}

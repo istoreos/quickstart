@@ -30,11 +30,13 @@ func (service *Service) StartTest(ctx context.Context, req models.SmartTestReque
 	stdout, _, err := service.store.OutputWithErr(ctx, []string{
 		fmt.Sprintf("smartctl -t %v %v", utils.ShellQuote(req.Type), utils.ShellQuote(req.DevicePath)),
 	})
-	model := models.SmartTestResponseResult{}
+	model := models.SmartTestResponseResult{State: "submitted", Result: "自检请求已提交；尚未完成，请查看自检日志"}
 	if err != nil {
-		model.Result = "磁盘测试正在运行\n" + stdout
-	} else {
-		model.Result = "磁盘检测运行成功"
+		if strings.Contains(strings.ToLower(stdout), "already in progress") {
+			model.State, model.Result = "running", "设备报告自检正在运行\n"+stdout
+		} else {
+			return nil, fmt.Errorf("自检请求失败，未确认开始: %w; %s", err, stdout)
+		}
 	}
 	return &models.SmartTestResponse{Result: &model}, nil
 }

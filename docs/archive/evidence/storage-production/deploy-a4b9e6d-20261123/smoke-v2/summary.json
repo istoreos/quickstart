@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "target": "http://192.168.30.7",
+  "scope": "deployed production assets and authenticated LuCI; read-only, no mocked API responses",
+  "checks": [
+    "真实 LuCI 认证库存/恢复点/备份读取成功；原 VM 点和已验证备份保留；正式备份引擎可用",
+    "无登录态无法读取存储 API",
+    "首页管理硬盘按钮进入正式工作台",
+    "四个工作区切换使用已部署正式组件与真实 GET",
+    "真实资源详情手机全宽抽屉可打开、关闭",
+    "原 RAID 与 S.M.A.R.T. LuCI 地址仍加载"
+  ],
+  "errors": [],
+  "blockedWrites": []
+}

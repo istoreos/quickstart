@@ -1,0 +1,119 @@
+{
+  "status": "stopped-preserve-K2-original-volume-and-receipts",
+  "phase": "volume-partial",
+  "round": 1,
+  "bootId": "7ac53dfb-fadd-44f2-812d-a7cd822284e0",
+  "tasks": [
+    {
+      "label": "create-only-new-raw-128MiB-volume",
+      "id": "716bc2bed93758dc1a58096d5bc764107a51cfe0261188651d413fccbc2ed0d1",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "create-only-new-raw-128MiB-volume: exact original task/key/terminal bytes on repeat"
+  ],
+  "newSubmissions": 1,
+  "sameKeyPosts": 1,
+  "systemReboots": 0,
+  "scope": "new owned 128MiB LV only; real filesystem and actual target-occupancy guard",
+  "hostBefore": {
+    "status": "running",
+    "pid": 772081,
+    "thinPool": {
+      "active": 1,
+      "avail": 61746520995,
+      "content": "rootdir,images",
+      "enabled": 1,
+      "shared": 0,
+      "total": 164525768704,
+      "type": "lvmthin",
+      "used": 102779247709
+    },
+    "errors": {
+      "efidisk0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "pflash0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi1": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 3,
+        "failed_zone_append_operations": 0
+      },
+      "scsi2": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi3": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      }
+    }
+  },
+  "watcherSHA256": "9f6f1d21ff0988b9ba551e5d8cfc29e352ba9b94167fabdc28d6e0a208489d04",
+  "phaseStage": "read-only-original-pool",
+  "error": "AssertionError: "
+}

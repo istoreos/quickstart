@@ -2,18 +2,18 @@ package service
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"os"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/istoreos/quickstart/backend/models"
 	"github.com/istoreos/quickstart/backend/modules/nas/diskstatus"
 	"github.com/istoreos/quickstart/backend/modules/nas/partedinfo"
 	"github.com/istoreos/quickstart/backend/modules/raid/inventory"
-	"github.com/istoreos/quickstart/backend/modules/raid/writecommands"
 	"github.com/istoreos/quickstart/backend/utils"
+	"golang.org/x/sys/unix"
 )
 
 type partedInfoStore struct{}
@@ -136,11 +136,22 @@ func (store partedInfoStore) MarkMountedPartition(ctx context.Context, disk *mod
 }
 
 func get_partition_usage(partition string) (string, string, string) {
-	out, _ := utils.BatchOutputCmd(context.Background(), "df "+utils.ShellQuote("/dev/"+partition)+" | grep -m1 '^/dev/'", 0)
+	// A pinned RAID mount may be reported by df as /proc/self/fd/N. Filtering
+	// for /dev/ silently turned its real usage into 0 B in the legacy reader.
+	out, _ := utils.BatchOutputCmd(context.Background(), "df -k "+utils.ShellQuote("/dev/"+partition), 0)
 	return inventory.ParsePartitionUsage(string(out))
 }
 
 func get_mount_point(partition string) string {
+	var stat unix.Stat_t
+	if err := unix.Stat("/dev/"+partition, &stat); err == nil && stat.Mode&unix.S_IFMT == unix.S_IFBLK {
+		if raw, readErr := os.ReadFile("/proc/self/mountinfo"); readErr == nil {
+			device := strconv.FormatUint(uint64(unix.Major(uint64(stat.Rdev))), 10) + ":" + strconv.FormatUint(uint64(unix.Minor(uint64(stat.Rdev))), 10)
+			if mountPoint := inventory.ParseMountInfoPoint(string(raw), device); mountPoint != "" {
+				return mountPoint
+			}
+		}
+	}
 	out, _ := utils.BatchOutputCmd(context.Background(), "mount", 0)
 	mountPoint := inventory.ParseMountPoint(string(out), partition)
 	if mountPoint != "" {
@@ -190,21 +201,4 @@ func matchStringOnce(str string, pattern string) []string {
 	reg := regexp.MustCompile(pattern)
 	match := reg.FindStringSubmatch(str)
 	return match
-}
-
-// https://github.com/lisaac/luci-app-diskman/blob/6ba3005ebdf1faabc7e0c4889c95caa3c153cafb/applications/luci-app-diskman/luasrc/model/diskman.lua#L525
-func gen_mdadm_config() error {
-	return newRaidMdadmConfigService().Generate(context.Background())
-}
-
-func makeRaidPart(device string) error {
-	cmdStr, err := writecommands.BuildRaidPartitionCommand(device)
-	if err != nil {
-		return err
-	}
-	_, err = utils.BatchOutputCmd(context.Background(), cmdStr, 0)
-	if err != nil {
-		return errors.New("make partition failed " + cmdStr)
-	}
-	return nil
 }

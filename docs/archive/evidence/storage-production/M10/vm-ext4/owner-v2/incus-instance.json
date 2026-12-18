@@ -1,0 +1,81 @@
+{
+  "architecture": "x86_64",
+  "config": {
+    "boot.autostart": "true",
+    "boot.host_shutdown_timeout": "30",
+    "image.description": "QuickStart M10 GPT EXT4 file-backup fixture",
+    "image.os": "Linux",
+    "image.requirements.secureboot": "false",
+    "limits.cpu": "1",
+    "limits.memory": "805306368",
+    "security.secureboot": "false",
+    "user.lighthost.create_source": "image",
+    "user.lighthost.environment_id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+    "volatile.apply_template": "create",
+    "volatile.base_image": "9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+    "volatile.cloud-init.instance-id": "b9956932-c5ca-40de-a677-6471ebecb166",
+    "volatile.uuid": "7825b653-860e-4775-8983-241c705c1995",
+    "volatile.uuid.generation": "7825b653-860e-4775-8983-241c705c1995"
+  },
+  "created_at": "2026-11-23T09:40:52.973829004Z",
+  "description": "",
+  "devices": {
+    "lan0": {
+      "hwaddr": "3a:36:d2:92:62:ad",
+      "name": "eth0",
+      "nictype": "bridged",
+      "parent": "lighthost-lan",
+      "type": "nic"
+    },
+    "root": {
+      "boot.priority": "20",
+      "path": "/",
+      "pool": "qs_host_8912884757e627c3",
+      "type": "disk"
+    }
+  },
+  "ephemeral": false,
+  "expanded_config": {
+    "boot.autostart": "true",
+    "boot.host_shutdown_timeout": "30",
+    "image.description": "QuickStart M10 GPT EXT4 file-backup fixture",
+    "image.os": "Linux",
+    "image.requirements.secureboot": "false",
+    "limits.cpu": "1",
+    "limits.memory": "805306368",
+    "security.secureboot": "false",
+    "user.lighthost.create_source": "image",
+    "user.lighthost.environment_id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+    "volatile.apply_template": "create",
+    "volatile.base_image": "9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+    "volatile.cloud-init.instance-id": "b9956932-c5ca-40de-a677-6471ebecb166",
+    "volatile.uuid": "7825b653-860e-4775-8983-241c705c1995",
+    "volatile.uuid.generation": "7825b653-860e-4775-8983-241c705c1995"
+  },
+  "expanded_devices": {
+    "lan0": {
+      "hwaddr": "3a:36:d2:92:62:ad",
+      "name": "eth0",
+      "nictype": "bridged",
+      "parent": "lighthost-lan",
+      "type": "nic"
+    },
+    "root": {
+      "boot.priority": "20",
+      "path": "/",
+      "pool": "qs_host_8912884757e627c3",
+      "type": "disk"
+    }
+  },
+  "last_used_at": "1970-01-01T00:00:00Z",
+  "location": "none",
+  "name": "lh-01a207c79f607b12894949ba7829090d",
+  "profiles": [
+    "default"
+  ],
+  "project": "default",
+  "stateful": false,
+  "status": "Stopped",
+  "status_code": 102,
+  "type": "virtual-machine"
+}

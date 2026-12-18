@@ -1,0 +1,33 @@
+{
+  "imageID": "361d18f6439990ad6bb2692e7fb245ff",
+  "disk": {
+    "id": "disk:76c79d17210556f55379a8db3e894eaa",
+    "readState": "fresh",
+    "identity": {
+      "key": "file-image:361d18f6439990ad6bb2692e7fb245ff",
+      "reliable": true
+    },
+    "currentPath": "/dev/loop41",
+    "partitionTable": null,
+    "protected": false,
+    "filesystem": null
+  },
+  "partitions": [],
+  "task": {
+    "id": "30981b2dc541a49492a153fef8ca218c10e7dfdcbbfbf1e2261121d0f35655ae",
+    "state": "failed",
+    "error": "执行失败；已完成步骤不会自动回滚",
+    "steps": [
+      {
+        "name": "应用已确认的整份硬盘调整方案",
+        "state": "failed",
+        "error": "RECOVERY_HOTPLUG_UNTRUSTED: 存储热插拔保护组件或父目录权限不可信，请修复 root 所有权及写权限；已有记录仍可查看"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "not-run"
+      }
+    ]
+  },
+  "hostEvidence": "readonly-host.txt"
+}

@@ -1,0 +1,83 @@
+{
+  "records": [
+    {
+      "version": 1,
+      "id": "35822a3d8cf67306904471408e38953a",
+      "source": {
+        "owner": "system",
+        "id": "c1d2c883530ce96b400eecba",
+        "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+        "name": "vol_c1d2c883530ce96b400eecba",
+        "kind": "system_ext4",
+        "generation": 1,
+        "consistency": "offline",
+        "coverage": [
+          "\u6240\u9009\u7cfb\u7edf\u5e94\u7528\u5377\u5185\u7684\u5168\u90e8 EXT4 \u6570\u636e"
+        ],
+        "exclusions": [
+          "\u5176\u4ed6\u5377\u3001\u5916\u90e8 bind mount \u548c\u8de8\u5377\u6570\u636e\u5e93\u4e00\u81f4\u6027"
+        ],
+        "blockedActions": {
+          "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: \u7cfb\u7edf\u5377\u514b\u9686\u5c1a\u672a\u5f00\u653e"
+        }
+      },
+      "point": {
+        "id": "5141ee41aa0acafb1515f42e95f0c574",
+        "sourceId": "c1d2c883530ce96b400eecba",
+        "owner": "system",
+        "name": "QuickStart M10 3d0a backup sample",
+        "state": "available",
+        "consistency": "offline",
+        "scope": "offline_ext4",
+        "createdAt": "2026-11-23T05:21:01.147311096Z"
+      },
+      "state": "ready",
+      "bootId": "8ebe0f03-3bce-4dd0-a84b-e7d29317c6ed",
+      "expiresAt": "2026-11-23T08:52:02.396931585Z",
+      "mountId": 119,
+      "mountDevice": "253:43",
+      "system": {
+        "point": {
+          "id": "5141ee41aa0acafb1515f42e95f0c574",
+          "sourceId": "c1d2c883530ce96b400eecba",
+          "owner": "system",
+          "name": "QuickStart M10 3d0a backup sample",
+          "state": "available",
+          "consistency": "offline",
+          "scope": "offline_ext4",
+          "createdAt": "2026-11-23T05:21:01.147311096Z"
+        },
+        "pool": {
+          "id": "9a43cbc1f3789cd89651620b_apps",
+          "source": {
+            "key": "disk:023c36d69b61ce40746d44dc807e0541:3ba6c83b-d798-419f-8325-2787f15c69ea",
+            "bytes": "872415232",
+            "sector": "4096",
+            "parentKey": "test-image:258e593a8523de5c853704ac0c1dadb5",
+            "start": "32768",
+            "length": "212992"
+          },
+          "tag": "quickstart.9a43cbc1f3789cd89651620b_apps",
+          "vgName": "qs_9a43cbc1f3789cd89651620b_apps",
+          "poolName": "apps",
+          "pvUUID": "xmXylu-3g2d-GxYe-JjPr-XG8u-g8dh-9ZyqZN",
+          "vgUUID": "C8ULof-YNj1-2j4N-sFRb-P6GC-72yU-ZP03D1",
+          "poolUUID": "TPlCCX-dOwK-XCs4-r0ep-PlFH-xeKw-svUB4i",
+          "state": "ready"
+        },
+        "volume": {
+          "id": "c1d2c883530ce96b400eecba",
+          "state": "ready",
+          "reservationBytes": "134217728",
+          "uuid": "VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+          "poolId": "9a43cbc1f3789cd89651620b_apps",
+          "name": "vol_c1d2c883530ce96b400eecba",
+          "purpose": "docker",
+          "fsUUID": "02b23017-1127-49a0-82e9-83453c2e8854"
+        },
+        "snapshotUuid": "2A0oHe-vpbo-8JTY-wRcG-5mVL-hCd1-kDuRLS",
+        "taskKey": "qs-point-95d25a24f198763873bfc322db50673199d5765978e78c58fb8cbbd669540f9b"
+      }
+    }
+  ]
+}

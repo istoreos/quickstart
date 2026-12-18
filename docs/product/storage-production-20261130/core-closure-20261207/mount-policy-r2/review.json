@@ -1,0 +1,134 @@
+{
+  "status": "passed-native-anonymous-mount-policy",
+  "phase": "mount-policy",
+  "round": 2,
+  "bootId": "7ac53dfb-fadd-44f2-812d-a7cd822284e0",
+  "tasks": [
+    {
+      "label": "preserve-existing-file-mount-original-key",
+      "id": "cab6994f92f234d0d42eee683909dcaecc5973632737b780ad903612dbaba761",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb1 · 挂载并验证真实文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb1 · 按UUID保存并核对仅本次挂载",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "original UUID, disabled policy, managed pool and preboot task bytes retained before fresh review",
+    "fresh plan is only a preserve-file mount with original UUID/path and false boot policy",
+    "preserve-existing-file-mount-original-key: exact original task/key/terminal bytes on repeat",
+    "real preserve-file remount retains UUID, file hash and hardlink inode without mkfs or LV action",
+    "actual mount now present while exact disabled fstab remains unchanged",
+    "no new host block failure counter or current-boot IO/EXT4/OOM error",
+    "system/boot/runtime disk UUIDs and network/Docker configuration unchanged",
+    "all preexisting task bytes retained"
+  ],
+  "newSubmissions": 1,
+  "sameKeyPosts": 1,
+  "systemReboots": 0,
+  "continuationOf": "mount-policy-r1/review.json",
+  "retained": {
+    "filesystemUUID": "b6a28011-59f0-4bf9-b085-be9484a2db1a",
+    "mountPoint": "/mnt/vio3-1",
+    "fileSHA256": "2ed00638e309165efb0b76d2b8f571b96bbfc9dc637933ed1f6e25ac49f0cf98",
+    "inode": "13:2",
+    "partitionBytes": "134217728"
+  },
+  "scope": "same original UUID/key, fresh confirmed current-boot plan; no create/format/reboot",
+  "phaseStage": "retained-for-installed-page-joint-review",
+  "originalLookup": "not-found",
+  "hostAfter": {
+    "status": "running",
+    "pid": 772081,
+    "thinPool": {
+      "active": 1,
+      "avail": 61779426149,
+      "content": "images,rootdir",
+      "enabled": 1,
+      "shared": 0,
+      "total": 164525768704,
+      "type": "lvmthin",
+      "used": 102746342555
+    },
+    "errors": {
+      "efidisk0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "pflash0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi1": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 3,
+        "failed_zone_append_operations": 0
+      },
+      "scsi2": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi3": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      }
+    }
+  },
+  "cleanup": "only new 128MiB test partition/file retained for K5 joint review"
+}

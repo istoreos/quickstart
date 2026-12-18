@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "integer MiB boundaries and retained alignment gaps",
+    "system free range does not unmount or rewrite protected system",
+    "three new drafts, slider boundary redistributes only two adjacent drafts",
+    "mixed purposes keep separate VG ownership and no generic Incus volumes",
+    "undo deletion removes dependent creates and retains original data",
+    "unmount-failed blocks writes",
+    "busy blocks writes",
+    "unknown blocks writes",
+    "other-mount blocks writes",
+    "error blocks writes",
+    "identity and capability drift invalidate drafts",
+    "mbr not editable",
+    "unknown not editable",
+    "none not editable",
+    "ordinary files independently available without LVM or LightHost",
+    "failure retains actual raw partition and stops later phases",
+    "unknown submission cannot repeat or invent completion",
+    "selected free purpose planning does not bypass whole disk occupancy guard"
+  ],
+  "failures": [
+    {
+      "name": "format after successful unmount remains unmounted and keeps geometry",
+      "message": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(e.addFormat(d.parts[0],''))\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-unified-planning-20261128/model-check.cjs:11:263\n    at async run (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-unified-planning-20261128/model-check.cjs:4:174)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-unified-planning-20261128/model-check.cjs:11:1"
+    }
+  ],
+  "status": "failed"
+}

@@ -1,0 +1,70 @@
+{
+  "canPlan": false,
+  "runtime": {
+    "path": "/mnt/volume-07b9189ed1abf9128c0fb390/docker",
+    "configDigest": "6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b",
+    "running": false,
+    "liveRestore": false,
+    "driver": "",
+    "bytes": "32768",
+    "containers": 0,
+    "containerIds": null
+  },
+  "handoff": {
+    "configuredDigest": "6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b",
+    "version": 1,
+    "phase": "active",
+    "parameters": {
+      "kind": "resume",
+      "source": {
+        "resourceId": "filesystem:1a0e9fbb6626c91836ff7eb2610bf3f2",
+        "identity": "/dev/sdb",
+        "uuid": "48982417-627f-4d1e-bd3b-70da2f77c63b",
+        "ancestry": [
+          "disk:1c63315ffab47b0e0a9133af875939a1|/dev/sdb",
+          "filesystem:1a0e9fbb6626c91836ff7eb2610bf3f2|/dev/sdb"
+        ],
+        "mountPoint": "/mnt/m3-source",
+        "mountRoot": "/",
+        "path": "/mnt/m3-source/docker",
+        "filesystemBytes": "536870912",
+        "inode": "13"
+      },
+      "target": {
+        "resourceId": "filesystem:450a50d1a4ad1998f7a4e2b4df8fe5fb",
+        "identity": "lv:pbdXFY-t2DK-RlXk-sX06-XJwk-EeEF-7M7iZ7",
+        "uuid": "f1d085ff-21fc-4ff5-b695-3883315d9edc",
+        "ancestry": [
+          "disk:f409b3fb0e6440804fea080f62b2c391|test-image:7a4d6e364a76eb54cf8c674ad4b00858",
+          "filesystem:450a50d1a4ad1998f7a4e2b4df8fe5fb|lv:pbdXFY-t2DK-RlXk-sX06-XJwk-EeEF-7M7iZ7",
+          "lv:2Vz1Mj-mP12-ChLH-1UZV-UwKQ-IJke-FTbtaF|lv:2Vz1Mj-mP12-ChLH-1UZV-UwKQ-IJke-FTbtaF",
+          "lv:pbdXFY-t2DK-RlXk-sX06-XJwk-EeEF-7M7iZ7|lv:pbdXFY-t2DK-RlXk-sX06-XJwk-EeEF-7M7iZ7",
+          "vg:wDcUFc-iUBV-Q67S-XfhD-qfxZ-4P3U-WTeasn|vg:wDcUFc-iUBV-Q67S-XfhD-qfxZ-4P3U-WTeasn"
+        ],
+        "mountPoint": "/mnt/volume-07b9189ed1abf9128c0fb390",
+        "mountRoot": "/",
+        "path": "/mnt/volume-07b9189ed1abf9128c0fb390/docker",
+        "filesystemBytes": "536870912",
+        "inode": "13"
+      },
+      "runtime": {
+        "path": "/mnt/m3-source/docker",
+        "configDigest": "093c5b287a1317215aa2a4bee26fa67217d7d0c38d566f228a7620686652eb8f",
+        "running": true,
+        "liveRestore": false,
+        "driver": "overlay2",
+        "bytes": "2222561",
+        "containers": 1,
+        "containerIds": [
+          "c6be8e2b844778fc51c78e8f5769fea15cd51c05df9fb2b31c1030ce6258adc0"
+        ]
+      },
+      "requiredBytes": "19222033",
+      "stateDigest": "604739fbc9cf5815f6b284eaaa84a120021610b9f91a643062469149c9a1f8cb"
+    },
+    "updatedAt": "2026-11-30T05:09:25.798495977Z"
+  },
+  "ready": false,
+  "reason": "APP_VOLUME_EXT4_IDENTITY_REQUIRED: 需要已核实UUID和容量的EXT4文件系统",
+  "recovery": "新目录已投入使用；原目录保留。两处可能已有不同写入，不提供自动回退。"
+}

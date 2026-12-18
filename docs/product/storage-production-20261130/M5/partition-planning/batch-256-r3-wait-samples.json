@@ -1,0 +1,14 @@
+{
+  "samples": [
+    {
+      "processStat": "S 2289 2483 7 211153 7583\n",
+      "threads": "      1 do_epoll_wait\n      1 do_wait\n      5 futex_wait_queue\n",
+      "regularFDs": "lr-x------    1 root     root            64 Dec  2 19:25 0 -> /dev/null\nl-wx------    1 root     root            64 Dec  2 19:25 1 -> /dev/null\nlrwx------    1 root     root            64 Dec  2 19:25 10 -> /etc/quickstart/storage/tasks/writer.lock\nlrwx------    1 root     root            64 Dec  2 19:25 7 -> /tmp/lock/quickstart-storage-editor.lock\n"
+    },
+    {
+      "processStat": "S 2301 2502 7 211153 7839\n",
+      "threads": "      1 0\n      1 blk_mq_get_tag\n      4 futex_wait_queue\n      1 hrtimer_nanosleep\n",
+      "regularFDs": "lr-x------    1 root     root            64 Dec  2 19:25 0 -> /dev/null\nl-wx------    1 root     root            64 Dec  2 19:25 1 -> /dev/null\nlrwx------    1 root     root            64 Dec  2 19:25 10 -> /etc/quickstart/storage/tasks/writer.lock\nlrwx------    1 root     root            64 Dec  2 19:25 7 -> /tmp/lock/quickstart-storage-editor.lock\nlrwx------    1 root     root            64 Dec  2 19:25 9 -> /dev/nvme0n1\n"
+    }
+  ]
+}

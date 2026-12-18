@@ -1,0 +1,899 @@
+{
+  "id": "2c89970e9cfbef6bee9f17c036ab62e44d827805bb1ebea1a61950d1eaedf812",
+  "digest": "1dca1c6c734762ecc2c31dc28e7cf785d8bfb35d6b02f39ea644cc533c385208",
+  "plan": {
+    "request": {
+      "action": "raid/create",
+      "targets": [
+        {
+          "id": "disk:d4c0ab47d0836559604ef86b9a4d5103",
+          "mode": "erase"
+        },
+        {
+          "id": "disk:62664ce76347d26084c383cb2555e668",
+          "mode": "erase"
+        }
+      ],
+      "capabilities": [
+        "raid",
+        "partition",
+        "raid:raid1",
+        "ext4",
+        "ext4-mount",
+        "mount",
+        "persistent-mount"
+      ],
+      "parameters": {
+        "requestDigest": "b81865e2e8a792feeb10ab3cf981909638327828f594bfb0f68687ebebbcf3d8"
+      }
+    },
+    "check": {
+      "fingerprint": "7269f2e27b833f9dd89074bb51246ffffd071827f882a980aa233bd0de4c2de6",
+      "lockKeys": [
+        "disk:62664ce76347d26084c383cb2555e668",
+        "disk:d4c0ab47d0836559604ef86b9a4d5103"
+      ],
+      "resources": [
+        {
+          "id": "disk:d4c0ab47d0836559604ef86b9a4d5103",
+          "kind": "disk",
+          "name": "nvme2n1",
+          "parents": [],
+          "owner": "unknown",
+          "currentPath": "/dev/nvme2n1",
+          "identity": {
+            "key": "serial:QS-M5-MANUAL-RAIDA",
+            "reliable": true,
+            "serial": "QS-M5-MANUAL-RAIDA"
+          },
+          "revision": "0df126c01837d5c2b06eb63792f027a3",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "1073741824",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk",
+            "sampledAt": "2026-12-05T02:16:37.627227412Z"
+          },
+          "extent": null,
+          "consumers": [],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "model": "QEMU NVMe Ctrl",
+          "transport": "nvme",
+          "mounts": [],
+          "details": {
+            "blockType": "disk",
+            "bootID": "76e7337e-1018-4796-8a7d-a33bee124841",
+            "diskSequence": "12",
+            "filesystemUUID": "",
+            "holdersState": "fresh",
+            "kernelName": "nvme2n1",
+            "logicalSectorBytes": "512",
+            "majorMinor": "259:3",
+            "mountRecords": "",
+            "mountState": "fresh",
+            "physicalSectorBytes": "512"
+          }
+        },
+        {
+          "id": "disk:62664ce76347d26084c383cb2555e668",
+          "kind": "disk",
+          "name": "nvme3n1",
+          "parents": [],
+          "owner": "unknown",
+          "currentPath": "/dev/nvme3n1",
+          "identity": {
+            "key": "serial:QS-M5-MANUAL-RAIDB",
+            "reliable": true,
+            "serial": "QS-M5-MANUAL-RAIDB"
+          },
+          "revision": "50248d4cdcfaf4806191b52df7724ac7",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "1073741824",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk",
+            "sampledAt": "2026-12-05T02:16:37.627227412Z"
+          },
+          "extent": null,
+          "consumers": [],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "model": "QEMU NVMe Ctrl",
+          "transport": "nvme",
+          "mounts": [],
+          "details": {
+            "blockType": "disk",
+            "bootID": "76e7337e-1018-4796-8a7d-a33bee124841",
+            "diskSequence": "10",
+            "filesystemUUID": "",
+            "holdersState": "fresh",
+            "kernelName": "nvme3n1",
+            "logicalSectorBytes": "512",
+            "majorMinor": "259:1",
+            "mountRecords": "",
+            "mountState": "fresh",
+            "physicalSectorBytes": "512"
+          }
+        }
+      ]
+    },
+    "expiresAt": "2026-12-05T02:21:37.996026325Z",
+    "signature": "[redacted]"
+  },
+  "state": "failed",
+  "createdAt": "2026-12-05T02:16:38.342707287Z",
+  "updatedAt": "2026-12-05T02:16:44.251202707Z",
+  "steps": [
+    {
+      "name": "raid/create",
+      "state": "failed",
+      "error": "RAID_RANGE_CHANGED"
+    },
+    {
+      "name": "读取执行后实际状态",
+      "state": "not-run"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "清除已确认来源前32MiB签名区域",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "建立已确认空GPT",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "建立已确认的单一RAID成员分区",
+      "state": "succeeded"
+    }
+  ],
+  "error": "执行失败；已完成步骤不会自动回滚",
+  "observedResources": [
+    {
+      "id": "disk:62664ce76347d26084c383cb2555e668",
+      "kind": "disk",
+      "name": "nvme3n1",
+      "parents": [],
+      "owner": "unknown",
+      "currentPath": "/dev/nvme3n1",
+      "identity": {
+        "key": "serial:QS-M5-MANUAL-RAIDB",
+        "reliable": true,
+        "serial": "QS-M5-MANUAL-RAIDB"
+      },
+      "revision": "50248d4cdcfaf4806191b52df7724ac7",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-12-05T02:16:43.81183794Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "model": "QEMU NVMe Ctrl",
+      "transport": "nvme",
+      "mounts": [],
+      "details": {
+        "blockType": "disk",
+        "bootID": "76e7337e-1018-4796-8a7d-a33bee124841",
+        "diskSequence": "10",
+        "filesystemUUID": "",
+        "holdersState": "fresh",
+        "kernelName": "nvme3n1",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:1",
+        "mountRecords": "",
+        "mountState": "fresh",
+        "physicalSectorBytes": "512"
+      }
+    },
+    {
+      "id": "disk:d4c0ab47d0836559604ef86b9a4d5103",
+      "kind": "disk",
+      "name": "nvme2n1",
+      "parents": [],
+      "owner": "unknown",
+      "currentPath": "/dev/nvme2n1",
+      "identity": {
+        "key": "serial:QS-M5-MANUAL-RAIDA",
+        "reliable": true,
+        "serial": "QS-M5-MANUAL-RAIDA"
+      },
+      "revision": "9c8c9ac71f3cf417eb6f1f708373341b",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-12-05T02:16:43.81183794Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "partitionTable": "gpt",
+      "model": "QEMU NVMe Ctrl",
+      "transport": "nvme",
+      "mounts": [],
+      "details": {
+        "blockType": "disk",
+        "bootID": "76e7337e-1018-4796-8a7d-a33bee124841",
+        "diskSequence": "12",
+        "filesystemUUID": "",
+        "holdersState": "fresh",
+        "kernelName": "nvme2n1",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:3",
+        "mountRecords": "",
+        "mountState": "fresh",
+        "physicalSectorBytes": "512"
+      }
+    },
+    {
+      "id": "partition:50a03500bb75d8f1895f5aad9e86f4ca",
+      "kind": "partition",
+      "name": "nvme2n1p1",
+      "parents": [
+        "disk:d4c0ab47d0836559604ef86b9a4d5103"
+      ],
+      "owner": "unknown",
+      "currentPath": "/dev/nvme2n1p1",
+      "identity": {
+        "key": "disk:d4c0ab47d0836559604ef86b9a4d5103:1548026a-4184-4d0d-be97-399c277905b3",
+        "reliable": true,
+        "uuid": "1548026a-4184-4d0d-be97-399c277905b3"
+      },
+      "revision": "2db399ec6c2db06adc517873c8a6e39c",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1055916032",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-12-05T02:16:43.81183794Z"
+      },
+      "extent": {
+        "startSector": "32768",
+        "lengthSectors": "2062336",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "transport": "nvme",
+      "mounts": [],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "",
+        "holdersState": "fresh",
+        "kernelLength512": "2062336",
+        "kernelName": "nvme2n1p1",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "32768",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:6",
+        "mountRecords": "",
+        "mountState": "fresh",
+        "partitionName": "primary",
+        "partitionNumber": "1"
+      }
+    },
+    {
+      "id": "range:b7b98067e5f016187c02720d4612a6be",
+      "kind": "unallocated-range",
+      "name": "未分配空间",
+      "parents": [
+        "disk:d4c0ab47d0836559604ef86b9a4d5103"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/nvme2n1",
+      "identity": {
+        "key": "serial:QS-M5-MANUAL-RAIDA",
+        "reliable": true,
+        "serial": "QS-M5-MANUAL-RAIDA"
+      },
+      "revision": "58c9b4278e2d6482961af060bd534be3",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "16759808",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "parted",
+        "sampledAt": "2026-12-05T02:16:43.81183794Z"
+      },
+      "extent": {
+        "startSector": "34",
+        "lengthSectors": "32734",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": []
+    },
+    {
+      "id": "range:575048e441daa2849ecca1f0e23a2073",
+      "kind": "unallocated-range",
+      "name": "未分配空间",
+      "parents": [
+        "disk:d4c0ab47d0836559604ef86b9a4d5103"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/nvme2n1",
+      "identity": {
+        "key": "serial:QS-M5-MANUAL-RAIDA",
+        "reliable": true,
+        "serial": "QS-M5-MANUAL-RAIDA"
+      },
+      "revision": "26b09cc7c91b187944e05bc9357e1ba6",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1031680",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "parted",
+        "sampledAt": "2026-12-05T02:16:43.81183794Z"
+      },
+      "extent": {
+        "startSector": "2095104",
+        "lengthSectors": "2015",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": []
+    }
+  ],
+  "observedReadState": "fresh",
+  "observedTopology": "d994ee93691f43eb489f742d7c33ec77",
+  "response": {
+    "error": "RAID_RANGE_CHANGED",
+    "success": -1000
+  },
+  "publicEvidenceRedactions": [
+    "plan.signature"
+  ]
+}

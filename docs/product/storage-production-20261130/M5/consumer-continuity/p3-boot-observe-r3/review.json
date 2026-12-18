@@ -1,0 +1,71 @@
+{
+  "status": "passed-ordinary-boot-native-consumer-continuity-only",
+  "phase": "observe",
+  "checks": [
+    "new boot on the original dedicated base VM and two disks",
+    "native restart starts the identical migrated container in the new boot",
+    "SDK binaries Web native init and hotplug bytes survive boot",
+    "native driver data-root and security options preserved",
+    "native dockerd still reports the exact connection patch marker",
+    "existing product reads the original active Docker target as ready",
+    "target UUID and original source filesystem remain mounted explicitly",
+    "all created generic identities persist and NoMount choices remain unmounted",
+    "new boot retains source file bytes hardlinks mode and owner",
+    "new boot retains target file bytes hardlinks mode and owner",
+    "running original container verifies content symlink and xattr after boot",
+    "fstab Docker binding registry history and base-generation bytes preserved",
+    "original accepted task bytes persist without replay",
+    "backend reconciles all original terminal tasks by read-only queries"
+  ],
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "manualDockerStarts": 0,
+  "rootRuntimeQualified": false,
+  "bootBefore": "d695ac55-8e3a-4ea0-8ddf-267c70ce1ad2",
+  "sshUnavailableSamples": 0,
+  "bootAfter": "be465acb-a414-4c2c-bd55-39a05cd8e992",
+  "nativeStartupSamples": 0,
+  "containerAfter": {
+    "id": "79517dcc0d1321002eda848b92df456cc914d5fb906a65501e92d719604b3799",
+    "image": "sha256:32167d3cac946a533fc07a6be533055aeb7b61751ec856bf74e2207e5b037082",
+    "startedAt": "2026-12-03T02:51:13.005167971Z",
+    "pid": 11460
+  },
+  "targetMountsAfter": {
+    "uuid": "e5b5672a-f4fe-4afb-b52e-b28165e56827",
+    "parents": [
+      "lv:Dml5oZ-4ew9-2Slf-ihiu-7S5i-9uzH-cDFr8A"
+    ],
+    "mounts": [
+      "/mnt/volume-98028a8f8bd04f873a656862",
+      "/mnt/volume-98028a8f8bd04f873a656862/docker"
+    ],
+    "details": {
+      "automaticMount": "true",
+      "configuredMount": "/mnt/volume-98028a8f8bd04f873a656862",
+      "ext4GeometrySampledAt": "2026-12-03T03:02:59.593016744Z",
+      "ext4GeometrySource": "ext4-superblock",
+      "ext4GeometryState": "fresh",
+      "ext4OfflineResizeReady": "false",
+      "ext4SuperblockState": "1",
+      "kernelName": "dm-4",
+      "majorMinor": "253:4",
+      "mountRecords": "31 25 253:4 / /mnt/volume-98028a8f8bd04f873a656862 rw,relatime - ext4 /dev/dm-4 rw,stripe=16\n36 31 253:4 /docker /mnt/volume-98028a8f8bd04f873a656862/docker rw,relatime shared:1 - ext4 /dev/dm-4 rw,stripe=16",
+      "mountState": "fresh"
+    }
+  },
+  "taskIDs": [
+    "394768bb9294f90639a2335e2e5469888f4b4c68188b982a5b570783c8d11204",
+    "463af98642e25f0621cef9c28c4d69e20197696fb4ca904d45591a6d9b0bc0cc",
+    "50d93f40d83ee7b0c88434c44d20f2a7a8a7ee0a5cdcc1cfa650d1bccc2b390d",
+    "7f350d1687da64d47093df4eb253d21a788d15f61e04fe09f989152545a333b1",
+    "c9ed9a7b4e95a765598b38411de7b1dd31d051f3007db462eaa3db1e187b44f5",
+    "d37693ce1a16a1553b224c2564643ecdda59305c37ed4a9b8797de6df1640675",
+    "f3a2d9eea2bf0aa3d594de693f6caabfab38f5449cf0f51e7021ab90f4464ae8",
+    "f53ab2901f083b875a21c8caebbc79f2b1c50bd3edc2a83cf6e615a4082317c5",
+    "ff59e3bfd458ddbdf46a7bddcf4fb54f82bc12e916509c91da0eedeccc44883a"
+  ],
+  "controlAfter": "4f22bc7f0359d47b8765f78b06f676bd276ddea7fad2a11c8971c4fa87194f22  /etc/config/fstab\n15a7a92552a4908424745f9461e7b66c4e4a2dfaa609f961a9335eada83c780e  /etc/config/dockerd\nb85442b6dc81c1b42537df3a03f1ac1190e3d89084644c857b1e05f867d7463c  /etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /etc/quickstart/storage/root-base-generation.json\nedc1509d391f1eb83c8fbd7c3c75267fdc208bf3fab3c2528ee7b107160d7caa  /etc/quickstart/storage/docker.json\nd72d31bc39d47347158fb5dd7b9fbc98971b277bbd0f0dbb37070e30edca04f2  /etc/quickstart/storage/m5-consumer-fixture-r4/docker.before.json",
+  "taskHashesAfter": "c60c599107ba55010c103f32d32f81a14c16a2edb51472238c40f30d4b58e77b  /etc/quickstart/storage/tasks/394768bb9294f90639a2335e2e5469888f4b4c68188b982a5b570783c8d11204.json\ndb57fea02e32a3eee9be2c756db2500fe4ccc70b99d41deeb303eb383097f89d  /etc/quickstart/storage/tasks/463af98642e25f0621cef9c28c4d69e20197696fb4ca904d45591a6d9b0bc0cc.json\nbf6d8e9872e717c0529a8fdb273400b227a36db4bda3889b26cc5445c68e8104  /etc/quickstart/storage/tasks/50d93f40d83ee7b0c88434c44d20f2a7a8a7ee0a5cdcc1cfa650d1bccc2b390d.json\nad369dd1657650839ecc62d180015cdb6e8d8e474e2396b5fc7d782e15c97ade  /etc/quickstart/storage/tasks/7f350d1687da64d47093df4eb253d21a788d15f61e04fe09f989152545a333b1.json\ndf0370f0f751e4b8651a1103e45dc0f6005d965b7df0a2cd3b42c38e5f03fc85  /etc/quickstart/storage/tasks/c9ed9a7b4e95a765598b38411de7b1dd31d051f3007db462eaa3db1e187b44f5.json\nf0d9cd7e438bebad77d0cc30b463102052586ecad38d19b07df33f3337304530  /etc/quickstart/storage/tasks/d37693ce1a16a1553b224c2564643ecdda59305c37ed4a9b8797de6df1640675.json\n56c4fc4fde23faffc4e1ba7d1cf8b3eb7f8d41fd3eb8aab22f809530692fd79b  /etc/quickstart/storage/tasks/f3a2d9eea2bf0aa3d594de693f6caabfab38f5449cf0f51e7021ab90f4464ae8.json\nbd44615aa7229083905ae1152abf7cb8dbcd3862ca32ab0c8fc00ffce2ed89ef  /etc/quickstart/storage/tasks/f53ab2901f083b875a21c8caebbc79f2b1c50bd3edc2a83cf6e615a4082317c5.json\nd27016fcb1dc6929bfb04465def7bf8a249eff50ea449d1cd0e23bf68c77bb7d  /etc/quickstart/storage/tasks/ff59e3bfd458ddbdf46a7bddcf4fb54f82bc12e916509c91da0eedeccc44883a.json",
+  "genericVolumeCount": 5
+}

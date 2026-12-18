@@ -83,12 +83,10 @@ const addTask = () => {
 const delTask = async (i: number) => {
     const tasks = [...config.tasks]
     tasks.splice(i, 1)
-    await props.saveData({
-        tasks,
-        global: props.config.global,
-        devices: props.config.devices,
-    })
-    config.tasks = props.config.tasks || []
+    try {
+        await props.saveData({tasks,global:props.config.global,devices:props.config.devices})
+        config.tasks=props.config.tasks||[]
+    } catch { /* The saved task remains; the parent shows the error. */ }
 }
 const testTask = (item: SmartConfigTask) => {
     ActionSmartTestTask({

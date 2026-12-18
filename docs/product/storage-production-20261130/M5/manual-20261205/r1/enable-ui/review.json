@@ -1,0 +1,21 @@
+{
+  "deploymentKind": "manual-payload",
+  "SDKQualified": false,
+  "status": "failed",
+  "checks": [],
+  "screens": [
+    "page-1440-light-choose.png"
+  ],
+  "errors": [],
+  "writes": [],
+  "preflights": [
+    {
+      "status": 200,
+      "success": 0,
+      "resourceId": "lv:Tzxfhv-aELX-2o3d-cyol-UNLY-sCEG-XJN7jI",
+      "willFormat": true
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await content.innerText()).includes(fixture.otherName||'M4e 备用空白卷'))\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-shared-entry-live.cjs:54:83",
+  "failureBody": "确认开启沙箱\n手动备用空白卷\n128 MiB · 应用存储池\n初始化所选未格式化卷为 EXT4\n由系统管理沙箱挂载\n重启后启用并核对实际沙箱来源\n\n设备将重启。仅初始化所选卷，其他卷与硬盘上的文件保留。"
+}

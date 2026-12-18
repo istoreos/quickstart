@@ -1,0 +1,48 @@
+{
+  "status": "passed-offline-v4-partial-reset-test-artifact-only",
+  "checks": [
+    "reviewed source and exact ROM partition preserved",
+    "version 4 with signed mount configuration reset owner",
+    "all seven dependency bytes read back",
+    "console character node retained",
+    "GPT boot base and outside-ROM bytes unchanged",
+    "original source hash unchanged",
+    "only mount_root test wrapper differs; unchanged production guard and exact partial-unlink proof required"
+  ],
+  "firmwareId": "8841f76e5c998981f0cb50c26f3b66e4093cf5d9e45d53f86fdb1a45963387a7",
+  "manifest": {
+    "files": {
+      "/lib/preinit/80_lvm2": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240",
+      "/sbin/dmsetup": "6d727a658c2efa7f4e45fd94faed70f326d19e63d1178df1b3a0c7708a47b2fd",
+      "/sbin/lvm": "328d05e41d77c91cab41ffb52cd20642174b09d39eb24a025c375d40a54b3d67",
+      "/usr/bin/lsblk": "7bb631e26617c2686b8a47e9d776b0e900414ff1e58c4dd9b89f7b06cf91343b",
+      "/usr/libexec/quickstart-storage-guard": "6dada79a704b7527650aa9cf73c9a674832c40b03f27419e3cf848067dbabd23",
+      "/usr/sbin/mount_root": "440bcb872c2a205655064645f01f2151489d59c0296665c726da478638e8b8ca",
+      "/usr/sbin/thin_check": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e"
+    },
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1",
+    "version": 4
+  },
+  "compose": {
+    "kind": "owned-offline-firmware-artifact",
+    "bytes": 2554331136,
+    "sourceSHA256": "485eedb3e9dd47b29a4cccc9b323856028ebe3e041d352c1badf81c6911992c7",
+    "basePayloadSHA256": "cef43ad78b9aba773803ebbbabe257957837bbc9c2039fb8659cec843bc625e5",
+    "romSHA256": "7d3976e42069177c89b3f32055eb36021d20b4a5d554b8d2c6dfd0ac69c536db",
+    "bootPayloadSHA256": {
+      "1": "ca5cb46a1038227087b8f177855dffddccc0e68d3c6057b9186528ff0682f499",
+      "128": "94f8ab68a0cb31eed95d1a3b75428de3f3ba6437ebb4bd78dbcd7a38ffb8bac0"
+    },
+    "outsideROMUnchanged": true,
+    "sourcePreserved": true,
+    "coldBootVerified": false
+  },
+  "romBytes": 267636736,
+  "romSHA256": "7d3976e42069177c89b3f32055eb36021d20b4a5d554b8d2c6dfd0ac69c536db",
+  "baseArtifactSHA256": "c0bb82211504def87fc56cc49dc812b7b7cd7732f64465484bbd7c047089d430",
+  "coldBootVerified": false,
+  "resetVerified": false,
+  "testFirmwareOnly": true,
+  "fixtureSHA256": "c0632196311c57bbcbcc0eacf1b8620e38b74c1cc8aac2f0f1a1335445716eae"
+}

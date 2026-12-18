@@ -1,0 +1,80 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 68/68   #P:2
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+         dockerd-20813   [000] .....   648.011203: sched_process_exec: filename=/etc/init.d/dockerd pid=20813 old_pid=20813
+         dockerd-20814   [001] .....   648.036247: sched_process_exit: comm=dockerd pid=20814 prio=120
+         dockerd-20815   [000] .....   648.036442: sched_process_exit: comm=dockerd pid=20815 prio=120
+         dockerd-20816   [001] .....   648.036602: sched_process_exit: comm=dockerd pid=20816 prio=120
+         dockerd-20817   [000] .....   648.036762: sched_process_exit: comm=dockerd pid=20817 prio=120
+         dockerd-20818   [001] .....   648.036914: sched_process_exit: comm=dockerd pid=20818 prio=120
+         dockerd-20819   [000] .....   648.037104: sched_process_exit: comm=dockerd pid=20819 prio=120
+         dockerd-20820   [001] .....   648.037280: sched_process_exit: comm=dockerd pid=20820 prio=120
+         dockerd-20821   [001] .....   648.037487: sched_process_exit: comm=dockerd pid=20821 prio=120
+         dockerd-20822   [001] .....   648.037642: sched_process_exit: comm=dockerd pid=20822 prio=120
+         dockerd-20823   [001] .....   648.038165: sched_process_exit: comm=dockerd pid=20823 prio=120
+         dockerd-20824   [001] .....   648.038330: sched_process_exit: comm=dockerd pid=20824 prio=120
+         dockerd-20825   [001] .....   648.038498: sched_process_exit: comm=dockerd pid=20825 prio=120
+         dockerd-20826   [001] .....   648.038665: sched_process_exit: comm=dockerd pid=20826 prio=120
+         dockerd-20837   [000] .....   648.045978: sched_process_exit: comm=dockerd pid=20837 prio=120
+         dockerd-20838   [001] .....   648.046207: sched_process_exit: comm=dockerd pid=20838 prio=120
+         dockerd-20839   [000] .....   648.046454: sched_process_exit: comm=dockerd pid=20839 prio=120
+         dockerd-20847   [001] .....   648.145643: sched_process_exit: comm=dockerd pid=20847 prio=120
+         dockerd-20851   [000] .....   648.177318: sched_process_exec: filename=/etc/init.d/dockerd pid=20851 old_pid=20851
+         dockerd-20813   [001] .....   648.177597: sched_process_exit: comm=dockerd pid=20813 prio=120
+         dockerd-20854   [000] .....   648.178625: sched_process_exit: comm=dockerd pid=20854 prio=120
+         dockerd-20855   [001] .....   648.178890: sched_process_exit: comm=dockerd pid=20855 prio=120
+         dockerd-20857   [001] .....   648.179084: sched_process_exit: comm=dockerd pid=20857 prio=120
+         dockerd-20858   [001] .....   648.179261: sched_process_exit: comm=dockerd pid=20858 prio=120
+         dockerd-20859   [001] .....   648.179425: sched_process_exit: comm=dockerd pid=20859 prio=120
+         dockerd-20860   [001] .....   648.179599: sched_process_exit: comm=dockerd pid=20860 prio=120
+         dockerd-20861   [001] .....   648.179771: sched_process_exit: comm=dockerd pid=20861 prio=120
+         dockerd-20862   [001] .....   648.179955: sched_process_exit: comm=dockerd pid=20862 prio=120
+         dockerd-20863   [001] .....   648.180121: sched_process_exit: comm=dockerd pid=20863 prio=120
+         dockerd-20865   [000] .....   648.180736: sched_process_exit: comm=dockerd pid=20865 prio=120
+         dockerd-20866   [001] .....   648.180923: sched_process_exit: comm=dockerd pid=20866 prio=120
+         dockerd-20867   [001] .....   648.181090: sched_process_exit: comm=dockerd pid=20867 prio=120
+         dockerd-20868   [001] .....   648.181277: sched_process_exit: comm=dockerd pid=20868 prio=120
+         dockerd-20878   [001] .....   648.185417: sched_process_exit: comm=dockerd pid=20878 prio=120
+         dockerd-20876   [001] .....   648.196455: sched_process_exit: comm=dockerd pid=20876 prio=120
+         dockerd-20875   [001] .....   648.196592: sched_process_exit: comm=dockerd pid=20875 prio=120
+         dockerd-20851   [001] .....   648.196673: sched_process_exit: comm=dockerd pid=20851 prio=120
+         dockerd-20850   [001] .....   648.233457: sched_process_exec: filename=/usr/bin/dockerd pid=20850 old_pid=20850
+         dockerd-20944   [000] .N...   649.291208: sched_process_exit: comm=dockerd pid=20944 prio=120
+      containerd-20945   [000] .N...   649.349167: sched_process_exec: filename=/usr/bin/containerd pid=20945 old_pid=20945
+        modprobe-20952   [001] .....   649.482095: sched_process_exec: filename=/sbin/modprobe pid=20952 old_pid=20952
+      containerd-20960   [001] .....   650.797493: sched_process_exit: comm=containerd pid=20960 prio=120
+        modprobe-20961   [001] .N...   650.950136: sched_process_exec: filename=/sbin/modprobe pid=20961 old_pid=20961
+        modprobe-20952   [000] .....   651.898359: sched_process_exit: comm=modprobe pid=20952 prio=120
+        modprobe-20964   [000] .....   651.898458: sched_process_exec: filename=/sbin/modprobe pid=20964 old_pid=20964
+        modprobe-20964   [001] .....   654.285976: sched_process_exit: comm=modprobe pid=20964 prio=120
+        modprobe-20961   [001] .....   654.287364: sched_process_exit: comm=modprobe pid=20961 prio=120
+        modprobe-21047   [001] .N...   654.346509: sched_process_exec: filename=/sbin/modprobe pid=21047 old_pid=21047
+        modprobe-21047   [001] .....   660.234802: sched_process_exit: comm=modprobe pid=21047 prio=120
+        modprobe-21055   [001] .....   660.335129: sched_process_exec: filename=/sbin/modprobe pid=21055 old_pid=21055
+        modprobe-21055   [001] .....   665.701327: sched_process_exit: comm=modprobe pid=21055 prio=120
+         dockerd-20850   [001] .....   666.825011: sched_process_exit: comm=dockerd pid=20850 prio=120
+         dockerd-20943   [001] .....   666.825017: sched_process_exit: comm=dockerd pid=20943 prio=120
+         dockerd-20946   [001] .....   666.825022: sched_process_exit: comm=dockerd pid=20946 prio=120
+         dockerd-20889   [000] .....   666.829932: sched_process_exit: comm=dockerd pid=20889 prio=120
+         dockerd-20891   [000] .....   666.829939: sched_process_exit: comm=dockerd pid=20891 prio=120
+         dockerd-20891   [000] d....   666.829948: signal_generate: sig=9 errno=0 code=0 comm=containerd pid=20945 grp=1 res=0
+      containerd-20963   [000] .....   666.829954: sched_process_exit: comm=containerd pid=20963 prio=120
+         dockerd-20892   [000] .....   666.829958: sched_process_exit: comm=dockerd pid=20892 prio=120
+      containerd-20953   [000] .....   666.829962: sched_process_exit: comm=containerd pid=20953 prio=120
+      containerd-20955   [001] .....   666.829987: sched_process_exit: comm=containerd pid=20955 prio=120
+      containerd-20959   [001] .....   666.829993: sched_process_exit: comm=containerd pid=20959 prio=120
+      containerd-20954   [001] .....   666.829996: sched_process_exit: comm=containerd pid=20954 prio=120
+      containerd-20945   [001] .....   666.830005: sched_process_exit: comm=containerd pid=20945 prio=120
+      containerd-20958   [000] .....   666.830088: sched_process_exit: comm=containerd pid=20958 prio=120
+      containerd-20956   [000] .....   666.830786: sched_process_exit: comm=containerd pid=20956 prio=120
+         dockerd-20890   [000] .....   666.848453: sched_process_exit: comm=dockerd pid=20890 prio=120
+         dockerd-20890   [000] dN...   666.848485: signal_generate: sig=9 errno=0 code=0 comm=containerd pid=20945 grp=1 res=1

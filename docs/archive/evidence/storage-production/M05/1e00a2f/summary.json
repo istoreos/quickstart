@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "milestone": "M05",
+  "codeCommit": "1e00a2f",
+  "optimizationRounds": 1,
+  "backend": {
+    "tests": 1526,
+    "packages": 35
+  },
+  "web": {
+    "tests": 230,
+    "pass": 229,
+    "fail": 0,
+    "skipped": 1
+  },
+  "checks": {
+    "baseline": "checks",
+    "race": "go test -race storage/... raid/... nas/diskcommands nas/disklifecycle server: passed",
+    "types": "vue-tsc --noEmit: passed",
+    "productionBuild": "Vite production build: passed",
+    "designBuild": "Vite design build: passed",
+    "review": [
+      "review-standards.md",
+      "review-spec.md"
+    ],
+    "productionBrowser": "../optimization-1/live-browser/review.json",
+    "raidBrowser": "../optimization-1/raid-ui/review.json"
+  },
+  "acceptance": {
+    "M05-01": "signed native system pool creation, independent thin tools/kernel/capacity gates; external and Incus not adopted",
+    "M05-02": "data/meta/VG pressure, discard and retained snapshot real VM evidence, no automatic extension promise",
+    "M05-03": "signed Docker and LightHost management volumes, actual LV/EXT4 geometry, unused/growth/deletion safeguards; application handoff remains M06/M07",
+    "M05-04": "signed purpose layouts whole/partition/free 512/4096; side hashes and raw GPT entries preserved; partial failure retained",
+    "M05-05": "real VM reboot, exact identities/geometry/file hashes and terminal tasks retained; no replay",
+    "Q1-Q7": "two-axis scoped final review passed, full relevant baseline/race/build/browser and separately labelled real VM evidence",
+    "RC1-RC8": "unchanged RAID request/business baseline and six production browser checks; native six-level M04 evidence retained"
+  },
+  "limitations": [
+    "VM x86_64 QEMU and enrolled images only; physical media deferred",
+    "ARM64/ARMv7 compilation only",
+    "M10 read views and backup lifecycle not implemented by M05 snapshot experiment",
+    "Docker/LightHost management volumes not automatically handed off"
+  ],
+  "homepageBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1"
+}

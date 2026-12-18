@@ -1,0 +1,106 @@
+{
+  "architecture": "x86_64",
+  "config": {
+    "boot.autostart": "false",
+    "boot.host_shutdown_timeout": "30",
+    "image.description": "QuickStart M10 GPT EXT4 file-backup fixture",
+    "image.os": "Linux",
+    "image.requirements.secureboot": "false",
+    "limits.cpu": "1",
+    "limits.memory": "805306368",
+    "security.secureboot": "false",
+    "user.lighthost.create_source": "image",
+    "user.quickstart.point": "01a207cc-9f6c-76a8-babe-c84357c88336",
+    "user.quickstart.view": "probe-3d0a",
+    "volatile.apply_template": "copy",
+    "volatile.base_image": "9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+    "volatile.cloud-init.instance-id": "87100215-bdcb-4884-82ab-d9930eb1f087",
+    "volatile.uuid": "9ef8b281-86ca-4a6f-9778-c245960fa114",
+    "volatile.uuid.generation": "9ef8b281-86ca-4a6f-9778-c245960fa114"
+  },
+  "devices": {
+    "lan0": {
+      "hwaddr": "3a:36:d2:92:62:ad",
+      "name": "eth0",
+      "nictype": "bridged",
+      "parent": "lighthost-lan",
+      "type": "nic"
+    },
+    "root": {
+      "boot.priority": "20",
+      "path": "/",
+      "pool": "qs_host_8912884757e627c3",
+      "type": "disk"
+    }
+  },
+  "ephemeral": false,
+  "profiles": [
+    "default"
+  ],
+  "stateful": false,
+  "description": "",
+  "created_at": "2026-11-23T09:50:40.561605453Z",
+  "expanded_config": {
+    "boot.autostart": "false",
+    "boot.host_shutdown_timeout": "30",
+    "image.description": "QuickStart M10 GPT EXT4 file-backup fixture",
+    "image.os": "Linux",
+    "image.requirements.secureboot": "false",
+    "limits.cpu": "1",
+    "limits.memory": "805306368",
+    "security.secureboot": "false",
+    "user.lighthost.create_source": "image",
+    "user.quickstart.point": "01a207cc-9f6c-76a8-babe-c84357c88336",
+    "user.quickstart.view": "probe-3d0a",
+    "volatile.apply_template": "copy",
+    "volatile.base_image": "9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+    "volatile.cloud-init.instance-id": "87100215-bdcb-4884-82ab-d9930eb1f087",
+    "volatile.uuid": "9ef8b281-86ca-4a6f-9778-c245960fa114",
+    "volatile.uuid.generation": "9ef8b281-86ca-4a6f-9778-c245960fa114"
+  },
+  "expanded_devices": {
+    "lan0": {
+      "hwaddr": "3a:36:d2:92:62:ad",
+      "name": "eth0",
+      "nictype": "bridged",
+      "parent": "lighthost-lan",
+      "type": "nic"
+    },
+    "root": {
+      "boot.priority": "20",
+      "path": "/",
+      "pool": "qs_host_8912884757e627c3",
+      "type": "disk"
+    }
+  },
+  "name": "qv-3d0a-probe",
+  "status": "Stopped",
+  "status_code": 102,
+  "last_used_at": "1970-01-01T00:00:00Z",
+  "location": "none",
+  "type": "virtual-machine",
+  "project": "default",
+  "backups": null,
+  "state": {
+    "status": "Stopped",
+    "status_code": 102,
+    "disk": null,
+    "memory": {
+      "usage": 0,
+      "usage_peak": 0,
+      "total": 0,
+      "swap_usage": 0,
+      "swap_usage_peak": 0
+    },
+    "network": null,
+    "pid": 0,
+    "processes": -1,
+    "cpu": {
+      "usage": 0,
+      "allocated_time": 0
+    },
+    "started_at": "0001-01-01T00:00:00Z",
+    "os_info": null
+  },
+  "snapshots": null
+}

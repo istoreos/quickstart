@@ -1,0 +1,278 @@
+{
+  "status": "passed-reset-base-data",
+  "phase": "base",
+  "bootId": "c6ace568-3e7e-42aa-925f-9a8bac6f6411",
+  "checks": [
+    "no existing sandbox or reset intent",
+    "pre-enable peer UUID and automatic target recorded"
+  ],
+  "tasks": [
+    {
+      "key": "f4c-config-data-peer-before-enable-20261201-r3",
+      "applyCount": 1,
+      "state": "succeeded",
+      "id": "c5d7e484ccbbc3153f556c122e0c1a9fa983716d23a3e2e2c62955196c4fc66b",
+      "steps": [
+        {
+          "name": "系统卷操作：initialize-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "key": "f4c-config-data-new-peer-before-enable-20261201-r3",
+      "applyCount": 1,
+      "state": "succeeded",
+      "id": "18d0e0e65b9aa19fc82b4b0d1c9462b6f25fb89f542185f4b3858018fda02919",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "resetApplyCount": 0,
+  "mountScene": "same",
+  "lab": "config",
+  "newVolume": {
+    "id": "e7449c11e0ec3aa538d0f19a",
+    "state": "preparing",
+    "reservationBytes": "134217728",
+    "poolId": "1f7a9513109c778efd1e2a2f",
+    "name": "vol_e7449c11e0ec3aa538d0f19a",
+    "purpose": "generic",
+    "fsUUID": "9aefbdd6-f6ca-4410-a567-d874271c6677",
+    "initialization": "mount",
+    "mountPoint": "/mnt/f4c-new",
+    "autoMount": true,
+    "initialAlias": "F4c 基础独立数据"
+  },
+  "fstabSHA256": "858bef2ad9ca7a9f7eecc0a6df62d0d9e7b4773afc30214f39f9207abc842511",
+  "registry": {
+    "version": 1,
+    "pools": [
+      {
+        "id": "e4d890138f651e00cbb57aa1",
+        "source": {
+          "key": "test-image:7a4d6e364a76eb54cf8c674ad4b00858",
+          "bytes": "1073741824",
+          "sector": "512"
+        },
+        "tag": "quickstart.e4d890138f651e00cbb57aa1",
+        "vgName": "qs_e4d890138f651e00cbb57aa1",
+        "poolName": "apps",
+        "pvUUID": "N81xKy-8usm-PKMa-JOnE-gayq-DfX1-4QFyD8",
+        "vgUUID": "wDcUFc-iUBV-Q67S-XfhD-qfxZ-4P3U-WTeasn",
+        "poolUUID": "2Vz1Mj-mP12-ChLH-1UZV-UwKQ-IJke-FTbtaF",
+        "state": "ready"
+      },
+      {
+        "id": "1f7a9513109c778efd1e2a2f",
+        "source": {
+          "key": "serial:QS-M4-CONFIG-ROOT",
+          "bytes": "8589934592",
+          "sector": "512"
+        },
+        "tag": "quickstart.1f7a9513109c778efd1e2a2f",
+        "vgName": "qs_1f7a9513109c778efd1e2a2f",
+        "poolName": "apps",
+        "pvUUID": "UBHU3o-uBpT-SaSF-8fPr-cb8p-Cjed-Ah4aSk",
+        "vgUUID": "XGKshL-9m8V-6sui-ty7H-WfCO-sccz-vNHO3h",
+        "poolUUID": "zLYUtD-mS8j-1jOj-lwEd-j8JP-go8I-pXMWig",
+        "state": "ready"
+      }
+    ],
+    "volumes": [
+      {
+        "id": "a3bdbf0003a4b06db834f15d",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "1BulNd-1Y18-yYxJ-zKCU-wP16-NQAM-TCg0uh",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_a3bdbf0003a4b06db834f15d",
+        "purpose": "generic",
+        "fsUUID": "2152b4e1-1d77-450b-8d9c-caf57dca2f71",
+        "initialization": "format"
+      },
+      {
+        "id": "63b3a58fb0f3573d3b8cd62d",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "GKdyxY-4fDS-1Ui0-Ky0v-IhLo-jJdR-ArUaSy",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_63b3a58fb0f3573d3b8cd62d",
+        "purpose": "generic",
+        "fsUUID": "9d7783cf-8aaf-4b16-9fd8-0d93a930ff5d",
+        "initialization": "format"
+      },
+      {
+        "id": "7c81f9b1f7975a241827019a",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "jXK4pU-ZU9x-zDzH-6Fg6-EW16-8eQf-xWNpXc",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_7c81f9b1f7975a241827019a",
+        "purpose": "generic",
+        "fsUUID": "bfb33ca1-b37c-4f29-8284-0cdfb8fe05ec",
+        "initialization": "mount",
+        "mountPoint": "/mnt/m2-generic-4e272682d10fe112-manual"
+      },
+      {
+        "id": "bb4fac85a0196c6b2e2f943c",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "JFL9jm-0Dq4-0MC5-fbi1-0IQk-ZSyJ-VNSMIs",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_bb4fac85a0196c6b2e2f943c",
+        "purpose": "generic",
+        "fsUUID": "b123e071-32fb-4a37-a8f7-52fc9592731e",
+        "initialization": "mount",
+        "mountPoint": "/mnt/volume-bb4fac85a0196c6b2e2f943c",
+        "autoMount": true
+      },
+      {
+        "id": "07b9189ed1abf9128c0fb390",
+        "state": "ready",
+        "reservationBytes": "536870912",
+        "uuid": "pbdXFY-t2DK-RlXk-sX06-XJwk-EeEF-7M7iZ7",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_07b9189ed1abf9128c0fb390",
+        "purpose": "generic",
+        "fsUUID": "f1d085ff-21fc-4ff5-b695-3883315d9edc",
+        "initialization": "mount",
+        "mountPoint": "/mnt/volume-07b9189ed1abf9128c0fb390",
+        "autoMount": true
+      },
+      {
+        "id": "96a91c519380b19a378140e8",
+        "state": "ready",
+        "reservationBytes": "4294967296",
+        "uuid": "9lzdyS-OT8c-Eh2D-f1W8-syUR-KcGB-DTtmXZ",
+        "poolId": "1f7a9513109c778efd1e2a2f",
+        "name": "vol_96a91c519380b19a378140e8",
+        "purpose": "generic",
+        "fsUUID": "db1099a0-9db1-40a0-8397-c53c527b0ea9",
+        "initialization": "raw"
+      },
+      {
+        "id": "14be286d29bf17cf3bd13194",
+        "state": "ready",
+        "reservationBytes": "134217728",
+        "uuid": "8fbCEL-TcKc-AUPn-ybtc-rTja-n8Hl-sO8vFZ",
+        "poolId": "1f7a9513109c778efd1e2a2f",
+        "name": "vol_14be286d29bf17cf3bd13194",
+        "purpose": "generic",
+        "fsUUID": "43a99f3b-f177-4793-bee1-1365f68de196",
+        "initialization": "mount",
+        "mountPoint": "/mnt/f4c-before",
+        "autoMount": true
+      },
+      {
+        "id": "e7449c11e0ec3aa538d0f19a",
+        "state": "ready",
+        "reservationBytes": "134217728",
+        "uuid": "cqG4ez-7ssc-Zf3j-Rku6-4Edc-HEID-DaJk2M",
+        "poolId": "1f7a9513109c778efd1e2a2f",
+        "name": "vol_e7449c11e0ec3aa538d0f19a",
+        "purpose": "generic",
+        "fsUUID": "9aefbdd6-f6ca-4410-a567-d874271c6677",
+        "initialization": "mount",
+        "mountPoint": "/mnt/f4c-new",
+        "autoMount": true
+      }
+    ]
+  },
+  "peer": {
+    "id": "14be286d29bf17cf3bd13194",
+    "state": "ready",
+    "reservationBytes": "134217728",
+    "uuid": "8fbCEL-TcKc-AUPn-ybtc-rTja-n8Hl-sO8vFZ",
+    "poolId": "1f7a9513109c778efd1e2a2f",
+    "name": "vol_14be286d29bf17cf3bd13194",
+    "purpose": "generic",
+    "fsUUID": "43a99f3b-f177-4793-bee1-1365f68de196",
+    "initialization": "mount",
+    "mountPoint": "/mnt/f4c-before",
+    "autoMount": true
+  },
+  "fileProof": "8baeaa42d9cf51f8639e2a62405a16c5d4d3624cb5815ed0feba6a180bfce0ff  /mnt/f4c-before/f4c-peer\n20a959c31ed444fd98817617ce3d40aead7a764de6258248dc1c322d21c8a3cc  /root/qs-f4c-base-anchor\n4f5fb872a3d6a942f713065f8ff821420896ffcacb74ff39901a4d55b21a738f  /root/qs-f4c-root-change\n640:0:0\n640:0:0\n"
+}

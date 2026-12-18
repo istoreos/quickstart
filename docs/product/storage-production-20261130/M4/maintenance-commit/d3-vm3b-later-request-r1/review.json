@@ -1,0 +1,69 @@
+{
+  "status": "ordinary-reboot-request-recorded-observe-only",
+  "phase": "request",
+  "checks": [
+    "exact owned root at verified reset boot",
+    "one original successful reset result",
+    "original physical points retain their qualified compatibility state"
+  ],
+  "storageApplyCount": 0,
+  "rebootRequests": 1,
+  "originalResetTask": "f00554c64f84ca888c7690dd69e2be0baa66dad5dd0e7e35ecc48d8b2decdab4",
+  "resetBootId": "b7da7333-41c0-43dd-b884-705f837f040b",
+  "action": "commit",
+  "points": {
+    "sources": [
+      {
+        "owner": "system",
+        "id": "03b8a0a3a7d93651f4c71908",
+        "resourceId": "lv:IpzDWl-tIBB-RxH8-5940-bKrv-oMEA-KIy0gO",
+        "name": "系统沙箱",
+        "kind": "root_overlay",
+        "generation": 1,
+        "consistency": "filesystem",
+        "coverage": [
+          "当前系统沙箱根可写层"
+        ],
+        "exclusions": [
+          "基础区与外部启动控制",
+          "独立挂载的数据和应用卷",
+          "跨卷数据库一致性"
+        ],
+        "blockedActions": {
+          "cleanup": "ROOT_CLEANUP_NOT_PENDING: 当前没有已核实的待清理恢复点",
+          "clone": "ROOT_RECOVERY_CLONE_UNSUPPORTED"
+        }
+      }
+    ],
+    "points": [
+      {
+        "id": "26dbe07e802c9ef93ad3af3a0ed2d73e",
+        "sourceId": "03b8a0a3a7d93651f4c71908",
+        "owner": "system",
+        "name": "F4c 重置前 A",
+        "state": "unknown",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-02T06:52:51.323127831Z",
+        "reason": "ROOT_RECOVERY_BASE_CHANGED: 基础层内容已变化，保留原恢复点"
+      },
+      {
+        "id": "82bcb3394c601d97c85a0d07f4fbd38f",
+        "sourceId": "03b8a0a3a7d93651f4c71908",
+        "owner": "system",
+        "name": "F4c 重置前 B",
+        "state": "unknown",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-02T06:53:10.323096825Z",
+        "reason": "ROOT_RECOVERY_BASE_CHANGED: 基础层内容已变化，保留原恢复点"
+      }
+    ],
+    "partial": false,
+    "retention": "手动保留，按所属模块限制；不会自动删除旧恢复点。快照仍依赖原存储，不能代替独立备份。",
+    "readState": "fresh",
+    "sampledAt": "2026-12-02T06:59:49.551593409Z"
+  },
+  "controlProof": "011c4427cb12eac27670d8332e76054d718cc1ab51953e9c1826e1a34e986662  /overlay/upper/etc/quickstart/storage/root-maintenance.json\nc366004d5c63d5097a960d5f62759220fd75795f2ef263e850fb11cc07b76918  /overlay/upper/etc/quickstart/storage/root-points.json\n894edd0858c63e5e12b3d8f41b7e2b9e625aa654f87ff0b364477efcb80cad90  /overlay/upper/etc/quickstart/storage/system-volumes.json\n039319b083a791e56906ad08fecfede16ad63dca713531510e98c9f0522d456e  /overlay/upper/etc/quickstart/storage/tasks/5ee6eedad4df50484f77dd664cb34352cb819b71fea81a2f9faed5fdc074c49b.json\nd422209aab5c6eb4c3d960bedcb9eec4a457ec0aeacc71bb2a751819a0de5bce  /overlay/upper/etc/quickstart/storage/tasks/f00554c64f84ca888c7690dd69e2be0baa66dad5dd0e7e35ecc48d8b2decdab4.json\nc8256a87e54e6d7e2fbc3c94ca9c3d77b4fc41dfbca441fc561396b9f96ddd95  /etc/config/fstab\n7a0a24b6c2201f4d67a7d4c7beefff9aad44d18426a4f196f47c3d57c949cf97  /rom/usr/share/quickstart/root-sandbox.json\n1c48011552e8bf7795aaf6781d984015bd497fcfa3a55bac784897ab0e09595e  /rom/usr/libexec/quickstart-storage-guard\n94d87072a6bdf429f01b4a8ec37666e9b8547d0dbe032d830b083bcff3e200c7  /ext_overlay/.quickstart-root.json\nebf8665ee8fb5fbfe318abc25c7196603f816d8e9cd11b4a7acf0b5909286833  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "sentinelStat": "131097:1:640:0:0"
+}

@@ -1,0 +1,152 @@
+{
+  "status": "failed-preserve-original-reset-root-task-and-receipt",
+  "checks": [
+    "commit: accepted response aborted; durable original receipt, one apply, query only"
+  ],
+  "screens": [
+    "phone-light-commit-confirm.png",
+    "phone-light-commit-unknown-original-receipt.png"
+  ],
+  "errors": [],
+  "actions": [
+    {
+      "action": "commit",
+      "beforeBootId": "ec56e94d-ee32-4a83-8dc0-0ec3765643e4",
+      "root": {
+        "version": 1,
+        "phase": "active",
+        "taskId": "9b286ecfdee42d8dbc34cca418fcad95c488c5ea62bbfdc94ad78a99374ee66a",
+        "beforeBootId": "37e36970-2563-4a10-a276-5cca44323ad1",
+        "observedBootId": "ec56e94d-ee32-4a83-8dc0-0ec3765643e4",
+        "firmwareId": "cd030ecaa3c1548027b36a1cf07f9ea838ede983b8ff75bc3058df1344e4ac50",
+        "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+        "pool": {
+          "id": "bc979b860c04bd1ef2a7e6be",
+          "source": {
+            "key": "serial:QS-M4-COMMIT-ROOT",
+            "bytes": "8589934592",
+            "sector": "512"
+          },
+          "tag": "quickstart.bc979b860c04bd1ef2a7e6be",
+          "vgName": "qs_bc979b860c04bd1ef2a7e6be",
+          "poolName": "apps",
+          "pvUUID": "PZcyAN-E70R-ccZf-3YLT-F3Ke-v6Kw-vUSZg7",
+          "vgUUID": "wCbhQF-CUeQ-U3lA-Lx6G-IUzJ-xhwG-Enwz1T",
+          "poolUUID": "kyBSKl-0Zuo-MeAU-9Vd0-Uxiv-V2HA-mPK4zu",
+          "state": "ready"
+        },
+        "volume": {
+          "id": "6b9df46680a0b4d7120aaf0b",
+          "state": "ready",
+          "reservationBytes": "4294967296",
+          "uuid": "3QEVU6-rnm4-0ZT7-4Y1H-lFvS-nJs5-ConRLr",
+          "poolId": "bc979b860c04bd1ef2a7e6be",
+          "name": "vol_6b9df46680a0b4d7120aaf0b",
+          "purpose": "generic",
+          "fsUUID": "37d4824c-60af-4edf-ae80-457eb5a895de",
+          "initialization": "raw"
+        },
+        "updatedAt": "2026-12-02T06:28:32.490343664Z"
+      },
+      "checks": [],
+      "applyCount": 1,
+      "dataEvidence": "docs/product/storage-production-20261130/M4/maintenance-commit/d3-vm2-running-data-r1/review.json",
+      "nativeMetadataBefore": {
+        "report": [
+          {
+            "lv": [
+              {
+                "lv_name": "apps",
+                "lv_uuid": "kyBSKl-0Zuo-MeAU-9Vd0-Uxiv-V2HA-mPK4zu",
+                "origin_uuid": "",
+                "thin_id": "",
+                "lv_size": "8501854208",
+                "lv_attr": "twi-aotz--",
+                "vg_uuid": "wCbhQF-CUeQ-U3lA-Lx6G-IUzJ-xhwG-Enwz1T"
+              },
+              {
+                "lv_name": "qs_point_99621eee3dda6185c226c834bd109bef",
+                "lv_uuid": "oFsdI8-XuYj-PAzo-nLMF-dlhY-aSTL-tjRYva",
+                "origin_uuid": "3QEVU6-rnm4-0ZT7-4Y1H-lFvS-nJs5-ConRLr",
+                "thin_id": "5",
+                "lv_size": "4294967296",
+                "lv_attr": "Vri---tz-k",
+                "vg_uuid": "wCbhQF-CUeQ-U3lA-Lx6G-IUzJ-xhwG-Enwz1T"
+              },
+              {
+                "lv_name": "qs_point_9c9b881f70319feb417c427ca8690bcf",
+                "lv_uuid": "wj9L1z-iU83-LM5Q-r9H0-N8X3-tXcT-xBqEQJ",
+                "origin_uuid": "3QEVU6-rnm4-0ZT7-4Y1H-lFvS-nJs5-ConRLr",
+                "thin_id": "4",
+                "lv_size": "4294967296",
+                "lv_attr": "Vri---tz-k",
+                "vg_uuid": "wCbhQF-CUeQ-U3lA-Lx6G-IUzJ-xhwG-Enwz1T"
+              },
+              {
+                "lv_name": "vol_24ad014ad14e4e9a3232148f",
+                "lv_uuid": "to1FaJ-2KDM-Z4Bp-JgYH-NXlp-ADYh-CYhAMk",
+                "origin_uuid": "",
+                "thin_id": "2",
+                "lv_size": "134217728",
+                "lv_attr": "Vwi-aotz--",
+                "vg_uuid": "wCbhQF-CUeQ-U3lA-Lx6G-IUzJ-xhwG-Enwz1T"
+              },
+              {
+                "lv_name": "vol_6b9df46680a0b4d7120aaf0b",
+                "lv_uuid": "3QEVU6-rnm4-0ZT7-4Y1H-lFvS-nJs5-ConRLr",
+                "origin_uuid": "",
+                "thin_id": "1",
+                "lv_size": "4294967296",
+                "lv_attr": "Vwi-aotz--",
+                "vg_uuid": "wCbhQF-CUeQ-U3lA-Lx6G-IUzJ-xhwG-Enwz1T"
+              },
+              {
+                "lv_name": "vol_f1eb83144aae243d5fdd5c9d",
+                "lv_uuid": "idpOl6-7YdS-mHfO-d30M-AwLm-yxKw-miff2W",
+                "origin_uuid": "",
+                "thin_id": "3",
+                "lv_size": "134217728",
+                "lv_attr": "Vwi-aotz--",
+                "vg_uuid": "wCbhQF-CUeQ-U3lA-Lx6G-IUzJ-xhwG-Enwz1T"
+              }
+            ]
+          }
+        ]
+      },
+      "preflightResponses": [
+        {
+          "httpStatus": 200,
+          "success": 0
+        }
+      ],
+      "key": "ccccaf05b4729995ca21ed447507a4dc",
+      "expectedTaskId": "4d9986175641737270e7c701d519ab79cc3e780b3fe8e15e1819289f083cf5b8",
+      "commitBinding": {
+        "base": {
+          "version": 1,
+          "firmwareId": "cd030ecaa3c1548027b36a1cf07f9ea838ede983b8ff75bc3058df1344e4ac50",
+          "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+          "digest": "a957bc53a8e2116dc46c173c6a8503fc092ac5954e3097fe1412a5de41eac211",
+          "objects": 354,
+          "bytes": "72032467"
+        },
+        "runtime": {
+          "protocol": "quickstart-root-runtime-v1",
+          "backendSHA256": "c530c5ef7bbe2941e5ef59cf4ee86039dd93bb69779a23c4be280a522c46631b",
+          "guardSHA256": "f8eaed16b8daefd96eea81f6bb9025ef0e7187bfde9b3ac15e4f9a1b8c82f61d",
+          "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+          "webSHA256": "f85d27ac8d457e6d376806c48e283ad2db55d9621a47536ea3c27bf4910d70cf"
+        },
+        "currentFstabSHA256": "2072a06c461545dfff0a89906b94db9ba06efd5b873ae93bcd90436df60098c3"
+      },
+      "status": "acceptance-unknown-original-key-only",
+      "serverAccepted": true
+    }
+  ],
+  "storagePosts": [
+    "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/",
+    "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/apply/"
+  ],
+  "failure": "Error: Command failed: rtk proxy python3 scripts/ops/storage-sandbox-commit-outcome.py --private-helper /tmp/qs-commit-v5-r2-api-private.py --request docs/product/storage-production-20261130/M4/maintenance-commit/d4-vm2-live-r1/commit-request.json --out docs/product/storage-production-20261130/M4/maintenance-commit/d4-vm2-live-r1/commit-outcome\nTraceback (most recent call last):\n  File \"/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-commit-outcome.py\", line 152, in <module>\n    main()\n  File \"/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-commit-outcome.py\", line 137, in main\n    raise TimeoutError('old points must remain visible but incompatible with new base')\nTimeoutError: old points must remain visible but incompatible with new base\n\n    at genericNodeError (node:internal/errors:985:15)\n    at wrappedFn (node:internal/errors:539:14)\n    at checkExecSyncError (node:child_process:925:11)\n    at execFileSync (node:child_process:961:15)\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-reset-ui-live.cjs:70:332",
+  "pageText": "正在确认上次提交是否已接收。关闭页面不会取消后台任务；再次核对会沿用同一提交标识。\n\n暂时无法查询，请恢复连接后核对原任务。\n\n查询原任务\n\n尚未确认回写请求是否受理。受理结果未知不代表失败，请勿重新提交。\n\n保留原卷、恢复点与原任务，核对完成前暂停其他沙箱修改。不自动回写、清理或重启，也不提供忽略继续。\n\n连接暂不可用，请保留原提交并查询原任务。；保留原提交标识，只查询原任务。\n\n连接暂不可用，保留原任务与选择，恢复后继续核对。\n\n正在核对原维护任务\n存储卷\nF3v2 系统沙箱 · 4 GiB\n所属\n应用存储池\n文件系统\nEXT4\n挂载\n系统管理 · /ext_overlay\n\n当前启动与原沙箱卷已核实\n\n恢复点\n2 个\nF4c 重置前 B\n12/02 06:30\n已保留 · 退出或维护期间不可使用\n恢复\n⋯\nF4c 重置前 A\n12/02 06:30\n已保留 · 退出或维护期间不可使用\n恢复\n⋯\n\n退出或维护期间保留恢复点，暂不能使用。\n\n更多维护\n退出沙箱\n重置沙箱\n回写基础系统\n\n独立存储的挂载配置与基础系统不同，重置后可能无法自动挂载；当前不执行重置\n\n每项维护需单独核对原卷与影响范围\n\n保护范围与技术信息"
+}

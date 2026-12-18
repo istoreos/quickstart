@@ -1,0 +1,23 @@
+{
+  "toolVersion": "thin-provisioning-tools 1.0.12",
+  "toolSHA256": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e",
+  "toolBinary": "existing audited static pdata_tools; no rebuild this round",
+  "sources": [
+    {
+      "url": "https://github.com/jthornber/thin-provisioning-tools/blob/v1.0.12/src/bin/pdata_tools.rs",
+      "sha256": "b6aa505ec5482c058a4648e5b156cf0b5a60522171290ce2ae1e948b6d7ee156",
+      "evidence": "upstream multicall entry and installed command name"
+    },
+    {
+      "url": "https://github.com/jthornber/thin-provisioning-tools/blob/v1.0.12/Makefile",
+      "sha256": "b726b444d5754603476a8c2d08a008e9af5186cb2ab015a53051fe788d56fc53",
+      "evidence": "upstream multicall entry and installed command name"
+    }
+  ],
+  "squashfs": {
+    "url": "https://docs.kernel.org/6.6/filesystems/squashfs.html",
+    "artifactBlockBytes": 1048576,
+    "actualKernel": "6.6.144",
+    "runtimeProof": "c-base-r3/review.json"
+  }
+}

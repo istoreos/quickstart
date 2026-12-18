@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/julienschmidt/httprouter"
 	"github.com/istoreos/quickstart/backend/internal/httpapi"
 	"github.com/istoreos/quickstart/backend/models"
+	"github.com/julienschmidt/httprouter"
 )
 
 type Backend interface {
@@ -22,6 +22,9 @@ type Backend interface {
 	PostShareWebdavConfig(ctx context.Context, req models.ShareProtocolWebdavConfig) (*models.SDKNormalResponse, error)
 	GetShareSambaConfig(ctx context.Context) (*models.ShareProtocolSambaResponse, error)
 	PostShareSambaConfig(ctx context.Context, req models.ShareProtocolSambaConfig) (*models.SDKNormalResponse, error)
+	GetShareRuntime(ctx context.Context) (*models.ShareRuntimeResponse, error)
+	PostShareRuntime(ctx context.Context, req models.ShareRuntimeConfig) (*models.SDKNormalResponse, error)
+	PostShareQuickSetup(ctx context.Context, req models.ShareQuickSetupRequest) (*models.SDKNormalResponse, error)
 }
 
 func RegisterRoutes(router *httprouter.Router, backend Backend) {
@@ -71,6 +74,18 @@ func RegisterRoutes(router *httprouter.Router, backend Backend) {
 
 	postDecodedJSON[models.ShareProtocolSambaConfig](router, "/cgi-bin/luci/istore/share/protocol/samba/", func(ctx context.Context, req models.ShareProtocolSambaConfig) (any, error) {
 		return backend.PostShareSambaConfig(ctx, req)
+	})
+
+	httpapi.GetJSON(router, "/cgi-bin/luci/istore/share/runtime/", func(ctx context.Context, r *http.Request) (any, error) {
+		return backend.GetShareRuntime(ctx)
+	})
+
+	postDecodedJSON[models.ShareRuntimeConfig](router, "/cgi-bin/luci/istore/share/runtime/", func(ctx context.Context, req models.ShareRuntimeConfig) (any, error) {
+		return backend.PostShareRuntime(ctx, req)
+	})
+
+	postDecodedJSON[models.ShareQuickSetupRequest](router, "/cgi-bin/luci/istore/share/quick-setup/", func(ctx context.Context, req models.ShareQuickSetupRequest) (any, error) {
+		return backend.PostShareQuickSetup(ctx, req)
 	})
 }
 

@@ -1,0 +1,105 @@
+{
+  "root": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "6ffbee45127e8f7bbbc2a1f0a290519b83c22924df97f0c68b4aa74584546497",
+    "beforeBootId": "c6ace568-3e7e-42aa-925f-9a8bac6f6411",
+    "observedBootId": "fa5cd68f-d61e-4520-8fde-c0a60e45deb7",
+    "firmwareId": "7d4712972fe5a6cceb28adb623867de3f0b4bf964f31c4a28f7345c8bd56339d",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "1f7a9513109c778efd1e2a2f",
+      "source": {
+        "key": "serial:QS-M4-CONFIG-ROOT",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.1f7a9513109c778efd1e2a2f",
+      "vgName": "qs_1f7a9513109c778efd1e2a2f",
+      "poolName": "apps",
+      "pvUUID": "UBHU3o-uBpT-SaSF-8fPr-cb8p-Cjed-Ah4aSk",
+      "vgUUID": "XGKshL-9m8V-6sui-ty7H-WfCO-sccz-vNHO3h",
+      "poolUUID": "zLYUtD-mS8j-1jOj-lwEd-j8JP-go8I-pXMWig",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "96a91c519380b19a378140e8",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "9lzdyS-OT8c-Eh2D-f1W8-syUR-KcGB-DTtmXZ",
+      "poolId": "1f7a9513109c778efd1e2a2f",
+      "name": "vol_96a91c519380b19a378140e8",
+      "purpose": "generic",
+      "fsUUID": "db1099a0-9db1-40a0-8397-c53c527b0ea9",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-02T00:12:09.287422203Z"
+  },
+  "rootChangedFields": [],
+  "sandbox": {
+    "state": "unknown",
+    "association": {
+      "name": "vol_96a91c519380b19a378140e8",
+      "bytes": "4294967296",
+      "resourceId": "lv:9lzdyS-OT8c-Eh2D-f1W8-syUR-KcGB-DTtmXZ",
+      "volumeId": "96a91c519380b19a378140e8",
+      "taskId": "6ffbee45127e8f7bbbc2a1f0a290519b83c22924df97f0c68b4aa74584546497",
+      "taskState": "succeeded",
+      "phase": "active",
+      "reason": "保留原沙箱与维护任务，正在核对实际结果"
+    },
+    "maintenance": {
+      "taskId": "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+      "action": "reset",
+      "rootTaskId": "6ffbee45127e8f7bbbc2a1f0a290519b83c22924df97f0c68b4aa74584546497",
+      "sourceId": "96a91c519380b19a378140e8",
+      "resourceId": "lv:9lzdyS-OT8c-Eh2D-f1W8-syUR-KcGB-DTtmXZ",
+      "beforeBootId": "fa5cd68f-d61e-4520-8fde-c0a60e45deb7",
+      "phase": "failed",
+      "taskState": "failed"
+    },
+    "readState": "fresh",
+    "bootId": "eddd9580-243a-4c55-b921-7d9a12986a04",
+    "sampledAt": "2026-12-02T00:20:10.152021492Z",
+    "current": {
+      "name": "sda3",
+      "path": "/dev/sda3",
+      "identityReliable": false,
+      "kind": "base",
+      "root": {
+        "upper": "/overlay/upper",
+        "work": "/overlay/work",
+        "lower": "/",
+        "mountPoint": "/overlay",
+        "device": "8:3",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+      "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+      "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "lvUuid": "",
+      "vgUuid": "",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": "2147483648",
+        "usedBytes": "194052096",
+        "availableBytes": "1825349632",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-12-02T00:20:10.152021492Z"
+      }
+    },
+    "candidates": [],
+    "reason": "SANDBOX_MAINTENANCE_PENDING: 仅查询原维护任务，原卷与恢复点保留，不重复执行",
+    "enableReason": "SANDBOX_MAINTENANCE_PENDING: 仅查询原维护任务，原卷与恢复点保留，不重复执行",
+    "resumeReason": "SANDBOX_MAINTENANCE_PENDING: 仅查询原维护任务，原卷与恢复点保留，不重复执行",
+    "pointReason": "SANDBOX_MAINTENANCE_PENDING: 仅查询原维护任务，原卷与恢复点保留，不重复执行",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_PENDING: 仅查询原维护任务，原卷与恢复点保留，不重复执行",
+    "exitReason": "SANDBOX_EXIT_UNAVAILABLE: 当前后端或固件尚未核实退出能力",
+    "reenterReason": "SANDBOX_REENTER_UNAVAILABLE: 当前后端或固件尚未核实重新开启能力",
+    "releaseReason": "SANDBOX_RELEASE_UNAVAILABLE: 当前后端尚未核实解除关联能力",
+    "resetReason": "SANDBOX_RESET_UNAVAILABLE: 当前后端或固件尚未核实离线重置能力"
+  }
+}

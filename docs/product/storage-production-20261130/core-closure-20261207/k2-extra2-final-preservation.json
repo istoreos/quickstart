@@ -1,0 +1,51 @@
+{
+  "status": "passed-extra2-post-resume-preservation",
+  "checks": [
+    "same boot; no restart",
+    "system/boot/data UUIDs and network/Docker configurations preserved",
+    "all original 34 terminal task bytes unchanged",
+    "only one explicit original-volume resume task added",
+    "original pool preserved and only original LV completed ready without UUID or path change",
+    "preflight had exactly the original complete mount table",
+    "all previous mount records remain exact; one original LV EXT4 mount added",
+    "K1 original file bytes, hardlink inode and filesystem UUID retained",
+    "same two test filesystems mounted with explicitly disabled boot policy",
+    "fstab preserves all original entries and adds only target UUID disabled section",
+    "owned blocker removed without appearing inside mounted filesystem"
+  ],
+  "bootId": "7ac53dfb-fadd-44f2-812d-a7cd822284e0",
+  "taskCount": 35,
+  "originalTaskCount": 34,
+  "newTaskId": "65f483fae5db296ee0f64a5ca0614e8d45f7ad6770c2b231a30fbd9f676347ef",
+  "volume": {
+    "id": "f17f0cbb8063731d92a6e7d5",
+    "state": "ready",
+    "reservationBytes": "134217728",
+    "uuid": "6z9NcQ-D8l2-0exU-5v6i-soFF-qo24-bpV9V4",
+    "poolId": "62ba0d9f7879a3a1ed089a08",
+    "name": "vol_f17f0cbb8063731d92a6e7d5",
+    "purpose": "generic",
+    "fsUUID": "998bd954-4bf8-4a15-9bb2-12cc4f74169d",
+    "initialization": "mount",
+    "mountPoint": "/mnt/qs-core-k2-f17f0cbb8063731d92a6e7d5"
+  },
+  "originalTaskBytesUnchanged": true,
+  "unchangedMountRecordCount": 20,
+  "newMountRecords": [
+    "39 27 253:4 / /mnt/qs-core-k2-f17f0cbb8063731d92a6e7d5 rw,noatime shared:5 - ext4 /proc/self/fd/12 rw,stripe=16"
+  ],
+  "fstabAddedLines": [
+    "fstab.quickstart_storage_998bd9544bf84a159bb212cc4f74169d.enabled='0'",
+    "fstab.quickstart_storage_998bd9544bf84a159bb212cc4f74169d.fstype='ext4'",
+    "fstab.quickstart_storage_998bd9544bf84a159bb212cc4f74169d.target='/mnt/qs-core-k2-f17f0cbb8063731d92a6e7d5'",
+    "fstab.quickstart_storage_998bd9544bf84a159bb212cc4f74169d.uuid='998bd954-4bf8-4a15-9bb2-12cc4f74169d'",
+    "fstab.quickstart_storage_998bd9544bf84a159bb212cc4f74169d=mount"
+  ],
+  "k1FileSHA256": "2ed00638e309165efb0b76d2b8f571b96bbfc9dc637933ed1f6e25ac49f0cf98",
+  "k1Inode": "13:2",
+  "resumeApplies": 1,
+  "newVolumeCreates": 0,
+  "newFormats": 0,
+  "reboots": 0,
+  "memAvailableKiB": 1676456
+}

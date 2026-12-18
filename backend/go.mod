@@ -16,6 +16,7 @@ require (
 	github.com/urfave/cli/v2 v2.4.0
 	golang.org/x/sys v0.49.0
 	golang.org/x/xerrors v0.0.0-20220411194840-2f41105eb62f
+	lukechampine.com/blake3 v1.4.1
 )
 
 require (
@@ -25,6 +26,7 @@ require (
 	github.com/go-ole/go-ole v1.2.6 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
 	github.com/josharian/native v1.1.0 // indirect
+	github.com/klauspost/cpuid/v2 v2.0.9 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/lufia/plan9stats v0.0.0-20220326011226-f1430873d8db // indirect
 	github.com/mattn/go-runewidth v0.0.13 // indirect

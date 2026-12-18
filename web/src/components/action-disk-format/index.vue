@@ -145,6 +145,7 @@ const { $gettext,$ngettext } = useGettext()
 import ActionComponent from "/@/components/action/modal.vue"
 import request from "/@/request";
 import Toast from "/@/components/toast";
+import {isRAIDDisk,openStorageEditor} from '../../storage/legacyStorageNavigation'
 const props = defineProps({
     action: String,
     disk: {
@@ -219,6 +220,7 @@ const onDefault = () => {
 }
 // 选择格式化硬盘
 const onFormat = () => {
+	if(!isRAIDDisk(props.disk)){openStorageEditor(props.disk,props.mount);return}
     const _disk = props.disk
     const _mount = props.mount
     // 格式化分区

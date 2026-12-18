@@ -1,0 +1,382 @@
+{
+  "status": "passed-new-owned-mounted-mbr-fixture-only",
+  "bootId": "2f846ed1-44fd-457d-ac9e-5132a6b2eb03",
+  "sshPort": 27072,
+  "webPort": 27080,
+  "storageApplyCount": 0,
+  "fixtureTableWrites": [
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "phase": "returned-success",
+      "purpose": "explicit disposable fixture creation"
+    },
+    {
+      "diskId": "disk:82b6a8b6908e04b449659ea6eaef7bbe",
+      "phase": "returned-success",
+      "purpose": "explicit disposable fixture creation"
+    }
+  ],
+  "fixtureFilesystems": [
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "diskKey": "serial:QS-M5-GPT-BATCH",
+      "number": 1,
+      "path": "/dev/nvme0n1p1",
+      "filesystem": "vfat",
+      "uuid": "F1E8-3149",
+      "mount": "/mnt/qs-m5-mbr-c1-batch-1",
+      "section": "qs_m5_mbr_batch_1",
+      "file": "/mnt/qs-m5-mbr-c1-batch-1/mbr-retained-marker",
+      "sha256": "28fd07aee1ca7800b04bf3dc0feffbf6fc3053124c980e301edd013e99e8ebed",
+      "stat": "35:1:755:0:0",
+      "partId": "partition:8b117ff3f113e5b7fc18b4e13006755e",
+      "partUUID": "0a093ca7-01",
+      "fsId": "filesystem:c3e4090ec6d2cbefd91aa5e6b322e8c9",
+      "extent": {
+        "startSector": "8192",
+        "lengthSectors": "65536",
+        "logicalSectorBytes": "512"
+      }
+    },
+    {
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "diskKey": "serial:QS-M5-GPT-BATCH",
+      "number": 2,
+      "path": "/dev/nvme0n1p2",
+      "filesystem": "ext4",
+      "uuid": "35d65354-88f3-4cf0-a0fc-78bb6a314cc0",
+      "mount": "/mnt/qs-m5-mbr-c1-batch-2",
+      "section": "qs_m5_mbr_batch_2",
+      "file": "/mnt/qs-m5-mbr-c1-batch-2/mbr-retained-marker",
+      "sha256": "348e7b8c8adffe100f520544d155e97ab661ebfb2d19d1e0c7eba61ca4e40aa9",
+      "stat": "13:2:640:0:0",
+      "link": "/mnt/qs-m5-mbr-c1-batch-2/mbr-retained-marker-hardlink",
+      "partId": "partition:288eac007d6afa1481f89231f3b85887",
+      "partUUID": "0a093ca7-02",
+      "fsId": "filesystem:bbbcb14fc8ea0d2761f508e61a78794e",
+      "extent": {
+        "startSector": "81920",
+        "lengthSectors": "65536",
+        "logicalSectorBytes": "512"
+      }
+    },
+    {
+      "diskId": "disk:82b6a8b6908e04b449659ea6eaef7bbe",
+      "diskKey": "serial:QS-M5-GPT-UI",
+      "number": 1,
+      "path": "/dev/nvme1n1p1",
+      "filesystem": "ext4",
+      "uuid": "fc3d89fa-d7f6-4c6f-8b95-c59f6f0e1234",
+      "mount": "/mnt/qs-m5-mbr-c1-ui-1",
+      "section": "qs_m5_mbr_ui_1",
+      "file": "/mnt/qs-m5-mbr-c1-ui-1/mbr-retained-marker",
+      "sha256": "a03865f4d86bfcf892261360e02054b70064b4c938e77c17497c94c9ed301637",
+      "stat": "13:2:640:0:0",
+      "link": "/mnt/qs-m5-mbr-c1-ui-1/mbr-retained-marker-hardlink",
+      "partId": "partition:cec836f3e044974cbc7c34d937cf1ee2",
+      "partUUID": "03af0840-01",
+      "fsId": "filesystem:5b4ab10b4ec78f3f236cced065755d3a",
+      "extent": {
+        "startSector": "1024",
+        "lengthSectors": "8192",
+        "logicalSectorBytes": "4096"
+      }
+    },
+    {
+      "diskId": "disk:82b6a8b6908e04b449659ea6eaef7bbe",
+      "diskKey": "serial:QS-M5-GPT-UI",
+      "number": 2,
+      "path": "/dev/nvme1n1p2",
+      "filesystem": "ext4",
+      "uuid": "bb1cb5e0-aa07-4a8e-8733-f7480fabe4ab",
+      "mount": "/mnt/qs-m5-mbr-c1-ui-2",
+      "section": "qs_m5_mbr_ui_2",
+      "file": "/mnt/qs-m5-mbr-c1-ui-2/mbr-retained-marker",
+      "sha256": "382bde0573d5b2cab86b0139162ca49edf2388cbc11694cd97fbebd02c85112d",
+      "stat": "13:2:640:0:0",
+      "link": "/mnt/qs-m5-mbr-c1-ui-2/mbr-retained-marker-hardlink",
+      "partId": "partition:4fb2e52b632f591d321974375cc230cc",
+      "partUUID": "03af0840-02",
+      "fsId": "filesystem:3d95731613776197677e39563e22241f",
+      "extent": {
+        "startSector": "10240",
+        "lengthSectors": "8192",
+        "logicalSectorBytes": "4096"
+      }
+    }
+  ],
+  "sourceDisks": [
+    {
+      "label": "batch",
+      "disk": {
+        "id": "disk:de73a1bcba588ae95e5036de15e14135",
+        "kind": "disk",
+        "name": "nvme0n1",
+        "parents": [],
+        "owner": "unknown",
+        "currentPath": "/dev/nvme0n1",
+        "identity": {
+          "key": "serial:QS-M5-GPT-BATCH",
+          "reliable": true,
+          "serial": "QS-M5-GPT-BATCH"
+        },
+        "revision": "491cb7ab7bbcb1e3c29a2780d9308bd4",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "8589934592",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-12-02T17:58:57.056237878Z"
+        },
+        "extent": null,
+        "consumers": [],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "WHOLE_DISK_LAYOUT_REQUIRED: \u91cd\u65b0\u89c4\u5212\u6574\u76d8\u9700\u660e\u786e\u6574\u76d8\u6e05\u7a7a\u4e0e\u5206\u533a\u8868\u5f71\u54cd"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "MOUNTED",
+                "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+              }
+            ]
+          },
+          {
+            "name": "create-system-pool",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "LVM_UNAVAILABLE",
+                "message": "LVM_LAYOUT_REQUIRED: \u73b0\u6709\u7ed3\u6784\u4e0d\u80fd\u76f4\u63a5\u63a5\u7ba1\uff1b\u8bf7\u901a\u8fc7\u7528\u9014\u5e03\u5c40\u660e\u786e\u4fdd\u7559\u4e0e\u6e05\u7a7a\u8303\u56f4"
+              }
+            ]
+          },
+          {
+            "name": "prepare-purpose-layout",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "MOUNTED",
+                "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "partitionTable": "dos",
+        "model": "QEMU NVMe Ctrl",
+        "transport": "nvme",
+        "mounts": [],
+        "details": {
+          "blockType": "disk",
+          "bootID": "2f846ed1-44fd-457d-ac9e-5132a6b2eb03",
+          "diskSequence": "9",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelName": "nvme0n1",
+          "logicalSectorBytes": "512",
+          "majorMinor": "259:0",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "physicalSectorBytes": "512"
+        }
+      },
+      "mbrSectorSHA256": "2a970c3009a99c882ad8ea3e8666845453132df0a6182ce0238ddd1568aff80f",
+      "partitionCount": 2
+    },
+    {
+      "label": "ui",
+      "disk": {
+        "id": "disk:82b6a8b6908e04b449659ea6eaef7bbe",
+        "kind": "disk",
+        "name": "nvme1n1",
+        "parents": [],
+        "owner": "unknown",
+        "currentPath": "/dev/nvme1n1",
+        "identity": {
+          "key": "serial:QS-M5-GPT-UI",
+          "reliable": true,
+          "serial": "QS-M5-GPT-UI"
+        },
+        "revision": "382245d0e7b632f181e5f61b87e9638c",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "2147483648",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-12-02T17:58:57.056237878Z"
+        },
+        "extent": null,
+        "consumers": [],
+        "operations": [
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "WHOLE_DISK_LAYOUT_REQUIRED: \u91cd\u65b0\u89c4\u5212\u6574\u76d8\u9700\u660e\u786e\u6574\u76d8\u6e05\u7a7a\u4e0e\u5206\u533a\u8868\u5f71\u54cd"
+              }
+            ]
+          },
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "MOUNTED",
+                "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+              }
+            ]
+          },
+          {
+            "name": "create-range",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "OPERATION_UNAVAILABLE",
+                "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+              }
+            ]
+          },
+          {
+            "name": "create-system-pool",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "LVM_UNAVAILABLE",
+                "message": "LVM_LAYOUT_REQUIRED: \u73b0\u6709\u7ed3\u6784\u4e0d\u80fd\u76f4\u63a5\u63a5\u7ba1\uff1b\u8bf7\u901a\u8fc7\u7528\u9014\u5e03\u5c40\u660e\u786e\u4fdd\u7559\u4e0e\u6e05\u7a7a\u8303\u56f4"
+              }
+            ]
+          },
+          {
+            "name": "prepare-purpose-layout",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "MOUNTED",
+                "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "partitionTable": "dos",
+        "model": "QEMU NVMe Ctrl",
+        "transport": "nvme",
+        "mounts": [],
+        "details": {
+          "blockType": "disk",
+          "bootID": "2f846ed1-44fd-457d-ac9e-5132a6b2eb03",
+          "diskSequence": "10",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelName": "nvme1n1",
+          "logicalSectorBytes": "4096",
+          "majorMinor": "259:1",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "physicalSectorBytes": "4096"
+        }
+      },
+      "mbrSectorSHA256": "cb63a0c698e2242e86310f4bc48f1bb48585313ec71579225a1ae32973ff2069",
+      "partitionCount": 2
+    }
+  ],
+  "serviceStopped": false,
+  "beforeConfiguration": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "configurationProof": "e7ff8bd470f95f132d9b48b4a3a899891bafbe3598f158b9335ce87bcb525ca9  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "filesystemCount": 4
+}

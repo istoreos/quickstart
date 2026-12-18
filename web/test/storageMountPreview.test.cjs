@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript');
+const m={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync('web/src/storage/ext4Client.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module:m,exports:m.exports});
+const verify=m.exports.verifyExistingMountPreview,expected={resourceId:'part',fsUUID:'retained-uuid',mountPoint:'/mnt/retained',autoMount:false};
+const preview=()=>({plan:{request:{action:'ordinary-ext4',parameters:{operations:[{kind:'mount-existing-ext4',resource:{id:'part'},fsUUID:'retained-uuid',mountPoint:'/mnt/retained',autoMount:false}]}}}});
+test('existing mount confirms the original UUID directory and disabled boot policy',()=>{const p=preview();assert.equal(verify(p,expected),p)});
+test('existing mount rejects substituted filesystem target or mount policy',()=>{for(const mutation of [op=>op.fsUUID='new-uuid',op=>op.resource.id='other',op=>op.mountPoint='/mnt/other',op=>delete op.autoMount,op=>op.kind='format-ext4']){const p=preview();mutation(p.plan.request.parameters.operations[0]);assert.throws(()=>verify(p,expected))}});
+test('legacy omitted policy remains enabled but does not satisfy a disabled request',()=>{const p=preview();delete p.plan.request.parameters.operations[0].autoMount;assert.equal(verify(p,{...expected,autoMount:true}),p);assert.throws(()=>verify(p,expected))});

@@ -1,0 +1,233 @@
+{
+  "status": "passed",
+  "scenario": "running",
+  "checks": [
+    "actual root UUID, upper/work, boot and owning task/state verified; unverified point and maintenance actions remain closed",
+    "1440 light: real running state, preserved volume name, closed actions and layout",
+    "1440 dark: real running state, preserved volume name, closed actions and layout",
+    "390 light: real running state, preserved volume name, closed actions and layout",
+    "390 dark: real running state, preserved volume name, closed actions and layout",
+    "actual background status response retains component, expanded details and mobile scroll",
+    "return restores focus/scroll in all views; zero mutation requests; root source and boot remain unchanged"
+  ],
+  "screens": [
+    "sandbox-1440-light.png",
+    "sandbox-1440-dark.png",
+    "sandbox-390-light.png",
+    "sandbox-390-dark.png"
+  ],
+  "errors": [],
+  "mutations": [],
+  "before": {
+    "state": "running",
+    "association": {
+      "name": "vol_e46b46405cae59e91dcc8aae",
+      "bytes": "4294967296",
+      "resourceId": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "volumeId": "e46b46405cae59e91dcc8aae",
+      "taskId": "1d7c9b4c9c08f9ff8dc29d0f6a531bedc8cf5d5276c0f84a104518fc55fa6f2a",
+      "taskState": "succeeded",
+      "phase": "active",
+      "reason": "当前启动与原沙箱卷已核实"
+    },
+    "readState": "fresh",
+    "bootId": "b3e524a6-5986-4912-aad7-2c77a931702c",
+    "sampledAt": "2026-11-30T15:02:39.690496928Z",
+    "current": {
+      "name": "vol_e46b46405cae59e91dcc8aae",
+      "path": "/dev/dm-4",
+      "identityReliable": true,
+      "kind": "managed-lv",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "253:4",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:9ff762f7fe6fbbf8f7894b536365d287",
+      "resourceId": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "uuid": "27842762-2031-43fa-86d8-03c2c07672fb",
+      "lvUuid": "Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "vgUuid": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee",
+      "capacity": {
+        "blockBytes": "4294967296",
+        "filesystemBytes": "4294967296",
+        "usedBytes": "196370432",
+        "availableBytes": "3715784704",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-30T15:02:39.690496928Z"
+      }
+    },
+    "candidates": [],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+    "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+  },
+  "titleHits": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "hits": [
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "hits": [
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "hits": [
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "hits": [
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        },
+        {
+          "inside": true,
+          "tag": "H2",
+          "id": "storage-detail-title",
+          "className": "",
+          "zIndex": "auto"
+        }
+      ]
+    }
+  ],
+  "after": {
+    "state": "running",
+    "association": {
+      "name": "vol_e46b46405cae59e91dcc8aae",
+      "bytes": "4294967296",
+      "resourceId": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "volumeId": "e46b46405cae59e91dcc8aae",
+      "taskId": "1d7c9b4c9c08f9ff8dc29d0f6a531bedc8cf5d5276c0f84a104518fc55fa6f2a",
+      "taskState": "succeeded",
+      "phase": "active",
+      "reason": "当前启动与原沙箱卷已核实"
+    },
+    "readState": "fresh",
+    "bootId": "b3e524a6-5986-4912-aad7-2c77a931702c",
+    "sampledAt": "2026-11-30T15:03:20.753623622Z",
+    "current": {
+      "name": "vol_e46b46405cae59e91dcc8aae",
+      "path": "/dev/dm-4",
+      "identityReliable": true,
+      "kind": "managed-lv",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "253:4",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:9ff762f7fe6fbbf8f7894b536365d287",
+      "resourceId": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "uuid": "27842762-2031-43fa-86d8-03c2c07672fb",
+      "lvUuid": "Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "vgUuid": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee",
+      "capacity": {
+        "blockBytes": "4294967296",
+        "filesystemBytes": "4294967296",
+        "usedBytes": "196370432",
+        "availableBytes": "3715784704",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-30T15:03:20.753623622Z"
+      }
+    },
+    "candidates": [],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+    "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+  }
+}

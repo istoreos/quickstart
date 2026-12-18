@@ -1,0 +1,19 @@
+[
+  "/var/cache/build-cache/run.sh",
+  "--",
+  "env",
+  "-u",
+  "GOROOT",
+  "CGO_ENABLED=0",
+  "GOOS=linux",
+  "GOARCH=amd64",
+  "/config/.local/share/mise/installs/go/1.26.11/bin/go",
+  "build",
+  "-trimpath",
+  "-buildvcs=false",
+  "-ldflags",
+  "-s -w",
+  "-o",
+  "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/bin/m4/release-api-r2/quickstart-storage-guard.amd64",
+  "./cmd/storage-guard"
+]

@@ -1,0 +1,80 @@
+{
+  "mode": "readonly-current-capability-boundaries",
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "views": {
+    "docker/": {
+      "keys": [
+        "canPlan",
+        "runtime",
+        "handoff",
+        "ready",
+        "reason",
+        "recovery"
+      ],
+      "facts": {
+        "canPlan": false,
+        "ready": false,
+        "reason": "APP_PATH_UNTRUSTED: config (uid=0 mode=40775)"
+      }
+    },
+    "lighthost/": {
+      "keys": [
+        "state",
+        "ready",
+        "canPlan",
+        "reason",
+        "ownerURL",
+        "returnTo"
+      ],
+      "facts": {
+        "state": null,
+        "ready": false,
+        "canPlan": false,
+        "reason": "LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先完成LightHost配套运行时安装"
+      }
+    },
+    "sandbox/": {
+      "keys": [
+        "state",
+        "association",
+        "readState",
+        "bootId",
+        "sampledAt",
+        "current",
+        "candidates",
+        "reason",
+        "enableReason",
+        "resumeReason",
+        "pointReason",
+        "maintenanceReason",
+        "exitReason",
+        "reenterReason",
+        "releaseReason",
+        "resetReason",
+        "commitReason"
+      ],
+      "facts": {
+        "state": "unknown",
+        "reason": "SANDBOX_ROOT_FILESYSTEM_UNKNOWN"
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "feature": "sandbox",
+      "state": "ready",
+      "reasonCode": "",
+      "message": "已检测到所需工具或运行能力",
+      "sampledAt": "2026-12-05T10:10:54.533457274Z"
+    },
+    {
+      "feature": "lighthost",
+      "state": "unknown",
+      "reasonCode": "OWNER_NOT_READY",
+      "message": "LightHost 已安装，所有者服务尚未就绪",
+      "sampledAt": "2026-12-05T10:10:54.533457274Z"
+    }
+  ],
+  "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3"
+}

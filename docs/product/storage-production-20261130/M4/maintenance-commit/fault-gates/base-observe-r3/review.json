@@ -1,0 +1,371 @@
+{
+  "status": "passed-real-commit-base-interruption-isolation",
+  "phase": "observe",
+  "mode": "base",
+  "checks": [
+    "new boot on exact owned commit fault VM",
+    "original failed task retains exact interrupted effect state without replay",
+    "actual stopped own child and SIGKILL exit bind original task LV and boot",
+    "kernel actual shell parent and stopped state match killed child",
+    "base verification fact never inferred from a partial write",
+    "original RootStore unchanged and no partial root activated",
+    "base fallback and all sandbox modification reasons remain closed",
+    "original points registry and successful enable history preserved",
+    "all LV UUIDs thin IDs snapshot origins and original filesystem UUID held",
+    "independent filesystem 0 original UUID retained",
+    "independent file 0 bytes inode and attributes retained",
+    "independent filesystem 1 original UUID retained",
+    "unmounted peer 1 copy matches original and file content",
+    "actual base effect matches stopped writing or verified complete installation",
+    "independent base generation matches the actual verification boundary",
+    "closed original root raw bytes exactly match retained read-only copy",
+    "original root copy proves no clear or a real partial clear",
+    "base interruption leaves original root changed-file payload intact",
+    "original volume marker preserved outside every clear",
+    "native kernel log records qualified process interruption",
+    "resume reenter reset and commit preflights stop before opening partial root"
+  ],
+  "taskId": "80c86583073a70682c3c16f1ee40d5d67ed0b486692c0ebcfd6a5039ba55f007",
+  "applyCount": 0,
+  "rebootRequests": 0,
+  "rootMountsByVerifier": 0,
+  "fsckWriteCount": 0,
+  "bootId": "8ab261b4-462a-4889-a037-e5ff279d567e",
+  "intent": {
+    "version": 1,
+    "taskId": "80c86583073a70682c3c16f1ee40d5d67ed0b486692c0ebcfd6a5039ba55f007",
+    "action": "commit",
+    "root": {
+      "version": 1,
+      "phase": "active",
+      "taskId": "cd1df389dd46538e5bbe087265ebaf146eb7ddd1c47a252ba894d53760c15ef9",
+      "beforeBootId": "2a988f98-2bfd-46af-a1d9-cc089f793d7e",
+      "observedBootId": "e05c626b-d3a6-4493-b1a8-5ab5bb52acc9",
+      "firmwareId": "e3e73f142967b9ed056da0827ab444045fa070fb18c2a15b55eabb9aa93e69fd",
+      "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "pool": {
+        "id": "e154c9b1505695aa6058cab7",
+        "source": {
+          "key": "serial:QS-M4-COMMIT-ROOT",
+          "bytes": "8589934592",
+          "sector": "512"
+        },
+        "tag": "quickstart.e154c9b1505695aa6058cab7",
+        "vgName": "qs_e154c9b1505695aa6058cab7",
+        "poolName": "apps",
+        "pvUUID": "yHpYPM-xZfD-j4iK-4S7w-CxFS-Uqp2-6CPYFW",
+        "vgUUID": "K8VCNp-vRBD-Qchw-0Hv0-FB5a-AvUk-bVRXNz",
+        "poolUUID": "zcJqCD-E23K-mweD-gy2j-zfto-GuEk-KipSf2",
+        "state": "ready"
+      },
+      "volume": {
+        "id": "aa2944e2c9e56b42d0265477",
+        "state": "ready",
+        "reservationBytes": "4294967296",
+        "uuid": "lhret7-9onH-laGT-wZTC-6u22-lEI4-tWzNWs",
+        "poolId": "e154c9b1505695aa6058cab7",
+        "name": "vol_aa2944e2c9e56b42d0265477",
+        "purpose": "generic",
+        "fsUUID": "56309733-d108-49af-9716-0b35ca5cb72e",
+        "initialization": "raw"
+      },
+      "updatedAt": "2026-12-02T08:20:30.018602001Z"
+    },
+    "beforeBootId": "e05c626b-d3a6-4493-b1a8-5ab5bb52acc9",
+    "pointHistoryDigest": "9ba499f9d3637d3c9f88ed03b973d043e5cdc3d6b6cd69a490bd53b5ef3412c6",
+    "observedBootId": "8ab261b4-462a-4889-a037-e5ff279d567e",
+    "phase": "failed",
+    "updatedAt": "2026-12-02T08:23:32.186202528Z",
+    "commit": {
+      "binding": {
+        "base": {
+          "version": 1,
+          "firmwareId": "e3e73f142967b9ed056da0827ab444045fa070fb18c2a15b55eabb9aa93e69fd",
+          "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+          "digest": "871e83008e67010fb2d826e8cc8f205c93a77e4fab522e38ecfa16a8e361de3f",
+          "objects": 866,
+          "bytes": "72041705"
+        },
+        "runtime": {
+          "protocol": "quickstart-root-runtime-v1",
+          "backendSHA256": "0f5322b4d7b999e8ace82a55c8b6a380ff47b0b99d8cdc33a5d8191c728cc27b",
+          "guardSHA256": "1c48011552e8bf7795aaf6781d984015bd497fcfa3a55bac784897ab0e09595e",
+          "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+          "webSHA256": "f85d27ac8d457e6d376806c48e283ad2db55d9621a47536ea3c27bf4910d70cf"
+        },
+        "currentFstabSHA256": "fecf00b079392e2d085158512a15d7019b4bc3b11afb73c69a5624fb29c325cb"
+      },
+      "phase": "writing",
+      "bootId": "8ab261b4-462a-4889-a037-e5ff279d567e",
+      "progress": {
+        "sourceSHA256": "37150a069146cf5cfaacdfb1e3b199dc3689adbbd481aeb2b3ecc2a0ef2f1808",
+        "targetSHA256": "f9eba81094445484ee47e5c6dfe7540e3529e088f898181aeee6c32ecbbcf4cc",
+        "objects": 4967,
+        "verifiedObjects": 0
+      }
+    }
+  },
+  "stoppedIntent": {
+    "version": 1,
+    "taskId": "80c86583073a70682c3c16f1ee40d5d67ed0b486692c0ebcfd6a5039ba55f007",
+    "action": "commit",
+    "root": {
+      "version": 1,
+      "phase": "active",
+      "taskId": "cd1df389dd46538e5bbe087265ebaf146eb7ddd1c47a252ba894d53760c15ef9",
+      "beforeBootId": "2a988f98-2bfd-46af-a1d9-cc089f793d7e",
+      "observedBootId": "e05c626b-d3a6-4493-b1a8-5ab5bb52acc9",
+      "firmwareId": "e3e73f142967b9ed056da0827ab444045fa070fb18c2a15b55eabb9aa93e69fd",
+      "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "pool": {
+        "id": "e154c9b1505695aa6058cab7",
+        "source": {
+          "key": "serial:QS-M4-COMMIT-ROOT",
+          "bytes": "8589934592",
+          "sector": "512"
+        },
+        "tag": "quickstart.e154c9b1505695aa6058cab7",
+        "vgName": "qs_e154c9b1505695aa6058cab7",
+        "poolName": "apps",
+        "pvUUID": "yHpYPM-xZfD-j4iK-4S7w-CxFS-Uqp2-6CPYFW",
+        "vgUUID": "K8VCNp-vRBD-Qchw-0Hv0-FB5a-AvUk-bVRXNz",
+        "poolUUID": "zcJqCD-E23K-mweD-gy2j-zfto-GuEk-KipSf2",
+        "state": "ready"
+      },
+      "volume": {
+        "id": "aa2944e2c9e56b42d0265477",
+        "state": "ready",
+        "reservationBytes": "4294967296",
+        "uuid": "lhret7-9onH-laGT-wZTC-6u22-lEI4-tWzNWs",
+        "poolId": "e154c9b1505695aa6058cab7",
+        "name": "vol_aa2944e2c9e56b42d0265477",
+        "purpose": "generic",
+        "fsUUID": "56309733-d108-49af-9716-0b35ca5cb72e",
+        "initialization": "raw"
+      },
+      "updatedAt": "2026-12-02T08:20:30.018602001Z"
+    },
+    "beforeBootId": "e05c626b-d3a6-4493-b1a8-5ab5bb52acc9",
+    "pointHistoryDigest": "9ba499f9d3637d3c9f88ed03b973d043e5cdc3d6b6cd69a490bd53b5ef3412c6",
+    "phase": "armed",
+    "updatedAt": "2026-12-02T08:22:57.500274633Z",
+    "commit": {
+      "binding": {
+        "base": {
+          "version": 1,
+          "firmwareId": "e3e73f142967b9ed056da0827ab444045fa070fb18c2a15b55eabb9aa93e69fd",
+          "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+          "digest": "871e83008e67010fb2d826e8cc8f205c93a77e4fab522e38ecfa16a8e361de3f",
+          "objects": 866,
+          "bytes": "72041705"
+        },
+        "runtime": {
+          "protocol": "quickstart-root-runtime-v1",
+          "backendSHA256": "0f5322b4d7b999e8ace82a55c8b6a380ff47b0b99d8cdc33a5d8191c728cc27b",
+          "guardSHA256": "1c48011552e8bf7795aaf6781d984015bd497fcfa3a55bac784897ab0e09595e",
+          "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+          "webSHA256": "f85d27ac8d457e6d376806c48e283ad2db55d9621a47536ea3c27bf4910d70cf"
+        },
+        "currentFstabSHA256": "fecf00b079392e2d085158512a15d7019b4bc3b11afb73c69a5624fb29c325cb"
+      },
+      "phase": "writing",
+      "bootId": "8ab261b4-462a-4889-a037-e5ff279d567e",
+      "progress": {
+        "sourceSHA256": "37150a069146cf5cfaacdfb1e3b199dc3689adbbd481aeb2b3ecc2a0ef2f1808",
+        "targetSHA256": "f9eba81094445484ee47e5c6dfe7540e3529e088f898181aeee6c32ecbbcf4cc",
+        "objects": 4967,
+        "verifiedObjects": 0
+      }
+    }
+  },
+  "killEvidence": [
+    "8ab261b4-462a-4889-a037-e5ff279d567e",
+    "80c86583073a70682c3c16f1ee40d5d67ed0b486692c0ebcfd6a5039ba55f007",
+    "base",
+    "LVM-K8VCNpvRBDQchw0Hv0FB5aAvUkbVRXNzlhret79onHlaGTwZTC6u22lEI4tWzNWs",
+    "253:4",
+    "writing",
+    "000-qs-commit-fault-000000",
+    "000-qs-commit-fault-000511",
+    "1055",
+    "817",
+    "1025"
+  ],
+  "stopCandidate": [
+    "1055",
+    "1025",
+    "1025",
+    "T",
+    "817",
+    "writing"
+  ],
+  "guardWaitExit": "137",
+  "steps": [
+    {
+      "name": "核对原根并保存独立维护任务",
+      "state": "succeeded"
+    },
+    {
+      "name": "核实下一启动选择并等待新启动结果",
+      "state": "failed",
+      "error": "基础写入未完整核实，可能已部分变化；保留原卷、恢复点与原任务，仅查询，不自动回写、清理或重启"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "保存独立维护意图，保留原沙箱归属",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "保存下一启动选择；不改原卷或恢复点",
+      "state": "succeeded"
+    }
+  ],
+  "response": {
+    "action": "commit",
+    "bootId": "8ab261b4-462a-4889-a037-e5ff279d567e",
+    "rootTaskId": "cd1df389dd46538e5bbe087265ebaf146eb7ddd1c47a252ba894d53760c15ef9",
+    "resourceId": "lv:lhret7-9onH-laGT-wZTC-6u22-lEI4-tWzNWs",
+    "fsUuid": "56309733-d108-49af-9716-0b35ca5cb72e",
+    "state": "failed"
+  },
+  "sandbox": {
+    "state": "unknown",
+    "association": {
+      "name": "vol_aa2944e2c9e56b42d0265477",
+      "bytes": "4294967296",
+      "resourceId": "lv:lhret7-9onH-laGT-wZTC-6u22-lEI4-tWzNWs",
+      "volumeId": "aa2944e2c9e56b42d0265477",
+      "taskId": "cd1df389dd46538e5bbe087265ebaf146eb7ddd1c47a252ba894d53760c15ef9",
+      "taskState": "succeeded",
+      "phase": "active",
+      "reason": "保留原沙箱与维护任务，正在核对实际结果"
+    },
+    "maintenance": {
+      "taskId": "80c86583073a70682c3c16f1ee40d5d67ed0b486692c0ebcfd6a5039ba55f007",
+      "action": "commit",
+      "rootTaskId": "cd1df389dd46538e5bbe087265ebaf146eb7ddd1c47a252ba894d53760c15ef9",
+      "sourceId": "aa2944e2c9e56b42d0265477",
+      "resourceId": "lv:lhret7-9onH-laGT-wZTC-6u22-lEI4-tWzNWs",
+      "beforeBootId": "e05c626b-d3a6-4493-b1a8-5ab5bb52acc9",
+      "phase": "failed",
+      "taskState": "failed",
+      "commitPhase": "writing"
+    },
+    "readState": "fresh",
+    "bootId": "8ab261b4-462a-4889-a037-e5ff279d567e",
+    "sampledAt": "2026-12-02T08:23:32.196217317Z",
+    "current": {
+      "name": "sda3",
+      "path": "/dev/sda3",
+      "identityReliable": false,
+      "kind": "base",
+      "root": {
+        "upper": "/overlay/upper",
+        "work": "/overlay/work",
+        "lower": "/",
+        "mountPoint": "/overlay",
+        "device": "8:3",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+      "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+      "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "lvUuid": "",
+      "vgUuid": "",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": "2147483648",
+        "usedBytes": "263258112",
+        "availableBytes": "1756143616",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-12-02T08:23:32.196217317Z"
+      }
+    },
+    "candidates": [],
+    "reason": "ROOT_COMMIT_PENDING: 基础写入未完整核实，可能已部分变化；保留原卷、恢复点与原任务，仅查询，不自动回写、清理或重启",
+    "enableReason": "ROOT_COMMIT_PENDING: 基础写入未完整核实，可能已部分变化；保留原卷、恢复点与原任务，仅查询，不自动回写、清理或重启",
+    "resumeReason": "ROOT_COMMIT_PENDING: 基础写入未完整核实，可能已部分变化；保留原卷、恢复点与原任务，仅查询，不自动回写、清理或重启",
+    "pointReason": "ROOT_COMMIT_PENDING: 基础写入未完整核实，可能已部分变化；保留原卷、恢复点与原任务，仅查询，不自动回写、清理或重启",
+    "maintenanceReason": "ROOT_COMMIT_PENDING: 基础写入未完整核实，可能已部分变化；保留原卷、恢复点与原任务，仅查询，不自动回写、清理或重启",
+    "exitReason": "SANDBOX_EXIT_UNAVAILABLE: 当前后端或固件尚未核实退出能力",
+    "reenterReason": "SANDBOX_REENTER_UNAVAILABLE: 当前后端或固件尚未核实重新开启能力",
+    "releaseReason": "SANDBOX_RELEASE_UNAVAILABLE: 当前后端尚未核实解除关联能力",
+    "resetReason": "SANDBOX_RESET_UNAVAILABLE: 当前后端或固件尚未核实离线重置能力",
+    "commitReason": "ROOT_COMMIT_UNAVAILABLE: 当前后端或固件尚未核实基础回写能力"
+  },
+  "independentData": [
+    {
+      "lvUuid": "yHsUbi-snkM-Hw0k-UyHl-LUTV-XqmG-2Tx41L",
+      "fsUuid": "968aaad2-ea4b-44eb-b228-7be511b0c091",
+      "actualMounts": [
+        "/mnt/f4c-before"
+      ],
+      "configuredBefore": "/mnt/f4c-after",
+      "fileSHA256": "8baeaa42d9cf51f8639e2a62405a16c5d4d3624cb5815ed0feba6a180bfce0ff"
+    },
+    {
+      "lvUuid": "HYsoef-LOSy-1KSF-tok0-ZdGc-CyLo-1BsjBI",
+      "fsUuid": "aeca9411-b1c3-4cb4-9ed4-552cd0dc68a0",
+      "actualMounts": [],
+      "configuredBefore": "/mnt/f4c-new",
+      "fileSHA256": "f0da08c5acc8731fbb9c4c7dcd2d90f4219f8492eec2d0cb67cff87191c6b205",
+      "rawSHA256": "47d55fdd9cb2548d4374c47e2db6759ac53925b8ca930be5e114766292adc6e9",
+      "readonlyCopy": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-cf-base-peer1-r3-20261202/peer.ext4"
+    }
+  ],
+  "baseSentinels": {
+    "old": 507,
+    "new": 5,
+    "other": 0
+  },
+  "generation": {
+    "version": 1,
+    "kind": "initial",
+    "firmwareId": "e3e73f142967b9ed056da0827ab444045fa070fb18c2a15b55eabb9aa93e69fd",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "taskId": "e3e73f142967b9ed056da0827ab444045fa070fb18c2a15b55eabb9aa93e69fd"
+  },
+  "rootReadonlyCopySHA256": "2e06da2c294122472b0dc891f297ca0b9f2914b10fda821cafb5d95cd5b151cf",
+  "rootReadonlyCopyBytes": 4294967296,
+  "rootReadonlyCopy": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-cf-base-ro-r3-20261202/root.ext4",
+  "retainedRootLeaves": 4096,
+  "rejectedPlans": [
+    {
+      "path": "sandbox/plans/",
+      "draft": {
+        "kind": "resume",
+        "resourceId": "lv:lhret7-9onH-laGT-wZTC-6u22-lEI4-tWzNWs"
+      },
+      "reason": "SANDBOX_MAINTENANCE_PENDING: 仅核对原维护任务，其他沙箱修改暂停"
+    },
+    {
+      "path": "sandbox/maintenance/plans/",
+      "draft": {
+        "action": "reenter",
+        "resourceId": "lv:lhret7-9onH-laGT-wZTC-6u22-lEI4-tWzNWs"
+      },
+      "reason": "SANDBOX_MAINTENANCE_PENDING: 仅核对原维护任务，其他沙箱修改暂停"
+    },
+    {
+      "path": "sandbox/maintenance/plans/",
+      "draft": {
+        "action": "reset",
+        "resourceId": "lv:lhret7-9onH-laGT-wZTC-6u22-lEI4-tWzNWs"
+      },
+      "reason": "SANDBOX_MAINTENANCE_PENDING: 仅核对原维护任务，其他沙箱修改暂停"
+    },
+    {
+      "path": "sandbox/maintenance/plans/",
+      "draft": {
+        "action": "commit",
+        "resourceId": "lv:lhret7-9onH-laGT-wZTC-6u22-lEI4-tWzNWs"
+      },
+      "reason": "SANDBOX_MAINTENANCE_PENDING: 仅核对原维护任务，其他沙箱修改暂停"
+    }
+  ],
+  "controlProof": "30e8d65d2686ed12739a841cdb4c6dfcd0df651f6135c14973a2a40165d95c95  /overlay/upper/etc/quickstart/storage/root-maintenance.json\n9ba499f9d3637d3c9f88ed03b973d043e5cdc3d6b6cd69a490bd53b5ef3412c6  /overlay/upper/etc/quickstart/storage/root-points.json\n3123e2e063373920e4b4baa6998d302d1e71db81469a4b5c620bbc70e454b35f  /overlay/upper/etc/quickstart/storage/system-volumes.json\n2930e43651027d5f3da50d699ef98014aa008e5bca1e7e81beec7bbed97e671c  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n8b3353d38da97db0b3589c279d02ecfc2531a1648ddfffe504b662dfd3c62aab  /overlay/upper/etc/quickstart/storage/tasks/cd1df389dd46538e5bbe087265ebaf146eb7ddd1c47a252ba894d53760c15ef9.json\n4613de10c297c64207fe700348430a3f0b48da67cf4ab738557e28382a049870  /overlay/upper/etc/quickstart/storage/tasks/80c86583073a70682c3c16f1ee40d5d67ed0b486692c0ebcfd6a5039ba55f007.json\n9d87de8acfc31997cd43130681e936e52bd937fb1de8d1cba4af35c663f300cd  /overlay/upper/etc/quickstart/storage/qs-commit-fault-intent.json\n8d8e53a4616e64aa812ba0f3276aea604878ca0ebbd3ede79d5b796268ddddc9  /overlay/upper/etc/quickstart/storage/qs-commit-fault-kill.txt\ne3b9c2844b5a5c2677b3a2279db2ec8487491dd9a23d6b22fac153391b3bb63c  /overlay/upper/etc/quickstart/storage/qs-commit-fault-exit.txt\n602ae761e3fb1334e33e338207bfd2fb8edca2348341f732e3666db90cf5c262  /overlay/upper/etc/quickstart/storage/qs-commit-fault-stop-candidate.txt\n"
+}

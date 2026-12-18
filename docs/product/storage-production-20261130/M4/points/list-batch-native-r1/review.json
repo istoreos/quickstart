@@ -1,0 +1,71 @@
+{
+  "journalSHA256": "74f48f98b934e6a4741499f5c8f511363b52e0bfdcdd8452ea5955a9e8331264",
+  "journalUnchanged": true,
+  "kind": "root-point-batch-readonly-probe",
+  "listSeconds": 9.728974935,
+  "points": [
+    {
+      "id": "59c05fc474a7dd734110e44caade4adc",
+      "sourceId": "419e0beb65c70cd1f323772d",
+      "owner": "system",
+      "name": "F1b 根快照",
+      "state": "available",
+      "consistency": "filesystem",
+      "scope": "root_overlay",
+      "createdAt": "2026-12-01T00:16:46.914418239Z"
+    },
+    {
+      "id": "f7bd0c181eebfb802965a860f99f9bb0",
+      "sourceId": "419e0beb65c70cd1f323772d",
+      "owner": "system",
+      "name": "F1b 根快照",
+      "state": "available",
+      "consistency": "filesystem",
+      "scope": "root_overlay",
+      "createdAt": "2026-12-01T00:39:47.383464253Z"
+    },
+    {
+      "id": "0fc89cf38ce5e5d86ba136b86c0655f0",
+      "sourceId": "419e0beb65c70cd1f323772d",
+      "owner": "system",
+      "name": "F1b 根快照",
+      "state": "available",
+      "consistency": "filesystem",
+      "scope": "root_overlay",
+      "createdAt": "2026-12-01T00:45:46.576071827Z"
+    },
+    {
+      "id": "8ef6af654245ac35aba2db9f78b24dae",
+      "sourceId": "419e0beb65c70cd1f323772d",
+      "owner": "system",
+      "name": "F1b 根快照",
+      "state": "unverified",
+      "consistency": "unknown",
+      "scope": "root_overlay",
+      "createdAt": "2026-12-01T02:10:06.637390165Z",
+      "reason": "冻结保护未完整确认，一致性未知；请核对原恢复点"
+    },
+    {
+      "id": "7694a04a7f11e86852b94bf9a2c3f9a6",
+      "sourceId": "419e0beb65c70cd1f323772d",
+      "owner": "system",
+      "name": "F1b 根快照",
+      "state": "available",
+      "consistency": "filesystem",
+      "scope": "root_overlay",
+      "createdAt": "2026-12-01T02:24:47.012175794Z"
+    }
+  ],
+  "productionPlanAcceptance": false,
+  "status": "passed",
+  "sshExitCode": 0,
+  "totalSeconds": 11.057905341964215,
+  "artifactSHA256": "0189e6c435fdde8a793b2d4505c84f09bb124de913c006140430f95d08b223e2",
+  "checks": [
+    "native owner read succeeded",
+    "five retained root points",
+    "four available consistency-confirmed points",
+    "one unknown-consistency point stays unverified",
+    "journal byte equivalent"
+  ]
+}

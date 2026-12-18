@@ -1,0 +1,51 @@
+{
+  "state": "failed",
+  "association": {
+    "name": "vol_e46b46405cae59e91dcc8aae",
+    "bytes": "4294967296",
+    "resourceId": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+    "volumeId": "e46b46405cae59e91dcc8aae",
+    "taskId": "8603256d767a0087be2a9949a2a6c5bc752339058556c405081b44a6c0af7158",
+    "taskState": "failed",
+    "phase": "boot-failed",
+    "reason": "重启后实际根仍在基础系统，沙箱未启用；保留卷和已完成阶段，不自动回滚"
+  },
+  "readState": "fresh",
+  "bootId": "d8246be1-472f-4290-bb53-a8b0f91775dc",
+  "sampledAt": "2026-11-30T09:04:31.876023563Z",
+  "current": {
+    "name": "sda3",
+    "path": "/dev/sda3",
+    "identityReliable": false,
+    "kind": "base",
+    "root": {
+      "upper": "/overlay/upper",
+      "work": "/overlay/work",
+      "lower": "/",
+      "mountPoint": "/overlay",
+      "device": "8:3",
+      "filesystem": "ext4"
+    },
+    "filesystemId": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+    "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+    "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "lvUuid": "",
+    "vgUuid": "",
+    "capacity": {
+      "blockBytes": "2147483648",
+      "filesystemBytes": "2147483648",
+      "usedBytes": "236216320",
+      "availableBytes": "1783185408",
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk+ext4-superblock",
+      "sampledAt": "2026-11-30T09:04:31.876023563Z"
+    }
+  },
+  "candidates": [],
+  "reason": "",
+  "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+  "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+  "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+}

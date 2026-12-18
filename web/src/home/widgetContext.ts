@@ -1,6 +1,8 @@
 import {inject,watch,type InjectionKey} from 'vue'
+import type {StorageSnapshot} from '../storage/types'
 
 export type HomeData = {
+ storage?:StorageSnapshot;
  network?:NetworkStatus; ports?:{ports:NetworkPort[]}; traffic?:{items:NetworkStatisticsModel[];slots?:number};
  disks?:NasDiskStatus; raid?:{disks:Disksinfo[]}; sharing?:NasServiceStatus;
  docker?:GuideDockerStatus; download?:GuideDownloadServiceStatus; remote?:GuideDdns;

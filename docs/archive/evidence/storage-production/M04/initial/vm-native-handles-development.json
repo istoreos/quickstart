@@ -1,0 +1,7 @@
+{
+  "status": "development-failure-corrected",
+  "scope": "initial native executor probe, not a milestone self-check",
+  "error": "mdadm rejected the generated MD alias because its name exceeded the 32-byte limit; add did not run",
+  "cleanup": "vm-native-handles-probe-cleanup.json",
+  "correction": "64-bit random suffix plus exclusive hard-link creation; full MD name under 32 bytes"
+}

@@ -13,11 +13,13 @@ import (
 type CreateInput struct {
 	UserName string
 	Password string
+	Comment  string
 }
 
 type UpdateInput struct {
 	UserName string
 	Password string
+	Comment  string
 }
 
 type DeleteInput struct {
@@ -27,8 +29,8 @@ type DeleteInput struct {
 type Store interface {
 	ReadUsers(ctx context.Context) ([]*models.ShareUserInfo, error)
 	CreateUser(ctx context.Context, index int, input CreateInput) error
-	UpdateUser(ctx context.Context, index int, password string) error
-	DeleteUser(ctx context.Context, index int) error
+	UpdateUser(ctx context.Context, index int, password, comment string) error
+	DeleteUser(ctx context.Context, index int, userName string) error
 }
 
 type Service struct {
@@ -47,7 +49,9 @@ func (svc *Service) List(ctx context.Context) ([]*models.ShareUserInfo, error) {
 	filtered := make([]*models.ShareUserInfo, 0, len(users))
 	for _, user := range users {
 		if user != nil && len(user.UserName) > 0 {
-			filtered = append(filtered, user)
+			// Passwords are write-only credentials. The store reads them only for
+			// reconciliation; API callers receive identity data, never secrets.
+			filtered = append(filtered, &models.ShareUserInfo{UserName: user.UserName, Comment: user.Comment})
 		}
 	}
 	return filtered, nil
@@ -81,7 +85,7 @@ func (svc *Service) Ensure(ctx context.Context, input CreateInput) error {
 	}
 	for idx, user := range users {
 		if user != nil && input.UserName == user.UserName {
-			return svc.store.UpdateUser(ctx, idx, input.Password)
+			return svc.store.UpdateUser(ctx, idx, input.Password, input.Comment)
 		}
 	}
 	return svc.store.CreateUser(ctx, len(users), input)
@@ -98,7 +102,7 @@ func (svc *Service) Update(ctx context.Context, input UpdateInput) error {
 	}
 	for idx, user := range users {
 		if user != nil && input.UserName == user.UserName {
-			return svc.store.UpdateUser(ctx, idx, input.Password)
+			return svc.store.UpdateUser(ctx, idx, input.Password, input.Comment)
 		}
 	}
 	return errors.New("user not found")
@@ -118,14 +122,14 @@ func (svc *Service) Delete(ctx context.Context, input DeleteInput) error {
 	}
 	for idx, user := range users {
 		if user != nil && input.UserName == user.UserName {
-			return svc.store.DeleteUser(ctx, idx)
+			return svc.store.DeleteUser(ctx, idx, input.UserName)
 		}
 	}
 	return errors.New("user not found")
 }
 
 func validateCreateInput(input CreateInput) error {
-	if strings.ContainsAny(input.Password, "\x00\r\n") {
+	if strings.ContainsAny(input.Password, "\x00\r\n") || strings.ContainsAny(input.Comment, "\x00\r\n") {
 		return errors.New("invalid password")
 	}
 	if len(input.UserName) == 0 || len(input.Password) == 0 {
@@ -136,6 +140,9 @@ func validateCreateInput(input CreateInput) error {
 	}
 	if len(input.UserName) > 15 {
 		return errors.New("the username must be less than 15 characters")
+	}
+	if len(input.Comment) > 64 {
+		return errors.New("the comment must be less than 64 characters")
 	}
 	if input.UserName == "users" || input.UserName == "everyone" || input.UserName == "root" {
 		return errors.New("invalid username")
@@ -150,10 +157,10 @@ func validateCreateInput(input CreateInput) error {
 }
 
 func validateUpdateInput(input UpdateInput) error {
-	if strings.ContainsAny(input.Password, "\x00\r\n") {
+	if strings.ContainsAny(input.Password, "\x00\r\n") || strings.ContainsAny(input.Comment, "\x00\r\n") {
 		return errors.New("invalid password")
 	}
-	if len(input.UserName) == 0 || len(input.Password) == 0 {
+	if len(input.UserName) == 0 {
 		return errors.New("param missing")
 	}
 	if len(input.Password) > 15 {
@@ -161,6 +168,9 @@ func validateUpdateInput(input UpdateInput) error {
 	}
 	if len(input.UserName) > 15 {
 		return errors.New("the username must be less than 15 characters")
+	}
+	if len(input.Comment) > 64 {
+		return errors.New("the comment must be less than 64 characters")
 	}
 	if input.UserName == "users" || input.UserName == "everyone" {
 		return errors.New("invalid username")

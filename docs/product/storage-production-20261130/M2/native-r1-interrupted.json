@@ -1,0 +1,137 @@
+{
+  "device": "/dev/loop42",
+  "image": "/etc/quickstart/storage/test-disks/m2-generic-03e3216dea56586b.img",
+  "kind": "production-signed-generic-lifecycle",
+  "physicalHardware": false,
+  "pool": {
+    "id": "ab0bc2a4dcff96e2f9c74179",
+    "source": {
+      "key": "test-image:aeafef79072016bd4af7b66a63ede6cc",
+      "bytes": "1073741824",
+      "sector": "512"
+    },
+    "tag": "quickstart.ab0bc2a4dcff96e2f9c74179",
+    "vgName": "qs_ab0bc2a4dcff96e2f9c74179",
+    "poolName": "apps",
+    "pvUUID": "EWKexG-sjuk-qZvu-aQtb-2ZOy-mNfN-o3FCvk",
+    "vgUUID": "Je9a3w-wQqj-O8Fo-qOPv-nHRF-0po4-djEgwM",
+    "poolUUID": "6HUMkN-itQT-79oq-trgO-q84V-975f-3zaYfS",
+    "state": "ready"
+  },
+  "protectedBefore": {
+    "bootID": "6a6f7699-8cb6-4dfd-9c8a-aff3bddf5807",
+    "rootMounts": "25 28 8:33 / /ext_overlay rw,relatime - ext4 /dev/sdc1 rw\n28 1 0:23 / / rw,noatime - overlay overlayfs:/overlay rw,lowerdir=/overlay/upper:/,upperdir=/ext_overlay/upper,workdir=/ext_overlay/work,xino=off\n"
+  },
+  "runID": "m2-generic-03e3216dea56586b",
+  "sourceID": "disk:0b22b6616e2bf6f71d9abb0b2f3d58f4",
+  "sourceIdentity": "test-image:aeafef79072016bd4af7b66a63ede6cc",
+  "tasks": [
+    {
+      "error": "",
+      "id": "54124a58f5b87d9e37a0a539cf5c4df6bd29f4fec1f8a56c141fbc2d398315fd",
+      "label": "pool",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "创建系统应用池并逐阶段核实",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建专属PV",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建系统应用VG",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建系统thin-pool",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "设置满池停止分配策略",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "error": "",
+      "id": "6e1235796b1465510203f07fc13b7317b925d5bdd6db16a989b3b4158cb2c5ff",
+      "label": "create-raw",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "911cb7dad193e6f1abd662d727dc02241f6adfddc5ae5ca02983cd9fdeb786e8",
+      "label": "create-format",
+      "state": "queued"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  "/var/cache/build-cache/run.sh",
+  "--",
+  "env",
+  "-u",
+  "GOROOT",
+  "/config/.local/share/mise/installs/go/1.26.11/bin/go",
+  "test",
+  "-race",
+  "./modules/storage/sandboxapp",
+  "./modules/storage/sandboxboot",
+  "./modules/storage/inventory",
+  "./modules/storage/recovery",
+  "./modules/storage/execution",
+  "./modules/storage/writeguard",
+  "./modules/storage",
+  "-count=1",
+  "-timeout",
+  "90s"
+]

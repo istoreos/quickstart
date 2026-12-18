@@ -91,6 +91,7 @@ const onTest = async () => {
     } catch (error) {
         resultText.value = error
     } finally {
+        disabled.value = false
     }
 
 }

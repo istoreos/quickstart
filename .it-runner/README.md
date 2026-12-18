@@ -56,3 +56,8 @@ The following paths are local runtime state and are ignored:
 - `.it-runner/logs/`
 - `.it-runner/states/`
 - `.it-runner/cache/`
+
+For an SSD release build, set both `BUILD_DIR` (archive/binaries) and
+`WEB_BUILD_DIR` (Vite output) to task-owned absolute SSD paths. The release
+uses the existing Vite target and packages the same `luci-static` subtree;
+`WEB_BUILD_DIR` does not change deploy targets or publish the archive.

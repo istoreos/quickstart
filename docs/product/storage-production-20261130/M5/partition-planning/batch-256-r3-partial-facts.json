@@ -1,0 +1,255 @@
+{
+  "status": "read-only-partial-facts-before-preservation-assertions",
+  "parts": [
+    {
+      "id": "partition:1c2d63f439158eaafac23e1c5becd986",
+      "kind": "partition",
+      "name": "nvme0n1p1",
+      "parents": [
+        "disk:de73a1bcba588ae95e5036de15e14135"
+      ],
+      "owner": "unknown",
+      "currentPath": "/dev/nvme0n1p1",
+      "identity": {
+        "key": "disk:de73a1bcba588ae95e5036de15e14135:e11fba0a-a7b2-4b4a-a012-c896bfb64656",
+        "reliable": true,
+        "uuid": "e11fba0a-a7b2-4b4a-a012-c896bfb64656"
+      },
+      "revision": "b0d85dcb0bfa62a5aa39e61cefb98600",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-12-02T11:35:33.569961082Z"
+      },
+      "extent": {
+        "startSector": "8192",
+        "lengthSectors": "32768",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [
+        {
+          "id": "mount:/mnt/nvme0n1-1",
+          "purpose": "挂载于 /mnt/nvme0n1-1"
+        }
+      ],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "ALREADY_MOUNTED: 请先处理现有挂载，不自动迁移使用位置"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: 目标或子资源仍挂载"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "UNALLOCATED_RANGE_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: 目标或子资源仍挂载"
+            }
+          ]
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "LVM_UNAVAILABLE",
+              "message": "LVM_LAYOUT_REQUIRED: 现有结构不能直接接管；请通过用途布局明确保留与清空范围"
+            }
+          ]
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: 目标或子资源仍挂载"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "transport": "nvme",
+      "mounts": [
+        "/mnt/nvme0n1-1"
+      ],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "b6ec38ea-8b9f-4b82-9919-ab09021b3c4d",
+        "holdersState": "fresh",
+        "kernelLength512": "32768",
+        "kernelName": "nvme0n1p1",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "8192",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:2",
+        "mountRecords": "33 26 259:2 / /mnt/nvme0n1-1 rw,relatime shared:3 - ext4 /dev/nvme0n1p1 rw",
+        "mountState": "fresh",
+        "partitionName": "quickstart",
+        "partitionNumber": "1"
+      }
+    }
+  ],
+  "filesystems": [
+    {
+      "id": "filesystem:3b15694fccd6dcf47f30b2568e84bf4d",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "partition:1c2d63f439158eaafac23e1c5becd986"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/nvme0n1p1",
+      "identity": {
+        "key": "disk:de73a1bcba588ae95e5036de15e14135:e11fba0a-a7b2-4b4a-a012-c896bfb64656",
+        "reliable": true,
+        "uuid": "b6ec38ea-8b9f-4b82-9919-ab09021b3c4d"
+      },
+      "revision": "bbf41d3d0978fe85c55542951a8ce128",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": "16777216",
+        "usedBytes": "155648",
+        "availableBytes": "10190848",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-12-02T11:35:33.569961082Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/nvme0n1-1",
+          "purpose": "挂载于 /mnt/nvme0n1-1"
+        }
+      ],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "ALREADY_MOUNTED: 请先处理现有挂载，不自动迁移使用位置"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: 目标或子资源仍挂载"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "UNALLOCATED_RANGE_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: 目标或子资源仍挂载"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/nvme0n1-1"
+      ],
+      "details": {
+        "ext4GeometrySampledAt": "2026-12-02T11:35:33.569961082Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "false",
+        "ext4SuperblockState": "1",
+        "kernelName": "nvme0n1p1",
+        "majorMinor": "259:2",
+        "mountRecords": "33 26 259:2 / /mnt/nvme0n1-1 rw,relatime shared:3 - ext4 /dev/nvme0n1p1 rw",
+        "mountState": "fresh"
+      }
+    }
+  ],
+  "actualNativeMountinfo": "33 26 259:2 / /mnt/nvme0n1-1 rw,relatime shared:3 - ext4 /dev/nvme0n1p1 rw\n"
+}

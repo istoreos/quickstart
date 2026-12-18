@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"github.com/istoreos/quickstart/backend/modules/storage/lease"
 	"io"
 	"os/exec"
 	"strings"
@@ -51,6 +52,7 @@ func createBatchCommand(ctx context.Context, cmds []string, timeout int) (*exec.
 			stdin.Close()
 		}()
 	}
+	lease.Attach(ctx, cmd)
 	return cmd, fn, nil
 }
 
@@ -86,6 +88,7 @@ func UCIBatchRun(ctx context.Context, cmds []string, reloadCmd string, timeout i
 	// heredoc evaluates $(), backticks and variable expansions inside values,
 	// even when a value is surrounded by UCI single quotes.
 	cmd := exec.CommandContext(ctx, "uci", "-q", "batch")
+	lease.Attach(ctx, cmd)
 	cmd.Stdin = strings.NewReader(strings.Join(cmds, "\n") + "\n")
 	if err := cmd.Run(); err != nil {
 		return err

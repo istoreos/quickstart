@@ -3,9 +3,12 @@ package service
 import (
 	"context"
 	"net/http"
+	"path/filepath"
 
 	"github.com/istoreos/quickstart/backend/models"
+	"github.com/istoreos/quickstart/backend/modules/raid/mdadmconfig"
 	"github.com/istoreos/quickstart/backend/modules/raid/writeflow"
+	"github.com/istoreos/quickstart/backend/modules/storage/raidexec"
 )
 
 // 参考逻辑
@@ -17,14 +20,23 @@ func RaidPostCreate(ctx context.Context, r *http.Request) (*models.NasDiskPartit
 		return nil, err
 	}
 
-	rname, err := newRaidWriteFlowService().Create(ctx, writeflow.CreateInput{
+	session, err := raidexec.Open(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer session.Close()
+	store := &raidWriteFlowStore{session: session}
+	rname, err := writeflow.NewService(store).Create(ctx, writeflow.CreateInput{
 		Level:       req.Level,
 		DevicePaths: req.DevicePaths,
 	})
 	if err != nil {
 		return nil, err
 	}
-	return NasDiskPartitionFormatByDevicePath(ctx, rname)
+	// The array is the new partitionable device, not a filesystem. The next
+	// action is the shared signed GPT editor: /dev/mdNpN is created first, and
+	// only that real partition may be formatted or assigned to a storage pool.
+	return &models.NasDiskPartitionFormatResponse{Result: &models.PartitionInfo{Path: rname, Name: filepath.Base(rname)}}, nil
 }
 
 // https://github.com/lisaac/luci-app-diskman/blob/6ba3005ebdf1faabc7e0c4889c95caa3c153cafb/applications/luci-app-diskman/luasrc/model/diskman.lua#L335
@@ -47,7 +59,12 @@ func RaidPostDelete(ctx context.Context, r *http.Request) (*models.SDKNormalResp
 		return nil, err
 	}
 
-	if err := newRaidWriteFlowService().Delete(ctx, writeflow.DeleteInput{
+	session, err := raidexec.Open(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer session.Close()
+	if err := newRaidWriteFlowService(session).Delete(ctx, writeflow.DeleteInput{
 		Path:      req.Path,
 		MountPath: req.MountPath,
 		Members:   req.Members,
@@ -78,7 +95,12 @@ func RaidPostAdd(ctx context.Context, r *http.Request) (*models.SDKNormalRespons
 	if err != nil {
 		return nil, err
 	}
-	if err := newRaidWriteFlowService().Add(ctx, writeflow.MemberInput{
+	session, err := raidexec.Open(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer session.Close()
+	if err := newRaidWriteFlowService(session).Add(ctx, writeflow.MemberInput{
 		Path:       req.Path,
 		MemberPath: req.MemberPath,
 	}); err != nil {
@@ -96,7 +118,12 @@ func RaidPostRemove(ctx context.Context, r *http.Request) (*models.SDKNormalResp
 	if err != nil {
 		return nil, err
 	}
-	if err := newRaidWriteFlowService().Remove(ctx, writeflow.MemberInput{
+	session, err := raidexec.Open(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer session.Close()
+	if err := newRaidWriteFlowService(session).Remove(ctx, writeflow.MemberInput{
 		Path:       req.Path,
 		MemberPath: req.MemberPath,
 	}); err != nil {
@@ -113,7 +140,12 @@ func RaidPostRecover(ctx context.Context, r *http.Request) (*models.SDKNormalRes
 	if err != nil {
 		return nil, err
 	}
-	if err := newRaidWriteFlowService().Recover(ctx, writeflow.RecoverInput{
+	session, err := raidexec.Open(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer session.Close()
+	if err := newRaidWriteFlowService(session).Recover(ctx, writeflow.RecoverInput{
 		Path:               req.Path,
 		MemberPath:         req.MemberPath,
 		CheckRaidPartition: req.CheckRaidPartition,
@@ -144,7 +176,13 @@ func RaidPostDetail(ctx context.Context, r *http.Request) (*models.RaidDetailRes
 
 // 自动检测raid分区重新生成mdadm config
 func RaidAutoFix(ctx context.Context) (*models.SDKNormalResponse, error) {
-	if err := newRaidMdadmConfigService().AutoFix(ctx); err != nil {
+	session, err := raidexec.OpenConfig(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer session.Close()
+	configRevision := []byte(nil)
+	if err := mdadmconfig.NewService(raidMdadmConfigStore{session: session, expectedConfig: &configRevision}).AutoFix(ctx); err != nil {
 		return nil, err
 	}
 

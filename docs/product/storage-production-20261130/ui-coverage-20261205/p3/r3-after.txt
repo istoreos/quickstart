@@ -1,0 +1,43 @@
+f74a0060-2bc1-4705-83de-d9714f9e9cbf
+042789bbd0a129f6aa7c6b7aee5d825105f2382c668ff92e314cc9b5de6c9861  /etc/config/fstab
+2c6767bd5b89aa383fbd6ee0598d5ca5f4c8b646492bd2d2acc483fb92cacfd7  /etc/config/dockerd
+74f960bf8247c11d1ab33903b7bd395644ce82af38bb163264de7c06ddd37469  /etc/quickstart/storage/system-volumes.json
+202f7ab55e80f1339f855e94c03ac4c609767542563ea494a4d31a11162a5e52  /etc/quickstart/storage/docker.json
+95ab0af29d79a71517eaf50230f067b71c40659fb1da9cd9722c66942ef04d21  /etc/quickstart/storage/tasks/273b79f88d6600c26af1f12e3e6e49b8788d4cb704765de6f4af8679b8badb3e.json
+57e4e070d2917de43ee5d198d9cc4b953c8d63cd232634c1cc6b50565decdaf5  /etc/quickstart/storage/tasks/2c89970e9cfbef6bee9f17c036ab62e44d827805bb1ebea1a61950d1eaedf812.json
+5b512fde7e527cdc99ee3254cd5b080e7ca2d04183a1a28638f9ded82b6712fb  /etc/quickstart/storage/tasks/49615a09b37145315749cf4cf7c5fb3032ff8ed014a045cb06289f748e381dec.json
+c39561b9c572e9a80c6dac4afe9c105a014d63fd524e9dc072284a34b10b8c23  /etc/quickstart/storage/tasks/798cfb29bcdcf57ceda85c4baae01f0232f077d019eda4ea0e47fbb4c348a0a6.json
+211651d9336313d8d9203e237b800f7a16163b9d77fff0aac6e201036c19096b  /etc/quickstart/storage/tasks/8f43bbb7fd515a88ce689ca2ac97d6e057ce5f8b2ef90d11d1b30c1951b71a5b.json
+5150f07d495cbd5e00c1fae3e7c043b1249099495a48db20a50392b97390abce  /etc/quickstart/storage/tasks/aa1abe4359b3133aa217181abcf70a9d777664741136e2bc5917f79654aecbae.json
+a84887ce4bdcb89799f00fac6e1f0f7d7c82953c2a4ab9564315b2ed0fd546de  /etc/quickstart/storage/tasks/b5510901f41ae70d2454d2336e6712aa19b714014b9ebfd3bfc838f7d3d14bb7.json
+6c7f48c1c1fe98aa9c7f53435544a366d6fde887883b843acc6eb4b826fb283f  /etc/quickstart/storage/tasks/c34dae177de099e9e61da322fdb0fba02814da6358e5470d980199d7bad60887.json
+10d69ed72329801e6b861f9f65cd6ceb5dcfdf46a8e34fb2e2942e22bd0d902c  /etc/quickstart/storage/tasks/dfdc028f0ade2723febb02e19bac1bdf0b76fe065472541397455ce759f0b905.json
+30d09575e5e48cd94325af3f38d7d2114275f7a223b63e37ba4be19db88dfc93  /etc/quickstart/storage/tasks/ea4acd902be048424bd5b26a9e27ac9d720a00637f444c238952540733657719.json
+44476780b01dc158980d131da7a567f36ec5c939c5046182031b9377ba366656  /etc/quickstart/storage/tasks/ee2cd7f08b60ff2c19d4dd69f8921677ea8d8929afca940911968f11b8d03a6c.json
+5aa583802b6b708c1709d9df0b4be5cf0a53c1da56501cceb3d0fda3eb65ae25  /etc/quickstart/storage/tasks/f324678db2bf2bf8b503e465608d73c39bfa738c123ddbfe04cbf159c39b7560.json
+b6fad8c9a3b6b8a28d12620d2e3b1212324eca094fdc3b7fde834a18f879aed0  /etc/quickstart/storage/tasks/f395020c610c195c1b24a80a9b8f427cc9efcd4a2887aebf2edb1c6ecc7c7249.json
+15 27 8:2 / /rom ro,relatime - squashfs /dev/root ro,errors=continue
+16 27 0:16 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw
+17 27 0:17 / /sys rw,nosuid,nodev,noexec,relatime - sysfs sysfs rw
+18 17 0:18 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup2 rw,nsdelegate
+21 27 0:21 / /tmp rw,nosuid,nodev,noatime - tmpfs tmpfs rw
+22 27 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw
+23 27 253:6 / /ext_overlay rw,noatime - ext4 /proc/self/fd/4 rw,stripe=16
+27 1 0:22 / / rw,noatime - overlay overlayfs:/overlay rw,lowerdir=/overlay/upper:/,upperdir=/ext_overlay/upper,workdir=/ext_overlay/work,redirect_dir=nofollow,xino=off
+28 27 8:3 /upper/etc/quickstart/storage /etc/quickstart/storage rw,relatime - ext4 /dev/sda3 rw
+29 27 0:26 / /mnt rw,relatime shared:1 - tmpfs tmpfs rw,size=4096k
+30 27 8:1 / /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+31 30 8:1 /boot /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+20 27 0:20 / /dev rw,nosuid,noexec,noatime - tmpfs tmpfs rw,size=512k,mode=755
+32 20 0:27 / /dev/pts rw,nosuid,noexec,noatime - devpts devpts rw,mode=600,ptmxmode=000
+19 17 0:5 / /sys/kernel/debug rw,nosuid,nodev,noexec,noatime - debugfs debugfs rw
+33 17 0:19 / /sys/fs/bpf rw,nosuid,nodev,noexec,noatime - bpf bpffs rw,mode=700
+34 29 9:1 / /mnt/data_md1 rw,relatime shared:2 - ext4 /dev/md1 rw
+35 29 253:4 / /mnt/volume-7927cd0d5211b6ca558f8ea5 rw,relatime shared:3 - ext4 /dev/dm-4 rw,stripe=16
+36 29 253:5 / /mnt/volume-361643bffe6bfd9e304df5fd rw,relatime shared:4 - ext4 /dev/dm-5 rw,stripe=16
+38 21 0:32 / /tmp/lib/lxcfs rw,nosuid,nodev,relatime - fuse.lxcfs lxcfs rw,user_id=0,group_id=0,allow_other
+40 16 0:37 / /proc/fs/nfsd rw,relatime - nfsd nfsd rw
+44 36 0:38 / /mnt/volume-361643bffe6bfd9e304df5fd/docker/overlay2/21b73e33437e5bba3dea95dde3859db416f841f33e10bc675611e7247b0d1bac/merged rw,relatime shared:5 - overlay overlay rw,lowerdir=/mnt/volume-361643bffe6bfd9e304df5fd/docker/overlay2/l/B46PWLGTW54YSJFDMOAFXTXK3H:/mnt/volume-361643bffe6bfd9e304df5fd/docker/overlay2/l/6VVJACPHICRMGRCTUL3FXHGESI,upperdir=/mnt/volume-361643bffe6bfd9e304df5fd/docker/overlay2/21b73e33437e5bba3dea95dde3859db416f841f33e10bc675611e7247b0d1bac/diff,workdir=/mnt/volume-361643bffe6bfd9e304df5fd/docker/overlay2/21b73e33437e5bba3dea95dde3859db416f841f33e10bc675611e7247b0d1bac/work
+149 21 0:4 net:[4026532413] /tmp/run/docker/netns/1d96640401f6 rw - nsfs nsfs rw
+45 21 0:21 /run/netns /tmp/run/netns rw,nosuid,nodev,noatime shared:6 - tmpfs tmpfs rw
+59 45 0:4 net:[4026532529] /tmp/run/netns/dhns rw shared:7 - nsfs nsfs rw

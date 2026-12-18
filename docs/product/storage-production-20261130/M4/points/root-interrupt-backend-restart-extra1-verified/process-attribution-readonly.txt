@@ -1,0 +1,28 @@
+PID=31135
+/usr/sbin/quickstart
+/usr/sbin/quickstart serve --unix /var/run/quickstart/local.sock 
+PID=15113
+/usr/sbin/quickstart
+/usr/sbin/startdhns dhns 
+{
+	"quickstart": {
+		"instances": {
+			"instance1": {
+				"running": true,
+				"pid": 31135,
+				"command": [
+					"/usr/sbin/quickstart",
+					"serve",
+					"--unix",
+					"/var/run/quickstart/local.sock"
+				],
+				"term_timeout": 5,
+				"respawn": {
+					"threshold": 3600,
+					"timeout": 5,
+					"retry": 5
+				}
+			}
+		}
+	}
+}

@@ -6,6 +6,7 @@ import NetwokPppoePage from "/@/pages/network/pppoe/index.vue"
 import NetwokDhcpPage from "/@/pages/network/dhcp/index.vue"
 import NetwokGatewayPage from "/@/pages/network/gateway/index.vue"
 import RaidPage from "/@/pages/raid/index/index.vue"
+import StoragePage from "/@/pages/storage/index.vue"
 import SmartPage from "/@/pages/smart/index.vue"
 import SmartPageIndex from "/@/pages/smart/index/index.vue"
 import SmartPageTask from "/@/pages/smart/task/index.vue"
@@ -14,12 +15,14 @@ import InterfaceConfigPage from "/@/pages/interfaceconfig/index.vue"
 import DeviceManagement from "/@/pages/device/index.vue"
 import NetworkSpeedTest from "/@/pages/networkSpeedTest/index.vue"
 import QuickwifiPage from "/@/pages/quickwifi/index.vue"
+import FileSharingPage from "/@/pages/sharing/index.vue"
 const getVueBase = (): string => {
     return window.vue_base || "/cgi-bin/luci/admin/quickstart"
 }
 const router = createRouter({
     history: createWebHistory(getVueBase()),
     routes: [
+        {path: "/storage", component: StoragePage, meta: {title: "硬盘与存储"}},
         {
             name: "IndexPage",
             path: "/",
@@ -95,6 +98,14 @@ const router = createRouter({
         {
             path: "/devicemanagement",
             component: DeviceManagement
+        },
+        {
+            name: "FileSharingPage",
+            path: "/filesharing",
+            meta: {
+                title: "文件共享"
+            },
+            component: FileSharingPage
         },
         {
             path: "/networkSpeedTest",

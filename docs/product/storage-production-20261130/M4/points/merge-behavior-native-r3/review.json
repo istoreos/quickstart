@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "productionPlanAcceptance": false,
+  "checks": [
+    "root control/task/registry/file and mode unchanged",
+    "two read-only snapshots have same original origin",
+    "selected snapshot consumed and original LV UUID retained",
+    "origin thin ID now matches selected snapshot",
+    "sibling UUID and read-only state retained",
+    "sibling origin metadata cleared",
+    "sibling native merge test refused without metadata write",
+    "restored filesystem UUID retained"
+  ],
+  "proofBefore": "55d915ce-7827-4d6e-ab0b-9630c20b3f8b\n12d438927a2f04c6042a220f8546ca90ed0b32d558b7468923f6d22211b54af9  /overlay/upper/etc/quickstart/sandbox/root.json\ne3c5f6f084a3cb31dde6d8dc1f15775f1da748da8b2c4c90b0c619a3ed5d0a21  /overlay/upper/etc/quickstart/storage/system-volumes.json\nb31db4e877721ec5cae393d5366cb0e44198d9a43fc1fc24aff1b45871ac954c  /overlay/upper/etc/quickstart/storage/tasks/880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be.json\nec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved\n640:0:0\n",
+  "sourceDisk": "/dev/sdb",
+  "sourceBytes": 268435456,
+  "fixedGuest": "QS-M4-RESTORE-20261201",
+  "fixtureSHA256": "fab5e82fdae305380e1a05a77956087b5ebe45e40f977415c615a2d14d6fdf74",
+  "exitCode": 0,
+  "proofAfter": "55d915ce-7827-4d6e-ab0b-9630c20b3f8b\n12d438927a2f04c6042a220f8546ca90ed0b32d558b7468923f6d22211b54af9  /overlay/upper/etc/quickstart/sandbox/root.json\ne3c5f6f084a3cb31dde6d8dc1f15775f1da748da8b2c4c90b0c619a3ed5d0a21  /overlay/upper/etc/quickstart/storage/system-volumes.json\nb31db4e877721ec5cae393d5366cb0e44198d9a43fc1fc24aff1b45871ac954c  /overlay/upper/etc/quickstart/storage/tasks/880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be.json\nec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved\n640:0:0\n",
+  "metadataBefore": [
+    {
+      "lv_name": "origin",
+      "lv_uuid": "zFJel0-utut-ptG8-7FII-0o0h-F4sp-u10Gsl",
+      "origin": "",
+      "origin_uuid": "",
+      "thin_id": "1",
+      "lv_attr": "Vwi-a-tz--",
+      "lv_tags": "",
+      "vg_uuid": "9WPYe5-Nq25-4OWD-Rgbe-BjRK-upfq-e1QWc3"
+    },
+    {
+      "lv_name": "point_one",
+      "lv_uuid": "cuFgWA-FCh2-d9DH-McL6-u8x1-q8HT-PEdr2P",
+      "origin": "origin",
+      "origin_uuid": "zFJel0-utut-ptG8-7FII-0o0h-F4sp-u10Gsl",
+      "thin_id": "2",
+      "lv_attr": "Vri---tz-k",
+      "lv_tags": "",
+      "vg_uuid": "9WPYe5-Nq25-4OWD-Rgbe-BjRK-upfq-e1QWc3"
+    },
+    {
+      "lv_name": "point_two",
+      "lv_uuid": "2TxfwC-QAQO-K0dn-bmnG-U9gf-UCRy-0wDTOx",
+      "origin": "origin",
+      "origin_uuid": "zFJel0-utut-ptG8-7FII-0o0h-F4sp-u10Gsl",
+      "thin_id": "3",
+      "lv_attr": "Vri---tz-k",
+      "lv_tags": "",
+      "vg_uuid": "9WPYe5-Nq25-4OWD-Rgbe-BjRK-upfq-e1QWc3"
+    },
+    {
+      "lv_name": "pool",
+      "lv_uuid": "L3oKuZ-BUWc-30zy-c9Cr-ZfWe-aJc4-VbQPpn",
+      "origin": "",
+      "origin_uuid": "",
+      "thin_id": "",
+      "lv_attr": "twi-aotz--",
+      "lv_tags": "",
+      "vg_uuid": "9WPYe5-Nq25-4OWD-Rgbe-BjRK-upfq-e1QWc3"
+    }
+  ],
+  "metadataAfter": [
+    {
+      "lv_name": "origin",
+      "lv_uuid": "zFJel0-utut-ptG8-7FII-0o0h-F4sp-u10Gsl",
+      "origin": "",
+      "origin_uuid": "",
+      "thin_id": "2",
+      "lv_attr": "Vwi---tz--",
+      "lv_tags": "",
+      "vg_uuid": "9WPYe5-Nq25-4OWD-Rgbe-BjRK-upfq-e1QWc3"
+    },
+    {
+      "lv_name": "point_two",
+      "lv_uuid": "2TxfwC-QAQO-K0dn-bmnG-U9gf-UCRy-0wDTOx",
+      "origin": "",
+      "origin_uuid": "",
+      "thin_id": "3",
+      "lv_attr": "Vri---tz-k",
+      "lv_tags": "",
+      "vg_uuid": "9WPYe5-Nq25-4OWD-Rgbe-BjRK-upfq-e1QWc3"
+    },
+    {
+      "lv_name": "pool",
+      "lv_uuid": "L3oKuZ-BUWc-30zy-c9Cr-ZfWe-aJc4-VbQPpn",
+      "origin": "",
+      "origin_uuid": "",
+      "thin_id": "",
+      "lv_attr": "twi-aotz--",
+      "lv_tags": "",
+      "vg_uuid": "9WPYe5-Nq25-4OWD-Rgbe-BjRK-upfq-e1QWc3"
+    }
+  ],
+  "siblingMergeTestExit": 5,
+  "aRetentionCompatible": false,
+  "interpretation": "原生合并恢复了所选内容并保留兄弟点数据/UUID，但清除了兄弟 origin 链接；当前恢复点资格和再次 merge 不兼容 A 版其它点继续可恢复。不能直接开放根恢复。"
+}

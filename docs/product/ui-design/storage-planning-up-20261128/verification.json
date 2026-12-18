@@ -1,0 +1,58 @@
+{
+  "status": "passed-design-only",
+  "milestones": {
+    "UP01": "passed",
+    "UP02": "passed",
+    "UP03": "passed",
+    "UP04": "passed",
+    "UP05": "passed"
+  },
+  "browser": {
+    "matrix_assertions": 332,
+    "matrix_screenshots": 28,
+    "batch_mount_assertions": 8,
+    "failures": [],
+    "page_errors": [],
+    "real_or_external_requests": []
+  },
+  "models": {
+    "planning_mount_naming_refresh_groups": 11,
+    "existing_safety_groups": 20
+  },
+  "build": {
+    "typecheck": "passed",
+    "design_build": "passed",
+    "output": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview",
+    "emptyOutDir": false
+  },
+  "protected_home_blob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "production_changes": "",
+  "deployment": "not performed",
+  "source_sha256": {
+    "web/src/design/StorageDiskFlowPrototype.vue": "73836026e0941522911621d9a95e11a0c670449ddaafa5cb74d002cce5946160",
+    "web/src/design/StorageDiskManagerPrototype.vue": "95ea33479f33846c582dc173329dbf3aef4ee24147e609c6b5d662c555cd9a94",
+    "web/src/design/StorageLegacyHomePrototype.vue": "2936256298b1d13e6d243e35df73601c5ff4d60156fe76689228412e9335a4e1",
+    "web/src/design/StorageWorkbenchPrototype.vue": "3cd59fce031ecd096fe741d057c22b8b681c35bcc7fdf66ca116d6cbf066b873",
+    "web/src/design/StoragePurposePickerPrototype.vue": "d368c99a02dff2583cf4ab22458c4f00664d8f895792b59deb21c9d1750c34a3",
+    "web/src/design/StorageCapacityControlPrototype.vue": "6ceeb5cb75bd85fae28790a45a4cf17ba389270f70f377f7ead793fc7803d0ed",
+    "web/src/design/StorageExistingMountPrototype.vue": "f0a2d227a8c0a8cb525c976513979f28a9b9a14c8bc2795441455643d9a73263",
+    "web/src/design/StorageResourceOverviewPrototype.vue": "532ca2976203b4f7c43d214da49664dd9060898af33347bc5ce8a82a71702277",
+    "web/src/design/storageExistingMountPrototype.ts": "fd6e7d0673c47528460f8c34d428877e758f51d281fdbfa28db94c57475ce79e",
+    "web/src/design/storageDiskEditorPrototype.ts": "01d8e363b57891aac642afa214cbba29869c10d58938244c8902ad5f716b122c",
+    "web/src/design/storageFreePartitionPrototype.ts": "225c830e55bf91a034b5a6402f862d28504919c611dd111460e1e111bcf1935a",
+    "web/src/design/storageAllocationPrototype.ts": "25910eaa3023b72106c2d3b5c9a6f70b03356c155fdacb7bf79730e4f7df8cab"
+  },
+  "manual_review": [
+    "home-three-1440-light",
+    "home-three-390-dark",
+    "mixed-file-1440-dark",
+    "mixed-file-390-light",
+    "existing-file-1440-light"
+  ],
+  "limitations": [
+    "memory prototype only",
+    "MiB fixture geometry, no sector/GPT metadata probing",
+    "new LVM file volume backend pending",
+    "no VM or physical disk mutation"
+  ]
+}

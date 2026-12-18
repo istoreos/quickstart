@@ -1,0 +1,32 @@
+{
+  "status": "failed",
+  "scope": "candidate production assets with native APIs",
+  "checks": [
+    "1440-light whole disk has distinct overview and confirmed desktop/mobile width",
+    "1440-light whole disk selection visible on identity and map",
+    "1440-light disk recognition and native partition facts visible",
+    "1440-light disclosures initially collapsed",
+    "1440-light partition title, usage, current mount and protection are distinct",
+    "1440-light child back restores parent and triggering row focus",
+    "1440-light top back restores disk heading focus and page scrolling",
+    "1440-light whole EXT4 detail offers one footer primary with copyable directory",
+    "1440-light maintenance contains existing EXT4 unmount and no formatting of whole filesystem",
+    "1440-light partition planning uses original editor and contextual back",
+    "1440-light ordinary GPT exit uses bottom confirmation over preserved inert draft"
+  ],
+  "screens": [
+    "1440-light-whole-disk.png",
+    "1440-light-protected-part.png",
+    "1440-light-files.png",
+    "1440-light-exit.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "previews": [
+    "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+    "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+    "/cgi-bin/luci/istore/storage/v1/editor/inspect/"
+  ],
+  "storageApplyCount": 0,
+  "failure": "AssertionError [ERR_ASSERTION]: 1440-light cancel exit keeps draft and editing focus\n    at check (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-ui-alignment-readonly.cjs:9:1900)\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-ui-alignment-readonly.cjs:14:1066"
+}

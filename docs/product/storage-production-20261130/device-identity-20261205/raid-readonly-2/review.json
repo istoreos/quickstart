@@ -1,0 +1,620 @@
+{
+  "status": "observed-native-retained-scene-only",
+  "storageApplyCount": 0,
+  "systemRebootRequests": 0,
+  "tasks": [
+    {
+      "id": "887c9ce3d85bae23367be2a41b8bae7d0afe2618e2e4db21fc0979c2879e7d15",
+      "oldState": "succeeded",
+      "currentState": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 卸载文件系统（保留开机配置）",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 核实实际卸载结果",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "e01f144cf17d1a16fe960ce2e2c25f398c6fd4e42a01f45fa67442747f675c02",
+      "oldState": "succeeded",
+      "currentState": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 停用将被替换的UUID开机挂载项",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 新建GPT分区表（整盘布局清空）",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 核对GPT主备表和保留范围",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 只在选定范围创建普通分区",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 核对实际新分区与所有旁分区",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 格式化已确认文件区为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建GPT分区表",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建指定扇区分区",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "7aec7122c77b6eb7b7928a92e815d6bcc14444cc1f51565b16b52fa12c9b35e0",
+      "oldState": "succeeded",
+      "currentState": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb1 · 卸载文件系统（保留开机配置）",
+          "state": "succeeded"
+        },
+        {
+          "name": "sdb1 · 核实实际卸载结果",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "a8d2d461a35c4a149afa91de0639aa66d9e484875e4b6025e87df4d9486af3d2",
+      "oldState": "succeeded",
+      "currentState": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部文件系统准备",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "5102eb33a65dc9af9c722881caac3fdc4276c6c795ed4e9e5fcdb485a1b818d5",
+      "oldState": "succeeded",
+      "currentState": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "raid/create",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "清除已确认来源前32MiB签名区域",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "建立已确认空GPT",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "建立已确认的单一RAID成员分区",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "清除已确认来源前32MiB签名区域",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "建立已确认空GPT",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "建立已确认的单一RAID成员分区",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "准备本次新阵列内核位置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "按正常初始化策略建立阵列",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存阵列配置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "准备存储或更新服务",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核实阵列开机启用",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化本次新阵列EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "bootId": "f3429b87-f81b-4f98-92fa-38b52981b6de",
+  "bootChanged": false,
+  "backendVersion": "0.18.1-test20261204a e30f3bc0a19e6cc04fc9bcc1ee906480d452da7a .20261205.072402",
+  "resources": "MemTotal:        2009332 kB\nMemFree:         1155900 kB\nMemAvailable:    1669348 kB\n0.98 0.97 0.64 1/240 24618\nsome avg10=0.20 avg60=0.16 avg300=0.68 total=21271961\nfull avg10=0.20 avg60=0.15 avg300=0.67 total=20429333\nsome avg10=0.00 avg60=0.00 avg300=0.00 total=224\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=224\n",
+  "blocks": {
+    "blockdevices": [
+      {
+        "name": "sda",
+        "path": "/dev/sda",
+        "type": "disk",
+        "size": 2554331136,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null,
+        "children": [
+          {
+            "name": "sda1",
+            "path": "/dev/sda1",
+            "type": "part",
+            "size": 134217728,
+            "fstype": "vfat",
+            "uuid": "1234-ABCD",
+            "mountpoint": "/boot",
+            "serial": null,
+            "wwn": null
+          },
+          {
+            "name": "sda2",
+            "path": "/dev/sda2",
+            "type": "part",
+            "size": 268435456,
+            "fstype": "squashfs",
+            "uuid": null,
+            "mountpoint": "/rom",
+            "serial": null,
+            "wwn": null
+          },
+          {
+            "name": "sda3",
+            "path": "/dev/sda3",
+            "type": "part",
+            "size": 2147483648,
+            "fstype": "ext4",
+            "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+            "mountpoint": "/overlay",
+            "serial": null,
+            "wwn": null
+          },
+          {
+            "name": "sda128",
+            "path": "/dev/sda128",
+            "type": "part",
+            "size": 244736,
+            "fstype": null,
+            "uuid": null,
+            "mountpoint": null,
+            "serial": null,
+            "wwn": null
+          }
+        ]
+      },
+      {
+        "name": "sdb",
+        "path": "/dev/sdb",
+        "type": "disk",
+        "size": 17179869184,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null,
+        "children": [
+          {
+            "name": "sdb1",
+            "path": "/dev/sdb1",
+            "type": "part",
+            "size": 17162043392,
+            "fstype": "linux_raid_member",
+            "uuid": "12ed7cdc-2251-8a41-fcbf-79274e250261",
+            "mountpoint": null,
+            "serial": null,
+            "wwn": null,
+            "children": [
+              {
+                "name": "md1",
+                "path": "/dev/md1",
+                "type": "raid1",
+                "size": 17152606208,
+                "fstype": "ext4",
+                "uuid": "f58f148d-7ae3-48c2-9056-c53257cefe63",
+                "mountpoint": "/mnt/data_md1",
+                "serial": null,
+                "wwn": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "sdc",
+        "path": "/dev/sdc",
+        "type": "disk",
+        "size": 17179869184,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null,
+        "children": [
+          {
+            "name": "sdc1",
+            "path": "/dev/sdc1",
+            "type": "part",
+            "size": 17162043392,
+            "fstype": "linux_raid_member",
+            "uuid": "12ed7cdc-2251-8a41-fcbf-79274e250261",
+            "mountpoint": null,
+            "serial": null,
+            "wwn": null,
+            "children": [
+              {
+                "name": "md1",
+                "path": "/dev/md1",
+                "type": "raid1",
+                "size": 17152606208,
+                "fstype": "ext4",
+                "uuid": "f58f148d-7ae3-48c2-9056-c53257cefe63",
+                "mountpoint": "/mnt/data_md1",
+                "serial": null,
+                "wwn": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "sdd",
+        "path": "/dev/sdd",
+        "type": "disk",
+        "size": 68719476736,
+        "fstype": "ext4",
+        "uuid": "f371c867-d169-436f-b560-58dc3f4f482d",
+        "mountpoint": "/mnt/vio5-0",
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd0",
+        "path": "/dev/nbd0",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd1",
+        "path": "/dev/nbd1",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd2",
+        "path": "/dev/nbd2",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd3",
+        "path": "/dev/nbd3",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd4",
+        "path": "/dev/nbd4",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd5",
+        "path": "/dev/nbd5",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd6",
+        "path": "/dev/nbd6",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd7",
+        "path": "/dev/nbd7",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "zram0",
+        "path": "/dev/zram0",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd8",
+        "path": "/dev/nbd8",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd9",
+        "path": "/dev/nbd9",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd10",
+        "path": "/dev/nbd10",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd11",
+        "path": "/dev/nbd11",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd12",
+        "path": "/dev/nbd12",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd13",
+        "path": "/dev/nbd13",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd14",
+        "path": "/dev/nbd14",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      },
+      {
+        "name": "nbd15",
+        "path": "/dev/nbd15",
+        "type": "disk",
+        "size": 0,
+        "fstype": null,
+        "uuid": null,
+        "mountpoint": null,
+        "serial": null,
+        "wwn": null
+      }
+    ]
+  },
+  "mdstat": "Personalities : [linear] [raid0] [raid1] [raid10] [raid6] [raid5] [raid4] [multipath] \nmd1 : active raid1 sdc1[1] sdb1[0]\n      16750592 blocks super 1.2 [2/2] [UU]\n      \nunused devices: <none>\n",
+  "mdKernel": "uuid\n12ed7cdc-2251-8a41-fcbf-79274e250261\nsync_action\nidle\nsync_completed\nnone\ndegraded\n0\n",
+  "oomRecords": "0",
+  "nextStep": "verify original MD UUID, exact members and current sync state before a fresh delete preview; never restart creation"
+}

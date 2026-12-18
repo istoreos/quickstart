@@ -105,6 +105,7 @@ const onNext = async () => {
         disabled.value = false
         onClose()
     } catch (error) {
+        disabled.value = false
     }
 }
 </script>

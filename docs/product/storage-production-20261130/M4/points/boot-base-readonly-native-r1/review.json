@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "checks": [
+    "fixed disposable guest and unchanged boot",
+    "exact preserved root LV and EXT4 UUID",
+    "owned tmpfs diagnostic binary hash matches",
+    "running overlay cannot impersonate immutable pre-root context",
+    "existing live base sampler still works after sharing tree implementation",
+    "actual base content identity unchanged",
+    "all eleven histories, original control/task and both files/modes unchanged"
+  ],
+  "storageWrites": 0,
+  "preRootPositiveVerified": false,
+  "proofBefore": "bc9395fd-18f2-4b83-8a4b-f853efda90ea\n80bfdff29546a9848871bc8805ee63635b09706d49fda4ddc5a4f1c75e2b625e  /overlay/upper/etc/quickstart/sandbox/root.json\na202cb4c379635f7a6b4865c4735b780b07469159445f1e5ab98d55c55b66ff0  /overlay/upper/etc/quickstart/storage/root-points.json\nb31db4e877721ec5cae393d5366cb0e44198d9a43fc1fc24aff1b45871ac954c  /overlay/upper/etc/quickstart/storage/tasks/880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be.json\nec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved\n36dd1faa3318600cfe4364198fd260e3600ce5f5aab5af06f8b7d0b4a7d3f07c  /mnt/m4f-points-data/m4c-sentinel\n640:0:0\n640:0:0",
+  "guardSHA256": "b9b55634d6d7a13201a73b6e3f9f793718a5f4a553da5c628c0183d4b0bc7e7c",
+  "runtimePreRootDenial": {
+    "exitCode": 1,
+    "diagnostic": "SANDBOX_FIRMWARE_NOT_IMMUTABLE",
+    "stdoutBytes": 0
+  },
+  "runningBaseIdentity": {
+    "version": 1,
+    "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "digest": "ec1c059d662a7083a69a02701d01f57d7559ae4bee008f31241452ba2e3aacba",
+    "objects": 739,
+    "bytes": "201186705"
+  },
+  "proofAfter": "bc9395fd-18f2-4b83-8a4b-f853efda90ea\n80bfdff29546a9848871bc8805ee63635b09706d49fda4ddc5a4f1c75e2b625e  /overlay/upper/etc/quickstart/sandbox/root.json\na202cb4c379635f7a6b4865c4735b780b07469159445f1e5ab98d55c55b66ff0  /overlay/upper/etc/quickstart/storage/root-points.json\nb31db4e877721ec5cae393d5366cb0e44198d9a43fc1fc24aff1b45871ac954c  /overlay/upper/etc/quickstart/storage/tasks/880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be.json\nec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved\n36dd1faa3318600cfe4364198fd260e3600ce5f5aab5af06f8b7d0b4a7d3f07c  /mnt/m4f-points-data/m4c-sentinel\n640:0:0\n640:0:0"
+}

@@ -1,0 +1,102 @@
+{
+  "milestone": "M04",
+  "status": "passed",
+  "sourceCommit": "100c39e",
+  "optimizationRounds": 0,
+  "environment": {
+    "host": "192.168.30.7",
+    "os": "iStoreOS 24.10.8",
+    "kernel": "6.6.144",
+    "mdadm": "4.3",
+    "media": "QEMU root-enrolled task-owned loop images; no physical data disks tested"
+  },
+  "checks": {
+    "backendPackages": 30,
+    "backendPassed": 1448,
+    "webPassed": 223,
+    "webSkippedExisting": 1,
+    "raidWireAndBusinessCases": 20,
+    "raidBrowserChecks": 6,
+    "race": "passed",
+    "vueTypecheck": "passed",
+    "productionBuild": "passed; frontend unchanged since verified artifact",
+    "designBuild": "passed",
+    "arm64Armv7": "compile only",
+    "homePrototypeBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+    "upstreamWorktree": "unchanged"
+  },
+  "acceptance": {
+    "M04-01": {
+      "status": "passed",
+      "evidence": [
+        "100c39e/baseline/web.tap",
+        "initial/9cc318f-raid-ui/review.json"
+      ]
+    },
+    "M04-02": {
+      "status": "passed",
+      "evidence": [
+        "initial/9cc318f-raid-ui/review.json",
+        "initial/vm-production-facade-review-fixes-4096-matrix.json"
+      ]
+    },
+    "M04-03": {
+      "status": "passed",
+      "evidence": [
+        "100c39e/baseline/backend.jsonl",
+        "initial/vm-member-session-probe.json",
+        "initial/vm-raid5-grow-member-session-4096.json",
+        "initial/vm-autofix-production-facade-probe.json"
+      ]
+    },
+    "M04-04": {
+      "status": "passed",
+      "evidence": [
+        "100c39e/vm-insufficient-members.json",
+        "initial/vm-production-facade-six-level-matrix.json",
+        "initial/9cc318f-vm-six-level-4096-matrix.json",
+        "initial/vm-grow-failure-production-facade-probe.json"
+      ]
+    },
+    "M04-05": {
+      "status": "passed",
+      "evidence": [
+        "initial/vm-config-failure-matrix.json",
+        "initial/vm-autofix-missing-member.json",
+        "100c39e/baseline/backend.jsonl"
+      ]
+    },
+    "M04-06": {
+      "status": "passed",
+      "evidence": [
+        "initial/vm-reboot-verified.json",
+        "initial/vm-reboot-cleanup.json",
+        "initial/vm-raid5-grow-member-session-4096.json",
+        "initial/vm-autofix-missing-member.json"
+      ]
+    },
+    "Q1-Q7": {
+      "status": "passed",
+      "evidence": [
+        "100c39e/review-standards.md",
+        "100c39e/review-spec.md",
+        "100c39e/race.txt"
+      ]
+    },
+    "RC1-RC8": {
+      "status": "passed",
+      "evidence": [
+        "100c39e/baseline/web.tap",
+        "100c39e/baseline/backend.jsonl",
+        "review-final.md"
+      ]
+    }
+  },
+  "limitations": [
+    "Physical disks/bridges and ARM runtime validation deferred; no physical-hardware success claim.",
+    "QEMU loop attachment hook only provides test fixtures; original mdadm/fstab services performed boot assembly and mount.",
+    "Native create-node failure cause remains a source/field inference; failures retained; slot preparation prevents the known node-creation window without retrying disk erasure.",
+    "UCI canonicalized original option order during first successful real config transaction; original md0/email semantics preserved; final canonical config hash 6d7663c6ed598f677b37f275978ae32222fcebf49569a0e8b5e575be3e20ca00.",
+    "No LVM/app handoff/backup capability is claimed by M04; M05-M10 remain to implement."
+  ]
+}

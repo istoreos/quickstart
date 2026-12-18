@@ -1,0 +1,14 @@
+diff --git a/web/src/storage/diskEditor.css b/web/src/storage/diskEditor.css
+index d522f898..0dfaf74e 100644
+--- a/web/src/storage/diskEditor.css
++++ b/web/src/storage/diskEditor.css
+@@ -15,1 +15,9 @@
+ .de-gpt,.de-gpt-next{margin-top:24px}.de-gpt p,.de-gpt-next p{font-size:12px;overflow-wrap:anywhere}.de-current>summary{cursor:pointer;min-height:44px;padding:10px 0}.de-current>summary small{font-size:11px;color:var(--c-muted)}.de-exit-confirmation h3{font-size:16px;margin:0 0 8px}.de-exit-confirmation p{font-size:12px;margin:6px 0}.de-exit-confirmation>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
++
++/* The teleported editor also lives under LuCI's footer/button rules. */
++.dm-shade .disk-manager>.dm-header>button{border:0;background:none;min-width:44px;min-height:44px;padding:0;font-size:24px}
++.disk-manager>.dm-body[inert]{opacity:.55}
++.disk-manager .de-exit-confirmation{width:100%;min-width:0;text-align:left}
++.disk-manager .de-exit-confirmation h3{font-size:15px;line-height:1.5}
++.disk-manager .de-exit-confirmation>div{justify-content:flex-end}
++.disk-manager button.danger{background:var(--c-panel);border-color:var(--c-line);color:var(--c-danger)}

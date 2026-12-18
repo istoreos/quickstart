@@ -1,0 +1,113 @@
+{
+  "requests": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/",
+      "at": 1796004380642,
+      "method": "GET"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/inventory/",
+      "at": 1796004380643,
+      "method": "GET"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+      "at": 1796004381015,
+      "method": "GET"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "at": 1796004381015,
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "at": 1796004383030,
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "at": 1796004384863,
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/plans/",
+      "at": 1796004388406,
+      "method": "POST"
+    }
+  ],
+  "responses": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "status": 200,
+      "at": 1796004382940,
+      "success": 0,
+      "readyExpiry": "2026-11-30T02:11:22.941181733Z"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "status": 200,
+      "at": 1796004384866,
+      "success": 0,
+      "readyExpiry": "2026-11-30T02:11:24.861323873Z"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "status": 200,
+      "at": 1796004387543,
+      "success": 0,
+      "readyExpiry": "2026-11-30T02:11:27.522495993Z"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/plans/",
+      "status": 200,
+      "at": 1796004394328,
+      "success": 0,
+      "operations": [
+        {
+          "id": "93dd3c5dd1d2102b854761848293f0dd",
+          "bytes": "33554432",
+          "start": "8192",
+          "name": "照片 与下载",
+          "noMount": true
+        },
+        {
+          "id": "4fb71301ad38fa9bfebd7f7d9e009ea3",
+          "bytes": "92274688",
+          "start": "73728",
+          "noMount": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "body": "硬盘分区调整\nLOOP41 · 128 MiB\n×\n型号尚未核实\n稳定身份已核实\n当前布局\n硬盘上现有的分区\n\n尚未发现分区；开始前仍会核对签名与使用状态。\n\n核对完整调整方案\n\nLOOP41 · 128 MiB · ·\n\n保留\n\n无原分区保留；下面列出全部修改。\n\n将执行\n\n在已核实的空白盘新建 GPT 分区表。\n\n新建 /dev/loop41p1 · 照片 与下载 · 32 MiB · 普通文件存储 · EXT4，未挂载\n新建 /dev/loop41p2 · 88 MiB · 普通文件存储 · EXT4，未挂载\n\n本次先完成全部分区变更，再完成文件系统准备；新建普通文件保持未挂载，不保存启用的开机挂载配置。原未分配范围的新建不会删除邻分区。\n\n执行失败不承诺自动回滚。\n\n我已核对来源、容量、用途，以及新建后不自动挂载。\n返回修改\n应用方案\n待应用 2 项修改\n退出调整\n撤销上一步\n放弃方案",
+  "buttons": [
+    {
+      "text": "×",
+      "disabled": false
+    },
+    {
+      "text": "返回修改",
+      "disabled": false
+    },
+    {
+      "text": "应用方案",
+      "disabled": true
+    },
+    {
+      "text": "退出调整",
+      "disabled": false
+    },
+    {
+      "text": "撤销上一步",
+      "disabled": false
+    },
+    {
+      "text": "放弃方案",
+      "disabled": false
+    }
+  ],
+  "review": true
+}

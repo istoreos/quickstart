@@ -1,0 +1,55 @@
+{
+  "status": "passed-native-tristate-mount-policy-plans-only",
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "scope": "native editor read-only plans; no filesystem or fstab write",
+  "checks": [
+    "false: accepted by installed YAML/model transport and original planner",
+    "false: selected policy bound in signature and explicit response operation",
+    "false: original target, backend /mnt directory and decimal sector bounds preserved",
+    "true: accepted by installed YAML/model transport and original planner",
+    "true: selected policy bound in signature and explicit response operation",
+    "true: original target, backend /mnt directory and decimal sector bounds preserved",
+    "omitted: accepted by installed YAML/model transport and original planner",
+    "omitted: selected policy bound in signature and explicit response operation",
+    "omitted: original target, backend /mnt directory and decimal sector bounds preserved"
+  ],
+  "operations": [
+    {
+      "mode": "false",
+      "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+      "mountPoint": "/mnt/vio3-1",
+      "bounds": {
+        "start": "32768",
+        "end": "33552383"
+      },
+      "policyPresent": true,
+      "autoMount": false,
+      "expiresAt": "2026-12-05T15:22:02.551497369Z"
+    },
+    {
+      "mode": "true",
+      "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+      "mountPoint": "/mnt/vio3-1",
+      "bounds": {
+        "start": "32768",
+        "end": "33552383"
+      },
+      "policyPresent": true,
+      "autoMount": true,
+      "expiresAt": "2026-12-05T15:22:05.201997385Z"
+    },
+    {
+      "mode": "omitted",
+      "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+      "mountPoint": "/mnt/vio3-1",
+      "bounds": {
+        "start": "32768",
+        "end": "33552383"
+      },
+      "policyPresent": false,
+      "autoMount": null,
+      "expiresAt": "2026-12-05T15:22:08.631995415Z"
+    }
+  ]
+}

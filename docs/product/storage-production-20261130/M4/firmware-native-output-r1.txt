@@ -1,0 +1,12 @@
+table inet fw4
+table inet fw4 {
+type filter hook output priority filter; policy accept;
+oifname "eth0" jump output_lan comment "!fw4: Handle lan IPv4/IPv6 output traffic"
+oifname "eth0" jump output_wan comment "!fw4: Handle wan IPv4/IPv6 output traffic"
+ip daddr 172.16.0.0/12 jump output_docker comment "!fw4: Handle docker IPv4 output traffic"
+table inet fw4 {
+table inet fw4 {
+tcp        0      0 127.0.0.1:5037          127.0.0.1:50174         ESTABLISHED
+tcp        0      0 127.0.0.1:50174         127.0.0.1:5037          ESTABLISHED
+link/ether 52:54:00:3d:0a:04 brd ff:ff:ff:ff:ff:ff
+10.0.2.2 lladdr 52:55:0a:00:02:02 REACHABLE

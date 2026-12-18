@@ -1,0 +1,140 @@
+{
+  "status": "passed",
+  "phase": "restored",
+  "checks": [
+    "exact independent resume child",
+    "new kernel boot after the passed first enable",
+    "worker records current actual root outcome",
+    "original LV and filesystem association retained",
+    "current phase and boot persisted",
+    "historical succeeded task bytes never change",
+    "global task control retains the same history",
+    "same owned source serial returned",
+    "same actual EXT4 UUID and exact parent LV",
+    "one new resume task preserves the old filesystem without formatting",
+    "new task is the active public owner",
+    "root file bytes and attributes remain unchanged",
+    "global task journal still binds outside restored root",
+    "only original enable and single explicit resume tasks exist"
+  ],
+  "sandbox": {
+    "state": "running",
+    "association": {
+      "name": "vol_419e0beb65c70cd1f323772d",
+      "bytes": "4294967296",
+      "resourceId": "lv:1Cdxaq-otNg-GPDy-kMbp-pfEo-av2S-ZvTvk3",
+      "volumeId": "419e0beb65c70cd1f323772d",
+      "taskId": "880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be",
+      "taskState": "succeeded",
+      "phase": "active",
+      "reason": "当前启动与原沙箱卷已核实"
+    },
+    "readState": "fresh",
+    "bootId": "a4368077-5da8-4174-9f83-f30266a82120",
+    "sampledAt": "2026-11-30T16:28:37.447927082Z",
+    "current": {
+      "name": "vol_419e0beb65c70cd1f323772d",
+      "path": "/dev/dm-4",
+      "identityReliable": true,
+      "kind": "managed-lv",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "253:4",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:73ea397f62a76ed37c58c787d0109872",
+      "resourceId": "lv:1Cdxaq-otNg-GPDy-kMbp-pfEo-av2S-ZvTvk3",
+      "uuid": "6ae799ce-0133-4061-8f20-a7b9433762e4",
+      "lvUuid": "1Cdxaq-otNg-GPDy-kMbp-pfEo-av2S-ZvTvk3",
+      "vgUuid": "3jcQW4-eN10-YgaM-hy5H-ekGg-lg0g-cKorzX",
+      "capacity": {
+        "blockBytes": "4294967296",
+        "filesystemBytes": "4294967296",
+        "usedBytes": "53383168",
+        "availableBytes": "3858771968",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-30T16:28:37.447927082Z"
+      }
+    },
+    "candidates": [],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+    "resumeReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+    "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+  },
+  "newTask": {
+    "id": "880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be",
+    "state": "succeeded",
+    "steps": [
+      {
+        "name": "核对来源并保存原卷初始化意图",
+        "state": "succeeded"
+      },
+      {
+        "name": "初始化原卷并正常卸载准备挂载",
+        "state": "succeeded"
+      },
+      {
+        "name": "核实初始化结果并保存待启动阶段",
+        "state": "succeeded"
+      },
+      {
+        "name": "请求重启；新启动核实前不记成功",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存沙箱独占关联；尚未格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "挂载已核实的EXT4文件系统",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "正常卸载沙箱准备挂载，不强制或延迟卸载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "只读核实已有EXT4完整性",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "挂载已核实的EXT4文件系统",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "准备标准upper与work，保留已有内容",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "正常卸载沙箱准备挂载，不强制或延迟卸载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "保存沙箱阶段：prepared",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "保存沙箱阶段：boot-requested",
+        "state": "succeeded"
+      }
+    ]
+  },
+  "bootId": "a4368077-5da8-4174-9f83-f30266a82120"
+}

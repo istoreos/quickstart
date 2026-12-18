@@ -1,0 +1,242 @@
+{
+  "status": "passed",
+  "checks": [
+    "actual ordinary EXT4 root UUID, upper/work and boot ID verified; write and LVM point capabilities remain closed",
+    "1440 light: real root, ordinary EXT4 point boundary, closed actions and layout",
+    "1440 dark: real root, ordinary EXT4 point boundary, closed actions and layout",
+    "390 light: real root, ordinary EXT4 point boundary, closed actions and layout",
+    "390 dark: real root, ordinary EXT4 point boundary, closed actions and layout",
+    "actual background status response retains component, expanded details and mobile scroll",
+    "return restores focus/scroll in all views; zero mutation requests; root source and boot remain unchanged"
+  ],
+  "screens": [
+    "sandbox-1440-light.png",
+    "sandbox-1440-dark.png",
+    "sandbox-390-light.png",
+    "sandbox-390-dark.png"
+  ],
+  "errors": [],
+  "mutations": [],
+  "before": {
+    "readState": "fresh",
+    "bootId": "6a6f7699-8cb6-4dfd-9c8a-aff3bddf5807",
+    "sampledAt": "2026-11-30T05:39:23.031109939Z",
+    "current": {
+      "identityReliable": false,
+      "kind": "ordinary-ext4",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "8:33",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:1a2b647871ce397f84bf55218709c115",
+      "resourceId": "partition:de23da57a6ac1096f61a7cea1d5d7745",
+      "uuid": "8fa0b1ff-56ab-4296-8796-87e776f3f19d",
+      "lvUuid": "",
+      "vgUuid": "",
+      "capacity": {
+        "blockBytes": "17163091968",
+        "filesystemBytes": "17163091968",
+        "usedBytes": "7392317440",
+        "availableBytes": "8512978944",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-30T05:39:23.031109939Z"
+      }
+    },
+    "candidates": [
+      {
+        "resourceId": "lv:0Jtxix-wwQs-pFCS-CFJj-54sg-wMAc-ZIL9nt",
+        "volumeId": "152eebd3a38ec159c0f119f0",
+        "name": "vol_152eebd3a38ec159c0f119f0",
+        "bytes": "67108864",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:Uh3k8G-uOsb-LgH7-tLs0-9lLl-MdrM-dqTLD4",
+        "volumeId": "f7685cf44da3999e6e79d961",
+        "name": "vol_f7685cf44da3999e6e79d961",
+        "bytes": "67108864",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:4Vzk5g-MfNP-uj6O-TZtE-rcLA-fscT-brCZwf",
+        "volumeId": "72cd92396d53f01baaaa3a98",
+        "name": "vol_72cd92396d53f01baaaa3a98",
+        "bytes": "67108864",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:BvODlt-sKC5-osjV-J6AE-9a9Y-48iU-cDmuev",
+        "volumeId": "550495a1bd63c806ab488d0e",
+        "name": "vol_550495a1bd63c806ab488d0e",
+        "bytes": "67108864",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:NkLVYh-3Jvx-JWc6-E3fg-2uJE-2hu0-hjpe0N",
+        "volumeId": "f693486e4f7e685c558e68d6",
+        "name": "vol_f693486e4f7e685c558e68d6",
+        "bytes": "20971520",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:NcDFqe-hNuJ-BxBD-X5Nc-fhhT-WfLw-hFRMKm",
+        "volumeId": "8981d295742a0305fa6c66f7",
+        "name": "vol_8981d295742a0305fa6c66f7",
+        "bytes": "20971520",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:sfuJqc-lJtH-n9Qi-6foL-ETu1-Unef-5tlBPs",
+        "volumeId": "99b6da401eb44e0112f49171",
+        "name": "vol_99b6da401eb44e0112f49171",
+        "bytes": "20971520",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:nzWprZ-wUcD-zW3b-MZ15-Hr9n-oW09-5u6kKm",
+        "volumeId": "5ca029bc8c9a35071c79adca",
+        "name": "vol_5ca029bc8c9a35071c79adca",
+        "bytes": "20971520",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_LOOP_BOOT_UNPROVEN: Loop 来源未证明根挂载前可达，不能作为启动沙箱卷"
+      },
+      {
+        "resourceId": "lv:8rvzvv-FHMQ-cQ1T-iOHF-VeL0-N0Cq-ZqstKt",
+        "volumeId": "524dc95a3d622136f0564948",
+        "name": "vol_524dc95a3d622136f0564948",
+        "bytes": "33554432",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_LOOP_BOOT_UNPROVEN: Loop 来源未证明根挂载前可达，不能作为启动沙箱卷"
+      }
+    ],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_ROOT: 当前普通 EXT4 沙箱正在使用，保留现有改动；不能直接覆盖或重新初始化",
+    "pointReason": "SANDBOX_ORDINARY_EXT4_NO_LVM_POINTS: 普通 EXT4 沙箱不支持 LVM 恢复点",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+  },
+  "after": {
+    "readState": "fresh",
+    "bootId": "6a6f7699-8cb6-4dfd-9c8a-aff3bddf5807",
+    "sampledAt": "2026-11-30T05:40:05.238355788Z",
+    "current": {
+      "identityReliable": false,
+      "kind": "ordinary-ext4",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "8:33",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:1a2b647871ce397f84bf55218709c115",
+      "resourceId": "partition:de23da57a6ac1096f61a7cea1d5d7745",
+      "uuid": "8fa0b1ff-56ab-4296-8796-87e776f3f19d",
+      "lvUuid": "",
+      "vgUuid": "",
+      "capacity": {
+        "blockBytes": "17163091968",
+        "filesystemBytes": "17163091968",
+        "usedBytes": "7392317440",
+        "availableBytes": "8512978944",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-30T05:40:05.238355788Z"
+      }
+    },
+    "candidates": [
+      {
+        "resourceId": "lv:0Jtxix-wwQs-pFCS-CFJj-54sg-wMAc-ZIL9nt",
+        "volumeId": "152eebd3a38ec159c0f119f0",
+        "name": "vol_152eebd3a38ec159c0f119f0",
+        "bytes": "67108864",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:Uh3k8G-uOsb-LgH7-tLs0-9lLl-MdrM-dqTLD4",
+        "volumeId": "f7685cf44da3999e6e79d961",
+        "name": "vol_f7685cf44da3999e6e79d961",
+        "bytes": "67108864",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:4Vzk5g-MfNP-uj6O-TZtE-rcLA-fscT-brCZwf",
+        "volumeId": "72cd92396d53f01baaaa3a98",
+        "name": "vol_72cd92396d53f01baaaa3a98",
+        "bytes": "67108864",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:BvODlt-sKC5-osjV-J6AE-9a9Y-48iU-cDmuev",
+        "volumeId": "550495a1bd63c806ab488d0e",
+        "name": "vol_550495a1bd63c806ab488d0e",
+        "bytes": "67108864",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:NkLVYh-3Jvx-JWc6-E3fg-2uJE-2hu0-hjpe0N",
+        "volumeId": "f693486e4f7e685c558e68d6",
+        "name": "vol_f693486e4f7e685c558e68d6",
+        "bytes": "20971520",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:NcDFqe-hNuJ-BxBD-X5Nc-fhhT-WfLw-hFRMKm",
+        "volumeId": "8981d295742a0305fa6c66f7",
+        "name": "vol_8981d295742a0305fa6c66f7",
+        "bytes": "20971520",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:sfuJqc-lJtH-n9Qi-6foL-ETu1-Unef-5tlBPs",
+        "volumeId": "99b6da401eb44e0112f49171",
+        "name": "vol_99b6da401eb44e0112f49171",
+        "bytes": "20971520",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_UNFORMATTED_VOLUME_REQUIRED: 请选择未格式化的通用卷"
+      },
+      {
+        "resourceId": "lv:nzWprZ-wUcD-zW3b-MZ15-Hr9n-oW09-5u6kKm",
+        "volumeId": "5ca029bc8c9a35071c79adca",
+        "name": "vol_5ca029bc8c9a35071c79adca",
+        "bytes": "20971520",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_LOOP_BOOT_UNPROVEN: Loop 来源未证明根挂载前可达，不能作为启动沙箱卷"
+      },
+      {
+        "resourceId": "lv:8rvzvv-FHMQ-cQ1T-iOHF-VeL0-N0Cq-ZqstKt",
+        "volumeId": "524dc95a3d622136f0564948",
+        "name": "vol_524dc95a3d622136f0564948",
+        "bytes": "33554432",
+        "poolId": "ab0bc2a4dcff96e2f9c74179",
+        "reason": "SANDBOX_LOOP_BOOT_UNPROVEN: Loop 来源未证明根挂载前可达，不能作为启动沙箱卷"
+      }
+    ],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_ROOT: 当前普通 EXT4 沙箱正在使用，保留现有改动；不能直接覆盖或重新初始化",
+    "pointReason": "SANDBOX_ORDINARY_EXT4_NO_LVM_POINTS: 普通 EXT4 沙箱不支持 LVM 恢复点",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "status": "passed-owned-gpt-cold-boot-and-paired-deployment",
+  "commit": "d001cb11",
+  "storageApplyCount": 0,
+  "formalPlatformPackageVerified": false,
+  "checks": [
+    "new DMI boot and two exact dedicated NVMe serials",
+    "base root only without existing managed root activation",
+    "only fixed root-owned install parents in new blank VM",
+    "install parents trustworthy after bounded fixture preparation",
+    "existing paired installer and actual HTTP socket health",
+    "installed backend guard and Web bytes match committed candidate",
+    "fstab Docker registry and initial generation unchanged",
+    "fresh blank dedicated batch source via real LuCI API",
+    "fresh blank dedicated ui source via real LuCI API",
+    "native UI logical sector size matches explicit VM configuration"
+  ],
+  "bootId": "06db6eb3-21cc-449b-894a-505a898ddda1",
+  "installParentModesBefore": [
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:775:directory",
+    "0:775:directory",
+    "0:775:directory",
+    "0:775:directory"
+  ],
+  "installParentModesAfter": [
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory"
+  ],
+  "batchDisk": {
+    "id": "disk:de73a1bcba588ae95e5036de15e14135",
+    "kind": "disk",
+    "name": "nvme0n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme0n1",
+    "identity": {
+      "key": "serial:QS-M5-GPT-BATCH",
+      "reliable": true,
+      "serial": "QS-M5-GPT-BATCH"
+    },
+    "revision": "be3c2febc2f8460456873526baa0a337",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "8589934592",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-02T18:19:40.830346296Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "06db6eb3-21cc-449b-894a-505a898ddda1",
+      "diskSequence": "9",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme0n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:0",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "uiDisk": {
+    "id": "disk:82b6a8b6908e04b449659ea6eaef7bbe",
+    "kind": "disk",
+    "name": "nvme1n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme1n1",
+    "identity": {
+      "key": "serial:QS-M5-GPT-UI",
+      "reliable": true,
+      "serial": "QS-M5-GPT-UI"
+    },
+    "revision": "1daffc069d620e7a27b85e6182e5e494",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "2147483648",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-02T18:19:40.830346296Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "06db6eb3-21cc-449b-894a-505a898ddda1",
+      "diskSequence": "10",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme1n1",
+      "logicalSectorBytes": "4096",
+      "majorMinor": "259:1",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "4096"
+    }
+  },
+  "installedHashes": [
+    "b06a260e55c5a470a3026b08240a3e5247cbec256e87ff272cd2305dd523fd63  /usr/sbin/quickstart",
+    "813bbeda453548b93e47de44b48aa2b42b4abc56e515b90b1e057e6c80bd8d73  /usr/libexec/quickstart-storage-guard",
+    "66d399fcd6847fcb473586baab76e684bd718ec3c718f3b16ff81389569cafc7  /www/luci-static/quickstart/index.js",
+    "2f2f8290202a85a1fc6dda197ed3ce048d02c2ed5b8e21c2ebce9043b2f50be3  /www/luci-static/quickstart/app.js"
+  ],
+  "configurationProof": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "sshPort": 27172,
+  "webPort": 27180
+}

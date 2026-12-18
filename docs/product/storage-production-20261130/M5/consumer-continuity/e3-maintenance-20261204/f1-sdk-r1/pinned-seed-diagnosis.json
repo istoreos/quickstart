@@ -1,0 +1,18 @@
+{
+  "status": "reproduced-and-fixed-snapshot-depth-and-offline-boundary",
+  "baselineCommand": "python3 -m unittest discover -s tests -p test_feed_checkout_guard.py",
+  "baselineResult": "7 tests, 2 expected regression failures: reachable pin ancestry 5 instead of 1; offline seed incorrectly fetched and changed HEAD",
+  "minimalLoopSeconds": 0.572,
+  "fixedResult": "make test: 28 passed in 0.486s",
+  "cause": "seed_feed_checkouts fetched a missing exact commit without --depth=1 before feed cache validation; unlike existing checkout repair it also ignored never mode",
+  "fix": "Validate exact 40-hex pin, fetch depth one only when online, refuse missing offline commit before fetch",
+  "otherHypotheses": "Cache/index refresh and slow origin transport were considered; no cache/index protocol change or origin bypass was made",
+  "builderCommit": "1c0125c08c00c364b7a1a5e851d42c26926efeef",
+  "originalBuild": "quickstart-storage-x64-ipk-20261204-e3-source-r1",
+  "controlledStop": "Validated exact BUILD_ID, immutable workspace, output and Docker image before stopping only its container; run exited 137 after explicit docker stop. No VM or shared cache deletion.",
+  "lastObservedIncompletePackBytes": 26419199,
+  "remoteResourceSample": "about 194MiB container, host 18GiB available, 153GiB disk free",
+  "businessApplies": 0,
+  "VMAllocations": 0,
+  "published": false
+}

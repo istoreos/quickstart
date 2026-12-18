@@ -1,0 +1,69 @@
+{
+  "state": "running",
+  "association": {
+    "name": "vol_32ab736b0eb895c1cc3e4617",
+    "bytes": "4294967296",
+    "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA",
+    "volumeId": "32ab736b0eb895c1cc3e4617",
+    "taskId": "f324678db2bf2bf8b503e465608d73c39bfa738c123ddbfe04cbf159c39b7560",
+    "taskState": "succeeded",
+    "phase": "active",
+    "reason": "\u5f53\u524d\u542f\u52a8\u4e0e\u539f\u6c99\u7bb1\u5377\u5df2\u6838\u5b9e"
+  },
+  "maintenance": {
+    "taskId": "49615a09b37145315749cf4cf7c5fb3032ff8ed014a045cb06289f748e381dec",
+    "action": "commit",
+    "rootTaskId": "f324678db2bf2bf8b503e465608d73c39bfa738c123ddbfe04cbf159c39b7560",
+    "sourceId": "32ab736b0eb895c1cc3e4617",
+    "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA",
+    "beforeBootId": "0624a4af-cb37-4d1c-9507-5ee6d1672143",
+    "phase": "done",
+    "taskState": "succeeded",
+    "commitPhase": "prepared",
+    "baseVerified": true
+  },
+  "readState": "fresh",
+  "bootId": "f74a0060-2bc1-4705-83de-d9714f9e9cbf",
+  "sampledAt": "2026-12-05T13:03:49.016992768Z",
+  "current": {
+    "name": "vol_32ab736b0eb895c1cc3e4617",
+    "path": "/dev/dm-6",
+    "identityReliable": true,
+    "kind": "managed-lv",
+    "root": {
+      "upper": "/ext_overlay/upper",
+      "work": "/ext_overlay/work",
+      "lower": "/overlay/upper:/",
+      "mountPoint": "/ext_overlay",
+      "device": "253:6",
+      "filesystem": "ext4"
+    },
+    "filesystemId": "filesystem:a769123eb58480a56e728262893c8805",
+    "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA",
+    "uuid": "9117c421-ce6d-4700-9866-22052d741e3a",
+    "lvUuid": "T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA",
+    "vgUuid": "dwR1RY-OJ7w-Aj0u-W1Vs-pEsF-0EUx-ErubJA",
+    "capacity": {
+      "blockBytes": "4294967296",
+      "filesystemBytes": "4294967296",
+      "usedBytes": "4624384",
+      "availableBytes": "3907530752",
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk+ext4-superblock",
+      "sampledAt": "2026-12-05T13:03:49.016992768Z"
+    }
+  },
+  "candidates": [],
+  "reason": "",
+  "enableReason": "SANDBOX_EXISTING_INTENT: \u4fdd\u7559\u539f\u5377\u4e0e\u4efb\u52a1\uff1b\u4e0d\u80fd\u4ece\u65b0\u5efa\u5165\u53e3\u521d\u59cb\u5316\u7b2c\u4e8c\u4e2a\u6765\u6e90",
+  "resumeReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: \u5f53\u524d\u56fa\u4ef6\u5c1a\u672a\u6838\u5b9e LV \u6c99\u7bb1\u542f\u52a8\u4e0e\u91cd\u542f\u5bf9\u8d26\u80fd\u529b",
+  "pointReason": "",
+  "maintenanceReason": "SANDBOX_MAINTENANCE_REVIEW_REQUIRED: \u6bcf\u9879\u7ef4\u62a4\u9700\u5355\u72ec\u6838\u5bf9\u539f\u5377\u4e0e\u5f71\u54cd\u8303\u56f4",
+  "exitReason": "",
+  "reenterReason": "SANDBOX_REENTER_UNAVAILABLE: \u5f53\u524d\u540e\u7aef\u6216\u56fa\u4ef6\u5c1a\u672a\u6838\u5b9e\u91cd\u65b0\u5f00\u542f\u80fd\u529b",
+  "releaseReason": "SANDBOX_RELEASE_UNAVAILABLE: \u5f53\u524d\u540e\u7aef\u5c1a\u672a\u6838\u5b9e\u89e3\u9664\u5173\u8054\u80fd\u529b",
+  "resetReason": "",
+  "commitReason": ""
+}

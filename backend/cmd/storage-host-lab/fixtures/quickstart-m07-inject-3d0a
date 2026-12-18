@@ -1,0 +1,6 @@
+#!/bin/sh /etc/rc.common
+START=85
+start() {
+ umask 077
+ /etc/quickstart/storage/m07-3d0a-tools/quickstart-storage-host-lab boot-inject > /etc/quickstart/storage/m07-3d0a-tools/inject.stdout 2> /etc/quickstart/storage/m07-3d0a-tools/inject.stderr
+}

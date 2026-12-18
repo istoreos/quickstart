@@ -1,0 +1,103 @@
+// DESIGN ONLY: exit confirmation never writes layout or silently remounts filesystems.
+const {chromium}=require('/config/playwright-runner/node_modules/playwright'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
+const dir=process.env.OUTPUT_DIR||__dirname+'/round-1';fs.mkdirSync(dir,{recursive:true})
+;(async()=>{
+ const browser=await chromium.launch({executablePath:'/config/.cache/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox']})
+ const result={checks:[],failures:[],errors:[],network:[],screens:[]}
+ try{for(const width of [1440,390])for(const theme of ['light','dark']){
+  const tag=width+'-'+theme,context=await browser.newContext({viewport:{width,height:1000},locale:'zh-CN'})
+  await context.addInitScript(t=>localStorage.setItem('quickstart.theme.preference',t),theme)
+  await context.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1'||u.port!=='5180'||u.pathname.startsWith('/cgi-bin/')){result.network.push(u.origin+u.pathname);return r.abort()}return r.continue()})
+  const page=await context.newPage();page.setDefaultTimeout(6500);page.on('pageerror',e=>result.errors.push(tag+' '+e.message))
+  const flow=()=>page.locator('[data-disk-flow]'),editor=()=>flow().locator('[data-disk-manager]'),confirmation=()=>editor().locator('[data-exit-confirmation]'),footer=()=>editor().locator('.dm-footer'),body=()=>editor().locator('.dm-body')
+  const check=(n,v)=>{assert.ok(v,n);result.checks.push(tag+' '+n)}
+  const go=async(query='part=sdb-free')=>{const u=new URL('http://127.0.0.1:5180/storage?review=pools&presentation=1&identity-scene=a&theme='+theme);for(const [k,v] of new URLSearchParams(query))u.searchParams.set(k,v);return page.goto(u.href,{waitUntil:'networkidle'})}
+  const start=async(query='part=sdb-free')=>{await go(query);await flow().getByRole('button',{name:'创建分区',exact:true}).click();await editor().locator('[data-draft]').first().waitFor()}
+  const geometry=()=>editor().locator('[data-preview-pending=create]').evaluateAll(es=>es.map(e=>({id:e.innerText,start:e.dataset.previewStart,size:e.dataset.previewSize,kind:e.dataset.previewKind})))
+  const noWrites=async()=>check('no layout writes',await editor().getAttribute('data-layout-writes')==='0')
+  const shot=async n=>{const f=n+'-'+tag+'.png';await page.screenshot({path:path.join(dir,f),animations:'disabled'});result.screens.push(f);check(n+' one modal',await page.getByRole('dialog').count()===1);check(n+' no overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))}
+  const step=async(n,f)=>{try{await f()}catch(e){result.failures.push({tag,name:n,error:e.message});await page.screenshot({path:path.join(dir,'failure-'+n+'-'+tag+'.png')}).catch(()=>{});fs.writeFileSync(path.join(dir,'failure-'+n+'-'+tag+'.txt'),await page.locator('body').innerText().catch(()=>''))}}
+  await step('resume-and-discard',async()=>{
+   await start();for(let i=0;i<2;i++)await editor().getByRole('button',{name:'增加新分区数量',exact:true}).click()
+   await editor().locator('.up-boundary').first().focus();await editor().locator('.up-boundary').first().press('ArrowRight')
+   await editor().locator('[data-draft]').last().locator('.up-select').click()
+   const before=JSON.stringify(await geometry()),ids=await editor().locator('[data-draft]').evaluateAll(es=>es.map(e=>e.dataset.draft)),active=await editor().locator('.up-select[aria-expanded=true]').getAttribute('aria-expanded')
+   await body().evaluate(e=>e.scrollTop=Math.min(240,e.scrollHeight-e.clientHeight));const scroll=await body().evaluate(e=>e.scrollTop)
+   check('editing footer exactly three actions',await footer().getByRole('button').count()===3)
+   check('editing label matches free-space entry',await footer().getByRole('button',{name:'返回未分配空间',exact:true}).count()===1)
+   check('no direct discard or confusing return',await editor().getByRole('button',{name:/^放弃方案$|^返回调整方案$/}).count()===0)
+   await footer().getByRole('button',{name:'返回未分配空间',exact:true}).click();await confirmation().waitFor()
+   check('confirmation has only two choices',await editor().getByRole('button').count()===2&&await confirmation().getByRole('button').count()===2)
+   check('background plan kept visible and inert',await body().getAttribute('inert')!==null&&await editor().locator('[data-draft]').count()===3)
+   check('safe choice gets default focus',await confirmation().getByRole('button',{name:'继续编辑',exact:true}).evaluate(e=>e===document.activeElement))
+   await noWrites();await shot('exit-confirmation')
+   await confirmation().getByRole('button',{name:'继续编辑',exact:true}).click();await confirmation().waitFor({state:'detached'})
+   check('resume preserves geometry and draft identity',JSON.stringify(await geometry())===before&&JSON.stringify(await editor().locator('[data-draft]').evaluateAll(es=>es.map(e=>e.dataset.draft)))===JSON.stringify(ids))
+   check('resume preserves expanded editor',active==='true'&&await editor().locator('[data-draft]').last().locator('.up-select').getAttribute('aria-expanded')==='true')
+   check('resume restores scroll',Math.abs(await body().evaluate(e=>e.scrollTop)-scroll)<=1)
+   await flow().getByRole('button',{name:'关闭硬盘操作',exact:true}).click();await confirmation().waitFor()
+   await flow().getByRole('button',{name:'取消退出',exact:true}).click();await confirmation().waitFor({state:'detached'})
+   check('top close during confirmation resumes draft',JSON.stringify(await geometry())===before&&await flow().count()===1)
+   await flow().getByRole('button',{name:'关闭硬盘操作',exact:true}).click();await confirmation().waitFor();await page.keyboard.press('Escape');await confirmation().waitFor({state:'detached'})
+   check('Escape from confirmation resumes draft',JSON.stringify(await geometry())===before)
+   await flow().getByRole('button',{name:'关闭硬盘操作',exact:true}).click();await confirmation().waitFor();await flow().getByRole('button',{name:'取消退出',exact:true}).focus();await page.keyboard.press('Escape');await confirmation().waitFor({state:'detached'})
+   check('Escape also works from outer header',JSON.stringify(await geometry())===before)
+   await shot('editing-resumed')
+   await flow().getByRole('button',{name:'关闭硬盘操作',exact:true}).click();await confirmation().waitFor()
+   for(let i=0;i<5;i++){await page.keyboard.press('Tab');check('focus cannot enter inert plan',await page.evaluate(()=>!document.activeElement?.closest('.dm-body')))}
+   await noWrites();await confirmation().getByRole('button',{name:'放弃修改并返回',exact:true}).click()
+   await flow().locator('[data-resource-id=sdb-free]').waitFor()
+   check('discard returns previous detail, not entire drawer closed',await editor().count()===0&&await flow().count()===1)
+   check('original disk layout retained',await page.locator('[data-storage-disk=sdb] [data-storage-part]').count()===3&&await page.locator('[data-storage-part=sdb-free]').count()===1)
+   check('no queued write remains',await page.locator('.sw-pending').count()===0)
+   await shot('returned-to-free-detail')
+   await flow().getByRole('button',{name:'创建分区',exact:true}).click();await editor().locator('[data-draft]').first().waitFor()
+   check('discarded drafts do not reappear on reentry',await editor().locator('[data-draft]').count()===1)
+  })
+  await step('whole-disk-and-empty-plan',async()=>{
+   await go('disk=sdd');await page.locator('[data-storage-disk=sdd] .sw-disk-label').click()
+   await flow().locator(':scope > footer').getByRole('button',{name:'创建分区',exact:true}).click();await editor().locator('[data-draft]').first().waitFor()
+   check('whole-disk return label',await footer().getByRole('button',{name:'返回硬盘概览',exact:true}).count()===1)
+   await flow().getByRole('button',{name:'关闭硬盘操作',exact:true}).click();await confirmation().waitFor();await confirmation().getByRole('button',{name:'放弃修改并返回',exact:true}).click()
+   await flow().locator('[data-whole-unallocated]').waitFor();check('whole-disk discard returns selected disk overview',await page.locator('[data-storage-disk=sdd] [data-whole-selected]').count()===1)
+   await flow().locator(':scope > footer').getByRole('button',{name:'创建分区',exact:true}).click();await editor().locator('[data-draft]').first().waitFor()
+   await editor().getByRole('button',{name:'减少新分区数量',exact:true}).click();check('plan can be empty',await editor().locator('[data-draft]').count()===0)
+   await footer().getByRole('button',{name:'返回硬盘概览',exact:true}).click();await flow().locator('[data-whole-unallocated]').waitFor()
+   check('no-op return requires no confirmation',await confirmation().count()===0&&await editor().count()===0)
+  })
+  await step('review-context-preserved',async()=>{
+   await start();await footer().getByRole('button',{name:'核对方案',exact:true}).click()
+   await editor().getByText('我已核对来源、容量、用途，以及新建后不自动挂载。',{exact:true}).locator('input').check()
+   check('review no duplicate generic footer',await footer().count()===0)
+   await flow().getByRole('button',{name:'关闭硬盘操作',exact:true}).click();await confirmation().waitFor();await confirmation().getByRole('button',{name:'继续编辑',exact:true}).click()
+   check('resume restores same review step',await editor().getByRole('heading',{name:'核对完整调整方案',exact:true}).count()===1)
+   check('resume retains review choices',await editor().getByText('我已核对来源、容量、用途，以及新建后不自动挂载。',{exact:true}).locator('input').isChecked())
+   await noWrites();await editor().getByRole('button',{name:'返回修改',exact:true}).click();check('review back still edits plan',await footer().getByRole('button',{name:'核对方案',exact:true}).isEnabled())
+  })
+  await step('prior-unmount-not-rolled-back',async()=>{
+   await go('identity-scene=physical&part=nvme0n1p1')
+   await flow().getByText('维护操作',{exact:true}).click();await flow().getByRole('button',{name:'格式化',exact:true}).click()
+   await editor().getByText('我确认现在卸载以上文件系统，以便调整分区。',{exact:true}).locator('input').check()
+   await editor().getByRole('button',{name:'卸载并检查',exact:true}).click();await editor().getByRole('heading',{name:'安排格式化 nvme0n1p1',exact:true}).waitFor()
+   await editor().getByRole('button',{name:'加入方案',exact:true}).click()
+   check('unmount completed separately',await editor().getAttribute('data-unmounts')==='1');await noWrites()
+   await footer().getByRole('button',{name:'返回分区信息',exact:true}).click();await confirmation().waitFor()
+   check('actual unmount warning shown',(await confirmation().innerText()).includes('已卸载的文件系统不会自动重新挂载'))
+   await shot('prior-unmount-confirmation')
+   await confirmation().getByRole('button',{name:'放弃修改并返回',exact:true}).click();await flow().locator('[data-resource-id=nvme0n1p1]').waitFor()
+   const facts=await flow().locator('[data-resource-id=nvme0n1p1]').innerText()
+   check('discard does not remount or format',facts.includes('尚未挂载')&&facts.includes('EXT4')&&facts.includes('已配置'))
+  })
+  await step('unknown-acceptance-still-locked',async()=>{
+   await start('part=sdd-free&editor-case=acceptance-unknown');await footer().getByRole('button',{name:'核对方案',exact:true}).click()
+   await editor().getByText('我已核对来源、容量、用途，以及新建后不自动挂载。',{exact:true}).locator('input').check();await editor().getByRole('button',{name:'应用方案',exact:true}).click()
+   await editor().getByRole('heading',{name:'请求受理状态尚未核实',exact:true}).waitFor()
+   check('unknown request cannot be discarded',await flow().getByRole('button',{name:'关闭硬盘操作',exact:true}).isDisabled()&&await confirmation().count()===0)
+   await noWrites()
+  })
+  await context.close()
+ }
+ result.status=result.failures.length||result.errors.length||result.network.length?'failed':'passed-design-only'
+ }finally{await browser.close();fs.writeFileSync(dir+'/review.json',JSON.stringify(result,null,2))}
+ console.log(JSON.stringify({status:result.status,checks:result.checks.length,screens:result.screens.length,failures:result.failures,errors:result.errors,network:result.network}));if(result.status!=='passed-design-only')process.exitCode=1
+})().catch(e=>{console.error(e);process.exitCode=1})

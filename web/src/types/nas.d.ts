@@ -91,12 +91,17 @@ declare interface NasWebdavResult {
 }
 declare interface ShareUserInfo {
     userName?: string
-    password?: string
+    comment?: string
 }
 
 declare interface ShareUserCreateRequest {
     userName: string
     password: string
+    comment?: string
+}
+
+declare interface ShareUserDeleteRequest {
+    userName: string
 }
 
 declare interface ShareUserListResponse {
@@ -118,6 +123,7 @@ declare interface ShareServiceInfo {
 }
 
 declare interface ShareServiceCreateRequest {
+    originalName?: string
     name: string
     path: string
     samba: boolean
@@ -127,6 +133,25 @@ declare interface ShareServiceCreateRequest {
 
 declare interface ShareServiceListResponse {
     services: ShareServiceInfo[]
+}
+
+declare interface ShareRuntimeConfig {
+    enabled: boolean
+    samba: boolean
+    webdav: boolean
+}
+
+declare interface ShareRuntimeResponse extends ShareRuntimeConfig {}
+
+declare interface ShareQuickSetupRequest {
+    name: string
+    path: string
+    samba: boolean
+    webdav: boolean
+    userName: string
+    password?: string
+    comment?: string
+    permission: 'rw' | 'ro'
 }
 
 declare interface NasCreateUniShare {

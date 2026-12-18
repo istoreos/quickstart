@@ -1,0 +1,176 @@
+{
+  "status": "passed-scoped-native-MBR-production-A",
+  "label": "ui",
+  "bootId": "e5f1dc9e-987c-4600-a136-e2c476d3f37a",
+  "checks": [
+    "exact new boot, source identity, original MBR slots and mounted UUIDs fenced",
+    "unmount discarded acceptance resolves only the original key; one succeeded native task",
+    "actual preparation preserves old files, hardlinks/UUIDs and full filesystem bytes; readonly probe returns unmounted",
+    "real signed preflight refuses missing GPT and incomplete original deletions without table writes",
+    "all original deletions precede one explicit GPT draft; count/slider/name edits do not write MBR",
+    "cancel discard preserves GPT/create drafts and restores enabled review action",
+    "layout discarded acceptance resolves only the original key; one succeeded native task",
+    "one final native apply reads back GPT with exact aligned named new EXT4 UUIDs and zero mounts"
+  ],
+  "screens": [
+    "unmounted-mobile-dark.png",
+    "all-deletions-staged.png",
+    "gpt-draft-mobile-dark.png",
+    "discard-confirmation-mobile-dark.png",
+    "review-mobile-dark.png",
+    "actual-result-mobile-dark.png"
+  ],
+  "errors": [],
+  "submissions": [
+    {
+      "kind": "unmount",
+      "key": "fe5b84d1c2bdd87d1541664d8166b4c3",
+      "bytes": 13987,
+      "operations": 2,
+      "state": "succeeded",
+      "taskId": "44b43a064a6e353627899e38360f23893c67240bbe6c5dc7a2b465a9b8d369de",
+      "acceptanceCode": 0,
+      "task": {
+        "id": "44b43a064a6e353627899e38360f23893c67240bbe6c5dc7a2b465a9b8d369de",
+        "state": "succeeded",
+        "steps": [
+          {
+            "name": "核对MBR整盘实际卸载准备范围",
+            "state": "succeeded"
+          },
+          {
+            "name": "重新核对整份计划、来源及挂载位置",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme1n1p1 · 卸载文件系统（保留开机配置）",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme1n1p1 · 核实实际卸载结果",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme1n1p2 · 卸载文件系统（保留开机配置）",
+            "state": "succeeded"
+          },
+          {
+            "name": "nvme1n1p2 · 核实实际卸载结果",
+            "state": "succeeded"
+          },
+          {
+            "name": "读取执行后实际状态",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 2,
+            "name": "卸载实际文件系统",
+            "state": "succeeded"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "layout",
+      "key": "732956c99d01dec5b353c4df7cb93d32",
+      "bytes": 13767,
+      "operations": 4,
+      "state": "succeeded",
+      "taskId": "e7c324d74eec11650fb357ba49f1940f90d4c070ba7f91f86f5bdbc3c5a5b3d9",
+      "acceptanceCode": 0,
+      "task": {
+        "id": "e7c324d74eec11650fb357ba49f1940f90d4c070ba7f91f86f5bdbc3c5a5b3d9",
+        "state": "succeeded",
+        "steps": [
+          {
+            "name": "应用已确认的整份硬盘调整方案",
+            "state": "succeeded"
+          },
+          {
+            "name": "读取执行后实际状态",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 2,
+            "name": "原子保存UUID开机挂载",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "完成全部分区变更并核对实际范围",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 3,
+            "name": "应用已确认MBR清空及GPT重建",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 2,
+            "name": "应用已确认分区表变更",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "完成全部文件系统准备",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 2,
+            "name": "原子保存UUID开机挂载",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "EXT4格式化",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "交接所选应用与主机用途",
+            "state": "succeeded"
+          },
+          {
+            "commandsSucceeded": 1,
+            "name": "核对文件系统与所选挂载结果",
+            "state": "succeeded"
+          }
+        ]
+      }
+    }
+  ],
+  "layoutApplyCount": 1,
+  "unmountApplyCount": 1,
+  "otherWriteCount": 0,
+  "preflights": 2,
+  "beforeConfiguration": "ee74e858e0780fb65ed5473022ae0481e5551ebab6c00f55bc884f8ff876f486  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json",
+  "readonlyDenials": [
+    {
+      "name": "missing explicit GPT",
+      "code": "MBR_GPT_STAGE_REQUIRED"
+    },
+    {
+      "name": "incomplete original deletion",
+      "code": "MBR_GPT_STAGE_INVALID"
+    }
+  ],
+  "expectedFirstName": "4K 原生",
+  "layoutTaskId": "e7c324d74eec11650fb357ba49f1940f90d4c070ba7f91f86f5bdbc3c5a5b3d9",
+  "filesystems": [
+    {
+      "partId": "partition:b031a179b32a4f910a3d3571e815c939",
+      "partUUID": "dd971000-9054-442d-8dae-53bf3c798f82",
+      "path": "/dev/nvme1n1p1",
+      "uuid": "a02d24e0-b4e7-49a3-98cd-dae166d35d41",
+      "fsId": "filesystem:fe450db16bb5201690ca3fbf21447859",
+      "bytes": "2134900736",
+      "extent": {
+        "startSector": "1024",
+        "lengthSectors": "521216",
+        "logicalSectorBytes": "4096"
+      },
+      "name": "4K 原生"
+    }
+  ],
+  "configurationProof": "e468289e68bab482d961ce77032bcd7ae643713253d2516133e2c46198927bd8  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json"
+}

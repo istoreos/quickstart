@@ -1,0 +1,503 @@
+{
+  "disk": {
+    "id": "disk:e207a8ff7cbe99799d2a2ea247ec2df0",
+    "kind": "disk",
+    "name": "nvme2n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme2n1",
+    "identity": {
+      "key": "serial:QS-M5-GPT-PROBE",
+      "reliable": true,
+      "serial": "QS-M5-GPT-PROBE"
+    },
+    "revision": "e1e75217871413cdb063d157a8b3c81a",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "268435456",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-02T12:34:04.94947236Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "WHOLE_DISK_LAYOUT_REQUIRED: \u91cd\u65b0\u89c4\u5212\u6574\u76d8\u9700\u660e\u786e\u6574\u76d8\u6e05\u7a7a\u4e0e\u5206\u533a\u8868\u5f71\u54cd"
+          }
+        ]
+      },
+      {
+        "name": "prepare",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "MOUNTED",
+            "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+          }
+        ]
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "RANGE_UNKNOWN: \u5b9e\u9645\u6247\u533a\u8303\u56f4\u5c1a\u672a\u6838\u5b9e"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "RANGE_UNKNOWN: \u5b9e\u9645\u6247\u533a\u8303\u56f4\u5c1a\u672a\u6838\u5b9e"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "LVM_UNAVAILABLE",
+            "message": "LVM_LAYOUT_REQUIRED: \u73b0\u6709\u7ed3\u6784\u4e0d\u80fd\u76f4\u63a5\u63a5\u7ba1\uff1b\u8bf7\u901a\u8fc7\u7528\u9014\u5e03\u5c40\u660e\u786e\u4fdd\u7559\u4e0e\u6e05\u7a7a\u8303\u56f4"
+          }
+        ]
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "MOUNTED",
+            "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+          }
+        ]
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "partitionTable": "gpt",
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "f3e1b337-3cf5-4e1f-a46a-9b7d595891be",
+      "diskSequence": "9",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme2n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:0",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "parts": [
+    {
+      "id": "partition:a755adb990a669d3af18f419b0170ae7",
+      "kind": "partition",
+      "name": "nvme2n1p1",
+      "parents": [
+        "disk:e207a8ff7cbe99799d2a2ea247ec2df0"
+      ],
+      "owner": "unknown",
+      "currentPath": "/dev/nvme2n1p1",
+      "identity": {
+        "key": "disk:e207a8ff7cbe99799d2a2ea247ec2df0:029abcaf-4ea1-4dff-bf53-b0ddc22b115b",
+        "reliable": true,
+        "uuid": "029abcaf-4ea1-4dff-bf53-b0ddc22b115b"
+      },
+      "revision": "807cc80fc26bbe21695155e0ae4c3de2",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-12-02T12:34:04.94947236Z"
+      },
+      "extent": {
+        "startSector": "8192",
+        "lengthSectors": "32768",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [
+        {
+          "id": "mount:/mnt/nvme2n1-1",
+          "purpose": "\u6302\u8f7d\u4e8e /mnt/nvme2n1-1"
+        }
+      ],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "ALREADY_MOUNTED: \u8bf7\u5148\u5904\u7406\u73b0\u6709\u6302\u8f7d\uff0c\u4e0d\u81ea\u52a8\u8fc1\u79fb\u4f7f\u7528\u4f4d\u7f6e"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "UNALLOCATED_RANGE_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+            }
+          ]
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "LVM_UNAVAILABLE",
+              "message": "LVM_LAYOUT_REQUIRED: \u73b0\u6709\u7ed3\u6784\u4e0d\u80fd\u76f4\u63a5\u63a5\u7ba1\uff1b\u8bf7\u901a\u8fc7\u7528\u9014\u5e03\u5c40\u660e\u786e\u4fdd\u7559\u4e0e\u6e05\u7a7a\u8303\u56f4"
+            }
+          ]
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "MOUNTED",
+              "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "transport": "nvme",
+      "mounts": [
+        "/mnt/nvme2n1-1"
+      ],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "0a820e6e-b7f6-455e-b35c-683f8efcbeb9",
+        "holdersState": "fresh",
+        "kernelLength512": "32768",
+        "kernelName": "nvme2n1p1",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "8192",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:132",
+        "mountRecords": "163 26 259:132 / /mnt/nvme2n1-1 rw,relatime shared:130 - ext4 /dev/nvme2n1p1 rw",
+        "mountState": "fresh",
+        "partitionName": "qs-probe-1",
+        "partitionNumber": "1"
+      }
+    },
+    {
+      "id": "partition:f8e4f9aa3eee90bec26ed0627a383c49",
+      "kind": "partition",
+      "name": "nvme2n1p2",
+      "parents": [
+        "disk:e207a8ff7cbe99799d2a2ea247ec2df0"
+      ],
+      "owner": "unknown",
+      "currentPath": "/dev/nvme2n1p2",
+      "identity": {
+        "key": "disk:e207a8ff7cbe99799d2a2ea247ec2df0:a3677af3-1c2f-488d-bb06-7d07a5e5d128",
+        "reliable": true,
+        "uuid": "a3677af3-1c2f-488d-bb06-7d07a5e5d128"
+      },
+      "revision": "da83855fce61550dc20ebeb5d8700d14",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-12-02T12:34:04.94947236Z"
+      },
+      "extent": {
+        "startSector": "49152",
+        "lengthSectors": "32768",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "MOUNT_SCOPE_UNSUPPORTED: \u9700\u8981\u552f\u4e00\u7684\u5f53\u524d\u6302\u8f7d\u4f4d\u7f6e\uff1b\u591a\u91cd\u6302\u8f7d\u987b\u5148\u7531\u5f52\u5c5e\u6a21\u5757\u5904\u7406"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "UNALLOCATED_RANGE_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "LVM_UNAVAILABLE",
+              "message": "LVM_LAYOUT_REQUIRED: \u73b0\u6709\u7ed3\u6784\u4e0d\u80fd\u76f4\u63a5\u63a5\u7ba1\uff1b\u8bf7\u901a\u8fc7\u7528\u9014\u5e03\u5c40\u660e\u786e\u4fdd\u7559\u4e0e\u6e05\u7a7a\u8303\u56f4"
+            }
+          ]
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": true,
+          "reasons": []
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "transport": "nvme",
+      "mounts": [],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "5a9772cb-310c-42f1-8a82-5aa732638143",
+        "holdersState": "fresh",
+        "kernelLength512": "32768",
+        "kernelName": "nvme2n1p2",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "49152",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:133",
+        "mountRecords": "",
+        "mountState": "fresh",
+        "partitionName": "qs-probe-2",
+        "partitionNumber": "2"
+      }
+    },
+    {
+      "id": "partition:d94c684123885b41620ca5fc3febc8d3",
+      "kind": "partition",
+      "name": "nvme2n1p3",
+      "parents": [
+        "disk:e207a8ff7cbe99799d2a2ea247ec2df0"
+      ],
+      "owner": "unknown",
+      "currentPath": "/dev/nvme2n1p3",
+      "identity": {
+        "key": "disk:e207a8ff7cbe99799d2a2ea247ec2df0:33b7cfbe-53ea-4f2c-bf49-a646f53bb8b5",
+        "reliable": true,
+        "uuid": "33b7cfbe-53ea-4f2c-bf49-a646f53bb8b5"
+      },
+      "revision": "89b1a510319c9635de6737bfebdcb18a",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-12-02T12:34:04.94947236Z"
+      },
+      "extent": {
+        "startSector": "90112",
+        "lengthSectors": "32768",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "MOUNT_SCOPE_UNSUPPORTED: \u9700\u8981\u552f\u4e00\u7684\u5f53\u524d\u6302\u8f7d\u4f4d\u7f6e\uff1b\u591a\u91cd\u6302\u8f7d\u987b\u5148\u7531\u5f52\u5c5e\u6a21\u5757\u5904\u7406"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "WHOLE_DISK_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "UNALLOCATED_RANGE_REQUIRED"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "LVM_UNAVAILABLE",
+              "message": "LVM_LAYOUT_REQUIRED: \u73b0\u6709\u7ed3\u6784\u4e0d\u80fd\u76f4\u63a5\u63a5\u7ba1\uff1b\u8bf7\u901a\u8fc7\u7528\u9014\u5e03\u5c40\u660e\u786e\u4fdd\u7559\u4e0e\u6e05\u7a7a\u8303\u56f4"
+            }
+          ]
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": true,
+          "reasons": []
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "transport": "nvme",
+      "mounts": [],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "5eeb4add-363e-4d0c-8607-eec801f39b59",
+        "holdersState": "fresh",
+        "kernelLength512": "32768",
+        "kernelName": "nvme2n1p3",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "90112",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:134",
+        "mountRecords": "",
+        "mountState": "fresh",
+        "partitionName": "qs-probe-3",
+        "partitionNumber": "3"
+      }
+    }
+  ]
+}

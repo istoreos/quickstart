@@ -1,0 +1,118 @@
+{
+  "status": "known-busy-original-key-readonly",
+  "key": "95575140a2a73f8bb267c03c7bfbe3c4",
+  "lookup": {
+    "state": "not-found"
+  },
+  "source": {
+    "id": "disk:608426804d4bf31d8951b6c14533221f",
+    "kind": "disk",
+    "name": "nvme0n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme0n1",
+    "identity": {
+      "key": "serial:QS-M4-CONFIG-ROOT",
+      "reliable": true,
+      "serial": "QS-M4-CONFIG-ROOT"
+    },
+    "revision": "a9b65cd049f83fce03431e8a11b429da",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "8589934592",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-02T00:46:12.605715305Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "8da709a4-9060-4a32-b459-6bd77d4af5bf",
+      "diskSequence": "9",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme0n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:0",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "nativeBlank": "{\n   \"blockdevices\": [\n      {\n         \"name\": \"nvme0n1\",\n         \"size\": 8589934592,\n         \"serial\": \"QS-M4-CONFIG-ROOT   \",\n         \"fstype\": null,\n         \"uuid\": null\n      }\n   ]\n}\n",
+  "writerLockMetadata": "2051:431:600:0\n1: FLOCK  ADVISORY  WRITE 11177 00:19:86 0 EOF\n2: FLOCK  ADVISORY  WRITE 11177 00:19:66 0 EOF\n3: FLOCK  ADVISORY  WRITE 11177 00:19:29 0 EOF\n4: FLOCK  ADVISORY  WRITE 12282 00:19:17 0 EOF\n5: POSIX  ADVISORY  READ 10956 00:15:538 4 4\n6: POSIX  ADVISORY  WRITE 10956 00:15:520 0 EOF\n7: POSIX  ADVISORY  WRITE 10956 00:15:519 0 EOF\n8: POSIX  ADVISORY  READ 10956 00:15:512 4 4\n9: FLOCK  ADVISORY  WRITE 7274 00:15:334 0 EOF\n10: FLOCK  ADVISORY  WRITE 11177 00:19:91 0 EOF\n11: FLOCK  ADVISORY  WRITE 11177 00:19:90 0 EOF\n12: FLOCK  ADVISORY  WRITE 11177 00:19:88 0 EOF\n13: FLOCK  ADVISORY  WRITE 11177 00:19:87 0 EOF\n14: POSIX  ADVISORY  READ 10956 00:15:535 4 4\n15: POSIX  ADVISORY  WRITE 11829 00:15:531 0 EOF\n16: POSIX  ADVISORY  WRITE 11828 00:15:529 0 EOF\n17: POSIX  ADVISORY  READ 10956 00:15:528 4 4\n18: POSIX  ADVISORY  READ 10956 00:15:527 4 4\n19: POSIX  ADVISORY  READ 10956 00:15:526 4 4\n20: POSIX  ADVISORY  READ 10956 00:15:525 4 4\n21: POSIX  ADVISORY  READ 10956 00:15:524 4 4\n22: POSIX  ADVISORY  READ 10956 00:15:523 4 4\n23: POSIX  ADVISORY  READ 10956 00:15:522 4 4\n24: POSIX  ADVISORY  WRITE 10957 00:15:514 0 EOF\n25: POSIX  ADVISORY  WRITE 10957 00:15:513 0 EOF\n26: POSIX  ADVISORY  READ 10957 00:15:512 4 4\n27: POSIX  ADVISORY  WRITE 7222 00:15:337 0 EOF\n",
+  "noRootOrMaintenance": true
+}

@@ -1,0 +1,227 @@
+{
+  "plan": {
+    "request": {
+      "action": "recovery-restore",
+      "targets": [
+        {
+          "id": "partition:2e90caf696f2d4de7e7aa295b6183837",
+          "mode": "maintain"
+        }
+      ],
+      "capabilities": [
+        "lvm",
+        "thin"
+      ],
+      "parameters": {
+        "draft": {
+          "owner": "lighthost",
+          "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "action": "restore",
+          "pointId": "01a20731-33b1-7900-bc3a-2f724c8c9abb"
+        },
+        "source": {
+          "owner": "lighthost",
+          "id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+          "name": "QuickStart M07 local sample",
+          "kind": "system_container",
+          "generation": 1,
+          "consistency": "stopped",
+          "coverage": [
+            "所属模块的主机根卷及配置；具体以恢复点 scope 为准"
+          ],
+          "exclusions": [
+            "外部 bind mount、单独挂载的自定义卷、外部数据库、未纳入根卷的设备数据"
+          ]
+        },
+        "point": {
+          "id": "01a20731-33b1-7900-bc3a-2f724c8c9abb",
+          "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "owner": "lighthost",
+          "name": "QuickStart M10 API lifecycle diag-baseline",
+          "state": "available",
+          "consistency": "stopped",
+          "scope": "legacy_root_config",
+          "createdAt": "2026-11-23T06:56:34.737693115Z"
+        }
+      }
+    },
+    "check": {
+      "fingerprint": "cc75b50ced50227ee1ff59ef3fdc58b30026550bbcf1d355f7c369e7395f6898",
+      "lockKeys": [
+        "disk:896589e32caca3f77eab46b853cfb729",
+        "partition:2e90caf696f2d4de7e7aa295b6183837"
+      ],
+      "resources": [
+        {
+          "id": "partition:2e90caf696f2d4de7e7aa295b6183837",
+          "kind": "partition",
+          "name": "loop37p2",
+          "parents": [
+            "disk:896589e32caca3f77eab46b853cfb729"
+          ],
+          "owner": "incus",
+          "currentPath": "/dev/loop37p2",
+          "identity": {
+            "key": "disk:896589e32caca3f77eab46b853cfb729:7fec1bfb-a041-46eb-ae4e-8c6a9dc9a701",
+            "reliable": true,
+            "uuid": "7fec1bfb-a041-46eb-ae4e-8c6a9dc9a701"
+          },
+          "revision": "2e7f61e0e5f28806a115f27fd50b70da",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "2147483648",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk",
+            "sampledAt": "2026-11-23T07:04:18.115661043Z"
+          },
+          "extent": {
+            "startSector": "1050624",
+            "lengthSectors": "4194304",
+            "logicalSectorBytes": "512"
+          },
+          "consumers": [
+            {
+              "id": "signature",
+              "purpose": "已有 LVM2_member 结构，未获准接管"
+            },
+            {
+              "id": "holder:dm-3",
+              "purpose": "块设备被 dm-3 使用"
+            },
+            {
+              "id": "holder:dm-4",
+              "purpose": "块设备被 dm-4 使用"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "LVM2_member",
+          "mounts": [],
+          "details": {
+            "blockType": "part",
+            "filesystemUUID": "ul2Rdc-RaRX-vynT-ake3-HkMl-scKH-E7gTjh",
+            "holdersState": "fresh",
+            "kernelLength512": "4194304",
+            "kernelName": "loop37p2",
+            "kernelRangeState": "fresh",
+            "kernelStart512": "1050624",
+            "logicalSectorBytes": "512",
+            "majorMinor": "259:49",
+            "mountState": "fresh",
+            "partitionNumber": "2",
+            "pvUUID": "ul2Rdc-RaRX-vynT-ake3-HkMl-scKH-E7gTjh",
+            "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+          }
+        }
+      ]
+    },
+    "expiresAt": "2026-11-23T07:09:18.847513027Z",
+    "signature": "ad038d21c66852032d9866b6baa3ddab07ec5ef17faebfd795a107967d42cef7"
+  },
+  "source": {
+    "owner": "lighthost",
+    "id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+    "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+    "name": "QuickStart M07 local sample",
+    "kind": "system_container",
+    "generation": 1,
+    "consistency": "stopped",
+    "coverage": [
+      "所属模块的主机根卷及配置；具体以恢复点 scope 为准"
+    ],
+    "exclusions": [
+      "外部 bind mount、单独挂载的自定义卷、外部数据库、未纳入根卷的设备数据"
+    ]
+  },
+  "point": {
+    "id": "01a20731-33b1-7900-bc3a-2f724c8c9abb",
+    "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+    "owner": "lighthost",
+    "name": "QuickStart M10 API lifecycle diag-baseline",
+    "state": "available",
+    "consistency": "stopped",
+    "scope": "legacy_root_config",
+    "createdAt": "2026-11-23T06:56:34.737693115Z"
+  },
+  "confirmation": "确认使用恢复点",
+  "impact": "停止应用并用此恢复点替换所列范围内的当前数据和配置；此后的修改会丢失。失败不承诺自动回滚，请先完成独立备份。",
+  "retention": "手动保留，按所属模块限制；不会自动删除旧恢复点。快照仍依赖原存储，不能代替独立备份。"
+}

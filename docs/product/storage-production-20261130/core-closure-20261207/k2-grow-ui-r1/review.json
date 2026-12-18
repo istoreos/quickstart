@@ -1,0 +1,24 @@
+{
+  "status": "failed",
+  "evidenceType": "installed Web; real historical failed-task GET/UI; synthetic growing/plan/unknown/finish responses ONLY",
+  "nativeApplies": 0,
+  "checks": [
+    "1440-light native historical task retains successful LV growth and specific filesystem failure",
+    "1440-light native-original-failed-task no horizontal overflow",
+    "1440-light replayed partial row shows 256 MiB LV, uncompleted growth and filesystem-only continuation",
+    "1440-light replay-growing-original no horizontal overflow",
+    "1440-light filesystem-only continuation offers no capacity, filesystem initialization or target replacement",
+    "1440-light cancel restores original continuation focus and page scrolling"
+  ],
+  "screens": [
+    "1440-light-native-original-failed-task.png",
+    "1440-light-replay-growing-original.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "simulatedSubmissions": [],
+  "lookups": [],
+  "inventoryReads": 2,
+  "failure": "AssertionError [ERR_ASSERTION]: 1440-light review keeps actual UUID/directory and explicitly separates LV and filesystem capacity\n    at check (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-core-grow-ui.cjs:38:33)\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-core-grow-ui.cjs:48:2",
+  "failureBody": "iStoreOS\n首页\n网络向导\n系统\niStore\n服务\n网络存储\n网络\n首页\n›\n硬盘与存储\n硬盘与存储\n\n看清每块硬盘上的空间，保留现有文件，再按需创建分区、存储池或阵列。\n\n硬盘与分区\n存储池与卷\nRAID 阵列\n任务记录\n需要关注\n16\n›\n更多\n⌄\n待执行：1\n内存规划尚未写入磁盘\n检查并应用\n撤销整份计划\n存储池与卷 1 个存储池\n\n查看池中的卷，以及每个卷的容量和使用状态。\n\n应用存储\nSDC1 · 15.89 GiB · 系统管理\n系统管理\n应用存储\n来源：SDC1 ›\n创建卷\n更多 ⌄\n池容量\n15.89 GiB\n池实际占用\n0.1%\n卷\n1 个卷\n卷\n容量上限\n文件系统\n挂载目录\n操作\nK2 失败续作核对 1\n扩容尚未完成\n256 MiB\next4\n已挂载\n/mnt/qs-core-k2-f17f0cbb8063731d92a6e7d5\n完成扩容\n⋯\n卷容量上限与池实际占用分别计算。\n了解空间 ›\n部分来源尚未读取\nPowered by LuCI istoreos-24.10 branch (26.225.08225~b28d7f1) / ArgonTheme v2.2.12.4-r20260813 / iStoreOS 24.10.8 2026101823\n检查并应用\n×\n检查并应用\n\n全部操作预检通过后才执行；失败会停止后续步骤，已完成步骤不会自动回滚。\n\nK2 失败续作核对 1 · 完成文件系统扩容 移除\n重新核对计划\n\n确认有效至：2026-12-07T02:52:07.083Z\n\n卷名称\nK2 失败续作核对 1\n容量上限\n256 MiB\n来源与容量技术信息\n核对已扩大LV与原文件系统UUID\n仅扩展并核实EXT4容量\n我已核对目标、影响范围和必要的备份。\n返回检查\n应用这份计划"
+}
