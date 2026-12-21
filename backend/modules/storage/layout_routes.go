@@ -63,6 +63,8 @@ func RegisterLayoutRoutes(router *httprouter.Router, files *ext4.Service, apps *
 		allowed := inventory.ForRequest(ctx, inventory.Snapshot{}).Has("authorization")
 		var task execution.Task
 		switch input.Plan.Request.Action {
+		case "gpt-metadata-repair":
+			task, err = files.ApplyGPTRepair(ctx, input.Plan, input.Key, input.Confirmation, input.Acknowledged, allowed)
 		case "ordinary-editor-layout":
 			task, err = files.ApplyEditor(ctx, input.Plan, input.Key, input.Confirmation, input.Acknowledged, allowed, r.Header.Get("X-Forwarded-Sid"))
 		case "ordinary-ext4":

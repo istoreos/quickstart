@@ -11,6 +11,7 @@ export function quickFileBudget(disk:StorageResource,target:StorageResource,reso
 }
 export function quickFileIssue(disk:StorageResource,target:StorageResource,resources:StorageResource[],access:{fresh:boolean;canManage:boolean;blocked:boolean}):string {
  if(!access.fresh||disk.readState!=='fresh'||target.readState!=='fresh')return '来源状态尚未核实，请重新读取。'
+ if(disk.partitionTable==='gpt'&&disk.details?.gptHealth&&disk.details.gptHealth!=='healthy')return disk.details.gptHealth==='repairable-relocation'?'分区表需要整理，请先到磁盘管理检查修复方案。':'分区表状态尚未核实，请到磁盘管理查看诊断。'
  if(mdLayoutIssue(disk))return mdLayoutIssue(disk)
  if(!resources.some(r=>r.id===disk.id)||!resources.some(r=>r.id===target.id))return '原目标已离线或布局发生变化，请返回重新选择。'
  if(target.protected||target.owner==='incus')return '该范围受系统或所属模块保护，请前往磁盘管理核对。'

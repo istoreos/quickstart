@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/execution"
 	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
@@ -522,6 +523,25 @@ func (m *Service) Apply(ctx context.Context, plan execution.Plan, key, typed str
 	return m.tasks.Submit(ctx, plan, key, allowed, steps)
 }
 func (m *Service) Describe(snapshot inventory.Snapshot) inventory.Snapshot {
+	for i := range snapshot.Resources {
+		r := &snapshot.Resources[i]
+		if r.Kind != "disk" || r.PartitionTable != "gpt" {
+			continue
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		scan, err := m.inspectGPTRepair(ctx, snapshot, *r)
+		cancel()
+		if r.Details == nil {
+			r.Details = map[string]string{}
+		}
+		if err != nil {
+			r.Details["gptHealth"] = "unknown"
+			r.Details["gptHealthReason"] = err.Error()
+		} else {
+			r.Details["gptHealth"] = scan.Health.State
+			r.Details["gptHealthReason"] = scan.Health.Reason
+		}
+	}
 	for i := range snapshot.Resources {
 		r := &snapshot.Resources[i]
 		options := []inventory.Operation{}

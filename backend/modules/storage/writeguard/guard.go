@@ -21,6 +21,7 @@ type Request struct {
 	FilesystemReplacement  *FilesystemReplacement       `json:"filesystemReplacement,omitempty"`
 	WholeDeviceReplacement *WholeDeviceReplacement      `json:"wholeDeviceReplacement,omitempty"`
 	MBRRebuild             *MBRRebuild                  `json:"mbrRebuild,omitempty"`
+	GPTRepair              *GPTRepair                   `json:"gptRepair,omitempty"`
 	RootSandboxClaim       *RootSandboxClaim            `json:"rootSandboxClaim,omitempty"`
 	MountBindings          map[string]FilesystemBinding `json:"mountBindings,omitempty"`
 	Action                 string                       `json:"action"`
@@ -49,6 +50,12 @@ func Evaluate(s inventory.Snapshot, req Request, allowed bool) (Check, error) {
 	result := Check{LockKeys: []string{}, Resources: []inventory.Resource{}}
 	if !allowed {
 		return result, deny("PERMISSION_DENIED", "", "当前会话无存储操作权限")
+	}
+	if req.Action == "gpt-metadata-repair" {
+		return evaluateGPTRepair(s, req)
+	}
+	if req.GPTRepair != nil {
+		return result, deny("GPT_REPAIR_SCOPE_INVALID", "", "分区表修复证明不能用于其他操作")
 	}
 	if s.RootSandboxTask != "" {
 		switch req.Action {

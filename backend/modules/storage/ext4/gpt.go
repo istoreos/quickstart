@@ -218,9 +218,11 @@ func gptUUID(guid []byte) string {
 }
 
 type PartitionInfo struct {
-	Number               uint32
-	Bounds               Bounds
-	UUID, TypeGUID, Name string
+	Number   uint32 `json:"number"`
+	Bounds   Bounds `json:"bounds"`
+	UUID     string `json:"uuid"`
+	TypeGUID string `json:"typeGUID"`
+	Name     string `json:"name"`
 }
 
 // EntryBytes returns a copy so composition code can prove a type-only edit.

@@ -39,6 +39,36 @@ func decodeStorage[T any](r *http.Request) (T, error) {
 	return input, nil
 }
 func RegisterEXT4Routes(router *httprouter.Router, planner *ext4.Service) {
+	httpapi.PostJSON(router, "/cgi-bin/luci/istore/storage/v1/editor/gpt-diagnostics/", func(ctx context.Context, r *http.Request) (any, error) {
+		input, err := decodeStorageModel[models.StorageResourceRequest, struct {
+			ResourceID string `json:"resourceId"`
+		}](r)
+		if err != nil {
+			return nil, err
+		}
+		result, err := planner.GPTRepairDiagnostics(ctx, input.ResourceID, inventory.ForRequest(ctx, inventory.Snapshot{}).Has("authorization"))
+		return storageResponse(result), err
+	})
+	httpapi.PostJSON(router, "/cgi-bin/luci/istore/storage/v1/editor/gpt-health/", func(ctx context.Context, r *http.Request) (any, error) {
+		input, err := decodeStorageModel[models.StorageResourceRequest, struct {
+			ResourceID string `json:"resourceId"`
+		}](r)
+		if err != nil {
+			return nil, err
+		}
+		result, err := planner.GPTRepairHealth(ctx, input.ResourceID, inventory.ForRequest(ctx, inventory.Snapshot{}).Has("authorization"))
+		return storageResponse(result), err
+	})
+	httpapi.PostJSON(router, "/cgi-bin/luci/istore/storage/v1/editor/gpt-repair/preview/", func(ctx context.Context, r *http.Request) (any, error) {
+		input, err := decodeStorageModel[models.StorageResourceRequest, struct {
+			ResourceID string `json:"resourceId"`
+		}](r)
+		if err != nil {
+			return nil, err
+		}
+		result, err := planner.PreflightGPTRepair(ctx, input.ResourceID, inventory.ForRequest(ctx, inventory.Snapshot{}).Has("authorization"))
+		return storageResponse(result), err
+	})
 	httpapi.PostJSON(router, "/cgi-bin/luci/istore/storage/v1/editor/plans/", func(ctx context.Context, r *http.Request) (any, error) {
 		input, err := decodeStorageModel[models.StorageEditorPlanRequest, struct {
 			Ready      execution.Plan     `json:"ready"`
