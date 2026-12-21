@@ -141,7 +141,7 @@ func (n Native) inspect(ctx context.Context, measure bool) (Runtime, error) {
 		}
 		return result, err
 	}
-	info, err := command(ctx, nil, "/usr/bin/docker", "--host", "unix:///var/run/docker.sock", "info", "--format", `{"path":{{json .DockerRootDir}},"live":{{json .LiveRestoreEnabled}},"driver":{{json .Driver}}}`)
+	info, err := command(ctx, nil, "/usr/bin/docker", "--host", "unix:///var/run/docker.sock", "info", "--format", `{"path":{{json .DockerRootDir}},"live":{{json .LiveRestoreEnabled}},"driver":{{json .Driver}},"status":{{json .DriverStatus}},"swarm":{{json .Swarm.LocalNodeState}}}`)
 	if err != nil {
 		if !stopped() {
 			return result, err
@@ -150,9 +150,11 @@ func (n Native) inspect(ctx context.Context, measure bool) (Runtime, error) {
 		// A new migration must read them from a running daemon first.
 	} else {
 		var runtime struct {
-			Path   string `json:"path"`
-			Live   bool   `json:"live"`
-			Driver string `json:"driver"`
+			Path   string     `json:"path"`
+			Live   bool       `json:"live"`
+			Driver string     `json:"driver"`
+			Status [][]string `json:"status"`
+			Swarm  string     `json:"swarm"`
 		}
 		if json.Unmarshal(info, &runtime) != nil || runtime.Path == "" || runtime.Driver == "" {
 			return result, errors.New("DOCKER_RUNTIME_UNKNOWN: Docker运行信息尚未就绪")
@@ -161,6 +163,14 @@ func (n Native) inspect(ctx context.Context, measure bool) (Runtime, error) {
 			return result, errors.New("DOCKER_RUNTIME_CONFIG_MISMATCH")
 		}
 		result.Running, result.LiveRestore, result.Driver = true, runtime.Live, runtime.Driver
+		for _, pair := range runtime.Status {
+			if len(pair) == 2 && pair[0] == "driver-type" && pair[1] == "io.containerd.snapshotter.v1" {
+				result.ContainerdSnapshotter = true
+			}
+		}
+		if result.Driver == "overlayfs" && result.ContainerdSnapshotter {
+			result.ContainerdRoot = managedContainerdRoot(path)
+		}
 		ids, e := command(ctx, nil, "/usr/bin/docker", "--host", "unix:///var/run/docker.sock", "ps", "-aq", "--no-trunc")
 		if e != nil {
 			return result, e
@@ -171,12 +181,70 @@ func (n Native) inspect(ctx context.Context, measure bool) (Runtime, error) {
 		if result.Containers > 1024 {
 			return result, errors.New("DOCKER_CONTAINER_LIMIT: 本次有界迁移最多核对1024个容器")
 		}
+		result.WorkloadKnown, result.WorkloadEmpty = dockerWorkload(ctx, runtime.Swarm, result.Containers)
 	}
 	if measure {
 		result.Bytes, err = treeBytes(path)
 		result.BytesKnown = err == nil
 	}
 	return result, err
+}
+
+// A failed or unrecognised probe is unknown. The UI then recommends copying,
+// and a fresh empty target cannot be selected for a path-only switch.
+func dockerWorkload(ctx context.Context, swarm string, containers int) (bool, bool) {
+	if swarm != "inactive" && swarm != "active" && swarm != "pending" && swarm != "locked" {
+		return false, false
+	}
+	usage, err := command(ctx, nil, "/usr/bin/docker", "--host", "unix:///var/run/docker.sock", "system", "df", "--format", `{{.Type}}:{{.TotalCount}}`)
+	if err != nil {
+		return false, false
+	}
+	counts, ok := parseDockerUsage(string(usage))
+	if !ok {
+		return false, false
+	}
+	empty := containers == 0 && swarm == "inactive"
+	for _, count := range counts {
+		if count != 0 {
+			empty = false
+		}
+	}
+	for _, args := range [][]string{{"volume", "ls", "-q"}, {"plugin", "ls", "-q"}, {"network", "ls", "--filter", "type=custom", "-q"}} {
+		output, e := command(ctx, nil, "/usr/bin/docker", append([]string{"--host", "unix:///var/run/docker.sock"}, args...)...)
+		if e != nil {
+			return false, false
+		}
+		if len(strings.Fields(string(output))) != 0 {
+			empty = false
+		}
+	}
+	return true, empty
+}
+
+func parseDockerUsage(output string) (map[string]uint64, bool) {
+	counts := map[string]uint64{}
+	for _, line := range strings.Split(strings.TrimSpace(output), "\n") {
+		parts := strings.SplitN(strings.TrimSpace(line), ":", 2)
+		if len(parts) != 2 {
+			return nil, false
+		}
+		name := strings.TrimSpace(parts[0])
+		switch name {
+		case "Images", "Containers", "Local Volumes", "Build Cache":
+		default:
+			return nil, false
+		}
+		if _, exists := counts[name]; exists {
+			return nil, false
+		}
+		value, err := strconv.ParseUint(strings.TrimSpace(parts[1]), 10, 64)
+		if err != nil {
+			return nil, false
+		}
+		counts[name] = value
+	}
+	return counts, len(counts) == 4
 }
 func treeBytes(path string) (uint64, error) {
 	root, err := appmount.Open(path, false)

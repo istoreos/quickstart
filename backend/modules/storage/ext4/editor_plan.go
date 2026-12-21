@@ -25,7 +25,7 @@ type EditorDraft struct {
 	StartSector   string `json:"startSector,omitempty"`
 	Bytes         string `json:"bytes,omitempty"`
 	MountPoint    string `json:"mountPoint,omitempty"` // empty requests backend naming
-	Purpose       string `json:"purpose,omitempty"`    // files (default), apps, host
+	Purpose       string `json:"purpose,omitempty"`    // files (default), apps, host, host-reserve
 	AlignmentMiB  uint64 `json:"alignmentMiB,omitempty"`
 	PartitionName string `json:"partitionName,omitempty"`
 	NoMount       bool   `json:"noMount,omitempty"`
@@ -268,7 +268,7 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 		if d.Kind != "delete" && d.Kind != "format" && d.Kind != "create" {
 			return p, nil, errors.New("EDITOR_OPERATION_UNSUPPORTED")
 		}
-		if d.Purpose != "" && d.Purpose != "files" && d.Purpose != "apps" && d.Purpose != "host" {
+		if d.Purpose != "" && d.Purpose != "files" && d.Purpose != "apps" && d.Purpose != "host" && d.Purpose != "host-reserve" {
 			return p, nil, errors.New("EDITOR_PURPOSE_INVALID")
 		}
 		if d.Kind != "create" && d.Purpose != "" && d.Purpose != "files" {
@@ -341,9 +341,15 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 		if op.Purpose == "" {
 			op.Purpose = "files"
 		}
-		op.Filesystem, err = editorFilesystem(op.Filesystem)
-		if err != nil {
-			return p, nil, err
+		if op.Purpose == "host-reserve" {
+			if d.Kind != "create" || d.Filesystem != "" || d.Ext4Journal != nil || d.MountPoint != "" || d.NoMount || d.AutoMount != nil || d.PartitionName != "" || p.BeforeMBR != nil || scope.LegacyWholeDevice {
+				return p, nil, errors.New("EDITOR_HOST_RESERVE_INVALID: 仅允许在已核实的 GPT 空闲范围创建未格式化分区")
+			}
+		} else {
+			op.Filesystem, err = editorFilesystem(op.Filesystem)
+			if err != nil {
+				return p, nil, err
+			}
 		}
 		if d.Ext4Journal != nil {
 			op.Ext4Journal = *d.Ext4Journal
@@ -379,6 +385,9 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 			op.PartitionName, err = partitionName(d.PartitionName)
 			if err != nil {
 				return p, nil, err
+			}
+			if op.Purpose == "host-reserve" {
+				op.PartitionName = "LightHost reserved"
 			}
 			grain := op.AlignmentMiB * 1024 * 1024
 			start, e1 := integer(d.StartSector)
@@ -422,6 +431,16 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 		}
 		bytes := (op.Bounds.End - op.Bounds.Start + 1) * layout.Sector
 		op.Bytes = fmt.Sprint(bytes)
+		if op.Purpose == "host-reserve" {
+			if len(op.DependsOn) != 0 || len(op.OldUUIDs) != 0 {
+				return p, nil, errors.New("EDITOR_HOST_RESERVE_NOT_EMPTY: 预留分区只能来自原有未分配空间")
+			}
+			if bytes < 256*1024*1024 {
+				return p, nil, errors.New("EDITOR_HOST_RESERVE_TOO_SMALL: 预留给 LightHost 的分区至少需要 256 MiB")
+			}
+			p.Operations = append(p.Operations, op)
+			continue
+		}
 		if op.Purpose != "files" {
 			if d.MountPoint != "" {
 				return p, nil, errors.New("EDITOR_OWNER_MOUNT_UNUSED")
@@ -560,6 +579,9 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 					continue
 				}
 				if residual, exists := byBounds[op.Bounds]; exists {
+					if op.Purpose == "host-reserve" {
+						return p, nil, errors.New("EDITOR_HOST_RESERVE_RESIDUAL: 原范围存在旧文件系统，不能作为空白预留")
+					}
 					op.Residual = &residual
 					if !contains(op.OldUUIDs, residual.UUID) {
 						op.OldUUIDs = append(op.OldUUIDs, residual.UUID)
@@ -678,7 +700,7 @@ func (m *Service) PreflightEditor(ctx context.Context, ready execution.Plan, dra
 				for _, cap := range op.Owner.Capabilities {
 					caps[cap] = true
 				}
-			} else if op.Kind != "delete" {
+			} else if op.Kind != "delete" && op.Purpose != "host-reserve" {
 				if op.Filesystem == "ext4" {
 					caps["ext4"] = true
 				} else {

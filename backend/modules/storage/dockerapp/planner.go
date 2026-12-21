@@ -107,8 +107,8 @@ func (s *Service) Preflight(ctx context.Context, d Draft, allowed bool) (Preview
 		if !runtime.Running {
 			return writeguard.Request{}, errors.New("DOCKER_RUNTIME_UNKNOWN: 请先启动Docker以核实驱动和容器清单；已中断的迁移可按原记录继续")
 		}
-		if runtime.LiveRestore || runtime.Driver != "overlay2" {
-			return writeguard.Request{}, errors.New("DOCKER_RUNTIME_UNSUPPORTED: 本次迁移要求overlay2且关闭live-restore")
+		if e = supportedRuntime(runtime); e != nil {
+			return writeguard.Request{}, e
 		}
 		source, e := filesystemAt(snapshot, runtime.Path)
 		if e != nil {
@@ -123,6 +123,9 @@ func (s *Service) Preflight(ctx context.Context, d Draft, allowed bool) (Preview
 			return writeguard.Request{}, e
 		}
 		p.Source.Inode = inode
+		if e = s.provider.VerifyStorage(ctx, p.Source, runtime.Driver, false); e != nil {
+			return writeguard.Request{}, e
+		}
 		target, ok := snapshot.Resource(d.ResourceID)
 		if !ok {
 			return writeguard.Request{}, errors.New("DOCKER_TARGET_MISSING")
@@ -174,7 +177,7 @@ func (s *Service) Preflight(ctx context.Context, d Draft, allowed bool) (Preview
 		if p.Target.UUID == p.Source.UUID {
 			return writeguard.Request{}, errors.New("DOCKER_TARGET_SAME_FILESYSTEM")
 		}
-		contents, e := s.provider.InspectTarget(ctx, p.Target)
+		contents, e := s.provider.InspectTarget(ctx, p.Target, runtime)
 		if e != nil {
 			return writeguard.Request{}, e
 		}
@@ -192,6 +195,9 @@ func (s *Service) Preflight(ctx context.Context, d Draft, allowed bool) (Preview
 				return writeguard.Request{}, errors.New("APP_VOLUME_TARGET_NOT_EMPTY: 可选择仅切换到已有Docker数据，或明确保留目标旧内容后覆盖迁移")
 			}
 		case "switch":
+			if contents.Empty && !runtime.WorkloadKnown {
+				return writeguard.Request{}, errors.New("DOCKER_WORKLOAD_UNKNOWN: 无法核实当前 Docker 数据；请迁移当前数据，或重新读取状态")
+			}
 			if !contents.Empty && !contents.DockerData {
 				return writeguard.Request{}, errors.New("DOCKER_TARGET_NOT_DOCKER: 非空目标不是已核实的Docker目录")
 			}
@@ -252,6 +258,11 @@ func (s *Service) Status(ctx context.Context) Status {
 		result.CanPlan = err == nil && runtime.Running
 		if err == nil && !runtime.Running {
 			result.Reason = "Docker已停止；新迁移需要先读取运行中的驱动与容器清单。中断迁移可按原记录继续。"
+		} else if err == nil && runtime.Running {
+			if runtimeErr := supportedRuntime(runtime); runtimeErr != nil {
+				result.CanPlan = false
+				result.Reason = runtimeErr.Error()
+			}
 		}
 	}
 	state, raw, err := s.store.Load()
@@ -282,6 +293,15 @@ func (s *Service) Status(ctx context.Context) Status {
 		return result
 	}
 	_, err = s.provider.Check(ctx, state.Parameters.Target, false)
+	if err == nil && result.Runtime != nil && runtime.Running && runtime.Path == state.Parameters.Target.Path {
+		err = supportedRuntime(runtime)
+		if err == nil && runtime.Driver != state.Parameters.Runtime.Driver {
+			err = errors.New("DOCKER_RUNTIME_VERIFICATION_FAILED: 存储驱动已变化")
+		}
+		if err == nil {
+			err = s.provider.VerifyStorage(ctx, state.Parameters.Target, runtime.Driver, true)
+		}
+	}
 	result.Ready = err == nil && result.Runtime != nil && runtime.Running && runtime.Path == state.Parameters.Target.Path
 	if err != nil {
 		result.Reason = err.Error()

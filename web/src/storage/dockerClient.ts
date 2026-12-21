@@ -1,8 +1,9 @@
 import {Ext4RejectedError} from './ext4Client'
 import type {StorageResource} from './types'
 export interface DockerBinding {resourceId:string;identity:string;uuid:string;ancestry:string[];mountPoint:string;mountRoot:string;path:string;filesystemBytes:string;inode:string}
-export interface DockerRuntime {path:string;running:boolean;bytes:string;bytesKnown?:boolean;containers:number;containerIds:string[]|null;driver:string;liveRestore:boolean;configDigest:string}
+export interface DockerRuntime {path:string;running:boolean;bytes:string;bytesKnown?:boolean;containers:number;containerIds:string[]|null;driver:string;liveRestore:boolean;configDigest:string;workloadKnown?:boolean;workloadEmpty?:boolean}
 export type DockerMode='copy'|'switch'|'replace'
+export function recommendedDockerMode(runtime:DockerRuntime|null|undefined):DockerMode {return runtime?.workloadKnown===true&&runtime.workloadEmpty===true?'switch':'copy'}
 export interface DockerStatus {canPlan:boolean;runtime:DockerRuntime|null;handoff:{version:number;phase:string;parameters:{source:DockerBinding;target:DockerBinding;mode?:DockerMode;backupPath?:string};updatedAt:string}|null;ready:boolean;reason:string;recovery:string}
 export interface DockerPreview {plan:Record<string,unknown>;source:DockerBinding;target:DockerBinding;requiredBytes:string;availableBytes:string|null;steps:string[];confirmation:string;mode:DockerMode;targetContents:''|'empty'|'docker'|'other';backupPath?:string}
 export interface DockerDraft {kind:'migrate'|'resume';mode?:DockerMode;resourceId?:string;mountPoint?:string;path?:string}
@@ -11,7 +12,7 @@ const strings=(v:unknown):v is string[]=>Array.isArray(v)&&v.length<=64&&v.every
 function binding(v:unknown):v is DockerBinding {if(!v||typeof v!=='object')return false;const b=v as DockerBinding;return ['resourceId','identity','uuid','mountPoint','mountRoot','path'].every(k=>typeof b[k as keyof DockerBinding]==='string'&&!!b[k as keyof DockerBinding])&&strings(b.ancestry)&&decimal(b.filesystemBytes)&&decimal(b.inode)}
 export function decodeDockerStatus(v:unknown):DockerStatus {
   const s=v as DockerStatus
-  if(s?.runtime&&s.runtime.bytesKnown!==undefined&&typeof s.runtime.bytesKnown!=='boolean')throw new Error('Docker 状态响应不完整，保留原任务并暂停修改')
+  if(s?.runtime&&(s.runtime.bytesKnown!==undefined&&typeof s.runtime.bytesKnown!=='boolean'||s.runtime.workloadKnown!==undefined&&typeof s.runtime.workloadKnown!=='boolean'||s.runtime.workloadEmpty!==undefined&&typeof s.runtime.workloadEmpty!=='boolean'||s.runtime.workloadEmpty===true&&s.runtime.workloadKnown!==true))throw new Error('Docker 状态响应不完整，保留原任务并暂停修改')
   if(!s||typeof s!=='object'||typeof s.canPlan!=='boolean'||typeof s.ready!=='boolean'||typeof s.reason!=='string'||typeof s.recovery!=='string'||!(s.runtime===null||s.runtime&&typeof s.runtime.path==='string'&&typeof s.runtime.running==='boolean'&&decimal(s.runtime.bytes)&&Number.isSafeInteger(s.runtime.containers)&&s.runtime.containers>=0&&typeof s.runtime.driver==='string'&&typeof s.runtime.liveRestore==='boolean'&&typeof s.runtime.configDigest==='string'&&(s.runtime.containerIds===null||Array.isArray(s.runtime.containerIds)&&s.runtime.containerIds.length<=1024&&s.runtime.containerIds.every(v=>typeof v==='string')))||!(s.handoff===null||s.handoff&&s.handoff.version===1&&['blocked','staging','stopped','copying','copied','verified','switching','switched','starting','active'].includes(s.handoff.phase)&&binding(s.handoff.parameters?.source)&&binding(s.handoff.parameters?.target)&&typeof s.handoff.updatedAt==='string'&&Number.isFinite(Date.parse(s.handoff.updatedAt))))throw new Error('Docker 状态响应不完整，保留原任务并暂停修改')
   return s
 }
@@ -37,6 +38,8 @@ export function verifyDockerPreview(p:DockerPreview,draft:DockerDraft,status:Doc
     return
   }
   if(plannedMode!==(draft.mode||'copy')||status.handoff&&status.handoff.phase!=='active'||!status.runtime?.running||status.runtime.path!==p.source.path||!target||target.id!==draft.resourceId||target.id!==p.target.resourceId||target.identity.key!==p.target.identity||target.identity.uuid!==p.target.uuid)fail()
+  const plannedRuntime=params?.runtime as {workloadKnown?:unknown;workloadEmpty?:unknown}|undefined
+  if(plannedMode==='switch'&&plannedContents==='empty'&&status.runtime?.workloadKnown===true&&status.runtime.workloadEmpty===true&&(plannedRuntime?.workloadKnown!==true||plannedRuntime.workloadEmpty!==true))fail()
   if(draft.mountPoint&&draft.mountPoint!==p.target.mountPoint||draft.path&&draft.path!==p.target.path||target&&target.mounts.length>0&&(target.mounts.length!==1||target.mounts[0]!==p.target.mountPoint))fail()
 }
 async function request(path:string,body:unknown,signal?:AbortSignal):Promise<unknown>{

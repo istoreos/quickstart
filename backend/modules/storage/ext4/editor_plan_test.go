@@ -50,6 +50,39 @@ func TestEditorPlanCompilesSameDiskWithoutWritesOrFakeResources(t *testing.T) {
 	}
 }
 
+func TestEditorHostReservationPlansOnlyBlankGPTSpace(t *testing.T) {
+	r, p, service, _ := hostReserveFixture(t)
+	r.s.UsageRevision = usageHash()
+	draft := EditorDraft{ID: "reserve", Kind: "create", Purpose: "host-reserve", StartSector: "204800", Bytes: "268435456", AlignmentMiB: 4}
+	preview, err := service.PreflightEditor(context.Background(), editorPlan(t, service), []EditorDraft{draft}, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(preview.Operations) != 1 || preview.Operations[0].Purpose != "host-reserve" || preview.Operations[0].Owner != nil || preview.Operations[0].FSUUID != "" || preview.Operations[0].Filesystem != "" || preview.Operations[0].PartitionName != "LightHost reserved" || len(p.calls) != 0 {
+		t.Fatal("reservation must only describe a blank partition", preview.Operations, p.calls)
+	}
+	for name, change := range map[string]func(*EditorDraft){
+		"filesystem": func(d *EditorDraft) { d.Filesystem = "ext4" },
+		"mount":      func(d *EditorDraft) { d.MountPoint = "/mnt/host" },
+		"name":       func(d *EditorDraft) { d.PartitionName = "other" },
+		"no-mount":   func(d *EditorDraft) { d.NoMount = true },
+		"too-small":  func(d *EditorDraft) { d.Bytes = "16777216" },
+	} {
+		t.Run(name, func(t *testing.T) {
+			invalid := draft
+			change(&invalid)
+			if _, err := service.PreflightEditor(context.Background(), editorPlan(t, service), []EditorDraft{invalid}, true); err == nil {
+				t.Fatal("invalid reservation accepted")
+			}
+		})
+	}
+	replaced := []EditorDraft{{ID: "old", Kind: "delete", ResourceID: "part"}, draft}
+	replaced[1].StartSector = "8192"
+	if _, err := service.PreflightEditor(context.Background(), editorPlan(t, service), replaced, true); err == nil || !strings.Contains(err.Error(), "EDITOR_HOST_RESERVE_NOT_EMPTY") {
+		t.Fatal("reservation replaced existing partition", err)
+	}
+}
+
 func TestSelectedPartitionPlanCannotTouchSiblingAndMaySplitOnlyItsOriginalExtent(t *testing.T) {
 	r, p, service, _ := editorFixture(t, false)
 	siblingBytes := "20972032"

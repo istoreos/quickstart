@@ -43,7 +43,7 @@ func dockerDirectory(f *os.File, name string) bool {
 
 // InspectTarget classifies only a pinned directory on the verified EXT4 UUID.
 // An unrelated nonempty folder is never silently treated as Docker data.
-func (n Native) InspectTarget(ctx context.Context, b Binding) (TargetState, error) {
+func (n Native) InspectTarget(ctx context.Context, b Binding, runtime Runtime) (TargetState, error) {
 	state := TargetState{Empty: true, ContainerIDs: []string{}}
 	if _, err := n.Check(ctx, b, false); err != nil && !os.IsNotExist(err) {
 		return state, err
@@ -69,7 +69,7 @@ func (n Native) InspectTarget(ctx context.Context, b Binding) (TargetState, erro
 	if state.Empty {
 		return state, nil
 	}
-	state.DockerData = dockerDirectory(f, "image/overlay2") && dockerDirectory(f, "containers") && dockerDirectory(f, "volumes")
+	state.DockerData = dockerDataLayout(f, runtime.Driver)
 	if !state.DockerData {
 		return state, nil
 	}
@@ -88,6 +88,19 @@ func (n Native) InspectTarget(ctx context.Context, b Binding) (TargetState, erro
 		}
 	}
 	return state, nil
+}
+
+func dockerDataLayout(f *os.File, driver string) bool {
+	imagePath := ""
+	switch driver {
+	case "overlay2":
+		imagePath = "image/overlay2"
+	case "overlayfs":
+		imagePath = "containerd/daemon/io.containerd.snapshotter.v1.overlayfs"
+	default:
+		return false
+	}
+	return dockerDirectory(f, imagePath) && dockerDirectory(f, "containers") && dockerDirectory(f, "volumes")
 }
 
 func backupIntent(p Parameters) string {

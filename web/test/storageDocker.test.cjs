@@ -1,6 +1,24 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript');
 function load(fetcher=fetch){const cache={};function get(name){if(cache[name])return cache[name];const module={exports:{}};cache[name]=module.exports;vm.runInNewContext(ts.transpileModule(fs.readFileSync('web/src/storage/'+name+'.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module,exports:module.exports,Error,Date,fetch:fetcher,require:p=>get(p.replace('./',''))});return cache[name]=module.exports}return get('dockerClient')}
 const evidence=()=>JSON.parse(fs.readFileSync('docs/archive/evidence/storage-production/M06/initial/vm-resume-files-development-2.json','utf8')).result;
+test('Docker path-only switch is recommended only for a proven empty workload',()=>{
+ const c=load(),runtime=evidence().status.runtime;
+ assert.equal(c.recommendedDockerMode(runtime),'copy');
+ for(const [known,empty,want] of [[false,false,'copy'],[true,false,'copy'],[true,true,'switch']]){
+  assert.equal(c.recommendedDockerMode({...runtime,workloadKnown:known,workloadEmpty:empty}),want);
+ }
+ const invalid=evidence().status;invalid.runtime.workloadKnown=false;invalid.runtime.workloadEmpty=true;
+ assert.throws(()=>c.decodeDockerStatus(invalid),/状态响应不完整/);
+});
+test('Docker review refuses an empty-source switch if the signed plan sees new data',()=>{
+ const c=load(),f=reviewFixture();f.draft.mode='switch';f.p.mode='switch';f.p.targetContents='empty';
+ f.p.plan.request.parameters.mode='switch';f.p.plan.request.parameters.targetContents='empty';
+ f.status.runtime.workloadKnown=true;f.status.runtime.workloadEmpty=true;
+ f.p.plan.request.parameters.runtime={workloadKnown:true,workloadEmpty:true};
+ assert.doesNotThrow(()=>c.verifyDockerPreview(f.p,f.draft,f.status,f.target));
+ f.p.plan.request.parameters.runtime.workloadEmpty=false;
+ assert.throws(()=>c.verifyDockerPreview(f.p,f.draft,f.status,f.target),/重新核对/);
+});
 test('Docker handoff preserves exact signed identities and one persistent submission key',async()=>{let sent;const c=load(async(url,init)=>{sent={url,init,body:JSON.parse(init.body)};return new Response(JSON.stringify({success:0,result:{id:'a'.repeat(64)}}))});const p=c.decodeDockerPreview(evidence().preview);p.requiredBytes='9007199254740993';assert.equal(await c.applyDocker(p,'same-stored-key',p.confirmation,true),'a'.repeat(64));assert.equal(sent.url,'/cgi-bin/luci/istore/storage/v1/docker/apply/');assert.equal(sent.init.credentials,'same-origin');assert.deepEqual(sent.body.plan,p.plan);assert.equal(sent.body.idempotencyKey,'same-stored-key');assert.equal(p.requiredBytes,'9007199254740993')});
 test('Docker read status keeps incomplete handoff and recovery distinct from running',()=>{const c=load(),s=evidence().status;s.ready=false;s.handoff.phase='starting';s.reason='startup not verified';s.recovery='continue new root';const decoded=c.decodeDockerStatus(s);assert.equal(decoded.runtime.running,true);assert.equal(decoded.ready,false);assert.equal(decoded.handoff.phase,'starting')});
 test('incomplete Docker response cannot become an applicable plan or current state',()=>{const c=load();for(const mutate of [p=>p.plan=null,p=>p.target=null,p=>p.target.ancestry=[null],p=>p.source.inode=12,p=>p.steps=[null],p=>p.confirmation='another root',p=>p.requiredBytes=42,p=>p.plan.expiresAt='unknown']){const p=evidence().preview;mutate(p);assert.throws(()=>c.decodeDockerPreview(p))}for(const mutate of [s=>s.canPlan=null,s=>s.runtime.containers=-1,s=>s.handoff.parameters.target=null,s=>s.handoff.phase='copied-and-rolled-back',s=>s.runtime.bytes=null]){const s=evidence().status;mutate(s);assert.throws(()=>c.decodeDockerStatus(s))}});

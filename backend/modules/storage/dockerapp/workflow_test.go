@@ -57,15 +57,24 @@ func fixture() inventory.Snapshot {
 }
 
 type testProvider struct {
-	mu            sync.Mutex
-	runtime       Runtime
-	calls         []string
-	fail          string
-	free          string
-	empty         bool
-	targetIDs     []string
-	unrelated     bool
-	externalAfter string
+	mu             sync.Mutex
+	runtime        Runtime
+	calls          []string
+	fail           string
+	free           string
+	empty          bool
+	targetIDs      []string
+	unrelated      bool
+	externalAfter  string
+	sourceStoreErr error
+	targetStoreErr error
+}
+
+func (p *testProvider) VerifyStorage(_ context.Context, _ Binding, _ string, target bool) error {
+	if target {
+		return p.targetStoreErr
+	}
+	return p.sourceStoreErr
 }
 
 func (p *testProvider) Prerequisites(context.Context) error     { return nil }
@@ -75,7 +84,7 @@ func (p *testProvider) InspectStatus(ctx context.Context) (Runtime, error) {
 	runtime.Bytes, runtime.BytesKnown = 0, false
 	return runtime, err
 }
-func (p *testProvider) InspectTarget(context.Context, Binding) (TargetState, error) {
+func (p *testProvider) InspectTarget(context.Context, Binding, Runtime) (TargetState, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	return TargetState{Exists: true, Empty: p.empty, DockerData: !p.empty && !p.unrelated, ContainerIDs: append([]string(nil), p.targetIDs...)}, nil
@@ -154,6 +163,9 @@ func (p *testProvider) Switch(_ context.Context, v Parameters) (string, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.runtime.Path = v.Target.Path
+	if p.runtime.ContainerdSnapshotter {
+		p.runtime.ContainerdRoot = filepath.Join(v.Target.Path, "containerd", "daemon")
+	}
 	p.runtime.ConfigDigest = "new-config"
 	p.empty = false
 	written := "new-config"
@@ -179,7 +191,7 @@ func setup(t *testing.T) (*Service, *execution.Manager, *testReader, *testProvid
 	t.Helper()
 	t.Setenv("TMPDIR", "/tmp")
 	r := &testReader{s: fixture()}
-	p := &testProvider{runtime: Runtime{Path: "/mnt/old/docker", ConfigDigest: "old-config", Running: true, Driver: "overlay2", Bytes: 1024, Containers: 1, ContainerIDs: []string{"container-one"}}, free: "536870912", empty: true}
+	p := &testProvider{runtime: Runtime{Path: "/mnt/old/docker", ConfigDigest: "old-config", Running: true, Driver: "overlay2", Bytes: 1024, Containers: 1, ContainerIDs: []string{"container-one"}, WorkloadKnown: true}, free: "536870912", empty: true}
 	dir, err := os.MkdirTemp("/tmp", "quickstart-docker-test-*")
 	if err != nil {
 		t.Fatal(err)
@@ -211,6 +223,122 @@ func plan(t *testing.T, s *Service) Preview {
 		t.Fatal(e)
 	}
 	return v
+}
+
+func TestContainerdSnapshotterMigrationPreflight(t *testing.T) {
+	for _, tc := range []struct {
+		name, root, wantError string
+		snapshotter           bool
+	}{
+		{name: "managed containerd under data root", root: "/mnt/old/docker/containerd/daemon", snapshotter: true},
+		{name: "containerd outside data root", root: "/var/lib/containerd", snapshotter: true, wantError: "DOCKER_CONTAINERD_ROOT_UNSUPPORTED"},
+		{name: "snapshotter identity missing", root: "/mnt/old/docker/containerd/daemon", wantError: "DOCKER_RUNTIME_UNSUPPORTED"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			s, _, _, p := setup(t)
+			p.runtime.Driver = "overlayfs"
+			p.runtime.ContainerdRoot = tc.root
+			p.runtime.ContainerdSnapshotter = tc.snapshotter
+			status := s.Status(context.Background())
+			if status.CanPlan != (tc.wantError == "") {
+				t.Fatalf("status canPlan=%t, reason=%q", status.CanPlan, status.Reason)
+			}
+			_, err := s.Preflight(context.Background(), Draft{Kind: "migrate", ResourceID: "fs:new"}, true)
+			if tc.wantError == "" {
+				if err != nil {
+					t.Fatalf("managed overlayfs runtime rejected: %v", err)
+				}
+			} else if err == nil || !strings.Contains(err.Error(), tc.wantError) {
+				t.Fatalf("want %s, got %v", tc.wantError, err)
+			}
+		})
+	}
+}
+
+func TestSwitchEmptyTargetRequiresKnownSourceStateAndRechecksBeforeStop(t *testing.T) {
+	s, m, _, p := setup(t)
+	p.runtime.ContainerIDs = nil
+	p.runtime.Containers = 0
+	p.runtime.WorkloadKnown = false
+	if _, err := s.Preflight(context.Background(), Draft{Kind: "migrate", Mode: "switch", ResourceID: "fs:new"}, true); err == nil || !strings.Contains(err.Error(), "DOCKER_WORKLOAD_UNKNOWN") {
+		t.Fatalf("unknown source admitted for fresh start: %v", err)
+	}
+	p.runtime.WorkloadKnown = true
+	p.runtime.WorkloadEmpty = true
+	v, err := s.Preflight(context.Background(), Draft{Kind: "migrate", Mode: "switch", ResourceID: "fs:new"}, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p.runtime.WorkloadEmpty = false
+	job, err := s.Apply(context.Background(), v.Plan, "switch-workload-race", v.Confirmation, true, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	job = wait(t, m, job.ID)
+	if job.State == "succeeded" || !strings.Contains(job.Steps[0].Error, "DOCKER_SOURCE_CHANGED") {
+		t.Fatalf("source added Docker data but switch proceeded: state=%s firstError=%q", job.State, job.Steps[0].Error)
+	}
+	for _, call := range p.calls {
+		if call == "stop" || call == "switch" {
+			t.Fatalf("Docker changed after source gained data: %v", p.calls)
+		}
+	}
+}
+
+func TestContainerdSnapshotterMigrationVerifiesNewRoot(t *testing.T) {
+	s, m, _, p := setup(t)
+	p.runtime.Driver = "overlayfs"
+	p.runtime.ContainerdSnapshotter = true
+	p.runtime.ContainerdRoot = "/mnt/old/docker/containerd/daemon"
+	v := plan(t, s)
+	job, err := s.Apply(context.Background(), v.Plan, "containerd-overlayfs-migration", v.Confirmation, true, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if job = wait(t, m, job.ID); job.State != "succeeded" {
+		t.Fatalf("migration failed: %+v", job)
+	}
+	if p.runtime.ContainerdRoot != "/mnt/new/docker/containerd/daemon" {
+		t.Fatalf("containerd root did not move with data-root: %+v", p.runtime)
+	}
+}
+
+func TestMigrationRequiresManagedStoresOnSourceAndTargetFilesystem(t *testing.T) {
+	s, _, _, p := setup(t)
+	p.sourceStoreErr = errors.New("DOCKER_STORE_OUTSIDE_DATA_ROOT")
+	if _, err := s.Preflight(context.Background(), Draft{Kind: "migrate", ResourceID: "fs:new"}, true); err == nil || !strings.Contains(err.Error(), "DOCKER_STORE_OUTSIDE_DATA_ROOT") {
+		t.Fatalf("source store on another filesystem admitted: %v", err)
+	}
+	p.sourceStoreErr = nil
+	p.targetStoreErr = errors.New("DOCKER_STORE_OUTSIDE_DATA_ROOT")
+	v := plan(t, s)
+	job, err := s.Apply(context.Background(), v.Plan, "store-location-verification", v.Confirmation, true, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	job = wait(t, s.tasks, job.ID)
+	if job.State == "succeeded" || len(job.Steps) == 0 || !strings.Contains(job.Steps[len(job.Steps)-1].Error, "DOCKER_STORE_OUTSIDE_DATA_ROOT") {
+		t.Fatalf("post-start store outside destination reported %s: %v", job.State, job.Error)
+	}
+}
+
+func TestActiveHandoffStopsReportingReadyWhenStoreMovesOffDestination(t *testing.T) {
+	s, m, _, p := setup(t)
+	v := plan(t, s)
+	job, err := s.Apply(context.Background(), v.Plan, "active-store-location", v.Confirmation, true, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if job = wait(t, m, job.ID); job.State != "succeeded" {
+		t.Fatalf("initial migration failed: %s", job.Error)
+	}
+	if status := s.Status(context.Background()); !status.Ready {
+		t.Fatalf("completed migration not ready: %s", status.Reason)
+	}
+	p.targetStoreErr = errors.New("DOCKER_STORE_OUTSIDE_DATA_ROOT")
+	if status := s.Status(context.Background()); status.Ready || !strings.Contains(status.Reason, "DOCKER_STORE_OUTSIDE_DATA_ROOT") {
+		t.Fatalf("store drift still reported ready: ready=%t reason=%q", status.Ready, status.Reason)
+	}
 }
 func TestMigrationAndEveryFailedStageContinueWithoutReplayingSwitchOrCopy(t *testing.T) {
 	for _, fail := range []string{"", "prepare", "stop", "copy", "verify", "switch", "start", "inspect"} {

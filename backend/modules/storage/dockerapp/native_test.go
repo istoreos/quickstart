@@ -5,6 +5,35 @@ import (
 	"testing"
 )
 
+// Docker CLI usage output must include every data class before an empty
+// source can be recommended for a path-only switch.
+func TestParseDockerUsageRequiresCompleteNumericOutput(t *testing.T) {
+	for _, tc := range []struct {
+		output string
+		valid  bool
+		empty  bool
+	}{
+		{"Images:0\nContainers:0\nLocal Volumes:0\nBuild Cache:0", true, true},
+		{"Images:1\nContainers:0\nLocal Volumes:0\nBuild Cache:0", true, false},
+		{"Images:0\nContainers:0\nLocal Volumes:0", false, false},
+		{"Images:0\nContainers:0\nLocal Volumes:0\nBuild Cache:unknown", false, false},
+	} {
+		counts, valid := parseDockerUsage(tc.output)
+		if valid != tc.valid {
+			t.Fatalf("usage %q: valid=%v", tc.output, valid)
+		}
+		if valid {
+			empty := true
+			for _, count := range counts {
+				empty = empty && count == 0
+			}
+			if empty != tc.empty {
+				t.Fatalf("usage %q: empty=%v", tc.output, empty)
+			}
+		}
+	}
+}
+
 func TestMissingTargetMayBePlannedButNeverPassesRuntimeMountCheck(t *testing.T) {
 	r := &testReader{s: fixture()}
 	r.s.Resources[3].Mounts = nil

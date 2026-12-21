@@ -46,8 +46,11 @@ func (b *output) Write(p []byte) (int, error) {
 	return b.Buffer.Write(p)
 }
 func command(ctx context.Context, name string, args ...string) ([]byte, error) {
+	return commandWithEnv(ctx, nil, name, args...)
+}
+func commandWithEnv(ctx context.Context, extra []string, name string, args ...string) ([]byte, error) {
 	cmd := exec.CommandContext(ctx, name, args...)
-	cmd.Env = []string{"PATH=/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL=C"}
+	cmd.Env = append([]string{"PATH=/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL=C"}, extra...)
 	lease.Attach(ctx, cmd)
 	out, diag := &output{limit: 1024 * 1024}, &output{limit: 16 * 1024}
 	cmd.Stdout = out
@@ -109,22 +112,14 @@ func (n Native) Prerequisites(ctx context.Context, b appvolume.Binding) (string,
 	if e != nil {
 		return "", errors.New("LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先由LightHost安装配套运行时")
 	}
-	lines := map[string]string{}
-	for _, line := range strings.Split(string(raw), "\n") {
-		line = strings.TrimSpace(line)
-		if line == "" || strings.HasPrefix(line, "#") {
-			continue
-		}
-		pair := strings.SplitN(line, "=", 2)
-		if len(pair) != 2 || (pair[0] != "LIGHTHOST_CURRENT_LINK" && pair[0] != "LIGHTHOST_STATE_DIR") || lines[pair[0]] != "" {
-			return "", errors.New("LIGHTHOST_RUNTIME_CONFIG_UNSUPPORTED")
-		}
-		lines[pair[0]] = pair[1]
+	runtime, e := parseOwnerRuntime(raw)
+	if e != nil {
+		return "", e
 	}
-	if lines["LIGHTHOST_CURRENT_LINK"] != filepath.Join(b.Path, "current") || lines["LIGHTHOST_STATE_DIR"] != filepath.Join(b.Path, "state") {
+	if runtime.root != b.Path {
 		return "", errors.New("LIGHTHOST_RUNTIME_TARGET_MISMATCH: 配套运行时必须安装在选定管理目录")
 	}
-	resolved, e := filepath.EvalSymlinks(lines["LIGHTHOST_CURRENT_LINK"])
+	resolved, e := filepath.EvalSymlinks(filepath.Join(runtime.root, "current"))
 	if e != nil || !appmount.Within(resolved, b.Path) {
 		return "", errors.New("LIGHTHOST_RUNTIME_OUTSIDE_TARGET")
 	}
@@ -134,7 +129,11 @@ func (n Native) Prerequisites(ctx context.Context, b appvolume.Binding) (string,
 	}
 	defer f.Close()
 	for _, name := range []string{"usr/bin/incus", "usr/sbin/incusd", "usr/bin/lxcfs"} {
-		if _, e = trusted(filepath.Join(resolved, name), 128*1024*1024); e != nil {
+		path := filepath.Join(resolved, name)
+		if runtime.layout == "apk" {
+			path = filepath.Join("/", name)
+		}
+		if _, e = trusted(path, 128*1024*1024); e != nil {
 			return "", errors.New("LIGHTHOST_RUNTIME_INCOMPLETE")
 		}
 	}
@@ -303,7 +302,11 @@ func (n Native) Start(ctx context.Context, s State) error {
 	return nil
 }
 func (n Native) incus(ctx context.Context, args ...string) ([]byte, error) {
-	return command(ctx, "/usr/bin/incus", args...)
+	runtime, err := readOwnerRuntime()
+	if err != nil {
+		return nil, err
+	}
+	return commandWithEnv(ctx, []string{"INCUS_DIR=" + runtime.state}, "/usr/bin/incus", args...)
 }
 
 var poolName = regexp.MustCompile(`^qs_host_[a-f0-9]{16}$`)
@@ -461,6 +464,13 @@ func pinnedCommand(ctx context.Context, source *os.File, name string, args ...st
 	argv := append([]string{"-c", `trap '' HUP INT TERM; "$@" 3<&- & child=$!; wait "$child"`, "quickstart-incus-storage-source", name}, args...)
 	cmd := exec.Command("/bin/sh", argv...)
 	cmd.Env = []string{"PATH=/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL=C"}
+	if name == "/usr/bin/incus" {
+		runtime, err := readOwnerRuntime()
+		if err != nil {
+			return nil, err
+		}
+		cmd.Env = append(cmd.Env, "INCUS_DIR="+runtime.state)
+	}
 	cmd.ExtraFiles = []*os.File{source}
 	lease.Attach(ctx, cmd)
 	out, diag := &output{limit: 1024 * 1024}, &output{limit: 16 * 1024}
@@ -535,19 +545,10 @@ func (n Native) checkUnchangedSource(ctx context.Context, s inventory.Snapshot, 
 // Installation checks the existing owner's configured runtime without creating
 // a directory or starting it. Per-target identity checks remain in Preflight.
 func (n Native) Installation(ctx context.Context) error {
-	raw, e := trusted("/etc/lighthost/runtime.env", 16384)
+	runtime, e := readOwnerRuntime()
 	if e != nil {
 		return errors.New("LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先完成LightHost配套运行时安装")
 	}
-	root := ""
-	for _, line := range strings.Split(string(raw), "\n") {
-		if value, ok := strings.CutPrefix(strings.TrimSpace(line), "LIGHTHOST_CURRENT_LINK="); ok && strings.HasSuffix(value, "/current") {
-			root = strings.TrimSuffix(value, "/current")
-		}
-	}
-	if root == "" {
-		return errors.New("LIGHTHOST_RUNTIME_CONFIG_UNKNOWN")
-	}
-	_, e = n.Prerequisites(ctx, appvolume.Binding{Path: root})
+	_, e = n.Prerequisites(ctx, appvolume.Binding{Path: runtime.root})
 	return e
 }

@@ -8,6 +8,7 @@
   <dl v-if="status"><dt>{{ $gettext('存储位置') }}</dt><dd>{{ status.state?.management.path||$gettext('尚未设置或核实') }}</dd><template v-if="status.state"><dt>{{ $gettext('文件系统 UUID') }}</dt><dd>{{ status.state.management.uuid }}</dd></template><dt>{{ $gettext('主机磁盘') }}</dt><dd>{{ status.state?.pool?$gettext('由 LightHost / Incus 独立管理'):$gettext('由 LightHost 核对，尚未准备或接入待核实') }}</dd></dl>
   <details v-if="status?.state" class="host-secondary"><summary>{{ $gettext('归属与原交接记录') }}</summary><dl><dt>{{ $gettext('交接阶段') }}</dt><dd>{{ status.state.phase }}</dd><dt>{{ $gettext('原挂载位置') }}</dt><dd>{{ status.state.management.mountPoint }}</dd><template v-if="status.state.pool"><dt>{{ $gettext('Incus 专属主机池') }}</dt><dd>{{ status.state.pool.name }} · {{ status.state.pool.vgUUID }}</dd></template></dl><p>{{ $gettext('已有位置和主机不在此处迁移，不重建或清空原存储。') }}</p><router-link :to="{path:'/storage',query:{tab:'jobs'}}">{{ $gettext('查看存储任务记录') }}</router-link></details>
   <details v-if="status?.reason" class="host-secondary"><summary>{{ $gettext('诊断详情') }}</summary><p>{{ status.reason }}</p></details>
+  <section v-if="reserved.length" class="host-secondary" aria-label="预留的 LightHost 主机分区"><h3>预留的主机分区</h3><p>这些分区尚未格式化，也未归属 Incus。管理目录接收并核实就绪后，可单独检查来源并创建主机池。</p><label>选择分区<select v-model="candidateId" :disabled="attachBusy||!!pending||!!taskId"><option v-for="item in reserved" :key="item.id" :value="item.id">{{item.currentPath}} · {{capacityLabel(item.capacity.blockBytes)}}</option></select></label><p v-if="!canAttach" class="host-muted">{{status?.state?.pool?'已有主机池；后续池维护请进入 LightHost。':status?.reason||'请先完成可信 EXT4 管理目录接收并刷新状态。'}}</p><button :disabled="!canAttach||attachBusy||!candidateId" @click="checkPool">{{attachBusy?'正在核对…':'检查接入方案'}}</button><div v-if="poolPreview" class="host-secondary"><p><strong>将由 Incus 在 {{candidate?.currentPath}} 创建独立 LVM thin 池。</strong> 预留分区保持独立；原有管理目录和其他分区不迁移。</p><ol><li v-for="step in poolPreview.steps" :key="step">{{step}}</li></ol><label>输入 {{poolPreview.confirmation}} 确认来源<input v-model="typed" :disabled="attachBusy" /></label><label><input v-model="acknowledged" type="checkbox" :disabled="attachBusy" />我已核对来源与现有数据；确认将此空白分区交给 Incus。</label><button :disabled="attachBusy||typed!==poolPreview.confirmation||!acknowledged||!canAttach" @click="submitPool">确认接入 LightHost</button></div></section>
   <StoragePendingSubmission v-if="pending" :key="pending" :submission-key="pending" query-only @found="found" @cancelled="clearPending" />
   <p v-if="receiptInvalid" class="storage-notice" role="alert">原提交回执无法核实，保留原记录；请在所属模块核对，不重新提交。</p>
  <p v-if="taskId" class="storage-notice">{{ $gettext('原交接任务已接收，关闭页面不会取消。') }} <router-link :to="{path:'/storage',query:{tab:'jobs',task:taskId}}">{{ $gettext('查看原交接任务') }}</router-link></p>
@@ -16,17 +17,26 @@
  </section>
 </template>
 <script setup lang="ts">
-import {computed,onBeforeUnmount,onMounted,ref} from 'vue'
+import {computed,onBeforeUnmount,onMounted,ref,watch} from 'vue'
 import {useGettext} from '/@/plugins/i18n'
 import {useStorageQuery} from './useStorageQuery'
-import {readHostStatus,type HostStatus} from './hostClient'
+import {applyHost,planHost,readHostStatus,type HostPreview,type HostStatus} from './hostClient'
+import {capacityLabel} from './types'
+import {storageRandomID} from './randomID'
 import StoragePendingSubmission from './StoragePendingSubmission.vue'
 import {acceptHostReceipt,clearHostPending,hostAcceptedStore,hostPendingStore,hostSettingsURL,readHostReceipt} from './hostReceipt'
-const props=defineProps<{preferredResourceId?:string}>(),{$gettext}=useGettext(),query=useStorageQuery()
+const props=defineProps<{preferredResourceId?:string;canManage:boolean;blocked:boolean}>(),{$gettext}=useGettext(),query=useStorageQuery()
 const status=ref<HostStatus|null>(null),statusBusy=ref(false),statusFresh=ref(false),error=ref(''),ownerVisited=ref(false),taskId=ref('')
 const preferred=computed(()=>query.state.snapshot?.resources.find(r=>r.id===props.preferredResourceId))
+const reserved=computed(()=>query.state.snapshot?.resources.filter(r=>r.kind==='partition'&&r.details?.partitionName==='LightHost reserved'&&!r.filesystem&&!r.details?.pvUUID&&r.details?.holdersState==='fresh'&&!r.mounts.length&&!r.consumers.length&&!r.protected&&r.readState==='fresh'&&!r.readOnly&&r.owner!=='incus')||[])
+const candidateId=ref(props.preferredResourceId||''),candidate=computed(()=>reserved.value.find(r=>r.id===candidateId.value))
+const poolPreview=ref<HostPreview>(),typed=ref(''),acknowledged=ref(false),attachBusy=ref(false)
 const initialReceipt=readHostReceipt(localStorage,sessionStorage),pending=ref(initialReceipt.pending),receiptInvalid=ref(initialReceipt.invalid)
 taskId.value=initialReceipt.taskId
+watch(reserved,items=>{if(!items.some(item=>item.id===candidateId.value))candidateId.value=items[0]?.id||''},{immediate:true})
+watch(candidateId,()=>{poolPreview.value=undefined;typed.value='';acknowledged.value=false})
+watch(()=>query.state.snapshot?.usageRevision,()=>{poolPreview.value=undefined})
+const canAttach=computed(()=>props.canManage&&!props.blocked&&query.state.readState==='fresh'&&statusFresh.value&&!!status.value?.ready&&!!status.value?.canPlan&&status.value?.state?.phase==='active'&&!status.value.state.pool&&!pending.value&&!taskId.value)
 let statusController:AbortController|undefined,disposed=false,generation=0
 function syncReceipt(){const value=readHostReceipt(localStorage,sessionStorage);pending.value=value.pending;receiptInvalid.value=value.invalid;taskId.value=value.taskId}
 function receiptChanged(event:StorageEvent){if([hostPendingStore,hostAcceptedStore,null].includes(event.key)){syncReceipt();void refresh()}}
@@ -40,6 +50,8 @@ const statusMessage=computed(()=>{
  return $gettext('接收或运行就绪尚未核实，请在 LightHost 查看当前事实。')
 })
 async function refresh(){if(statusBusy.value||disposed)return;statusBusy.value=true;statusFresh.value=false;error.value='';const current=++generation;statusController?.abort();statusController=new AbortController();try{const value=await readHostStatus(statusController.signal);if(!disposed&&current===generation){status.value=value;statusFresh.value=true}}catch(e){if(!disposed&&current===generation&&!(e instanceof Error&&e.name==='AbortError'))error.value=e instanceof Error?e.message:'LightHost 状态读取失败'}finally{if(!disposed&&current===generation)statusBusy.value=false}}
+async function checkPool(){if(!canAttach.value||!candidate.value||attachBusy.value)return;attachBusy.value=true;poolPreview.value=undefined;typed.value='';acknowledged.value=false;error.value='';try{poolPreview.value=await planHost({kind:'create-pool',resourceId:candidate.value.id})}catch(e){error.value=e instanceof Error?e.message:'接入预检未完成'}finally{attachBusy.value=false}}
+async function submitPool(){if(!canAttach.value||!poolPreview.value||!candidate.value||typed.value!==poolPreview.value.confirmation||!acknowledged.value||attachBusy.value)return;attachBusy.value=true;error.value='';const key=storageRandomID();try{localStorage.setItem(hostPendingStore,key);pending.value=key;const id=await applyHost(poolPreview.value,key,typed.value,true);acceptHostReceipt(localStorage,sessionStorage,key,id);syncReceipt();poolPreview.value=undefined;void query.refresh(true);void refresh()}catch(e){error.value=e instanceof Error?e.message:'接入提交结果未确认，请查询原任务'}finally{attachBusy.value=false}}
 function returned(){ownerVisited.value=false;void query.refresh(true);void refresh()}
 function clearPending(){try{clearHostPending(localStorage,sessionStorage,pending.value);syncReceipt()}catch{receiptInvalid.value=true}}
 function found(id:string){try{acceptHostReceipt(localStorage,sessionStorage,pending.value,id);syncReceipt();error.value='';void refresh()}catch(e){receiptInvalid.value=true;error.value=e instanceof Error?e.message:'原提交回执待核实'}}

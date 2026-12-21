@@ -33,6 +33,14 @@
 
 已改为允许进入“按用途规划”查看用途和安排普通文件分区；缺少能力时页面明确列出两项原因，应用与 LightHost 的 LVM 用途仍保持禁用。253 项前端测试与正式构建通过，以网页资源更新部署到目标机，版本为 `0.19.0-rc-gpt-purpose-ui-20261221`，后端二进制未更换，服务与资产哈希校验通过。要真正创建 LVM thin 用途，还需要为此固件提供兼容的 `thin_check` 与 `thin_metadata_size`，并重新核验 LightHost 所有者服务状态。
 
+## 后续：补齐 thin 工具并验证用途预检（2026-12-21）
+
+在 `abc@192.168.9.19:7022` 的 iStoreOS 25.12.6 x86_64 SDK 中，以固定的上游 `thin-provisioning-tools` 1.3.4 源码和离线 vendored Cargo 依赖构建 `thin-provisioning-tools-1.3.4-r1.apk`。APK、源码归档、Makefile 和校验和保存在 `/builders/projects/lighthost/releases/quickstart-thin-tools-25.12.6-x86_64-20261221-01/`；包配方位于 `/projects/sda3-projects/lighthost-packages/thin-provisioning-tools/`。在 `root@192.168.9.211` 安装前 `apk add --simulate --no-network --allow-untrusted` 通过，安装后 `thin_check` 和 `thin_metadata_size` 均报告 1.3.4，LVM 配置的检查工具路径 `/usr/sbin/thin_check` 存在，内核报告 `thin-pool v1.23.0`。
+
+刷新 Quickstart 库存后，`lvm`、`thin`、`thin-check`、`thin-size` 都为 `ready`。在 NVMe 系统盘唯一独立空闲范围上，只调用 `editor/inspect/` 和 `editor/plans/` 做只读预检：512 MiB `apps` 新分区获得签名计划，操作及所有者用途均为 `apps`。没有提交计划，也没有改写 NVMe。普通文件分区和应用存储用途现在可由用户在 Web UI 审核并实施。
+
+`host` 用途的同样预检仍明确返回 `LIGHTHOST_RECEIVER_NOT_READY`。Quickstart 的主机池接线要求先完成 LightHost 管理目录接收，当前 `lighthost` 状态为 `state=null, ready=false, canPlan=true`；这与 thin 工具无关。目标机已有位于 `/mnt/lighthost-m3/lighthost` 的测试运行时和 `lhm3`、`m2pool` 两个 Incus 目录池，不能按空白主机初始化。对现有 loop0 EXT4 位置的只读接收预检返回 `APP_VOLUME_EXT4_IDENTITY_REQUIRED`，因此不能把这个测试镜像直接登记为可信管理位置。下一步应先在真实空闲空间创建 EXT4 管理分区，再由 LightHost 的迁移/接收流程核对现有目录与引用；接收完成后才规划新的专属主机池。已有主机池仍由 LightHost / Incus 管理。
+
 ## 问题与目标
 
 当前磁盘概览从 `parted print free` 得到未分配空间，并可能显示“运行正常”和“使用未分配空间”。编辑器随后用 `readGPT` 校验主备 GPT，遇到 `GPT_PRIMARY_BACKUP_MISMATCH` 时直接显示错误。用户无法在 Quickstart 内完成修复，空闲空间的入口也给出了错误预期。

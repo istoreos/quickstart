@@ -427,6 +427,17 @@ func (w *editorRun) files(ctx context.Context) error {
 		if op.Kind == "delete" || op.Kind == "gpt" || op.Kind == "release-whole" {
 			continue
 		}
+		if op.Purpose == "host-reserve" {
+			s, err := w.check(ctx, nil)
+			if err != nil {
+				return err
+			}
+			block, ok := s.Resource(w.blocks[op.ID].ID)
+			if !ok || block.Filesystem != "" || block.Details["pvUUID"] != "" || block.Details["holdersState"] != "fresh" || len(block.Mounts) != 0 || len(block.Consumers) != 0 || block.ReadState != inventory.Fresh {
+				return errors.New("EDITOR_HOST_RESERVE_RESULT_MISMATCH: 预留分区未保持空白")
+			}
+			continue
+		}
 		s, err := w.check(ctx, nil)
 		if err != nil {
 			return err
@@ -600,7 +611,7 @@ func (w *editorRun) owners(ctx context.Context, session string) error {
 }
 func (w *editorRun) mounts(ctx context.Context) error {
 	for _, op := range w.p.Operations {
-		if op.Kind == "delete" || op.Kind == "gpt" || op.Kind == "release-whole" || op.Owner != nil || op.NoMount {
+		if op.Kind == "delete" || op.Kind == "gpt" || op.Kind == "release-whole" || op.Owner != nil || op.NoMount || op.Purpose == "host-reserve" {
 			continue
 		}
 		s, err := w.check(ctx, nil)

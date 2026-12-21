@@ -36,6 +36,36 @@ test('client submits the exact reviewed four-MiB plan once',async()=>{
  const client=load('diskEditorClient',async(url,init)=>{posted={url,body:JSON.parse(init.body)};if(url.endsWith('layout/apply/'))applies++;return new Response(JSON.stringify({success:0,result:url.endsWith('editor/plans/')?review:{id:'a'.repeat(64)}}))});
  const preview=await client.previewDisk(ready,[draft]);assert.equal(await client.submitDisk(preview,'same-key',preview.confirmation,true),'a'.repeat(64));assert.deepEqual(posted.body.plan,plan);assert.equal(applies,1);
 });
+test('host reservation preview requires a blank, unowned partition',async()=>{
+ const ready={signature:'unit-ready',expiresAt:'2099-01-01T00:00:00Z'},draft={id:'reserve',kind:'create',purpose:'host-reserve',startSector:'8192',bytes:'33554432',alignmentMiB:4};
+ const operation={...draft,bounds:{start:'8192',end:'73727'},number:1,expectedPath:'/dev/unit1',oldUUIDs:[],dependsOn:[],partitionName:'LightHost reserved',ext4Journal:true};
+ let response={plan:{signature:'unit-plan',expiresAt:ready.expiresAt},confirmation:'',initializeGPT:false,preserved:[],steps:[],operations:[operation]};
+ const client=load('diskEditorClient',async()=>new Response(JSON.stringify({success:0,result:response})));
+ assert.equal((await client.previewDisk(ready,[draft])).operations[0].purpose,'host-reserve');
+ for(const change of [op=>op.owner={purpose:'host'},op=>op.filesystem='ext4',op=>op.partitionName='other',op=>op.oldUUIDs=['old']]){
+  const invalid={...operation,oldUUIDs:[],dependsOn:[]};change(invalid);response={...response,operations:[invalid]};
+  await assert.rejects(()=>client.previewDisk(ready,[draft]),/预留分区响应不完整/);
+ }
+});
+test('file, app and existing-format previews accept backend-omitted optional fields',async()=>{
+ const ready={signature:'unit-ready',expiresAt:'2099-01-01T00:00:00Z'},plan={signature:'unit-plan',expiresAt:ready.expiresAt};
+ const base={bounds:{start:'8192',end:'532479'},bytes:'268435456',number:1,expectedPath:'/dev/unit1',oldUUIDs:[],dependsOn:[],ext4Journal:true};
+ const cases=[
+  {draft:{id:'file',kind:'create',purpose:'files',startSector:'8192',bytes:base.bytes,alignmentMiB:4,noMount:true,filesystem:'ext4'},operation:{...base,id:'file',kind:'create',purpose:'files',alignmentMiB:4,noMount:true,filesystem:'ext4',fsUUID:'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'}},
+  {draft:{id:'app',kind:'create',purpose:'apps',startSector:'8192',bytes:base.bytes,alignmentMiB:4},operation:{...base,id:'app',kind:'create',purpose:'apps',alignmentMiB:4,filesystem:'ext4',owner:{purpose:'apps',capabilities:['lvm','thin'],payload:{}}}},
+  {draft:{id:'format',kind:'format',purpose:'files',resourceId:'part',noMount:true,filesystem:'ext4'},operation:{...base,id:'format',kind:'format',purpose:'files',noMount:true,filesystem:'ext4',fsUUID:'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',original:{id:'part',kind:'partition'}}},
+ ];
+ for(const item of cases){const review={plan,confirmation:'unit',initializeGPT:false,preserved:[],steps:[],operations:[item.operation]};const client=load('diskEditorClient',async()=>new Response(JSON.stringify({success:0,result:review})));assert.equal((await client.previewDisk(ready,[item.draft])).operations[0].purpose,item.operation.purpose)}
+});
+test('direct LightHost draft cannot be silently changed into a reservation',async()=>{
+ const ready={signature:'unit-ready',expiresAt:'2099-01-01T00:00:00Z'},draft={id:'host',kind:'create',purpose:'host',startSector:'8192',bytes:'33554432',alignmentMiB:4};
+ const operation={...draft,bounds:{start:'8192',end:'73727'},number:1,expectedPath:'/dev/unit1',oldUUIDs:[],dependsOn:[],filesystem:'ext4',ext4Journal:true,owner:{purpose:'host',capabilities:['lvm'],payload:{}}};
+ let response={plan:{signature:'unit-plan',expiresAt:ready.expiresAt},confirmation:'',initializeGPT:false,preserved:[],steps:[],operations:[operation]};
+ const client=load('diskEditorClient',async()=>new Response(JSON.stringify({success:0,result:response})));
+ assert.equal((await client.previewDisk(ready,[draft])).operations[0].owner.purpose,'host');
+ response={...response,operations:[{...operation,purpose:'host-reserve',owner:undefined,partitionName:'LightHost reserved'}]};
+ await assert.rejects(()=>client.previewDisk(ready,[draft]),/接入方案与所选用途不一致/);
+});
 test('client preserves only a bounded reviewed EXT4 residual',async()=>{
  const ready={signature:'unit-ready',expiresAt:'2099-01-01T00:00:00Z'},draft={id:'new',kind:'create',startSector:'8192',bytes:'33554432',alignmentMiB:4,noMount:true},uuid='aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
  const operation={...draft,bounds:{start:'8192',end:'73727'},number:1,expectedPath:'/dev/unit1',oldUUIDs:[uuid],dependsOn:[],purpose:'files',filesystem:'ext4',ext4Journal:true,residual:{bounds:{start:'8192',end:'73727'},filesystem:'ext4',uuid}},result={plan:{signature:'unit-plan',expiresAt:ready.expiresAt},confirmation:'unit-disk',initializeGPT:false,preserved:[],steps:[],operations:[operation]};

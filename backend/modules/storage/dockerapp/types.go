@@ -24,15 +24,19 @@ type Draft struct {
 }
 type Binding = appvolume.Binding
 type Runtime struct {
-	Path         string   `json:"path"`
-	ConfigDigest string   `json:"configDigest"`
-	Running      bool     `json:"running"`
-	LiveRestore  bool     `json:"liveRestore"`
-	Driver       string   `json:"driver"`
-	Bytes        uint64   `json:"bytes,string"`
-	BytesKnown   bool     `json:"bytesKnown"`
-	Containers   int      `json:"containers"`
-	ContainerIDs []string `json:"containerIds"`
+	Path                  string   `json:"path"`
+	ConfigDigest          string   `json:"configDigest"`
+	Running               bool     `json:"running"`
+	LiveRestore           bool     `json:"liveRestore"`
+	Driver                string   `json:"driver"`
+	ContainerdSnapshotter bool     `json:"containerdSnapshotter,omitempty"`
+	ContainerdRoot        string   `json:"containerdRoot,omitempty"`
+	Bytes                 uint64   `json:"bytes,string"`
+	BytesKnown            bool     `json:"bytesKnown"`
+	Containers            int      `json:"containers"`
+	ContainerIDs          []string `json:"containerIds"`
+	WorkloadKnown         bool     `json:"workloadKnown"`
+	WorkloadEmpty         bool     `json:"workloadEmpty"`
 }
 type Parameters struct {
 	Kind               string   `json:"kind"`
@@ -89,7 +93,8 @@ type Provider interface {
 	Check(context.Context, Binding, bool) (*string, error)
 	Prepare(context.Context, Parameters) (Binding, error)
 	PrepareExisting(context.Context, Parameters) (Binding, error)
-	InspectTarget(context.Context, Binding) (TargetState, error)
+	InspectTarget(context.Context, Binding, Runtime) (TargetState, error)
+	VerifyStorage(context.Context, Binding, string, bool) error
 	StageTarget(context.Context, Parameters) error
 	Stop(context.Context) error
 	Copy(context.Context, Parameters) error

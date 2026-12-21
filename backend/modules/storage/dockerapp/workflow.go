@@ -51,13 +51,19 @@ func (s *Service) steps(p Parameters) []execution.Step {
 				if err != nil {
 					return err
 				}
-				if !runtime.Running || runtime.Driver != p.Runtime.Driver || runtime.ConfigDigest != p.Runtime.ConfigDigest || runtime.Path != p.Source.Path || runtime.LiveRestore || !sameContainers(runtime, p.Runtime) {
+				if !runtime.Running || runtime.Driver != p.Runtime.Driver || runtime.ContainerdSnapshotter != p.Runtime.ContainerdSnapshotter || runtime.ContainerdRoot != p.Runtime.ContainerdRoot || runtime.ConfigDigest != p.Runtime.ConfigDigest || runtime.Path != p.Source.Path || runtime.LiveRestore || !sameContainers(runtime, p.Runtime) {
 					return errors.New("DOCKER_SOURCE_CHANGED")
+				}
+				if effectiveMode(p.Mode) == "switch" && p.TargetContents == "empty" && p.Runtime.WorkloadEmpty && (!runtime.WorkloadKnown || !runtime.WorkloadEmpty) {
+					return errors.New("DOCKER_SOURCE_CHANGED: 当前 Docker 已有数据，请重新核对迁移方式")
 				}
 				if err = checkProof(s.reader.Snapshot(ctx, true), p.Source, false); err != nil {
 					return err
 				}
-				contents, err := s.provider.InspectTarget(ctx, p.Target)
+				if err = s.provider.VerifyStorage(ctx, p.Source, runtime.Driver, false); err != nil {
+					return err
+				}
+				contents, err := s.provider.InspectTarget(ctx, p.Target, runtime)
 				if err != nil {
 					return err
 				}
@@ -201,10 +207,13 @@ func (s *Service) steps(p Parameters) []execution.Step {
 			if effectiveMode(p.Mode) == "switch" {
 				containersOK = slices.Equal(actual.ContainerIDs, p.TargetContainerIDs)
 			}
-			if !actual.Running || actual.LiveRestore || actual.Driver != p.Runtime.Driver || actual.Path != p.Target.Path || !containersOK {
+			if !actual.Running || actual.LiveRestore || actual.Driver != p.Runtime.Driver || actual.Path != p.Target.Path || !containersOK || supportedRuntime(actual) != nil {
 				return errors.New("DOCKER_RUNTIME_VERIFICATION_FAILED")
 			}
 			if _, err = s.provider.Check(ctx, p.Target, false); err != nil {
+				return err
+			}
+			if err = s.provider.VerifyStorage(ctx, p.Target, actual.Driver, true); err != nil {
 				return err
 			}
 			return save("active")

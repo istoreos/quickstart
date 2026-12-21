@@ -15,6 +15,7 @@ async function mount({knownRejection=false,refreshFails=false,acknowledged=true,
   './dockerTarget':{dockerTargetIssue:()=>''},
   './StoragePendingSubmission.vue':{},'./ext4Client':{Ext4RejectedError:Rejected},
   './dockerClient':{
+   recommendedDockerMode:runtime=>runtime?.workloadKnown===true&&runtime.workloadEmpty===true?'switch':'copy',
    readDockerStatus:async()=>{if(++reads>1&&refreshFails)throw Error('status read unavailable');return statusResult||{canPlan:true,handoff:null,runtime:null,ready:false,reason:'',recovery:''}},
    planDocker:async()=>({plan:{},confirmation:'/mnt/target/docker'}),verifyDockerPreview:()=>{},readDockerTask:async()=>taskResult||({state:'running',targetPath:'/mnt/target/docker',steps:[{name:'复制Docker数据（保留原目录）',state:'running'}]}),
    applyDocker:async(preview,key,confirmation,acknowledged)=>{submissions.push({key,confirmation,acknowledged});if(acceptedTask)return accepted;throw knownRejection?new Rejected('DOCKER_SPACE_INSUFFICIENT'):new Error('Failed to fetch')}
@@ -37,6 +38,13 @@ test('the visible target and one acknowledgement are enough to submit the signed
   assert.equal(c.submissions[0].confirmation,'/mnt/target/docker');
   assert.equal(c.submissions[0].acknowledged,true);
  }finally{c.dispose()}
+});
+test('Docker dialog selects path-only for proven empty data and copy for unknown data',async()=>{
+ const status=known=>({canPlan:true,handoff:null,runtime:{path:'/mnt/old/docker',running:true,workloadKnown:known,workloadEmpty:known},ready:false,reason:'',recovery:''});
+ const empty=await mount({statusResult:status(true)});
+ try{assert.equal(empty.bindings.mode.value,'switch')}finally{empty.dispose()}
+ const unknown=await mount({statusResult:status(false)});
+ try{assert.equal(unknown.bindings.mode.value,'copy')}finally{unknown.dispose()}
 });
 test('an accepted migration with a failed execution step never reports completion',async()=>{
  const c=await mount({acceptedTask:true,taskResult:{state:'failed',targetPath:'/mnt/target/docker',steps:[{name:'准备并核对目标UUID挂载',state:'failed',error:'APP_VOLUME_TARGET_APPLICATION_BUSY'}]}});try{

@@ -34,7 +34,7 @@
             </label>
             <p v-if="!classicCandidates.length" class="classic-note">{{ $gettext('没有可用的 EXT4 目标。请先在磁盘管理中准备并挂载数据分区。') }}</p>
             <details v-if="selected" class="classic-custom"><summary>{{ $gettext('自定义目标目录') }}</summary><label class="storage-field">{{ $gettext('Docker 目标目录') }}<input v-model.trim="targetPath" :disabled="busy||!canPlan" :placeholder="selected.mounts[0]+'/docker'" /></label></details>
-            <fieldset v-if="selected" class="docker-mode"><legend>{{ $gettext('如何使用目标目录') }}</legend><label><input v-model="mode" type="radio" value="copy" :disabled="busy" />{{ $gettext('迁移当前数据') }}</label><label><input v-model="mode" type="radio" value="switch" :disabled="busy" />{{ $gettext('只切换路径，不复制数据') }}</label><label><input v-model="mode" type="radio" value="replace" :disabled="busy" />{{ $gettext('保留目标旧数据，再覆盖迁移') }}</label></fieldset>
+            <fieldset v-if="selected" class="docker-mode"><legend>{{ $gettext('如何使用目标目录') }}</legend><label><input v-model="mode" type="radio" value="copy" :disabled="busy" @change="modeTouched=true" />{{ $gettext('迁移当前数据') }}</label><label><input v-model="mode" type="radio" value="switch" :disabled="busy" @change="modeTouched=true" />{{ $gettext('仅修改目录（不复制旧数据）') }}</label><label><input v-model="mode" type="radio" value="replace" :disabled="busy" @change="modeTouched=true" />{{ $gettext('保留目标旧数据，再覆盖迁移') }}</label></fieldset>
             <p v-if="resourceId&&selectedIssue" class="storage-notice">{{ selectedIssue }}</p>
           </template>
           <p v-if="availabilityIssue" class="storage-notice" role="status"><i v-if="statusBusy" class="docker-spinner" aria-hidden="true" /> {{ availabilityIssue }}</p>
@@ -72,7 +72,7 @@
             <p v-if="selected?.mounts.length" class="docker-muted">{{ $gettext('当前挂载位置') }}：{{ selected.mounts.join('、') }}</p>
             <details v-else-if="selected" class="docker-secondary"><summary>{{ $gettext('挂载位置（可选）') }}</summary><label class="storage-field">{{ $gettext('手动挂载位置') }}<input v-model.trim="mountPoint" :disabled="busy||!canPlan" placeholder="/mnt" /></label><p>{{ $gettext('留空由后端按实际规则生成；手动设置推荐 /mnt 下的独立目录。统一核对将显示实际位置。') }}</p></details>
             <label class="storage-field">{{ $gettext('Docker 目标目录') }}<input v-model.trim="targetPath" :disabled="busy||!canPlan" :placeholder="selected&&!selected.mounts.length?$gettext('留空由后端生成'):''" /></label>
-            <fieldset v-if="selected" class="docker-mode"><legend>{{ $gettext('如何使用目标目录') }}</legend><label><input v-model="mode" type="radio" value="copy" :disabled="busy" />{{ $gettext('迁移当前数据') }}</label><label><input v-model="mode" type="radio" value="switch" :disabled="busy" />{{ $gettext('只切换路径，不复制数据') }}</label><label><input v-model="mode" type="radio" value="replace" :disabled="busy" />{{ $gettext('保留目标旧数据，再覆盖迁移') }}</label></fieldset>
+            <fieldset v-if="selected" class="docker-mode"><legend>{{ $gettext('如何使用目标目录') }}</legend><label><input v-model="mode" type="radio" value="copy" :disabled="busy" @change="modeTouched=true" />{{ $gettext('迁移当前数据') }}</label><label><input v-model="mode" type="radio" value="switch" :disabled="busy" @change="modeTouched=true" />{{ $gettext('仅修改目录（不复制旧数据）') }}</label><label><input v-model="mode" type="radio" value="replace" :disabled="busy" @change="modeTouched=true" />{{ $gettext('保留目标旧数据，再覆盖迁移') }}</label></fieldset>
             <p v-if="selectedIssue" class="storage-notice">{{ selectedIssue }}</p>
           </template>
           <p>{{ modeSummary(mode) }}</p>
@@ -86,7 +86,7 @@
           <p v-if="preview.availableBytes===null">{{ $gettext('目标尚未挂载；挂载后再次核对真实可用空间，不足时停止，不切换当前目录。') }}</p>
           <ol><li v-for="step in preview.steps" :key="step">{{ step }}</li></ol>
           <p>{{ $gettext('失败会停止后续步骤，不自动回滚。切换后的新写入可能与原目录不同，恢复时不能直接覆盖或回退。任务已接收后，关闭窗口不取消后台执行。') }}</p>
-          <label class="storage-check"><input v-model="acknowledged" :disabled="submitting" type="checkbox" />{{ $gettext('我已核对目录、UUID、容量与停机影响，并准备了独立备份。') }}</label>
+          <label class="storage-check"><input v-model="acknowledged" :disabled="submitting" type="checkbox" />{{ preview.mode==='switch'&&preview.targetContents==='empty'&&previewWorkloadEmpty?$gettext('我已核对新目录、UUID 与 Docker 重启影响；旧目录保留，不复制旧数据。'):$gettext('我已核对目录、UUID、容量与停机影响，并准备了独立备份。') }}</label>
           <p v-if="confirmationBlockedReason" class="storage-notice" role="status">{{ confirmationBlockedReason }}</p>
           <div class="docker-actions"><button type="button" :disabled="submitting" @click="back">{{ $gettext('返回修改') }}</button><button class="primary" type="submit" :disabled="!canReview||!acknowledged||submitting">{{ submitting?$gettext('正在提交…'):$gettext('确认执行 Docker 迁移') }}</button></div>
         </template>
@@ -100,7 +100,7 @@ import {computed,nextTick,onBeforeUnmount,onMounted,ref,watch} from 'vue'
 import {useGettext} from '/@/plugins/i18n'
 import {useStorageQuery} from './useStorageQuery'
 import {capacityLabel,storageReviewKey,type StorageResource} from './types'
-import {applyDocker,planDocker,readDockerStatus,readDockerTask,verifyDockerPreview,type DockerDraft,type DockerMode,type DockerPreview,type DockerStatus} from './dockerClient'
+import {applyDocker,planDocker,readDockerStatus,readDockerTask,recommendedDockerMode,verifyDockerPreview,type DockerDraft,type DockerMode,type DockerPreview,type DockerStatus} from './dockerClient'
 import {Ext4RejectedError} from './ext4Client'
 import StoragePendingSubmission from './StoragePendingSubmission.vue'
 import {dockerTargetIssue} from './dockerTarget'
@@ -108,6 +108,8 @@ const props=defineProps<{preferredResourceId?:string;classic?:boolean;onClose?:(
 const root=ref<HTMLElement>(),entryButton=ref<HTMLButtonElement>(),targetSelect=ref<HTMLSelectElement>(),planButton=ref<HTMLButtonElement>(),reviewHeading=ref<HTMLElement>()
 const editing=ref(false),statusFresh=ref(false)
 const status=ref<DockerStatus|null>(null),preview=ref<DockerPreview|null>(null),statusBusy=ref(false),planBusy=ref(false),submitting=ref(false),error=ref(''),resourceId=ref(props.preferredResourceId||''),mountPoint=ref(''),targetPath=ref(''),mode=ref<DockerMode>('copy'),acknowledged=ref(false),taskId=ref('')
+const modeTouched=ref(false)
+const previewWorkloadEmpty=computed(()=>{const request=preview.value?.plan.request as {parameters?:{runtime?:{workloadKnown?:boolean;workloadEmpty?:boolean}}}|undefined;return request?.parameters?.runtime?.workloadKnown===true&&request.parameters.runtime.workloadEmpty===true})
 const busy=computed(()=>statusBusy.value||planBusy.value||submitting.value)
 const taskState=ref('queued'),taskStep=ref(''),progressIssue=ref(''),taskVerified=ref(false),taskRunning=computed(()=>['queued','running'].includes(taskState.value))
 let taskTimer:ReturnType<typeof setTimeout>|undefined,taskController:AbortController|undefined
@@ -153,7 +155,14 @@ const classicCandidates=computed(()=>candidates.value.filter(({resource,reason})
 const selected=computed(()=>candidates.value.find(c=>c.resource.id===resourceId.value)?.resource)
 const selectedIssue=computed(()=>props.classic&&resourceId.value&&!classicCandidates.value.some(c=>c.resource.id===resourceId.value)?$gettext('该目标现在不可用，请重新选择。'):candidates.value.find(c=>c.resource.id===resourceId.value)?.reason||(!selected.value?$gettext('请选择已核实的 EXT4 文件系统。'):''))
 const friendlyError=computed(()=>error.value.includes('APP_VOLUME_TARGET_NOT_EMPTY')?$gettext('目标已有数据。可选择“只切换路径”使用原有 Docker 数据，或“保留目标旧数据，再覆盖迁移”。'):error.value)
-function modeSummary(value:DockerMode){return value==='switch'?$gettext('仅切换 Docker 路径，不复制当前数据。空目录会作为全新 Docker 目录；已有目录须是有效 Docker 数据。'):value==='replace'?$gettext('先保留目标旧数据，再复制当前 Docker 数据。操作期间 Docker 会暂停，当前源目录也会保留。'):$gettext('暂停 Docker，复制当前数据到空目标目录；原目录保留。')}
+function modeSummary(value:DockerMode){
+ if(value==='switch'){
+  if(preview.value?.targetContents==='docker')return $gettext('切换到已有 Docker 数据目录，不复制当前目录；当前目录保留，Docker 会短暂停止。')
+  if(preview.value?.targetContents==='empty'&&previewWorkloadEmpty.value||!preview.value&&status.value?.runtime?.workloadEmpty===true)return $gettext('仅修改 Docker 目录，不复制旧数据；会短暂停止 Docker，旧目录保留。')
+  return $gettext('仅切换 Docker 目录，不复制旧数据。空目标会作为全新 Docker 目录，旧容器、镜像和卷不会在新目录出现；旧目录保留。')
+ }
+ return value==='replace'?$gettext('先保留目标旧数据，再复制当前 Docker 数据。操作期间 Docker 会暂停，当前源目录也会保留。'):$gettext('暂停 Docker，复制当前数据到空目标目录；原目录保留。')
+}
 const incomplete=computed(()=>!!status.value?.handoff&&status.value.handoff.phase!=='active')
 const availabilityIssue=computed(()=>{
  if(query.state.readState!=='fresh')return $gettext('库存尚未核实，保留当前选择并暂停修改。')
@@ -171,7 +180,8 @@ function begin(){if(!canPlan.value)return;editing.value=true;error.value='';focu
 function returnToStatus(){if(submitting.value||pending.value||taskId.value)return;invalidate();editing.value=false;focusStage(()=>entryButton.value)}
 function back(){if(submitting.value||pending.value||taskId.value)return false;if(preview.value){invalidate();focusStage(()=>planButton.value);return true}if(editing.value){returnToStatus();return true}return false}
 defineExpose({back})
-watch(resourceId,()=>{const fs=selected.value;mountPoint.value=fs?.mounts.length===1?fs.mounts[0]:'';targetPath.value=mountPoint.value?mountPoint.value+(props.classic?'/docker':'/docker-new'):'';mode.value=status.value?.handoff?.parameters.source.path===targetPath.value?'switch':'copy';error.value='';invalidate()},{immediate:true})
+watch(resourceId,()=>{const fs=selected.value;mountPoint.value=fs?.mounts.length===1?fs.mounts[0]:'';targetPath.value=mountPoint.value?mountPoint.value+(props.classic?'/docker':'/docker-new'):'';modeTouched.value=false;mode.value=recommendedDockerMode(statusFresh.value?status.value?.runtime:null);error.value='';invalidate()},{immediate:true})
+watch([statusFresh,()=>status.value?.runtime?.workloadKnown,()=>status.value?.runtime?.workloadEmpty],()=>{if(statusFresh.value&&!modeTouched.value&&!preview.value)mode.value=recommendedDockerMode(status.value?.runtime)})
 let defaultTargetChosen=false
 watch([classicCandidates,statusFresh],()=>{if(props.classic&&statusFresh.value&&!defaultTargetChosen&&classicCandidates.value.length){defaultTargetChosen=true;resourceId.value=classicCandidates.value[0].resource.id}},{immediate:true})
 watch([mountPoint,targetPath],()=>{error.value='';if(preview.value||planBusy.value)invalidate()})

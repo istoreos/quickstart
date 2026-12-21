@@ -2,13 +2,16 @@ package ext4
 
 import (
 	"context"
+	"encoding/binary"
 	"errors"
 	"fmt"
+	"hash/crc32"
 	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
 	"testing"
+	"unicode/utf16"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/execution"
 	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
@@ -19,6 +22,32 @@ type layoutProvider struct {
 	fail      string
 	wrongNode bool
 	residuals map[Bounds]EditorResidual
+	names     map[uint32]string
+}
+
+func (p *layoutProvider) GPT(_ context.Context, _ inventory.Resource) (GPT, error) {
+	size, _ := integer(*p.reader.s.Resources[0].Capacity.BlockBytes)
+	image := gptImage(p.sector, size, p.parts)
+	for number, name := range p.names {
+		for _, offset := range []int64{int64(2 * p.sector), int64(size - p.sector - 16384)} {
+			entries := image.segments[offset]
+			entry := entries[int(number-1)*128 : int(number)*128]
+			clear(entry[56:128])
+			for i, code := range utf16.Encode([]rune(name)) {
+				binary.LittleEndian.PutUint16(entry[56+i*2:], code)
+			}
+		}
+	}
+	if len(p.names) > 0 {
+		crc := crc32.ChecksumIEEE(image.segments[int64(2*p.sector)])
+		for _, offset := range []int64{int64(p.sector), int64(size - p.sector)} {
+			header := image.segments[offset]
+			binary.LittleEndian.PutUint32(header[88:92], crc)
+			clear(header[16:20])
+			binary.LittleEndian.PutUint32(header[16:20], crc32.ChecksumIEEE(header[:92]))
+		}
+	}
+	return readGPT(image, p.sector, size)
 }
 
 func (p *layoutProvider) EditorResiduals(_ context.Context, _ inventory.Resource, bounds []Bounds) ([]EditorResidual, error) {
@@ -119,6 +148,17 @@ func (p *layoutProvider) RunBlock(ctx context.Context, phase, tool string, inten
 		}
 		out = append(out, inventory.Resource{ID: "fs:" + uuid, Kind: "filesystem", Name: filesystem, Filesystem: filesystem, CurrentPath: path, Parents: []string{block.ID}, Identity: inventory.Identity{Key: block.Identity.Key, UUID: uuid, Reliable: true}, ReadState: inventory.Fresh, Revision: uuid})
 		r.s.Resources = out
+	} else if tool == "gpt-name" {
+		number, _ := strconv.ParseUint(args[0], 10, 32)
+		if p.names == nil {
+			p.names = map[uint32]string{}
+		}
+		p.names[uint32(number)] = args[1]
+		for i := range r.s.Resources {
+			if r.s.Resources[i].Kind == "partition" && r.s.Resources[i].Details["partitionNumber"] == args[0] {
+				r.s.Resources[i].Details["partitionName"] = args[1]
+			}
+		}
 	}
 	return nil
 }
@@ -172,6 +212,51 @@ func runFixture(t *testing.T) (*fakeReader, *layoutProvider, *Service, *executio
 	s := New(r, tasks, lp)
 	s.SetMountNamer(func(_ context.Context, path string) (string, error) { return "/mnt/" + filepath.Base(path), nil })
 	return r, lp, s, tasks
+}
+func hostReserveFixture(t *testing.T) (*fakeReader, *layoutProvider, *Service, *execution.Manager) {
+	r, provider, service, tasks := runFixture(t)
+	size := "536870912"
+	r.s.Resources[0].Capacity.BlockBytes = &size
+	provider.freeRanges()
+	return r, provider, service, tasks
+}
+func TestEditorHostReservationCreatesBlankPartitionOnly(t *testing.T) {
+	r, p, service, tasks := hostReserveFixture(t)
+	draft := EditorDraft{ID: "reserve", Kind: "create", Purpose: "host-reserve", StartSector: "204800", Bytes: "268435456", AlignmentMiB: 4}
+	preview, err := service.PreflightEditor(context.Background(), editorPlan(t, service), []EditorDraft{draft}, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	task, err := service.ApplyEditor(context.Background(), preview.Plan, "host-reserve-blank", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result := done(t, tasks, task.ID); result.State != "succeeded" {
+		t.Fatal(result, p.calls)
+	}
+	created := false
+	for _, resource := range r.s.Resources {
+		if resource.Kind == "partition" && resource.Details["partitionName"] == "LightHost reserved" {
+			created = resource.Filesystem == "" && resource.Details["pvUUID"] == "" && len(resource.Mounts) == 0
+		}
+	}
+	if !created {
+		t.Fatal("reservation was formatted, mounted or not named", r.s.Resources)
+	}
+	for _, call := range p.calls {
+		if strings.Contains(call, "mkfs") || strings.Contains(call, "pvcreate") || strings.Contains(call, "incus") || strings.Contains(call, "lvm") {
+			t.Fatal("reservation prepared owner storage", p.calls)
+		}
+	}
+}
+func TestEditorHostReservationRejectsResidualBeforeTableWrite(t *testing.T) {
+	_, provider, service, _ := hostReserveFixture(t)
+	provider.residuals = map[Bounds]EditorResidual{{Start: 204800, End: 729087}: {Bounds: Bounds{Start: 204800, End: 729087}, Filesystem: "ext4", UUID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}}
+	draft := EditorDraft{ID: "reserve", Kind: "create", Purpose: "host-reserve", StartSector: "204800", Bytes: "268435456", AlignmentMiB: 4}
+	_, err := service.PreflightEditor(context.Background(), editorPlan(t, service), []EditorDraft{draft}, true)
+	if err == nil || !strings.Contains(err.Error(), "EDITOR_HOST_RESERVE_RESIDUAL") || len(provider.calls) != 0 {
+		t.Fatal("old filesystem was accepted as an empty reservation", err, provider.calls)
+	}
 }
 func TestEditorExecutesAllTableChangesThenAllFormatsThenMountsOnce(t *testing.T) {
 	_, p, s, tasks := runFixture(t)
