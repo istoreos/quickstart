@@ -24,7 +24,7 @@ func (f *fixture) RestoreVolumeMount(ctx context.Context, lv inventory.Resource,
 }
 
 func TestGenericBootRestoresOnlyOptedInCompleteOwnedVolume(t *testing.T) {
-	for _, scenario := range []string{"ready", "opt-out", "partial", "raw", "protected", "foreign", "changed-uuid", "changed-source", "changed-config", "busy"} {
+	for _, scenario := range []string{"ready", "app-consumer", "opt-out", "partial", "raw", "protected", "foreign", "changed-uuid", "changed-source", "changed-config", "busy"} {
 		t.Run(scenario, func(t *testing.T) {
 			s, f, store, tasks, pool := ownedFixture(t)
 			s.SetInitialAlias(func(context.Context, string, string, string) error { return nil })
@@ -36,6 +36,9 @@ func TestGenericBootRestoresOnlyOptedInCompleteOwnedVolume(t *testing.T) {
 			}
 			for i := range f.s.Resources {
 				r := &f.s.Resources[i]
+				if scenario == "app-consumer" && (r.ID == "lv:volume1" || r.Kind == "filesystem") {
+					r.Consumers = append(r.Consumers, inventory.Consumer{ID: "app:lighthost:" + registry.Volumes[0].MountPoint + "/lighthost"})
+				}
 				if r.ID == "lv:volume1" || r.Kind == "filesystem" {
 					r.Mounts = []string{}
 					r.Details["mountRecords"] = ""
@@ -76,10 +79,10 @@ func TestGenericBootRestoresOnlyOptedInCompleteOwnedVolume(t *testing.T) {
 				err = s.RestoreAutoMounts(context.Background())
 			}
 			shouldSkip := scenario == "opt-out" || scenario == "partial" || scenario == "raw"
-			if (err == nil) != (scenario == "ready" || shouldSkip) {
+			if (err == nil) != (scenario == "ready" || scenario == "app-consumer" || shouldSkip) {
 				t.Fatalf("unexpected result: %v", err)
 			}
-			if scenario == "ready" {
+			if scenario == "ready" || scenario == "app-consumer" {
 				if !reflect.DeepEqual(f.calls, []string{"restore-existing-mount"}) {
 					t.Fatal("boot did something other than restore", f.calls)
 				}

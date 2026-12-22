@@ -363,7 +363,7 @@ func Evaluate(s inventory.Snapshot, req Request, allowed bool) (Check, error) {
 				if strings.HasPrefix(consumer.ID, "fstab-label:") && target.Mode != "maintain" && target.Mode != "system-runtime" {
 					return result, deny("FSTAB_LABEL_REFERENCE", id, consumer.Purpose)
 				}
-				if strings.HasPrefix(consumer.ID, "app:") && target.Mode != "maintain" && target.Mode != "system-runtime" && target.Mode != "use" && target.Mode != "pool-allocate" && target.Mode != "volume-grow" && !(target.Mode == "mount" && req.Action == "ordinary-ext4") {
+				if strings.HasPrefix(consumer.ID, "app:") && target.Mode != "maintain" && target.Mode != "system-runtime" && target.Mode != "use" && target.Mode != "pool-allocate" && target.Mode != "volume-grow" && !(target.Mode == "mount" && (req.Action == "ordinary-ext4" || req.Action == "system-lvm")) {
 					return result, deny("APPLICATION_BUSY", id, consumer.Purpose)
 				}
 				if strings.HasPrefix(consumer.ID, "holder:") && target.Mode != "maintain" && target.Mode != "system-runtime" && target.Mode != "array" && target.Mode != "pool-allocate" && target.Mode != "volume-grow" {
