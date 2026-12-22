@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -356,7 +357,7 @@ func Evaluate(s inventory.Snapshot, req Request, allowed bool) (Check, error) {
 			if managed && target.Mode != "maintain" && target.Mode != "system-runtime" && (a.Owner == "unknown" || a.Owner == "foreign") && !(poolRemovalStale && id == r.ID && a.Owner == "unknown") {
 				return result, deny("OWNER_UNKNOWN", id, "未获准修改此外来结构")
 			}
-			if target.Mode == "erase" && a.Filesystem != "" && a.Filesystem != "ext4" && a.Filesystem != "btrfs" && a.Kind != "filesystem" && !rebuildScope[id] && replacement != id {
+			if target.Mode == "erase" && a.Filesystem != "" && a.Filesystem != "ext4" && a.Filesystem != "btrfs" && !((req.Action == "ordinary-editor-layout" || req.Action == "ordinary-editor-ready") && slices.Contains(req.Capabilities, "editor-data-erase") && (a.Filesystem == "exfat" || a.Filesystem == "ntfs")) && a.Kind != "filesystem" && !rebuildScope[id] && replacement != id {
 				return result, deny("FOREIGN_SIGNATURE", id, "存在未获准清空的结构："+a.Filesystem)
 			}
 			for _, consumer := range a.Consumers {

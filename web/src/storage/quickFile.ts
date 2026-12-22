@@ -1,6 +1,5 @@
 import {plannedFree,resourceBounds,type EditorRange} from './diskEditorDraft'
 import {mdLayoutIssue,wholeUnallocated} from './diskLayout'
-import {operationIssue} from './poolView'
 import type {EditorPreview} from './diskEditorClient'
 import type {StorageResource} from './types'
 
@@ -10,16 +9,20 @@ export function quickFileBudget(disk:StorageResource,target:StorageResource,reso
  try{return plannedFree(disk,resources.filter(r=>r.parents.includes(disk.id)&&r.kind==='partition'),whole?undefined:target,[],4)[0]}catch{return}
 }
 export function quickFileIssue(disk:StorageResource,target:StorageResource,resources:StorageResource[],access:{fresh:boolean;canManage:boolean;blocked:boolean}):string {
+ if(access.blocked)return '上次提交结果仍待核实，请先查询原任务。'
+ if(!access.canManage)return '当前状态或操作权限尚未就绪。'
  if(!access.fresh||disk.readState!=='fresh'||target.readState!=='fresh')return '来源状态尚未核实，请重新读取。'
  if(disk.partitionTable==='gpt'&&disk.details?.gptHealth&&disk.details.gptHealth!=='healthy')return disk.details.gptHealth==='repairable-relocation'?'分区表需要整理，请先到磁盘管理检查修复方案。':'分区表状态尚未核实，请到磁盘管理查看诊断。'
  if(mdLayoutIssue(disk))return mdLayoutIssue(disk)
  if(!resources.some(r=>r.id===disk.id)||!resources.some(r=>r.id===target.id))return '原目标已离线或布局发生变化，请返回重新选择。'
- if(target.protected||target.owner==='incus')return '该范围受系统或所属模块保护，请前往磁盘管理核对。'
+ if(target.protected||target.readOnly||target.owner==='incus'||target.owner==='foreign')return '该范围受系统或所属模块保护，请前往磁盘管理核对。'
  const create=target.kind==='unallocated-range'||target.id===disk.id&&wholeUnallocated(disk,resources)
  if(create&&!quickFileBudget(disk,target,resources))return '对齐后空间不足16 MiB，或可用范围尚未核实。'
  if(!create&&target.kind!=='partition')return '此结构不能从快捷格式化入口处理。'
  if(!create&&target.mounts.length)return '请先在磁盘管理中正常卸载并检查占用，再格式化。'
- return operationIssue(target,create?(target.kind==='disk'?'prepare':'create-range'):'format',access.canManage,access.blocked)
+ // The inventory's legacy prepare/format operations are EXT4-specific.
+ // The editor preflight checks the selected filesystem and all write guards.
+ return ''
 }
 
 // A succeeded task alone does not prove the requested filesystem, mount and

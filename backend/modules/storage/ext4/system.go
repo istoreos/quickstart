@@ -69,6 +69,26 @@ func (System) command(ctx context.Context, phase, tool string, args []string, so
 		}
 		return clearBtrfsSignatures(ctx, source)
 	}
+	if tool == "format-ntfs" {
+		if source == nil || len(args) != 2 || !dataFilesystemUUID("ntfs", args[0]) || args[1] != path {
+			return errors.New("NTFS_FORMAT_ARGUMENTS_INVALID")
+		}
+		if err := runPinnedTool(ctx, phase, "mkntfs", []string{"-Q", "-F", path}, source, path); err != nil {
+			return err
+		}
+		if err := runPinnedTool(ctx, phase, "ntfslabel", []string{"--new-serial=" + args[0], path}, source, path); err != nil {
+			return err
+		}
+		fields, err := pinnedBlkid(ctx, source)
+		if err != nil || fields["TYPE"] != "ntfs" || !strings.EqualFold(fields["UUID"], args[0]) {
+			return errors.New("NTFS_FORMAT_RESULT_MISMATCH")
+		}
+		return nil
+	}
+	return runPinnedTool(ctx, phase, tool, args, source, path)
+}
+
+func runPinnedTool(ctx context.Context, phase, tool string, args []string, source *os.File, path string) error {
 	command := exec.CommandContext(ctx, tool)
 	lease.Attach(ctx, command)
 	arguments := append([]string(nil), args...)
@@ -116,7 +136,7 @@ func (system System) RunBlock(ctx context.Context, phase, tool string, intent Bl
 	if err := validateEditorClearCommand(ctx, tool, intent, args); err != nil {
 		return err
 	}
-	if tool != "parted" && tool != "mkfs.ext4" && tool != "mkfs.btrfs" && tool != "clear-header" && tool != "clear-btrfs" && tool != "gpt-name" {
+	if tool != "parted" && tool != "mkfs.ext4" && tool != "mkfs.btrfs" && tool != "mkfs.exfat" && tool != "format-ntfs" && tool != "clear-header" && tool != "clear-btrfs" && tool != "gpt-name" {
 		return errors.New("BLOCK_TOOL_NOT_ALLOWED")
 	}
 	if tool == "gpt-name" && (ctx.Value(editorExecutionKey{}) != true || intent.Request.Action != "ordinary-editor-layout" || (expected.Kind != "disk" && expected.Kind != "md") || intent.GPTDigest == "" || len(args) != 2 || len(intent.Request.Targets) != 1 || intent.Request.Targets[0].Mode != "erase") {
@@ -412,7 +432,7 @@ func (system System) CheckNoFstabUUID(ctx context.Context, uuid string) error {
 }
 
 func (system System) ConfigureFilesystemMount(ctx context.Context, uuid, target string, enabled bool, filesystem string) error {
-	if filesystem != "btrfs" || !dataFilesystemUUID(filesystem, uuid) {
+	if filesystem != "btrfs" && filesystem != "exfat" && filesystem != "ntfs" || !dataFilesystemUUID(filesystem, uuid) {
 		return errors.New("UUID_INVALID")
 	}
 	if err := mountPath(target); err != nil {
@@ -434,10 +454,14 @@ func (system System) CheckFilesystemFstabMode(ctx context.Context, uuid, path st
 	if enabled {
 		expected = "1"
 	}
+	fstype := filesystem
+	if filesystem == "ntfs" {
+		fstype = "ntfs3"
+	}
 	matches := 0
 	for _, mount := range mounts {
 		if strings.EqualFold(mount.UUID, uuid) {
-			if mount.Target != path || mount.Enabled != expected || mount.Filesystem != filesystem || mount.Device != "" || mount.Label != "" {
+			if mount.Target != path || mount.Enabled != expected || mount.Filesystem != fstype || mount.Device != "" || mount.Label != "" {
 				return errors.New("FSTAB_VERIFY_FAILED")
 			}
 			matches++
@@ -594,7 +618,7 @@ func (system System) MountFilesystem(ctx context.Context, resource inventory.Res
 	return system.mount(ctx, resource, path, "ext4", &binding)
 }
 func (system System) MountEditorFilesystem(ctx context.Context, resource inventory.Resource, path, filesystem string) error {
-	if filesystem != "btrfs" {
+	if filesystem != "btrfs" && filesystem != "exfat" && filesystem != "ntfs" {
 		return errors.New("EDITOR_FILESYSTEM_MOUNT_UNSUPPORTED")
 	}
 	if resource.Capacity.BlockBytes == nil || resource.Details["filesystemUUID"] == "" {
@@ -631,7 +655,7 @@ func (system System) MountFilesystemAt(ctx context.Context, resource inventory.R
 	return system.mountFilesystemAt(ctx, resource, target, "ext4", &binding)
 }
 func (System) mountFilesystemAt(ctx context.Context, resource inventory.Resource, target *os.File, filesystem string, binding *writeguard.FilesystemBinding) error {
-	if filesystem != "ext4" && filesystem != "btrfs" {
+	if filesystem != "ext4" && filesystem != "btrfs" && filesystem != "exfat" && filesystem != "ntfs" {
 		return errors.New("FILESYSTEM_MOUNT_UNSUPPORTED")
 	}
 	return lease.Run(ctx, "挂载已核实的"+strings.ToUpper(filesystem)+"文件系统", func() error {
@@ -676,7 +700,11 @@ func (System) mountFilesystemAt(ctx context.Context, resource inventory.Resource
 				return err
 			}
 		}
-		return unix.Mount(fmt.Sprintf("/proc/self/fd/%d", fd), fmt.Sprintf("/proc/self/fd/%d", target.Fd()), filesystem, unix.MS_NOATIME, "")
+		mountType := filesystem
+		if filesystem == "ntfs" {
+			mountType = "ntfs3"
+		}
+		return unix.Mount(fmt.Sprintf("/proc/self/fd/%d", fd), fmt.Sprintf("/proc/self/fd/%d", target.Fd()), mountType, unix.MS_NOATIME, "")
 	})
 }
 

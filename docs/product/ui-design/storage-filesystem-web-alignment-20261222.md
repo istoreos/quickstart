@@ -23,11 +23,14 @@
 - [x] 对齐已有文件系统的挂载、卸载、重新格式化及删除入口；后端不支持的入口明确禁用。
 - [x] 检查真实前端的预览验证、确认和结果显示；执行 TypeScript、生产构建、存储模块 Go 测试和文件分类检查。
 - [x] 检查工作树并提交代码。
-- [ ] 后续业务：实现 exFAT、NTFS 的安全格式化、UUID 持久挂载和读回，以及非 EXT4 已有文件系统的挂载与卸载接口；完成后提供 `editor-format:<type>` 能力，再开放对应选项。
+- [x] 后续业务：接入 exFAT、NTFS 的受控格式化、计划 UUID、持久挂载和读回，分别通过 `editor-format:<type>` 能力开放；缺少组件时保留禁用和原因提示。
+- [ ] 已有非 EXT4 文件系统的独立挂载与卸载接口；当前页面继续明确阻止使用 EXT4 专用接口。
 
 ## 后端边界
 
-当前普通分区编辑器只接受 EXT4、Btrfs；内核或 `mkfs` 探测到 NTFS/exFAT 并不等于编辑器已能安全完成格式化、UUID 持久挂载和读回。NTFS 的 `mkntfs` 在目标设备不能指定计划 UUID，因此本轮不开放 NTFS 格式化提交。exFAT 目标设备缺少 `mkfs.exfat`。两者在页面上展示目标用途和能力原因；实际业务执行须另行完成后端闭环后再开放。
+普通分区编辑器现支持 EXT4、Btrfs、exFAT、NTFS。exFAT 需要 `mkfs.exfat` 的指定卷序列号能力；NTFS 需要 `mkntfs` 与 `ntfslabel`，格式化后用后者设置计划序列号。执行中核对目标分区身份，写入后按文件系统类型和 UUID 读回；选择挂载时还要求内核挂载能力和开机挂载配置能力。格式化工具与挂载能力分别检测。192.168.30.7 上 `mkfs.exfat` 缺失，因此 exFAT 选项会禁用并显示缺少组件；`mkntfs`、`ntfslabel` 和 `ntfs3` 均存在，因此 NTFS 格式化选项可用。未在现有数据分区上执行格式化。
+
+NTFS 工具能在临时文件上设置指定序列号，`blkid` 读回与计划值一致；这项只读设备检查和临时文件试验不涉及用户分区。相关命令行为见 [exFAT 工具说明](https://man.archlinux.org/man/mkfs.exfat.8.en)、[ntfslabel 工具说明](https://manpages.debian.org/unstable/ntfs-3g/ntfslabel.8.en.html)。
 
 当前已有文件系统挂载/卸载表单仍使用 `ordinary-ext4` 接口。真实页面对非 EXT4 明确显示接口尚未开放，不能把 Btrfs、exFAT 或 NTFS 误送入 EXT4 流程。空白分区显示“格式化并挂载”入口；已有文件分区在挂载后直接显示卸载入口。Btrfs 清除格式与删除分区仍分别进入既有核对方案。
 

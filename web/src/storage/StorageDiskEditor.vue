@@ -153,7 +153,7 @@ watch(()=>props.canManage,value=>{if(!value&&ready.value&&!taskId.value)stale.va
 watch(()=>props.snapshot?.readState,value=>{if(value!=='fresh'&&ready.value&&!taskId.value)stale.value=true})
 function capability(keys:string[]){for(const key of keys){const cap=props.snapshot?.capabilities.find(c=>c.feature===key);if(cap?.state!=='ready')return cap?.message||'所需能力尚未确认：'+key}return''}
 const partitionCapability=computed(()=>capability(['partition']))
-const fileCapability=computed(()=>capability(['partition','ext4']))
+const fileCapability=computed(()=>capability(['partition']))
 const clearCapability=computed(()=>capability(['partition']))
 async function inspect(){return inspectDisk({diskId:props.disk.id,...(rebuildingGPT.value?{rebuildGPT:true}:{}),...(legacyWholeDevice.value?{legacyWholeDevice:true}:{}),...(scopeId.value?{rangeId:scopeId.value}:{}),...(baseline?{baseline}:{})})}
 async function inspectOnly(){if(working.value||props.disk.protected&&!scopeId.value||!props.canManage)return;working.value=true;error.value='';try{status.value=await inspect();statusFactKey=factKey.value;baseline=status.value.scope.baseline||''}catch(e){error.value=message(e)}finally{working.value=false}}

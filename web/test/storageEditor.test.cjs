@@ -73,12 +73,18 @@ test('client preserves only a bounded reviewed EXT4 residual',async()=>{
  assert.equal((await client.previewDisk(ready,[draft])).operations[0].residual.uuid,uuid);
  for(const mutate of[r=>r.operations[0].residual.filesystem='ntfs',r=>r.operations[0].residual.bounds.end='73726',r=>r.operations[0].oldUUIDs=[]]){const copy=structuredClone(result);mutate(copy);const invalid=load('diskEditorClient',async()=>new Response(JSON.stringify({success:0,result:copy})));await assert.rejects(()=>invalid.previewDisk(ready,[draft]),/调整范围或操作数据不完整/)}
 });
-test('filesystem choices keep EXT4 first and expose Btrfs only with format and mount capabilities',()=>{
+test('filesystem choices keep EXT4 first and gate each format by its own components',()=>{
  const {availableFileFilesystems}=load('storageFilesystems'),cap=(feature,state='ready')=>({feature,state});
- assert.deepEqual(Array.from(availableFileFilesystems([],true),x=>x.value),['ext4']);
- assert.deepEqual(Array.from(availableFileFilesystems([cap('format:btrfs')],true),x=>x.value),['ext4']);
- assert.deepEqual(Array.from(availableFileFilesystems([cap('format:btrfs'),cap('mount:btrfs')],true),x=>x.value),['ext4','btrfs']);
- assert.deepEqual(Array.from(availableFileFilesystems([cap('format:btrfs')],false),x=>x.value),['ext4','btrfs']);
+ const missing=availableFileFilesystems([],true);
+ assert.deepEqual(Array.from(missing,x=>x.value),['ext4','btrfs','exfat','ntfs']);
+ assert.ok(missing.every(x=>x.disabled));
+ const ready=[cap('ext4'),cap('ext4-mount'),cap('format:btrfs'),cap('mount:btrfs'),cap('format:exfat'),cap('editor-format:exfat'),cap('format:ntfs'),cap('editor-format:ntfs'),cap('mount:ntfs')];
+ const mounted=availableFileFilesystems(ready,true);
+ assert.deepEqual(Array.from(mounted,x=>[x.value,!!x.disabled]),[['ext4',false],['btrfs',false],['exfat',true],['ntfs',false]]);
+ assert.equal(availableFileFilesystems(ready,false).find(x=>x.value==='exfat').disabled,false);
+ const withoutNTFSEditor=availableFileFilesystems(ready.filter(x=>x.feature!=='editor-format:ntfs'),true).find(x=>x.value==='ntfs');
+ assert.equal(withoutNTFSEditor.disabled,true);
+ assert.match(withoutNTFSEditor.reason,/安全执行与读回/);
 });
 
 test('terminal completion uses an explicit close disposition instead of a boolean flag',()=>{

@@ -297,6 +297,9 @@ func (c *Collector) capabilities(ctx context.Context, at string) []Capability {
 		}
 		add("mount:"+spec.filesystem, ready, "KERNEL_NOT_CONFIRMED", "内核尚未报告 "+spec.kernel+" 挂载能力", "从高级设置核对文件系统组件")
 	}
+	add("editor-format:exfat", c.host.LookPath("mkfs.exfat"), "TOOL_MISSING", "缺少 mkfs.exfat，无法创建 exFAT 文件系统", "安装兼容的 exFAT 格式化组件后重新检测")
+	add("editor-format:ntfs", c.host.LookPath("mkntfs") && c.host.LookPath("ntfslabel"), "TOOL_MISSING", "缺少 mkntfs 或 ntfslabel，无法创建并固定 NTFS 文件系统 UUID", "安装兼容的 NTFS 格式化与卷标组件后重新检测")
+	add("editor-data-erase", true, "", "", "")
 	online := Capability{Feature: "ext4-online-grow", State: "unknown", ReasonCode: "KERNEL_NOT_CONFIRMED", Message: "尚未核实EXT4在线扩容内核能力；离线扩容另查资格", SampledAt: at}
 	resizeFeature, resizeErr := c.host.ReadFile("/sys/fs/ext4/features/meta_bg_resize")
 	if !c.host.LookPath("resize2fs") {

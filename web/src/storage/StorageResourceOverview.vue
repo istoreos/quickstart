@@ -96,7 +96,7 @@ const primary=computed(()=>{
  const r=props.resource;if(r.kind==='lv'||r.protected)return undefined
  if(r.owner==='incus')return {name:'pool',label:'查看关联存储池',issue:''}
  if(use.value==='files'){const mounted=!!filesystem.value?.mounts.length;return {name:mounted?'files':'mount',label:mounted?'打开文件':'挂载并保留文件',href:mounted?fileURL.value:undefined,issue:mounted?(!props.fresh?'挂载状态尚未核实，暂停文件入口。':!props.filesReady?'文件管理组件未就绪，可从维护操作安装。':''):issue('mount')}}
- if(r.kind==='unallocated-range')return rangeBudget.value?{name:'quick-file',label:'格式化并挂载',issue:operationIssue(r,'create-range',props.canManage&&props.fresh,props.blocked)}:undefined
+ if(r.kind==='unallocated-range')return rangeBudget.value?{name:'quick-file',label:'格式化并挂载',issue:quickFileTargetIssue.value}:undefined
  if(relatedPool.value)return {name:'pool',label:'查看关联存储池',issue:''}
  if(use.value==='raid')return {name:'raid',label:'查看所属 RAID',issue:''}
  return undefined

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"hash/crc32"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -118,7 +119,7 @@ func (p *layoutProvider) RunBlock(ctx context.Context, phase, tool string, inten
 			r.s.Resources[0].Revision = "disk-gpt"
 		}
 		p.freeRanges()
-	} else if tool == "mkfs.ext4" || tool == "mkfs.btrfs" {
+	} else if tool == "mkfs.ext4" || tool == "mkfs.btrfs" || tool == "mkfs.exfat" || tool == "format-ntfs" {
 		path := args[len(args)-1]
 		uuid := ""
 		for i, arg := range args {
@@ -129,6 +130,13 @@ func (p *layoutProvider) RunBlock(ctx context.Context, phase, tool string, inten
 		filesystem := "ext4"
 		if tool == "mkfs.btrfs" {
 			filesystem = "btrfs"
+		} else if tool == "mkfs.exfat" {
+			filesystem = "exfat"
+			serial := strings.ToUpper(strings.TrimPrefix(args[len(args)-2], "0x"))
+			uuid = serial[:4] + "-" + serial[4:]
+		} else if tool == "format-ntfs" {
+			filesystem = "ntfs"
+			uuid = args[0]
 		}
 		var block inventory.Resource
 		for i := range r.s.Resources {
@@ -388,6 +396,107 @@ func TestEditorMountsReviewedBtrfsAndPersistsItsUUIDPolicy(t *testing.T) {
 	}
 	if !contains(p.calls, "mount") || !contains(p.calls, "fstab") {
 		t.Fatal("Btrfs mount or persistent policy missing", p.calls)
+	}
+}
+
+func TestEditorFormatsAvailableExchangeFilesystemsWithReviewedUUID(t *testing.T) {
+	for _, filesystem := range []string{"exfat", "ntfs"} {
+		t.Run(filesystem, func(t *testing.T) {
+			p, s, tasks, drafts := blankTwoCreatesFixture(t)
+			drafts = drafts[:1]
+			drafts[0].Filesystem = filesystem
+			p.reader.mu.Lock()
+			p.reader.s.Capabilities = append(p.reader.s.Capabilities,
+				inventory.Capability{Feature: "format:" + filesystem, State: "ready"},
+				inventory.Capability{Feature: "editor-format:" + filesystem, State: "ready"})
+			p.reader.mu.Unlock()
+			preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(preview.Operations) != 1 || !dataFilesystemUUID(filesystem, preview.Operations[0].FSUUID) {
+				t.Fatalf("planned UUID does not match %s: %#v", filesystem, preview.Operations)
+			}
+			task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-"+filesystem, preview.Confirmation, true, true, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if result := done(t, tasks, task.ID); result.State != "succeeded" {
+				t.Fatal(result, p.calls)
+			}
+			if p.configuredFilesystem != filesystem {
+				t.Fatalf("wrong no-auto-mount policy: %q", p.configuredFilesystem)
+			}
+			tool := "mkfs.exfat"
+			if filesystem == "ntfs" {
+				tool = "format-ntfs"
+			}
+			if !slices.ContainsFunc(p.calls, func(call string) bool { return strings.HasPrefix(call, tool+" ") }) {
+				t.Fatal("format command missing", p.calls)
+			}
+		})
+	}
+}
+
+func TestEditorFormatsAndMountsAvailableNTFS(t *testing.T) {
+	p, s, tasks, drafts := blankTwoCreatesFixture(t)
+	drafts = drafts[:1]
+	drafts[0].Filesystem = "ntfs"
+	drafts[0].NoMount = false
+	drafts[0].MountPoint = "/mnt/windows-files"
+	p.reader.mu.Lock()
+	p.reader.s.Capabilities = append(p.reader.s.Capabilities,
+		inventory.Capability{Feature: "format:ntfs", State: "ready"},
+		inventory.Capability{Feature: "editor-format:ntfs", State: "ready"},
+		inventory.Capability{Feature: "mount:ntfs", State: "ready"})
+	p.reader.mu.Unlock()
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-ntfs-mount", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result := done(t, tasks, task.ID); result.State != "succeeded" {
+		t.Fatal(result, p.calls)
+	}
+	if p.configuredFilesystem != "ntfs" || !contains(p.calls, "mount") || !contains(p.calls, "fstab") {
+		t.Fatal("NTFS mount or UUID policy missing", p.calls)
+	}
+}
+
+func TestEditorReformatsExistingExchangeFilesystemOnlyWithExplicitEraseCapability(t *testing.T) {
+	for _, filesystem := range []string{"exfat", "ntfs"} {
+		t.Run(filesystem, func(t *testing.T) {
+			r, p, s, tasks := runFixture(t)
+			oldUUID := "ABCD-1234"
+			if filesystem == "ntfs" {
+				oldUUID = "1234567890ABCDEF"
+			}
+			r.mu.Lock()
+			r.s.Resources[1].Filesystem = filesystem
+			r.s.Resources[1].Details["filesystemUUID"] = oldUUID
+			r.s.Resources[2].Filesystem = filesystem
+			r.s.Resources[2].Identity.UUID = oldUUID
+			r.s.Capabilities = append(r.s.Capabilities, inventory.Capability{Feature: "editor-data-erase", State: "ready"})
+			r.mu.Unlock()
+			draft := EditorDraft{ID: "reformat", Kind: "format", ResourceID: "part", Purpose: "files", Filesystem: "ext4", NoMount: true}
+			preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), []EditorDraft{draft}, true)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !contains(preview.Plan.Request.Capabilities, "editor-data-erase") {
+				t.Fatal("reviewed plan omitted explicit data erase capability")
+			}
+			task, err := s.ApplyEditor(context.Background(), preview.Plan, "reformat-"+filesystem, preview.Confirmation, true, true, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if result := done(t, tasks, task.ID); result.State != "succeeded" {
+				t.Fatalf("reformat state=%s error=%s steps=%v calls=%v", result.State, result.Error, result.Steps, p.calls)
+			}
+		})
 	}
 }
 

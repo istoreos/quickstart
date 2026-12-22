@@ -64,7 +64,7 @@ func writeFstabFile(ctx context.Context, dir, uuid, target string, enabled bool,
 }
 
 func writeFstabFileType(ctx context.Context, dir, uuid, target string, enabled bool, writeMode fstabMode, filesystem string, pending func(context.Context) error) (bool, error) {
-	if !dataFilesystemUUID(filesystem, uuid) || filesystem != "ext4" && filesystem != "btrfs" && (enabled || writeMode != fstabEnsureDisabled) {
+	if !dataFilesystemUUID(filesystem, uuid) || filesystem != "ext4" && filesystem != "btrfs" && filesystem != "exfat" && filesystem != "ntfs" && (enabled || writeMode != fstabEnsureDisabled) {
 		return false, errors.New("FILESYSTEM_POLICY_INVALID")
 	}
 	created := false
@@ -181,7 +181,11 @@ func writeFstabFileType(ctx context.Context, dir, uuid, target string, enabled b
 			if enabled {
 				valueEnabled = "1"
 			}
-			for key, value := range map[string]string{"uuid": uuid, "target": target, "enabled": valueEnabled, "fstype": filesystem} {
+			fstype := filesystem
+			if filesystem == "ntfs" && writeMode == fstabPolicy {
+				fstype = "ntfs3"
+			}
+			for key, value := range map[string]string{"uuid": uuid, "target": target, "enabled": valueEnabled, "fstype": fstype} {
 				if !tree.Set("fstab", section, key, value) {
 					return errors.New("FSTAB_PREPARE_FAILED")
 				}

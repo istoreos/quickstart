@@ -232,7 +232,7 @@ func (m *Service) editorScope(ctx context.Context, s inventory.Snapshot, scope E
 		if r.Kind != "disk" && r.Kind != "md" && r.Kind != "partition" {
 			return scope, nil, req, errors.New("EDITOR_MANAGED_STRUCTURE: 请从归属模块操作")
 		}
-		if r.Protected || r.ReadOnly || r.Owner == "incus" || r.Owner == "foreign" || (r.Filesystem != "" && r.Filesystem != "ext4" && r.Filesystem != "btrfs") {
+		if r.Protected || r.ReadOnly || r.Owner == "incus" || r.Owner == "foreign" || (r.Filesystem != "" && r.Filesystem != "ext4" && r.Filesystem != "btrfs" && r.Filesystem != "exfat" && r.Filesystem != "ntfs") {
 			return scope, nil, req, errors.New("EDITOR_PROTECTED: 所选范围受保护或包含未支持结构")
 		}
 		if r.Kind == "partition" {
@@ -424,6 +424,14 @@ func (m *Service) InspectEditor(ctx context.Context, scope EditorScope, allowed 
 		return status, err
 	}
 	req.Targets[0].Mode = "erase"
+	if !scope.RebuildGPT {
+		for _, resource := range resources {
+			if resource.Kind == "partition" && (resource.Filesystem == "exfat" || resource.Filesystem == "ntfs") {
+				req.Capabilities = append(req.Capabilities, "editor-data-erase")
+				break
+			}
+		}
+	}
 	raw, _ := json.Marshal(scope)
 	req.Parameters = raw
 	p, err := m.tasks.Preflight(ctx, req, allowed)

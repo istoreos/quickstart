@@ -297,6 +297,9 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 		}
 		guard := writeguard.Request{Action: "ordinary-editor-layout", Targets: []writeguard.Target{{ID: r.ID, Mode: "erase"}}}
 		guard.MBRRebuild = scopeGuard.MBRRebuild
+		if p.BeforeMBR == nil && (r.Filesystem == "exfat" || r.Filesystem == "ntfs") {
+			guard.Capabilities = []string{"editor-data-erase"}
+		}
 		if _, e = writeguard.Evaluate(s, guard, true); e != nil {
 			return p, nil, e
 		}
@@ -466,7 +469,7 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 			p.Operations = append(p.Operations, op)
 			continue
 		}
-		if bytes/4096 >= 1<<32 {
+		if op.Filesystem == "ext4" && bytes/4096 >= 1<<32 {
 			return p, nil, errors.New("EXT4_SIZE_UNVALIDATED")
 		}
 		if !filesystemCapabilityReady(s, op.Filesystem, !op.NoMount) {
@@ -481,9 +484,17 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 			}
 		}
 		op.Bytes = fmt.Sprint(bytes)
-		op.FSUUID, err = newUUID()
-		if err != nil {
-			return p, nil, err
+		for attempt := 0; attempt < 16; attempt++ {
+			op.FSUUID, err = newEditorFilesystemUUID(op.Filesystem)
+			if err != nil {
+				return p, nil, err
+			}
+			if !editorFilesystemUUIDInUse(s, p.Operations, op.FSUUID) {
+				break
+			}
+			if attempt == 15 {
+				return p, nil, errors.New("EDITOR_FILESYSTEM_UUID_COLLISION")
+			}
 		}
 		op.MountPoint = strings.TrimSpace(d.MountPoint)
 		if err = m.checkMountPolicy(ctx, op.AutoMount, !op.NoMount && op.Owner == nil, op.Original != nil && hasApps(s, *op.Original)); err != nil {
@@ -700,6 +711,9 @@ func (m *Service) PreflightEditor(ctx context.Context, ready execution.Plan, dra
 		req.Capabilities = []string{"partition"}
 		caps := map[string]bool{"partition": true}
 		for _, op := range params.Operations {
+			if params.BeforeMBR == nil && op.Original != nil && (op.Original.Filesystem == "exfat" || op.Original.Filesystem == "ntfs") {
+				caps["editor-data-erase"] = true
+			}
 			if op.Kind == "gpt" || op.Kind == "release-whole" {
 				continue
 			}
@@ -715,6 +729,9 @@ func (m *Service) PreflightEditor(ctx context.Context, ready execution.Plan, dra
 					caps["ext4"] = true
 				} else {
 					caps["format:"+op.Filesystem] = true
+					if op.Filesystem == "exfat" || op.Filesystem == "ntfs" {
+						caps["editor-format:"+op.Filesystem] = true
+					}
 				}
 				caps["persistent-mount"] = true // disabled UUID policy also needs trustworthy persistence
 				mountCapability := "ext4-mount"

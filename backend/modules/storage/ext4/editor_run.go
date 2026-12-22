@@ -165,6 +165,15 @@ func (w *editorRun) runMetadata(ctx context.Context, target inventory.Resource, 
 	}
 	parent, _ := s.Resource(w.p.Parent.ID)
 	req := writeguard.Request{Action: "ordinary-editor-layout", Targets: []writeguard.Target{{ID: target.ID, Mode: "erase"}}, Capabilities: []string{"partition"}}
+	for _, op := range w.p.Operations {
+		if w.p.BeforeMBR != nil {
+			break
+		}
+		if op.Original != nil && (op.Original.Filesystem == "exfat" || op.Original.Filesystem == "ntfs") {
+			req.Capabilities = append(req.Capabilities, "editor-data-erase")
+			break
+		}
+	}
 	if w.p.LegacyWholeDevice != nil && target.ID == w.p.Parent.ID && len(args) == 4 && args[0] == "--script" && args[1] == w.p.Parent.CurrentPath && args[2] == "mklabel" && args[3] == "gpt" {
 		req.WholeDeviceReplacement = w.p.LegacyWholeDevice
 	}
@@ -360,7 +369,7 @@ func (w *editorRun) tables(ctx context.Context) error {
 		// its reused start. Clear only that signed residual before naming
 		// or owner metadata; those effects keep the ordinary erase guard.
 		block := w.blocks[op.ID]
-		if block.Filesystem != "" && block.Filesystem != "ext4" {
+		if w.p.BeforeMBR != nil && block.Filesystem != "" && block.Filesystem != "ext4" {
 			_, block, err = w.clearMBRResidual(ctx, s, op, block)
 			if err != nil {
 				return err
@@ -458,7 +467,7 @@ func (w *editorRun) files(ctx context.Context) error {
 		if block.ID == "" {
 			return errors.New("EDITOR_NODE_MISSING")
 		}
-		if block.Filesystem != "" && block.Filesystem != "ext4" {
+		if w.p.BeforeMBR != nil && block.Filesystem != "" && block.Filesystem != "ext4" {
 			s, block, err = w.clearMBRResidual(ctx, s, op, block)
 			if err != nil {
 				return err
@@ -472,6 +481,9 @@ func (w *editorRun) files(ctx context.Context) error {
 				return errors.New("EDITOR_OWNER_CLEAR_UNAVAILABLE")
 			}
 			req := writeguard.Request{Action: "ordinary-editor-layout", Targets: []writeguard.Target{{ID: block.ID, Mode: "erase"}}, Capabilities: []string{"partition"}}
+			if block.Filesystem == "exfat" || block.Filesystem == "ntfs" {
+				req.Capabilities = append(req.Capabilities, "editor-data-erase")
+			}
 			check, e := writeguard.Evaluate(s, req, true)
 			if e != nil {
 				return e
@@ -521,27 +533,49 @@ func (w *editorRun) files(ctx context.Context) error {
 				}
 			}
 			if op.Filesystem == "ext4" {
-				journal := op.Ext4Journal
-				req, _, e := w.m.compile(ctx, s, []Draft{{Kind: "format-ext4", ResourceID: block.ID, MountPoint: op.MountPoint, FormatOnly: op.NoMount, Ext4Journal: &journal}}, true)
-				if e != nil {
-					return e
-				}
-				params, e := decodeParameters(execution.Plan{Request: req})
-				if e != nil {
-					return e
-				}
-				params.Operations[0].FSUUID = op.FSUUID
-				steps, e := w.m.buildPhase(params, "format")
-				if e != nil {
-					return e
-				}
-				for _, step := range steps {
-					if err = step.Run(ctx); err != nil {
-						return err
+				if block.Filesystem == "exfat" || block.Filesystem == "ntfs" {
+					request := writeguard.Request{Action: "ordinary-editor-layout", Targets: []writeguard.Target{{ID: block.ID, Mode: "erase"}}, Capabilities: []string{"ext4", "editor-data-erase"}}
+					check, e := writeguard.Evaluate(s, request, true)
+					if e != nil {
+						return e
+					}
+					args := []string{"-F", "-b", "4096", "-E", "nodiscard,lazy_itable_init=1"}
+					if !op.Ext4Journal {
+						args = append(args, "-O", "^has_journal")
+					}
+					args = append(args, "-U", op.FSUUID, block.CurrentPath)
+					if e = w.m.provider.RunBlock(ctx, "格式化为EXT4", "mkfs.ext4", BlockIntent{Source: block, Request: request, Fingerprint: check.Fingerprint, GPTDigest: w.table.Digest, UsageRevision: s.UsageRevision}, args...); e != nil {
+						return e
+					}
+				} else {
+					journal := op.Ext4Journal
+					req, _, e := w.m.compile(ctx, s, []Draft{{Kind: "format-ext4", ResourceID: block.ID, MountPoint: op.MountPoint, FormatOnly: op.NoMount, Ext4Journal: &journal}}, true)
+					if e != nil {
+						return e
+					}
+					params, e := decodeParameters(execution.Plan{Request: req})
+					if e != nil {
+						return e
+					}
+					params.Operations[0].FSUUID = op.FSUUID
+					steps, e := w.m.buildPhase(params, "format")
+					if e != nil {
+						return e
+					}
+					for _, step := range steps {
+						if err = step.Run(ctx); err != nil {
+							return err
+						}
 					}
 				}
 			} else {
 				request := writeguard.Request{Action: "ordinary-editor-layout", Targets: []writeguard.Target{{ID: block.ID, Mode: "erase"}}, Capabilities: []string{"format:" + op.Filesystem}}
+				if op.Filesystem == "exfat" || op.Filesystem == "ntfs" {
+					request.Capabilities = append(request.Capabilities, "editor-format:"+op.Filesystem)
+				}
+				if block.Filesystem == "exfat" || block.Filesystem == "ntfs" {
+					request.Capabilities = append(request.Capabilities, "editor-data-erase")
+				}
 				check, e := writeguard.Evaluate(s, request, true)
 				if e != nil {
 					return e
