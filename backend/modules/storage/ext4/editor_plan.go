@@ -350,6 +350,9 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 			if err != nil {
 				return p, nil, err
 			}
+			if op.Filesystem == "none" && d.Kind != "format" {
+				return p, nil, errors.New("EDITOR_CLEAR_REQUIRES_EXISTING_PARTITION")
+			}
 		}
 		if d.Ext4Journal != nil {
 			op.Ext4Journal = *d.Ext4Journal
@@ -431,6 +434,13 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 		}
 		bytes := (op.Bounds.End - op.Bounds.Start + 1) * layout.Sector
 		op.Bytes = fmt.Sprint(bytes)
+		if op.Kind == "format" && op.Filesystem == "none" {
+			if op.Original == nil || op.Original.Filesystem != "btrfs" || len(op.OldUUIDs) != 1 || !d.NoMount || d.AutoMount != nil || d.MountPoint != "" || d.Ext4Journal != nil {
+				return p, nil, errors.New("EDITOR_CLEAR_SCOPE_INVALID: 仅可清除已核实且已卸载的 Btrfs 分区，保留分区本身")
+			}
+			p.Operations = append(p.Operations, op)
+			continue
+		}
 		if op.Purpose == "host-reserve" {
 			if len(op.DependsOn) != 0 || len(op.OldUUIDs) != 0 {
 				return p, nil, errors.New("EDITOR_HOST_RESERVE_NOT_EMPTY: 预留分区只能来自原有未分配空间")
@@ -594,7 +604,7 @@ func (m *Service) compileEditor(ctx context.Context, s inventory.Snapshot, scope
 		if len(op.OldUUIDs) == 0 {
 			continue
 		}
-		if p.BeforeMBR != nil {
+		if p.BeforeMBR != nil || op.Filesystem == "none" {
 			if _, ok := m.provider.(editorDataMountPolicy); !ok {
 				return p, nil, errors.New("EDITOR_NOAUTO_UNAVAILABLE")
 			}
@@ -700,7 +710,7 @@ func (m *Service) PreflightEditor(ctx context.Context, ready execution.Plan, dra
 				for _, cap := range op.Owner.Capabilities {
 					caps[cap] = true
 				}
-			} else if op.Kind != "delete" && op.Purpose != "host-reserve" {
+			} else if op.Kind != "delete" && op.Purpose != "host-reserve" && op.Filesystem != "none" {
 				if op.Filesystem == "ext4" {
 					caps["ext4"] = true
 				} else {

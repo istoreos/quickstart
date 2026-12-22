@@ -427,6 +427,12 @@ func (w *editorRun) files(ctx context.Context) error {
 		if op.Kind == "delete" || op.Kind == "gpt" || op.Kind == "release-whole" {
 			continue
 		}
+		if op.Kind == "format" && op.Filesystem == "none" {
+			if err := w.clearBtrfs(ctx, op); err != nil {
+				return err
+			}
+			continue
+		}
 		if op.Purpose == "host-reserve" {
 			s, err := w.check(ctx, nil)
 			if err != nil {
@@ -573,6 +579,54 @@ func (w *editorRun) files(ctx context.Context) error {
 		}
 	}
 	return nil
+}
+
+func (w *editorRun) clearBtrfs(ctx context.Context, op EditorOperation) error {
+	if op.Original == nil || op.Original.Filesystem != "btrfs" || len(op.OldUUIDs) != 1 || !op.NoMount || op.FSUUID != "" {
+		return errors.New("EDITOR_CLEAR_SCOPE_INVALID")
+	}
+	s, err := w.check(ctx, nil)
+	if err != nil {
+		return err
+	}
+	if err = w.idle(ctx, s); err != nil {
+		return err
+	}
+	block, ok := s.Resource(op.Original.ID)
+	fs, hasFS := filesystem(s, block)
+	if !ok || !hasFS || block.Kind != "partition" || block.Filesystem != "btrfs" || fs.Filesystem != "btrfs" || !fs.Identity.Reliable || fs.Identity.UUID != op.OldUUIDs[0] || len(block.Mounts) != 0 || len(fs.Mounts) != 0 {
+		return errors.New("EDITOR_CLEAR_SOURCE_CHANGED")
+	}
+	req := writeguard.Request{Action: "ordinary-editor-layout", Targets: []writeguard.Target{{ID: block.ID, Mode: "erase"}}, Capabilities: []string{"partition"}}
+	check, err := writeguard.Evaluate(s, req, true)
+	if err != nil {
+		return err
+	}
+	if err = w.m.provider.RunBlock(ctx, "清除 Btrfs 文件系统签名并保留分区", "clear-btrfs", BlockIntent{Source: block, Request: req, Fingerprint: check.Fingerprint, GPTDigest: w.table.Digest, UsageRevision: s.UsageRevision, ClearFilesystemUUID: fs.Identity.UUID}); err != nil {
+		return err
+	}
+	var current inventory.Snapshot
+	err = w.m.wait(ctx, "核对分区已保留且文件系统签名已清除", func(actual inventory.Snapshot) (bool, error) {
+		part, exists := actual.Resource(block.ID)
+		if !sourceFresh(actual, "blocks") || !exists || part.Identity != block.Identity || part.CurrentPath != block.CurrentPath || part.Extent == nil || block.Extent == nil || *part.Extent != *block.Extent {
+			return false, errors.New("EDITOR_CLEAR_PARTITION_CHANGED")
+		}
+		_, stillFS := filesystem(actual, part)
+		if part.Filesystem != "" || stillFS {
+			return false, nil
+		}
+		current = actual
+		return true, nil
+	})
+	if err != nil {
+		return err
+	}
+	for _, resource := range editorSubtree(s, block.ID) {
+		delete(w.expected, resource.ID)
+	}
+	w.capture(current, block.ID)
+	_, err = w.check(ctx, nil)
+	return err
 }
 
 func (w *editorRun) owners(ctx context.Context, session string) error {
@@ -831,7 +885,7 @@ func (m *Service) ApplyEditor(ctx context.Context, plan execution.Plan, key, typ
 					continue
 				}
 				var created bool
-				if p.BeforeMBR != nil && op.Original != nil {
+				if (p.BeforeMBR != nil || op.Filesystem == "none") && op.Original != nil {
 					dataPolicy, ok := m.provider.(editorDataMountPolicy)
 					if !ok {
 						return errors.New("EDITOR_NOAUTO_UNAVAILABLE")

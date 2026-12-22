@@ -24,9 +24,9 @@ export function wholeDiskReadiness(part:StorageResource,resources:StorageResourc
  // filesystem child has owner=system. Treat that shape as ordinary only when
  // both observations are fresh; the native inspect still decides eligibility.
  const filesystemChildren=related.filter(resource=>resource.kind==='filesystem')
- const ordinaryDiscovered=part.owner==='unknown'&&part.readState==='fresh'&&part.filesystem==='ext4'
+ const ordinaryDiscovered=part.owner==='unknown'&&part.readState==='fresh'&&['ext4','btrfs'].includes(part.filesystem||'')
   &&related.length===2&&filesystemChildren.length===1
-  &&filesystemChildren[0].owner==='system'&&filesystemChildren[0].readState==='fresh'&&filesystemChildren[0].filesystem==='ext4'
+  &&['system','unknown'].includes(filesystemChildren[0].owner)&&filesystemChildren[0].readState==='fresh'&&filesystemChildren[0].filesystem===part.filesystem
  const managed=!(part.owner==='system'||ordinaryDiscovered)
   ||['LVM2_member','linux_raid_member','crypto_LUKS','swap','vfat'].includes(part.filesystem||'')
   ||related.some(resource=>resource.consumers.some(consumer=>!consumer.id.startsWith('mount:')))

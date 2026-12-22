@@ -60,7 +60,7 @@ export function mountPathIssue(path:string,except?:Part|Part[]){
  }
  return ''
 }
-export function rememberMount(p:Part,path:string,autoMount=true){p.mount=path;if(['ext4','btrfs'].includes(p.fs.toLowerCase()))p.mountConfig={uuid:p.mountConfig?.uuid||'DEMO-FS-'+p.id+'-'+nextId(),path,enabled:autoMount}}
+export function rememberMount(p:Part,path:string,autoMount=true){p.mount=path;if(['ext4','btrfs','exfat','ntfs'].includes(p.fs.toLowerCase()))p.mountConfig={uuid:p.mountConfig?.uuid||'DEMO-FS-'+p.id+'-'+nextId(),path,enabled:autoMount}}
 export function mountPart(id:string){if(requireFeatures(['mount'])){workbench.feedback=requireFeatures(['mount']);return}const f=findPart(id);if(!f||f.part.kind!=='files'||workbench.busy)return;if(workbench.readState!=='fresh'||!f.disk.connected||f.part.consumers?.length){workbench.feedback=f.part.consumers?.length?f.part.consumers.join('、')+' 正在使用，请先释放占用。':'状态不可用，请先重新读取设备。';return;}if(workbench.changes.some(x=>(x.locks||resourcesFor(x.target)).includes(f.disk.id))){workbench.feedback='该分区已有布局变更，请先处理待执行操作。';return}if(f.part.mount)f.part.mount='';else rememberMount(f.part,recommendedMount(f.part));const raid=workbench.raids.find(r=>r.id===id);if(raid)raid.mount=f.part.mount;workbench.feedback=f.part.mount?'已挂载（演示），原文件保留。':'已卸载（演示），原开机挂载配置保留。'}
 export const nextPartition=(d:Drive,entries:Part[]=[],except?:string)=>{const occupied=new Set([...d.parts.filter(p=>p.id!==except),...entries].map(p=>p.id));let n=1;const prefix=d.id+(/\d$/.test(d.id)?'p':'');while(occupied.has(prefix+n))n++;return prefix+n}
 export function resetDiskIssue(d:Drive,executing=false){

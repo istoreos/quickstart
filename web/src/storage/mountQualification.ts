@@ -4,6 +4,8 @@ import {operationIssue} from './poolView'
 // Inventory qualifications are authoritative for both the home shortcut and
 // the confirmation form. A UUID alone must not override a denied operation.
 export function mountOperationIssue(resource:StorageResource,filesystem:StorageResource|undefined,operation:'mount'|'unmount',access:{fresh:boolean;canManage:boolean;blocked?:boolean}):string {
+ const format=(filesystem?.filesystem||resource.filesystem||'').toLowerCase()
+ if(format&&format!=='ext4')return `${format==='btrfs'?'Btrfs':format==='exfat'?'exFAT':format.toUpperCase()} 的${operation==='unmount'?'卸载':'已有文件挂载'}尚未接入当前普通文件操作接口；请勿通过 EXT4 流程提交。`
  const issue=operationIssue(resource,operation,access.fresh&&access.canManage,access.blocked)
  if(!issue)return ''
  const denied=resource.operations.find(op=>op.name===operation)

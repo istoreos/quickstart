@@ -15,14 +15,14 @@ export function regionUse(r:StorageResource,resources:StorageResource[]):RegionU
  const groups=children.filter(x=>x.kind==='vg')
  if(groups.length&&groups.every(x=>x.owner==='incus'))return 'hosts'
  if(groups.length&&groups.every(x=>x.owner==='system'))return 'apps'
- if((filesystemFor(r,resources)?.filesystem||r.filesystem)==='ext4')return 'files'
+ if(['ext4','btrfs','exfat','ntfs'].includes((filesystemFor(r,resources)?.filesystem||r.filesystem||'').toLowerCase()))return 'files'
  return 'raw'
 }
 export function regionLabel(r:StorageResource,resources:StorageResource[]){
  const use=regionUse(r,resources),mounts=r.mounts.length?r.mounts:filesystemFor(r,resources)?.mounts||[]
  if(use!=='system'&&r.kind==='partition'&&r.details?.partitionName)return r.details.partitionName
  const system=mounts.includes('/boot')?'引导':mounts.includes('/rom')?'系统镜像':mounts.includes('/overlay')?'系统可写区':mounts.includes('/ext_overlay')?'扩展系统区':mounts.includes('/')?'系统根目录':'系统保护'
- return ({system,files:'EXT4 文件存储',hosts:'LightHost 主机存储',apps:'应用存储',raid:'RAID 成员',free:'未分配',raw:r.filesystem?r.filesystem.toUpperCase()+' · 未接管':'用途待核实'} as Record<RegionUse,string>)[use]
+ return ({system,files:(filesystemFor(r,resources)?.filesystem||r.filesystem||'文件').toUpperCase()+' 文件存储',hosts:'LightHost 主机存储',apps:'应用存储',raid:'RAID 成员',free:'未分配',raw:r.filesystem?r.filesystem.toUpperCase()+' · 未接管':'用途待核实'} as Record<RegionUse,string>)[use]
 }
 export function diskRegions(disk:StorageResource,resources:StorageResource[]){
  const regions=resources.filter(r=>r.parents.includes(disk.id)&&['partition','unallocated-range'].includes(r.kind))

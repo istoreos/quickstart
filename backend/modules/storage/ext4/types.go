@@ -76,12 +76,13 @@ type MountIntent struct {
 	Mounted       bool
 }
 type BlockIntent struct {
-	Source        inventory.Resource
-	Request       writeguard.Request
-	Fingerprint   string
-	GPTDigest     string
-	MBRDigest     string
-	UsageRevision string
+	Source              inventory.Resource
+	Request             writeguard.Request
+	Fingerprint         string
+	GPTDigest           string
+	MBRDigest           string
+	UsageRevision       string
+	ClearFilesystemUUID string
 }
 type Provider interface {
 	Run(context.Context, string, string, ...string) error

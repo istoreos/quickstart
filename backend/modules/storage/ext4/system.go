@@ -63,6 +63,12 @@ func (System) command(ctx context.Context, phase, tool string, args []string, so
 		}
 		return clearHeader(ctx, source)
 	}
+	if tool == "clear-btrfs" {
+		if source == nil || len(args) != 0 {
+			return errors.New("BTRFS_CLEAR_ARGUMENTS_INVALID")
+		}
+		return clearBtrfsSignatures(ctx, source)
+	}
 	command := exec.CommandContext(ctx, tool)
 	lease.Attach(ctx, command)
 	arguments := append([]string(nil), args...)
@@ -107,7 +113,10 @@ func (system System) RunBlock(ctx context.Context, phase, tool string, intent Bl
 	if err := validateEditorFilesystemCommand(ctx, tool, intent, args); err != nil {
 		return err
 	}
-	if tool != "parted" && tool != "mkfs.ext4" && tool != "mkfs.btrfs" && tool != "clear-header" && tool != "gpt-name" {
+	if err := validateEditorClearCommand(ctx, tool, intent, args); err != nil {
+		return err
+	}
+	if tool != "parted" && tool != "mkfs.ext4" && tool != "mkfs.btrfs" && tool != "clear-header" && tool != "clear-btrfs" && tool != "gpt-name" {
 		return errors.New("BLOCK_TOOL_NOT_ALLOWED")
 	}
 	if tool == "gpt-name" && (ctx.Value(editorExecutionKey{}) != true || intent.Request.Action != "ordinary-editor-layout" || (expected.Kind != "disk" && expected.Kind != "md") || intent.GPTDigest == "" || len(args) != 2 || len(intent.Request.Targets) != 1 || intent.Request.Targets[0].Mode != "erase") {
@@ -125,7 +134,7 @@ func (system System) RunBlock(ctx context.Context, phase, tool string, intent Bl
 		// parent claim makes its busy check reject our own descriptor. Keep
 		// its native exclusive claim (single -F); never add -FF to bypass it.
 		// Header clearing writes directly through our descriptor instead.
-		if ctx.Value(editorExecutionKey{}) == true && tool == "clear-header" {
+		if ctx.Value(editorExecutionKey{}) == true && (tool == "clear-header" || tool == "clear-btrfs") {
 			flags |= unix.O_EXCL
 		}
 		fd, err := unix.Open(expected.CurrentPath, flags, 0)
@@ -769,6 +778,12 @@ func (system System) formatPartition(ctx context.Context, phase, tool string, ar
 		fields, err := pinnedBlkid(ctx, source)
 		if err != nil || fields["PTTYPE"] != "" || fields["TYPE"] != p.Type || !dataFilesystemUUID(p.Type, fields["UUID"]) || !strings.EqualFold(fields["UUID"], p.UUID) {
 			return errors.New("FILESYSTEM_REPLACEMENT_CHANGED_AFTER_OPEN")
+		}
+	}
+	if intent.ClearFilesystemUUID != "" {
+		fields, err := pinnedBlkid(ctx, source)
+		if err != nil || fields["PTTYPE"] != "" || fields["TYPE"] != "btrfs" || !strings.EqualFold(fields["UUID"], intent.ClearFilesystemUUID) {
+			return errors.New("EDITOR_CLEAR_SOURCE_CHANGED_AFTER_OPEN")
 		}
 	}
 	return system.command(ctx, phase, tool, args, source, intent.Source.CurrentPath)

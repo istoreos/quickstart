@@ -232,7 +232,7 @@ func (m *Service) editorScope(ctx context.Context, s inventory.Snapshot, scope E
 		if r.Kind != "disk" && r.Kind != "md" && r.Kind != "partition" {
 			return scope, nil, req, errors.New("EDITOR_MANAGED_STRUCTURE: 请从归属模块操作")
 		}
-		if r.Protected || r.ReadOnly || r.Owner == "incus" || r.Owner == "foreign" || (r.Filesystem != "" && r.Filesystem != "ext4") {
+		if r.Protected || r.ReadOnly || r.Owner == "incus" || r.Owner == "foreign" || (r.Filesystem != "" && r.Filesystem != "ext4" && r.Filesystem != "btrfs") {
 			return scope, nil, req, errors.New("EDITOR_PROTECTED: 所选范围受保护或包含未支持结构")
 		}
 		if r.Kind == "partition" {
