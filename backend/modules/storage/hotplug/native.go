@@ -19,8 +19,8 @@ import (
 // Firmware owns these scripts. Quickstart checks only the declared contract;
 // the reference implementation lives under integration/istoreos-24.10.
 const mountHookMarker = "# quickstart-hotplug-skip-v2:"
+const firmwareHookMarker = "# quickstart-hotplug-policy-v3:"
 const portHookMarker = "# quickstart-hotplug-skip-v1:"
-
 
 type Native struct{ Guard, HookPath string }
 
@@ -84,7 +84,7 @@ func (n Native) Ready(ctx context.Context) error {
 		path       string
 		limit      int64
 		executable bool
-	}{{guard, 64 * 1024 * 1024, true}, {hook, 4096, false}} {
+	}{{hook, 4096, false}} {
 		if err := trustedFile(component.path, component.limit, component.executable); err != nil {
 			if os.IsNotExist(err) {
 				return errors.New("RECOVERY_HOTPLUG_NOT_INSTALLED: 未安装存储热插拔保护组件，请安装配套程序与脚本；已有记录仍可查看")
@@ -96,7 +96,8 @@ func (n Native) Ready(ctx context.Context) error {
 	if err != nil {
 		return errors.New("RECOVERY_HOTPLUG_PROBE_FAILED: 读取热插拔保护脚本失败，请核对存储与日志后重试；已有记录仍可查看")
 	}
-	if !bytes.HasPrefix(raw, []byte(mountHookMarker)) {
+	firmwarePolicy := bytes.HasPrefix(raw, []byte(firmwareHookMarker))
+	if !firmwarePolicy && !bytes.HasPrefix(raw, []byte(mountHookMarker)) {
 		return errors.New("RECOVERY_HOTPLUG_HOOK_MISMATCH: 系统热插拔脚本版本不匹配，请安装配套保护组件；已有记录仍可查看")
 	}
 	// iStoreOS port mounting runs before block-mount's 10-mount hook. If it is
@@ -110,9 +111,17 @@ func (n Native) Ready(ctx context.Context) error {
 	} else if !os.IsNotExist(err) {
 		return errors.New("RECOVERY_HOTPLUG_PORT_HOOK_UNTRUSTED: 端口挂载脚本或目录权限不可信；已有记录仍可查看")
 	}
+	// The v3 firmware owns DM/loop policy and never executes Quickstart from
+	// hotplug. Its root-owned script contract is sufficient for this gate.
+	if firmwarePolicy {
+		return nil
+	}
+	if err := trustedFile(guard, 64*1024*1024, true); err != nil {
+		return errors.New("RECOVERY_HOTPLUG_UNTRUSTED: 存储热插拔保护程序不可用；已有记录仍可查看")
+	}
 	probe, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(probe, guard, "storage-guard", "hotplug-version")
+	cmd := exec.CommandContext(probe, guard, "storage-internal", "hotplug-version")
 	cmd.WaitDelay = 200 * time.Millisecond
 	output := &protocolOutput{}
 	cmd.Stdout, cmd.Stderr = output, io.Discard

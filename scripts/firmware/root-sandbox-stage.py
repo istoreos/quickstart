@@ -25,7 +25,7 @@ def replace_once(raw, before, after):
     return raw.replace(before, after, 1)
 
 
-def patch(raw, root_commit=False, single_binary=False):
+def patch(raw, root_commit=False, single_binary=False, internal_command=False):
     raw = replace_once(raw, "mount_extroot()\n{\n", """mount_extroot()
 {
 	# Managed root selection precedes the legacy extroot configuration.
@@ -78,8 +78,9 @@ def patch(raw, root_commit=False, single_binary=False):
             raise ValueError('v5 overlay profile seam changed')
         raw = raw.replace(before, 'mount -o noatime,index=off,nfs_export=off,metacopy=off,redirect_dir=nofollow,lowerdir=')
     if single_binary:
-        raw = raw.replace('/rom/usr/libexec/quickstart-storage-guard ', '/rom/usr/sbin/quickstart storage-guard ')
-        raw = raw.replace('/usr/libexec/quickstart-storage-guard ', '/usr/sbin/quickstart storage-guard ')
+        command = 'storage-internal' if internal_command else 'storage-guard'
+        raw = raw.replace('/rom/usr/libexec/quickstart-storage-guard ', '/rom/usr/sbin/quickstart ' + command + ' ')
+        raw = raw.replace('/usr/libexec/quickstart-storage-guard ', '/usr/sbin/quickstart ' + command + ' ')
     return raw
 
 
@@ -111,7 +112,9 @@ def stage_runtime_entry(root):
         entry.symlink_to('thin_check')
 
 
-def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_config=False, root_commit=False, single_binary=False):
+def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_config=False, root_commit=False, single_binary=False, internal_command=False):
+    if internal_command and not single_binary:
+        raise ValueError("v7 internal command requires one quickstart binary")
     if single_binary and not root_commit:
         raise ValueError("v6 single-binary stage requires the reviewed root-commit seam")
     root = root.resolve(strict=True)
@@ -123,7 +126,7 @@ def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_co
     if hashlib.sha256(original).hexdigest() != BASE_SHA:
         raise ValueError("mount_root is not the reviewed baseline")
     # Validate the entire input and all hooks before any output mutation.
-    patched = patch(original.decode(), root_commit=root_commit, single_binary=single_binary).encode()
+    patched = patch(original.decode(), root_commit=root_commit, single_binary=single_binary, internal_command=internal_command).encode()
     files = FILES_V6 if single_binary else FILES
     if root_commit:
         estimator_entry(root)  # Refuse a conflicting entry before any writes.
@@ -165,7 +168,7 @@ def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_co
     script.chmod(0o755)
     if root_commit:
         stage_runtime_entry(root)
-    manifest = {"version": 6 if single_binary else 5 if root_commit else 4 if root_reset_config else 3 if root_reset else 2 if root_restore else 1, "protocol": "quickstart-root-sandbox-v1", "kernel": kernels[0].name,
+    manifest = {"version": 7 if internal_command else 6 if single_binary else 5 if root_commit else 4 if root_reset_config else 3 if root_reset else 2 if root_restore else 1, "protocol": "quickstart-root-sandbox-v1", "kernel": kernels[0].name,
                 "files": {name: hashlib.sha256((root / name.lstrip("/")).read_bytes()).hexdigest() for name in files}}
     manifest_target.parent.mkdir(parents=True, exist_ok=True, mode=0o755)
     manifest_target.parent.chmod(manifest_target.parent.stat().st_mode & ~0o022)
@@ -189,8 +192,9 @@ if __name__ == "__main__":
     parser.add_argument("--root-reset", action="store_true", help="Version-3 immutable reset owner (includes restore); requires matching new guard and separate cold-boot acceptance")
     parser.add_argument("--root-reset-config", action="store_true", help="Version-4 reset with signed independent mount configuration gate (includes reset/restore); requires matching new guard and separate cold-boot acceptance")
     parser.add_argument("--root-commit", action="store_true", help="Version-5 immutable base commit owner (includes reset/restore); requires mandatory offline base generation provisioning and separate cold-boot acceptance")
+    parser.add_argument("--storage-internal", action="store_true", help="Stage v7 single-binary firmware with the storage-internal command; requires --quickstart")
     args = parser.parse_args()
     try:
-        stage(args.root, args.quickstart or args.guard, args.thin_check, args.root_restore, args.root_reset, args.root_reset_config, args.root_commit, args.quickstart is not None)
+        stage(args.root, args.quickstart or args.guard, args.thin_check, args.root_restore, args.root_reset, args.root_reset_config, args.root_commit, args.quickstart is not None, args.storage_internal)
     except (OSError, ValueError) as exc:
         sys.exit(str(exc))

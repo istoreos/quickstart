@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -82,31 +83,35 @@ func TestFirmwareAuditRejectsMutableMissingOrChangedDependencies(t *testing.T) {
 }
 
 func TestSingleBinaryFirmwareAudit(t *testing.T) {
-	dir, f := firmwareFixture(t)
-	f.Version = 6
-	f.Files[BackendPath] = f.Files[GuardPath]
-	delete(f.Files, GuardPath)
-	if err := os.Rename(filepath.Join(dir, GuardPath), filepath.Join(dir, BackendPath)); err != nil {
-		t.Fatal(err)
-	}
-	if err := f.Validate(); err != nil {
-		t.Fatal(err)
-	}
-	raw, err := json.Marshal(f)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(dir, ManifestPath), raw, 0644); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := auditFiles(dir, f.Kernel); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.Symlink("/bin/true", filepath.Join(dir, GuardPath)); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := auditFiles(dir, f.Kernel); err != nil {
-		t.Fatal("v6 audit followed obsolete guard path:", err)
+	for _, version := range []int{6, 7} {
+		t.Run(fmt.Sprint(version), func(t *testing.T) {
+			dir, f := firmwareFixture(t)
+			f.Version = version
+			f.Files[BackendPath] = f.Files[GuardPath]
+			delete(f.Files, GuardPath)
+			if err := os.Rename(filepath.Join(dir, GuardPath), filepath.Join(dir, BackendPath)); err != nil {
+				t.Fatal(err)
+			}
+			if err := f.Validate(); err != nil {
+				t.Fatal(err)
+			}
+			raw, err := json.Marshal(f)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(dir, ManifestPath), raw, 0644); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := auditFiles(dir, f.Kernel); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Symlink("/bin/true", filepath.Join(dir, GuardPath)); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := auditFiles(dir, f.Kernel); err != nil {
+				t.Fatal("single-binary audit followed obsolete guard path:", err)
+			}
+		})
 	}
 }
 

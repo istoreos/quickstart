@@ -155,7 +155,7 @@ func (n Native) Snapshot(ctx context.Context, r SnapshotRequest, pv, parent *os.
 	}
 	// The independent guard survives a worker crash and owns the deadline,
 	// child wait, finally-resume and inherited host/PV descriptors.
-	cmd := exec.Command(n.guard(), "storage-guard", "recovery-lvm-snapshot")
+	cmd := exec.Command(n.guard(), "storage-internal", "recovery-lvm-snapshot")
 	lease.Attach(ctx, cmd)
 	cmd.ExtraFiles = append(cmd.ExtraFiles, pv)
 	if parent != nil {

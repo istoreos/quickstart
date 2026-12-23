@@ -116,7 +116,7 @@ func (n Native) runRootGuard(ctx context.Context, operation, protocol string, in
 	if err != nil {
 		return err
 	}
-	cmd := exec.Command("/proc/self/fd/5", "storage-guard", operation)
+	cmd := exec.Command("/proc/self/fd/5", "storage-internal", operation)
 	lease.Attach(ctx, cmd)
 	if len(cmd.ExtraFiles) != 1 {
 		return errors.New("ROOT_SNAPSHOT_EXACT_HOST_LEASE_REQUIRED")

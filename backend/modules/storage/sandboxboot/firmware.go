@@ -37,14 +37,14 @@ var firmwareFiles = []string{"/usr/sbin/mount_root", GuardPath, "/usr/sbin/thin_
 var firmwareFilesV6 = []string{"/usr/sbin/mount_root", BackendPath, "/usr/sbin/thin_check", "/sbin/lvm", "/sbin/dmsetup", "/usr/bin/lsblk", "/lib/preinit/80_lvm2"}
 
 func (f Firmware) files() []string {
-	if f.Version == 6 {
+	if f.Version >= 6 {
 		return firmwareFilesV6
 	}
 	return firmwareFiles
 }
 
 func (f Firmware) Validate() error {
-	if (f.Version < 1 || f.Version > 6) || f.Protocol != ownership.SandboxProtocol || f.Kernel == "" || len(f.Kernel) > 128 || strings.ContainsAny(f.Kernel, "/\x00\r\n") || len(f.Files) != len(f.files()) {
+	if (f.Version < 1 || f.Version > 7) || f.Protocol != ownership.SandboxProtocol || f.Kernel == "" || len(f.Kernel) > 128 || strings.ContainsAny(f.Kernel, "/\x00\r\n") || len(f.Files) != len(f.files()) {
 		return errors.New("SANDBOX_FIRMWARE_INVALID")
 	}
 	for _, path := range f.files() {

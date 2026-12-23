@@ -15,7 +15,7 @@ import (
 	"github.com/istoreos/quickstart/backend/modules/storage/sandboxboot"
 )
 
-const usage = "usage: quickstart storage-guard block-hotplug | hotplug-ready [root] | root-sandbox-prepare | recovery-lvm-snapshot | ..."
+const usage = "usage: quickstart storage-internal <operation>"
 
 // Run executes a storage command before the HTTP service starts. The caller
 // owns process exit; this module returns the historical shell exit status.

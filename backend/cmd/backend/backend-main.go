@@ -19,6 +19,7 @@ import (
 	"github.com/istoreos/quickstart/backend/models"
 	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/loopdisk"
+	"github.com/istoreos/quickstart/backend/modules/storage/lvm"
 	"github.com/istoreos/quickstart/backend/server"
 	"github.com/istoreos/quickstart/backend/service"
 	"github.com/urfave/cli/v2"
@@ -52,6 +53,9 @@ func startMain(httpAddr, unixAddr string) error {
 	startupContext, stopSkipReconcile := context.WithCancel(context.Background())
 	defer stopSkipReconcile()
 	go hotplug.ReconcileSkipList(startupContext)
+	if err := lvm.MigrateVolumeBootSupport(); err != nil {
+		l.Warnln("volume boot script migration pending:", err)
+	}
 	go func() {
 		if err := storageguard.ReconcileOwnedVGLists(startupContext); err != nil && startupContext.Err() == nil {
 			l.Warnln("volume hotplug ownership projection pending:", err)
@@ -115,7 +119,9 @@ func startMain(httpAddr, unixAddr string) error {
 }
 
 func main() {
-	if len(os.Args) >= 2 && os.Args[1] == "storage-guard" {
+	// Older immutable v6 firmware still calls storage-guard before pivot. Keep
+	// that spelling until those images have been replaced by v7 firmware.
+	if len(os.Args) >= 2 && (os.Args[1] == "storage-internal" || os.Args[1] == "storage-guard") {
 		os.Exit(storageguard.Run(os.Args[2:]))
 	}
 	cliApp := &cli.App{

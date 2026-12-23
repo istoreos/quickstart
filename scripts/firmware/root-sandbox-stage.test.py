@@ -36,6 +36,32 @@ class StageTests(unittest.TestCase):
             self.assertIn('/usr/sbin/quickstart storage-guard root-sandbox-prepare', script)
             self.assertIn('/rom/usr/sbin/quickstart storage-guard root-sandbox-verify', script)
 
+    def test_v7_stage_uses_internal_command_and_rejects_separate_guard(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp)
+            root = parent / 'firmware'
+            root.mkdir()
+            (root / '.qs-firmware-owned').touch()
+            (root / 'lib/modules/6.6.144').mkdir(parents=True)
+            backend, thin = parent / 'quickstart', parent / 'thin'
+            backend.write_bytes(b'quickstart-v7')
+            thin.write_bytes(b'thin-tool')
+            for name in module.FILES_V6:
+                target = root / name.lstrip('/')
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(baseline.read_bytes() if name == module.FILES_V6[0] else name.encode())
+            with self.assertRaises(ValueError):
+                module.stage(root, backend, thin, root_commit=True, internal_command=True)
+            module.stage(root, backend, thin, root_commit=True, single_binary=True, internal_command=True)
+            manifest = json.loads((root / 'usr/share/quickstart/root-sandbox.json').read_text())
+            self.assertEqual(manifest['version'], 7)
+            self.assertEqual(set(manifest['files']), set(module.FILES_V6))
+            script = (root / 'usr/sbin/mount_root').read_text()
+            self.assertIn('/usr/sbin/quickstart storage-internal root-sandbox-prepare', script)
+            self.assertIn('/rom/usr/sbin/quickstart storage-internal root-sandbox-verify', script)
+            self.assertNotIn('storage-guard ', script)
+
     def test_failed_managed_mount_never_replays_legacy_stage_markers(self):
         import subprocess
         patched = module.patch(baseline.read_text())

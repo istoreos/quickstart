@@ -33,7 +33,7 @@ func (n Native) available(ctx context.Context, mode, protocol string) error {
 	}
 	probe, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(probe, n.guard(), "storage-guard", mode)
+	cmd := exec.CommandContext(probe, n.guard(), "storage-internal", mode)
 	cmd.WaitDelay = 200 * time.Millisecond
 	out := &commandOutput{}
 	cmd.Stdout = out

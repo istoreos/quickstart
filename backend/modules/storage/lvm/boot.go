@@ -4,7 +4,10 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"os"
+	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/appmount"
@@ -16,11 +19,85 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-const volumeBootScript = "#!/bin/sh /etc/rc.common\n# quickstart-generic-volumes-boot-v1\nSTART=19\nboot() {\n /usr/sbin/quickstart storage-guard volume-boot\n}\n"
+const oldVolumeBootScript = "#!/bin/sh /etc/rc.common\n# quickstart-generic-volumes-boot-v1\nSTART=19\nboot() {\n /usr/sbin/quickstart storage-guard volume-boot\n}\n"
+const standaloneVolumeBootScript = "#!/bin/sh /etc/rc.common\n# quickstart-generic-volumes-boot-v1\nSTART=19\nboot() {\n /usr/libexec/quickstart-storage-guard volume-boot\n}\n"
+const volumeBootScript = "#!/bin/sh /etc/rc.common\n# quickstart-generic-volumes-boot-v2\nSTART=19\nboot() {\n /usr/sbin/quickstart storage-internal volume-boot\n}\n"
+
+// MigrateVolumeBootSupport upgrades only the exact script published by the
+// previous release. An unrelated system-owned init script is never replaced.
+func MigrateVolumeBootSupport() error {
+	return migrateVolumeBootScript("/etc/init.d/quickstart-volumes")
+}
+
+func migrateVolumeBootScript(path string) error {
+	parent, err := appmount.Open(filepath.Dir(path), false)
+	if err != nil {
+		return err
+	}
+	defer parent.Close()
+	fd, err := unix.Openat(int(parent.Fd()), filepath.Base(path), unix.O_RDONLY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+	if errors.Is(err, unix.ENOENT) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	file := os.NewFile(uintptr(fd), path)
+	defer file.Close()
+	info, err := file.Stat()
+	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm() != 0755 {
+		return errors.New("LVM_BOOT_SCRIPT_UNTRUSTED")
+	}
+	var stat unix.Stat_t
+	if err := unix.Fstat(fd, &stat); err != nil || stat.Uid != uint32(os.Geteuid()) {
+		return errors.New("LVM_BOOT_SCRIPT_UNTRUSTED")
+	}
+	raw, err := io.ReadAll(io.LimitReader(file, int64(len(oldVolumeBootScript)+len(standaloneVolumeBootScript)+len(volumeBootScript)+1)))
+	if err != nil {
+		return err
+	}
+	if string(raw) == volumeBootScript {
+		return nil
+	}
+	if string(raw) != oldVolumeBootScript && string(raw) != standaloneVolumeBootScript {
+		return errors.New("LVM_BOOT_SCRIPT_CONFLICT")
+	}
+	temp, err := os.CreateTemp(filepath.Dir(path), ".quickstart-volumes-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(temp.Name())
+	if _, err = io.Copy(temp, strings.NewReader(volumeBootScript)); err != nil {
+		temp.Close()
+		return err
+	}
+	if err = temp.Chmod(0755); err != nil {
+		temp.Close()
+		return err
+	}
+	if err = temp.Sync(); err != nil {
+		temp.Close()
+		return err
+	}
+	if err = temp.Close(); err != nil {
+		return err
+	}
+	current, err := os.Lstat(path)
+	if err != nil || !os.SameFile(info, current) {
+		return errors.New("LVM_BOOT_SCRIPT_CHANGED")
+	}
+	if err = os.Rename(temp.Name(), path); err != nil {
+		return err
+	}
+	return parent.Sync()
+}
 
 // The feature owns its own boot entry, not LVM, block-mount or application init.
 // A service restart never remounts an explicitly unmounted generic volume.
 func InstallVolumeBootSupport() error {
+	if err := MigrateVolumeBootSupport(); err != nil {
+		return err
+	}
 	if err := ownedfile.File("/etc/init.d/quickstart-volumes", volumeBootScript, 0755); err != nil {
 		return err
 	}

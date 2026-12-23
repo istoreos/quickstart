@@ -4,6 +4,29 @@ Status: design; the current integration demo still calls `storage-guard` for
 device-mapper and loop events. Do not remove the entry point until the gates
 below pass. Quickstart does not install or replace firmware hotplug scripts.
 
+## Goal and task tree
+
+Goal: the released Quickstart package contains one executable and no active
+`storage-guard` entry point or system hotplug dependency, while managed root,
+volume boot, recovery and third-party auto-mount retain their behavior.
+
+- [x] Publish atomic VG ownership lists and ordinary-disk skip/fence files.
+- [x] Move active Quickstart boot/recovery calls to `storage-internal` in the
+  same executable; preserve the independent worker process.
+- [x] Stage a v7 immutable firmware seam and audit its binary hashes; preserve
+  old manifests and the legacy command for v6 compatibility.
+- [x] Migrate only exact historical Quickstart volume boot scripts on startup.
+- [x] Accept a v3 firmware-owned hotplug marker without executing a guard
+  readiness probe; retain the v2 path while older system scripts are present.
+- [ ] Firmware developer implements and tests DM/loop add/remove policy in
+  system code and publishes the v3 marker. The Quickstart reference `10-mount`
+  remains a v2 example until that implementation is reviewed.
+- [ ] Build and cold-boot a v7 firmware image. Test rollback to every supported
+  older image and delayed DM/loop remove after number reuse.
+- [ ] Remove the legacy dispatcher and hotplug implementation only after the
+  firmware gates pass; audit upgraded device images for stale boot hooks and
+  standalone binaries.
+
 ## Target contract
 
 The system's block hotplug path must never execute Quickstart. Quickstart
