@@ -1,0 +1,34 @@
+diff --git a/package/istoreos-files/files/etc/hotplug.d/block/09-blockmount b/package/istoreos-files/files/etc/hotplug.d/block/09-blockmount
+index 0fe6211..f125ecc 100644
+--- a/package/istoreos-files/files/etc/hotplug.d/block/09-blockmount
++++ b/package/istoreos-files/files/etc/hotplug.d/block/09-blockmount
+@@ -1,3 +1,8 @@
++# quickstart-hotplug-skip-v1: shared temporary kernel-name scope.
+ if [ "$ACTION" = "add" ]; then
++    skip_list=/run/quickstart/storage-hotplug-skip.list
++    if [ -f "$skip_list" ] && [ ! -L "$skip_list" ] && grep -Fqx -- "$DEVNAME" "$skip_list"; then
++        return 0
++    fi
+     [ "`uci -q get fstab.@global[0].port_mount`" = "1" ] && /usr/libexec/blockmount.sh
+-fi
+\ No newline at end of file
++fi
+diff --git a/package/system/fstools/files/mount.hotplug b/package/system/fstools/files/mount.hotplug
+index 550e57c..f60090e 100644
+--- a/package/system/fstools/files/mount.hotplug
++++ b/package/system/fstools/files/mount.hotplug
+@@ -1 +1,13 @@
+-[ "$ACTION" = "add" -o "$ACTION" = "remove" ] && /sbin/block hotplug
++# quickstart-hotplug-skip-v1: shared temporary kernel-name scope.
++# Installed by block-mount in /etc/hotplug.d/block/10-mount.
++# Quickstart publishes only transient kernel names; the native mount path owns
++# every event that is not explicitly listed.
++[ "$ACTION" = add -o "$ACTION" = remove ] || return 0
++skip_list=/run/quickstart/storage-hotplug-skip.list
++if [ -f "$skip_list" ] && [ ! -L "$skip_list" ] && grep -Fqx -- "$DEVNAME" "$skip_list"; then
++    return 0
++fi
++case "$DEVNAME" in
++    dm-*|loop*) /usr/sbin/quickstart storage-guard block-hotplug ;;
++    *) /sbin/block hotplug ;;
++esac

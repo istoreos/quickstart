@@ -11,8 +11,8 @@ import (
 
 type btrfsClearProvider struct{ *editorProvider }
 
-func (p *btrfsClearProvider) BeginEditor(ctx context.Context, _ []string) (context.Context, func(), error) {
-	return context.WithValue(ctx, editorExecutionKey{}, true), func() {}, nil
+func (p *btrfsClearProvider) BeginEditor(ctx context.Context, _ string, _ []string) (context.Context, func() error, error) {
+	return context.WithValue(ctx, editorExecutionKey{}, true), func() error { return nil }, nil
 }
 
 func (p *btrfsClearProvider) EnsureNoAutoMountFilesystem(ctx context.Context, uuid, target, filesystem string) (bool, error) {

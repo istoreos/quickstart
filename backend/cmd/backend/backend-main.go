@@ -17,6 +17,7 @@ import (
 	"github.com/istoreos/quickstart/backend/dhns"
 	"github.com/istoreos/quickstart/backend/internal/storageguard"
 	"github.com/istoreos/quickstart/backend/models"
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/loopdisk"
 	"github.com/istoreos/quickstart/backend/server"
 	"github.com/istoreos/quickstart/backend/service"
@@ -31,6 +32,9 @@ var (
 func startMain(httpAddr, unixAddr string) error {
 	l.Debugln("start HTTP socket at", httpAddr, "internal socket at", unixAddr)
 	service.WarmManufData()
+	startupContext, stopSkipReconcile := context.WithCancel(context.Background())
+	defer stopSkipReconcile()
+	go hotplug.ReconcileSkipList(startupContext)
 
 	lis, err := listenUnix(httpAddr)
 	if err != nil {

@@ -1,9 +1,13 @@
-# Installed by the block-mount integration in /etc/hotplug.d/block/10-mount.
-# Keep native hotplug when QuickStart is absent; a failed guard never falls back.
+# quickstart-hotplug-skip-v1: shared temporary kernel-name scope.
+# Installed by block-mount in /etc/hotplug.d/block/10-mount.
+# Quickstart publishes only transient kernel names; the native mount path owns
+# every event that is not explicitly listed.
 [ "$ACTION" = add -o "$ACTION" = remove ] || return 0
-quickstart=/usr/sbin/quickstart
-if [ -e "$quickstart" ] || [ -L "$quickstart" ]; then
-    "$quickstart" storage-guard block-hotplug
-else
-    /sbin/block hotplug
+skip_list=/run/quickstart/storage-hotplug-skip.list
+if [ -f "$skip_list" ] && [ ! -L "$skip_list" ] && grep -Fqx -- "$DEVNAME" "$skip_list"; then
+    return 0
 fi
+case "$DEVNAME" in
+    dm-*|loop*) /usr/sbin/quickstart storage-guard block-hotplug ;;
+    *) /sbin/block hotplug ;;
+esac

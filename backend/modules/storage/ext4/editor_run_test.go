@@ -64,8 +64,8 @@ func (p *layoutProvider) EditorResiduals(_ context.Context, _ inventory.Resource
 	return result, nil
 }
 
-func (p *layoutProvider) BeginEditor(ctx context.Context, names []string) (context.Context, func(), error) {
-	return ctx, func() {}, nil
+func (p *layoutProvider) BeginEditor(ctx context.Context, _ string, names []string) (context.Context, func() error, error) {
+	return ctx, func() error { return nil }, nil
 }
 func (p *layoutProvider) ClearEditorRange(ctx context.Context, intent EditorRangeClear) error {
 	p.calls = append(p.calls, "clear-range "+fmt.Sprint(intent.Bounds.Start)+"-"+fmt.Sprint(intent.Bounds.End))

@@ -8,60 +8,134 @@ import (
 	"testing"
 )
 
-// Run the actual embedded hook with task-owned commands, never host block tools.
-func TestOwnedBlockMountHookKeepsNativeFallbackWithoutBypassingGuardFailure(t *testing.T) {
+// Run the real hook with task-owned commands; never invoke host block tools.
+func TestBlockMountHookUsesExactTemporaryNames(t *testing.T) {
 	for _, tc := range []struct {
-		name, action, guard, want string
-		code                      int
+		name, action, device, list, want string
+		symlink                          bool
 	}{
-		{"guard-add", "add", "installed", "guard:add:storage-guard:block-hotplug\n", 0},
-		{"guard-remove", "remove", "installed", "guard:remove:storage-guard:block-hotplug\n", 0},
-		{"guard-failure", "add", "failed", "guard:add:storage-guard:block-hotplug\n", 7},
-		{"no-guard-add", "add", "missing", "native:add:hotplug\n", 0},
-		{"no-guard-remove", "remove", "missing", "native:remove:hotplug\n", 0},
-		{"dangling-guard", "add", "dangling", "", 127},
-		{"other-event", "change", "installed", "", 0},
+		{"ordinary-add", "add", "sdd1", "", "native:add:hotplug\n", false},
+		{"ordinary-remove", "remove", "sdd1", "", "native:remove:hotplug\n", false},
+		{"listed-add", "add", "sdd1", "sdd\nsdd1\n", "", false},
+		{"listed-remove", "remove", "sdd1", "sdd1\n", "", false},
+		{"exact-name", "add", "sdd10", "sdd1\n", "native:add:hotplug\n", false},
+		{"symlink-list", "add", "sdd1", "sdd1\n", "native:add:hotplug\n", true},
+		{"mapper-keeps-guard", "add", "dm-0", "", "guard:add:storage-guard:block-hotplug\n", false},
+		{"other-action", "change", "sdd1", "sdd1\n", "", false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			root := t.TempDir()
-			guard, native, trace := filepath.Join(root, "guard"), filepath.Join(root, "native"), filepath.Join(root, "trace")
-			write := func(path, source string) {
+			guard, native, trace, list := filepath.Join(root, "guard"), filepath.Join(root, "native"), filepath.Join(root, "trace"), filepath.Join(root, "skip.list")
+			write := func(path, source string, mode os.FileMode) {
 				t.Helper()
-				if err := os.WriteFile(path, []byte(source), 0700); err != nil {
+				if err := os.WriteFile(path, []byte(source), mode); err != nil {
 					t.Fatal(err)
 				}
 			}
-			write(native, "#!/bin/sh\nprintf 'native:%s:%s\\n' \"$ACTION\" \"$1\" >> \"$TRACE\"\n")
-			if tc.guard == "installed" || tc.guard == "failed" {
-				write(guard, "#!/bin/sh\nprintf 'guard:%s:%s:%s\\n' \"$ACTION\" \"$1\" \"$2\" >> \"$TRACE\"\nexit \"$GUARD_EXIT\"\n")
-			} else if tc.guard == "dangling" {
-				if err := os.Symlink(filepath.Join(root, "absent"), guard); err != nil {
-					t.Fatal(err)
+			write(native, "#!/bin/sh\nprintf 'native:%s:%s\\n' \"$ACTION\" \"$1\" >> \"$TRACE\"\n", 0700)
+			write(guard, "#!/bin/sh\nprintf 'guard:%s:%s:%s\\n' \"$ACTION\" \"$1\" \"$2\" >> \"$TRACE\"\n", 0700)
+			if tc.list != "" {
+				if tc.symlink {
+					actual := filepath.Join(root, "actual.list")
+					write(actual, tc.list, 0600)
+					if err := os.Symlink(actual, list); err != nil {
+						t.Fatal(err)
+					}
+				} else {
+					write(list, tc.list, 0600)
 				}
 			}
 			hook := filepath.Join(root, "hook")
-			write(hook, strings.NewReplacer("/usr/sbin/quickstart", guard, "/sbin/block", native).Replace(string(hookContents)))
+			write(hook, strings.NewReplacer("/run/quickstart/storage-hotplug-skip.list", list, "/usr/sbin/quickstart", guard, "/sbin/block", native).Replace(string(hookContents)), 0600)
 			cmd := exec.Command("/bin/sh", "-c", `. "$1"`, "hook-test", hook)
-			guardExit := "0"
-			if tc.guard == "failed" {
-				guardExit = "7"
-			}
-			cmd.Env = append(os.Environ(), "ACTION="+tc.action, "TRACE="+trace, "GUARD_EXIT="+guardExit)
+			cmd.Env = append(os.Environ(), "ACTION="+tc.action, "DEVNAME="+tc.device, "TRACE="+trace)
 			output, err := cmd.CombinedOutput()
-			code := 0
 			if err != nil {
-				if exit, ok := err.(*exec.ExitError); ok {
-					code = exit.ExitCode()
-				} else {
-					t.Fatal(err)
-				}
+				t.Fatalf("hook failed: %v: %s", err, output)
 			}
 			actual, readErr := os.ReadFile(trace)
 			if readErr != nil && !os.IsNotExist(readErr) {
 				t.Fatal(readErr)
 			}
-			if code != tc.code || string(actual) != tc.want {
-				t.Fatalf("code=%d want=%d trace=%q want=%q output=%s", code, tc.code, actual, tc.want, output)
+			if string(actual) != tc.want {
+				t.Fatalf("trace=%q want=%q output=%s", actual, tc.want, output)
+			}
+		})
+	}
+}
+
+func TestPortMountHookUsesSameNamesBeforeMounting(t *testing.T) {
+	for _, tc := range []struct {
+		name, device, list, want string
+	}{
+		{"listed", "sdd1", "sdd1\n", ""},
+		{"other-device", "sdd10", "sdd1\n", "port:sdd10\n"},
+		{"no-list", "sdd1", "", "port:sdd1\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			root := t.TempDir()
+			list, port, trace := filepath.Join(root, "skip.list"), filepath.Join(root, "port"), filepath.Join(root, "trace")
+			if err := os.WriteFile(filepath.Join(root, "uci"), []byte("#!/bin/sh\necho 1\n"), 0700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(port, []byte("#!/bin/sh\nprintf 'port:%s\\n' \"$DEVNAME\" >> \"$TRACE\"\n"), 0700); err != nil {
+				t.Fatal(err)
+			}
+			if tc.list != "" {
+				if err := os.WriteFile(list, []byte(tc.list), 0600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			hook := filepath.Join(root, "hook")
+			source := strings.NewReplacer("/run/quickstart/storage-hotplug-skip.list", list, "/usr/libexec/blockmount.sh", port).Replace(string(portHookContents))
+			if err := os.WriteFile(hook, []byte(source), 0600); err != nil {
+				t.Fatal(err)
+			}
+			cmd := exec.Command("/bin/sh", "-c", `. "$1"`, "hook-test", hook)
+			cmd.Env = append(os.Environ(), "PATH="+root+":"+os.Getenv("PATH"), "ACTION=add", "DEVNAME="+tc.device, "TRACE="+trace)
+			output, err := cmd.CombinedOutput()
+			if err != nil {
+				t.Fatalf("port hook failed: %v: %s", err, output)
+			}
+			actual, readErr := os.ReadFile(trace)
+			if readErr != nil && !os.IsNotExist(readErr) {
+				t.Fatal(readErr)
+			}
+			if string(actual) != tc.want {
+				t.Fatalf("trace=%q want=%q output=%s", actual, tc.want, output)
+			}
+		})
+	}
+}
+
+func TestFenceHookAcknowledgesOnlyNewMatchingChange(t *testing.T) {
+	root := t.TempDir()
+	request, ack, hook := filepath.Join(root, "request"), filepath.Join(root, "ack"), filepath.Join(root, "hook")
+	source := strings.NewReplacer("/run/quickstart/storage-hotplug-fence.request", request, "/run/quickstart/storage-hotplug-fence.ack", ack).Replace(string(fenceHookContents))
+	if err := os.WriteFile(hook, []byte(source), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(request, []byte("sdd 100 abcdef\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct{ name, action, device, sequence, want string }{
+		{"old", "change", "sdd", "100", ""},
+		{"wrong-device", "change", "sde", "101", ""},
+		{"matching", "change", "sdd", "101", "abcdef\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_ = os.Remove(ack)
+			cmd := exec.Command("/bin/sh", "-c", `. "$1"`, "hook-test", hook)
+			cmd.Env = append(os.Environ(), "ACTION="+tc.action, "DEVNAME="+tc.device, "SEQNUM="+tc.sequence)
+			if output, err := cmd.CombinedOutput(); err != nil {
+				t.Fatalf("fence hook failed: %v: %s", err, output)
+			}
+			actual, err := os.ReadFile(ack)
+			if err != nil && !os.IsNotExist(err) {
+				t.Fatal(err)
+			}
+			if string(actual) != tc.want {
+				t.Fatalf("ack=%q want=%q", actual, tc.want)
 			}
 		})
 	}

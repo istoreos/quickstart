@@ -17,12 +17,12 @@ import (
 )
 
 type editorCoordinator interface {
-	BeginEditor(context.Context, []string) (context.Context, func(), error)
+	BeginEditor(context.Context, string, []string) (context.Context, func() error, error)
 }
 
 type editorExecutionKey struct{}
 
-func (System) BeginEditor(ctx context.Context, names []string) (context.Context, func(), error) {
+func (System) BeginEditor(ctx context.Context, parent string, names []string) (context.Context, func() error, error) {
 	if err := (hotplug.Native{}).Ready(ctx); err != nil {
 		return ctx, nil, err
 	}
@@ -30,7 +30,19 @@ func (System) BeginEditor(ctx context.Context, names []string) (context.Context,
 	if err != nil {
 		return ctx, nil, err
 	}
-	return context.WithValue(lease.WithAuxLock(ctx, f), editorExecutionKey{}, true), func() { f.Close() }, nil
+	token, err := hotplug.PublishSkipList(parent, names)
+	if err != nil {
+		f.Close()
+		return ctx, nil, err
+	}
+	return context.WithValue(lease.WithAuxLock(ctx, f), editorExecutionKey{}, true), func() error {
+		clearErr := hotplug.ClearSkipList(token)
+		closeErr := f.Close()
+		if clearErr != nil {
+			return clearErr
+		}
+		return closeErr
+	}, nil
 }
 
 type editorRun struct {
@@ -821,7 +833,7 @@ func (m *Service) ApplyEditor(ctx context.Context, plan execution.Plan, key, typ
 	} else if p.LegacyWholeDevice != nil || plan.Request.WholeDeviceReplacement != nil {
 		return execution.Task{}, errors.New("LEGACY_WHOLE_DEVICE_REVIEW_REQUIRED")
 	}
-	step := execution.Step{Name: "应用已确认的整份硬盘调整方案", Run: func(ctx context.Context) error {
+	step := execution.Step{Name: "应用已确认的整份硬盘调整方案", Run: func(ctx context.Context) (runErr error) {
 		coordinator, ok := m.provider.(editorCoordinator)
 		if !ok {
 			return errors.New("EDITOR_HOTPLUG_UNAVAILABLE")
@@ -844,11 +856,15 @@ func (m *Service) ApplyEditor(ctx context.Context, plan execution.Plan, key, typ
 				unique = append(unique, name)
 			}
 		}
-		ctx, release, err := coordinator.BeginEditor(ctx, unique)
+		ctx, release, err := coordinator.BeginEditor(ctx, filepath.Base(p.Parent.CurrentPath), unique)
 		if err != nil {
 			return err
 		}
-		defer release()
+		defer func() {
+			if err := release(); err != nil && runErr == nil {
+				runErr = err
+			}
+		}()
 		w := &editorRun{m: m, p: p, table: p.Before, expected: map[string]string{}, blocks: map[string]inventory.Resource{}, usage: append([]inventory.UsageFact(nil), p.Usage...)}
 		if p.BeforeMBR != nil {
 			w.table = *p.TargetGPT
