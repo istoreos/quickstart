@@ -346,7 +346,7 @@ func (w *editorRun) tables(ctx context.Context) error {
 					if r.CurrentPath != op.ExpectedPath || !strings.EqualFold(r.Identity.UUID, createdUUID) || !r.Identity.Reliable || r.ReadState != inventory.Fresh {
 						return false, errors.New("EDITOR_CREATED_NODE_MISMATCH")
 					}
-					if r.Filesystem != "" && r.Filesystem != "ext4" && !w.knownMBRResidual(s, op, r) {
+					if r.Filesystem != "" && r.Filesystem != "ext4" && !w.knownMBRResidual(s, op, r) && !w.knownBtrfsResidual(s, op, r) {
 						return false, errors.New("EDITOR_UNEXPECTED_SIGNATURE")
 					}
 					if fs, ok := filesystem(s, r); ok && !contains(op.OldUUIDs, fs.Identity.UUID) {
@@ -371,6 +371,12 @@ func (w *editorRun) tables(ctx context.Context) error {
 		block := w.blocks[op.ID]
 		if w.p.BeforeMBR != nil && block.Filesystem != "" && block.Filesystem != "ext4" {
 			_, block, err = w.clearMBRResidual(ctx, s, op, block)
+			if err != nil {
+				return err
+			}
+			w.blocks[op.ID] = block
+		} else if op.Residual != nil && op.Residual.Filesystem == "btrfs" {
+			_, block, err = w.clearBtrfsResidual(ctx, s, op, block)
 			if err != nil {
 				return err
 			}

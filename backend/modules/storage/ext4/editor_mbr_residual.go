@@ -56,8 +56,12 @@ func (w *editorRun) clearMBRResidual(ctx context.Context, s inventory.Snapshot, 
 	if err = clearer.ClearHeader(ctx, BlockIntent{Source: block, Request: req, Fingerprint: check.Fingerprint, GPTDigest: w.table.Digest, UsageRevision: s.UsageRevision}); err != nil {
 		return s, block, err
 	}
+	return w.finishClearedResidual(ctx, s, block)
+}
+
+func (w *editorRun) finishClearedResidual(ctx context.Context, s inventory.Snapshot, block inventory.Resource) (inventory.Snapshot, inventory.Resource, error) {
 	var current inventory.Snapshot
-	err = w.m.wait(ctx, "核对已确认旧数据签名清除结果", func(actual inventory.Snapshot) (bool, error) {
+	err := w.m.wait(ctx, "核对已确认旧数据签名清除结果", func(actual inventory.Snapshot) (bool, error) {
 		r, ok := actual.Resource(block.ID)
 		if !sourceFresh(actual, "blocks") || !ok || r.Identity != block.Identity || r.CurrentPath != block.CurrentPath {
 			return false, errors.New("EDITOR_RESIDUAL_SOURCE_CHANGED")

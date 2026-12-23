@@ -82,7 +82,7 @@ func normalizeEditorResiduals(residuals []EditorResidual, bounds []Bounds) (map[
 	byBounds := map[Bounds]EditorResidual{}
 	byUUID := map[string]bool{}
 	for _, residual := range residuals {
-		if residual.Filesystem != "ext4" || residual.UUID == "" || residual.Bounds.End < residual.Bounds.Start {
+		if (residual.Filesystem != "ext4" && residual.Filesystem != "btrfs") || residual.UUID == "" || residual.Bounds.End < residual.Bounds.Start || residual.Filesystem == "btrfs" && !dataFilesystemUUID("btrfs", residual.UUID) {
 			return nil, errors.New("EDITOR_RESIDUAL_UNSUPPORTED: 检测到尚未支持处理的旧文件系统签名")
 		}
 		if !allowed[residual.Bounds] {

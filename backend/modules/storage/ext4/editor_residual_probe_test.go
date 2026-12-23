@@ -6,8 +6,27 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 )
+
+func TestNormalizeEditorResidualsLimitsSupportedSignatures(t *testing.T) {
+	bound := Bounds{8192, 73727}
+	for _, filesystem := range []string{"ext4", "btrfs"} {
+		residual := EditorResidual{Bounds: bound, Filesystem: filesystem, UUID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}
+		if _, err := normalizeEditorResiduals([]EditorResidual{residual}, []Bounds{bound}); err != nil {
+			t.Fatal(filesystem, err)
+		}
+	}
+	for _, residual := range []EditorResidual{
+		{Bounds: bound, Filesystem: "xfs", UUID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"},
+		{Bounds: bound, Filesystem: "btrfs", UUID: "invalid"},
+	} {
+		if _, err := normalizeEditorResiduals([]EditorResidual{residual}, []Bounds{bound}); err == nil || !strings.Contains(err.Error(), "EDITOR_RESIDUAL_UNSUPPORTED") {
+			t.Fatal("unsupported residual accepted", residual, err)
+		}
+	}
+}
 
 func TestProbeFilesystemRangeFindsOnlyBoundedOffsetExt4(t *testing.T) {
 	if _, err := exec.LookPath("blkid"); err != nil {

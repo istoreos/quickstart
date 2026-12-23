@@ -119,6 +119,26 @@ func (p *layoutProvider) RunBlock(ctx context.Context, phase, tool string, inten
 			r.s.Resources[0].Revision = "disk-gpt"
 		}
 		p.freeRanges()
+	} else if tool == "clear-btrfs" {
+		if intent.Source.Filesystem != "btrfs" || intent.ClearFilesystemUUID == "" {
+			return errors.New("unverified Btrfs clear")
+		}
+		out := make([]inventory.Resource, 0, len(r.s.Resources))
+		for _, resource := range r.s.Resources {
+			if resource.Kind == "filesystem" && len(resource.Parents) == 1 && resource.Parents[0] == intent.Source.ID {
+				if resource.Identity.UUID != intent.ClearFilesystemUUID {
+					return errors.New("Btrfs UUID changed")
+				}
+				continue
+			}
+			if resource.ID == intent.Source.ID {
+				resource.Filesystem = ""
+				delete(resource.Details, "filesystemUUID")
+				resource.Revision = "cleared-btrfs"
+			}
+			out = append(out, resource)
+		}
+		r.s.Resources = out
 	} else if tool == "mkfs.ext4" || tool == "mkfs.btrfs" || tool == "mkfs.exfat" || tool == "format-ntfs" {
 		path := args[len(args)-1]
 		uuid := ""
@@ -556,6 +576,40 @@ func TestEditorReviewsOldExt4SignatureBeforeTwoPartitionWrite(t *testing.T) {
 	}
 }
 
+func TestEditorReviewsAndClearsOldBtrfsSignatureBeforeFormatting(t *testing.T) {
+	p, s, tasks, drafts := blankTwoCreatesFixture(t)
+	first := Bounds{8192, 73727}
+	uuid := "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+	p.residuals = map[Bounds]EditorResidual{first: {Bounds: first, Filesystem: "btrfs", UUID: uuid}}
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if preview.Confirmation == "" || preview.Operations[0].Residual == nil || preview.Operations[0].Residual.Filesystem != "btrfs" || len(p.calls) != 0 {
+		t.Fatal("Btrfs residual was not reviewed before writes", preview, p.calls)
+	}
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-btrfs-residual", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result := done(t, tasks, task.ID); result.State != "succeeded" {
+		t.Fatal(result, p.calls)
+	}
+	clear, format := -1, -1
+	for i, call := range p.calls {
+		if call == "clear-btrfs " {
+			clear = i
+		}
+		if strings.HasPrefix(call, "mkfs.ext4 ") {
+			format = i
+			break
+		}
+	}
+	if clear < 0 || format < 0 || clear >= format {
+		t.Fatal("Btrfs signature was not cleared before formatting", p.calls)
+	}
+}
+
 func TestEditorRejectsNewResidualBeforeFirstWrite(t *testing.T) {
 	p, s, tasks, drafts := blankTwoCreatesFixture(t)
 	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
@@ -581,26 +635,30 @@ func TestEditorRejectsNewResidualBeforeFirstWrite(t *testing.T) {
 }
 
 func TestEditorRejectsChangedReviewedResidualBeforeFstabOrDiskWrite(t *testing.T) {
-	p, s, tasks, drafts := blankTwoCreatesFixture(t)
-	first := Bounds{8192, 73727}
-	p.residuals = map[Bounds]EditorResidual{first: {Bounds: first, Filesystem: "ext4", UUID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}}
-	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
-	if err != nil {
-		t.Fatal(err)
-	}
-	delete(p.residuals, first)
-	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-reviewed-residual-changed", preview.Confirmation, true, true, "")
-	if err != nil {
-		t.Fatal(err)
-	}
-	result := done(t, tasks, task.ID)
-	for _, call := range p.calls {
-		if call == "policy false" || call == "fstab" || strings.HasPrefix(call, "parted ") || strings.HasPrefix(call, "mkfs.ext4 ") || strings.HasPrefix(call, "clear-header ") {
-			t.Fatalf("stale plan produced a side effect before residual rejection: %q; all calls: %#v", call, p.calls)
-		}
-	}
-	if result.State != "failed" || !strings.Contains(result.Steps[0].Error, "EDITOR_RESIDUAL_CHANGED") {
-		t.Fatal("changed reviewed residual was not rejected before every side effect", result, p.calls)
+	for _, filesystem := range []string{"ext4", "btrfs"} {
+		t.Run(filesystem, func(t *testing.T) {
+			p, s, tasks, drafts := blankTwoCreatesFixture(t)
+			first := Bounds{8192, 73727}
+			p.residuals = map[Bounds]EditorResidual{first: {Bounds: first, Filesystem: filesystem, UUID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}}
+			preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+			if err != nil {
+				t.Fatal(err)
+			}
+			p.residuals[first] = EditorResidual{Bounds: first, Filesystem: filesystem, UUID: "ffffffff-bbbb-cccc-dddd-eeeeeeeeeeee"}
+			task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-reviewed-residual-changed-"+filesystem, preview.Confirmation, true, true, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			result := done(t, tasks, task.ID)
+			for _, call := range p.calls {
+				if call == "policy false" || call == "fstab" || strings.HasPrefix(call, "parted ") || strings.HasPrefix(call, "mkfs.ext4 ") || strings.HasPrefix(call, "clear-header ") || strings.HasPrefix(call, "clear-btrfs ") {
+					t.Fatalf("stale plan produced a side effect before residual rejection: %q; all calls: %#v", call, p.calls)
+				}
+			}
+			if result.State != "failed" || !strings.Contains(result.Steps[0].Error, "EDITOR_RESIDUAL_CHANGED") {
+				t.Fatal("changed reviewed residual was not rejected before every side effect", result, p.calls)
+			}
+		})
 	}
 }
 

@@ -66,11 +66,14 @@ test('direct LightHost draft cannot be silently changed into a reservation',asyn
  response={...response,operations:[{...operation,purpose:'host-reserve',owner:undefined,partitionName:'LightHost reserved'}]};
  await assert.rejects(()=>client.previewDisk(ready,[draft]),/接入方案与所选用途不一致/);
 });
-test('client preserves only a bounded reviewed EXT4 residual',async()=>{
+test('client preserves only bounded reviewed EXT4 or Btrfs residuals',async()=>{
  const ready={signature:'unit-ready',expiresAt:'2099-01-01T00:00:00Z'},draft={id:'new',kind:'create',startSector:'8192',bytes:'33554432',alignmentMiB:4,noMount:true},uuid='aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
  const operation={...draft,bounds:{start:'8192',end:'73727'},number:1,expectedPath:'/dev/unit1',oldUUIDs:[uuid],dependsOn:[],purpose:'files',filesystem:'ext4',ext4Journal:true,residual:{bounds:{start:'8192',end:'73727'},filesystem:'ext4',uuid}},result={plan:{signature:'unit-plan',expiresAt:ready.expiresAt},confirmation:'unit-disk',initializeGPT:false,preserved:[],steps:[],operations:[operation]};
  const client=load('diskEditorClient',async()=>new Response(JSON.stringify({success:0,result})));
  assert.equal((await client.previewDisk(ready,[draft])).operations[0].residual.uuid,uuid);
+ const btrfs=structuredClone(result);btrfs.operations[0].residual.filesystem='btrfs';
+ const accepted=load('diskEditorClient',async()=>new Response(JSON.stringify({success:0,result:btrfs})));
+ assert.equal((await accepted.previewDisk(ready,[draft])).operations[0].residual.filesystem,'btrfs');
  for(const mutate of[r=>r.operations[0].residual.filesystem='ntfs',r=>r.operations[0].residual.bounds.end='73726',r=>r.operations[0].oldUUIDs=[]]){const copy=structuredClone(result);mutate(copy);const invalid=load('diskEditorClient',async()=>new Response(JSON.stringify({success:0,result:copy})));await assert.rejects(()=>invalid.previewDisk(ready,[draft]),/调整范围或操作数据不完整/)}
 });
 test('filesystem choices keep EXT4 first and gate each format by its own components',()=>{
@@ -97,7 +100,7 @@ test('terminal completion uses an explicit close disposition instead of a boolea
 
 test('residual overwrite remains explicit while EXT4 stays the recommended default',()=>{
  const quick=fs.readFileSync('web/src/storage/StorageFilePartition.vue','utf8'),editor=fs.readFileSync('web/src/storage/StorageDiskEditor.vue','utf8'),planner=fs.readFileSync('web/src/storage/StoragePartitionPlanner.vue','utf8');
- for(const source of[quick,editor])assert.match(source,/旧 EXT4 文件系统签名/);
+ assert.match(quick,/filesystemLabel\(preview\.operations\[0\]\.residual\?\.filesystem/);assert.match(editor,/旧 '\+residualFilesystems\+' 文件系统签名/);
  assert.match(quick,/typed\.value!==preview\.value\.confirmation/);assert.match(quick,/residualAck\.value/);
  assert.match(quick,/EXT4 日志（推荐）/);assert.match(editor,/fileFilesystem\.value='ext4'/);assert.match(planner,/filesystemLabel\(d\.filesystem\|\|'ext4'\)/);assert.match(planner,/启用 EXT4 日志（推荐）/);assert.match(planner,/新建分区数量快捷选择/);assert.match(planner,/v-for="n in \[1,2,3\]"/);assert.match(planner,/quickCount\(n\)/);
 });
