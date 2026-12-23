@@ -346,7 +346,7 @@ func (w *editorRun) tables(ctx context.Context) error {
 					if r.CurrentPath != op.ExpectedPath || !strings.EqualFold(r.Identity.UUID, createdUUID) || !r.Identity.Reliable || r.ReadState != inventory.Fresh {
 						return false, errors.New("EDITOR_CREATED_NODE_MISMATCH")
 					}
-					if r.Filesystem != "" && r.Filesystem != "ext4" && !w.knownMBRResidual(s, op, r) && !w.knownBtrfsResidual(s, op, r) {
+					if r.Filesystem != "" && !(w.p.BeforeMBR != nil && r.Filesystem == "ext4") && !w.knownMBRResidual(s, op, r) && !w.knownReviewedResidual(s, op, r) && !w.knownDeletedExt4(s, op, r) {
 						return false, errors.New("EDITOR_UNEXPECTED_SIGNATURE")
 					}
 					if fs, ok := filesystem(s, r); ok && !contains(op.OldUUIDs, fs.Identity.UUID) {

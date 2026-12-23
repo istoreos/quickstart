@@ -20,10 +20,11 @@ import (
 
 type layoutProvider struct {
 	*editorProvider
-	fail      string
-	wrongNode bool
-	residuals map[Bounds]EditorResidual
-	names     map[uint32]string
+	fail                   string
+	wrongNode              bool
+	omitResidualFilesystem bool
+	residuals              map[Bounds]EditorResidual
+	names                  map[uint32]string
 }
 
 func (p *layoutProvider) GPT(_ context.Context, _ inventory.Resource) (GPT, error) {
@@ -112,7 +113,9 @@ func (p *layoutProvider) RunBlock(ctx context.Context, phase, tool string, inten
 				part.Filesystem = residual.Filesystem
 				part.Details["filesystemUUID"] = residual.UUID
 				r.s.Resources[len(r.s.Resources)-1] = part
-				r.s.Resources = append(r.s.Resources, inventory.Resource{ID: "residual-" + fmt.Sprint(n), Kind: "filesystem", Name: residual.Filesystem, Filesystem: residual.Filesystem, CurrentPath: path, Parents: []string{part.ID}, Identity: inventory.Identity{Key: part.Identity.Key, UUID: residual.UUID, Reliable: true}, ReadState: inventory.Fresh, Revision: residual.UUID})
+				if !p.omitResidualFilesystem {
+					r.s.Resources = append(r.s.Resources, inventory.Resource{ID: "residual-" + fmt.Sprint(n), Kind: "filesystem", Name: residual.Filesystem, Filesystem: residual.Filesystem, CurrentPath: path, Parents: []string{part.ID}, Identity: inventory.Identity{Key: part.Identity.Key, UUID: residual.UUID, Reliable: true}, ReadState: inventory.Fresh, Revision: residual.UUID})
+				}
 			}
 		} else if strings.Contains(call, "mklabel") {
 			r.s.Resources[0].PartitionTable = "gpt"
@@ -607,6 +610,30 @@ func TestEditorReviewsAndClearsOldBtrfsSignatureBeforeFormatting(t *testing.T) {
 	}
 	if clear < 0 || format < 0 || clear >= format {
 		t.Fatal("Btrfs signature was not cleared before formatting", p.calls)
+	}
+}
+
+func TestEditorStopsWhenNewPartitionCannotVerifyReviewedExt4(t *testing.T) {
+	p, s, tasks, drafts := blankTwoCreatesFixture(t)
+	first := Bounds{8192, 73727}
+	p.residuals = map[Bounds]EditorResidual{first: {Bounds: first, Filesystem: "ext4", UUID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"}}
+	preview, err := s.PreflightEditor(context.Background(), editorPlan(t, s), drafts, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p.omitResidualFilesystem = true
+	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-unverified-ext4-residual", preview.Confirmation, true, true, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	result := done(t, tasks, task.ID)
+	if result.State != "failed" || len(result.Steps) == 0 || !strings.Contains(result.Steps[0].Error, "EDITOR_UNEXPECTED_SIGNATURE") {
+		t.Fatal("unverified old filesystem was accepted", result.Error, result.Steps, p.calls)
+	}
+	for _, call := range p.calls {
+		if strings.HasPrefix(call, "mkfs.") || strings.HasPrefix(call, "clear-header ") || strings.HasPrefix(call, "clear-btrfs ") {
+			t.Fatal("old filesystem was overwritten without identity proof", p.calls)
+		}
 	}
 }
 

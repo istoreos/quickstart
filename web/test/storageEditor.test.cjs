@@ -100,8 +100,10 @@ test('terminal completion uses an explicit close disposition instead of a boolea
 
 test('residual overwrite remains explicit while EXT4 stays the recommended default',()=>{
  const quick=fs.readFileSync('web/src/storage/StorageFilePartition.vue','utf8'),editor=fs.readFileSync('web/src/storage/StorageDiskEditor.vue','utf8'),planner=fs.readFileSync('web/src/storage/StoragePartitionPlanner.vue','utf8');
- assert.match(quick,/filesystemLabel\(preview\.operations\[0\]\.residual\?\.filesystem/);assert.match(editor,/旧 '\+residualFilesystems\+' 文件系统签名/);
- assert.match(quick,/typed\.value!==preview\.value\.confirmation/);assert.match(quick,/residualAck\.value/);
+ assert.match(quick,/filesystemLabel\(preview\.operations\[0\]\.residual\?\.filesystem/);assert.match(editor,/residualFilesystems\+' 文件系统/);
+ for(const source of[quick,editor])assert.match(source,/Quickstart 会自动清理，无需手动操作/);
+ assert.match(quick,/hasResidual\.value&&typed\.value!==preview\.value\.confirmation/);assert.doesNotMatch(quick,/residualAck/);
+ assert.match(editor,/destructive&&typed!==review\.confirmation\|\|!residualOnly&&!backupAck/);assert.match(editor,/v-if="!residualOnly" class="de-check"/);
  assert.match(quick,/EXT4 日志（推荐）/);assert.match(editor,/fileFilesystem\.value='ext4'/);assert.match(planner,/filesystemLabel\(d\.filesystem\|\|'ext4'\)/);assert.match(planner,/启用 EXT4 日志（推荐）/);assert.match(planner,/新建分区数量快捷选择/);assert.match(planner,/v-for="n in \[1,2,3\]"/);assert.match(planner,/quickCount\(n\)/);
 });
 
