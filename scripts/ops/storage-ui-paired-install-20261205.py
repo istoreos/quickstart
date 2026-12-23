@@ -62,7 +62,7 @@ def main():
         proof = json.loads((OUT.parent / relative).read_text())
         assert proof['status'].startswith('passed') and len(proof['checks']) == count
         assert proof['errors'] == proof['blocked'] == []
-    backend, guard, hook = BIN / 'quickstart.amd64', BIN / 'quickstart-storage-guard.amd64', Path('backend/modules/storage/hotplug/10-mount')
+    backend, guard, hook = BIN / 'quickstart.amd64', BIN / 'quickstart-storage-guard.amd64', Path('integration/istoreos-24.10/10-mount')
     assert sha(guard) == 'c3c04aa46da93c7107c795066ca65bd7809bb9d10487101a3a5b126436b5c0e8'
     version = subprocess.check_output([str(backend), 'version', '--more'], text=True).strip()
     assert SOURCE in version and 'dirty' not in version

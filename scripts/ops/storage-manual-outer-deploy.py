@@ -60,7 +60,7 @@ def main():
     archive = Q / 'r3/raid-ui-extra1/deploy/web.zip'
     service = Path('bin/storage-manual-20261205/artifact-r3/tree/etc/init.d/quickstart')
     gateway = Path('../nas-packages-luci-storage/luci/luci-app-quickstart/luasrc/controller/istore_backend.lua')
-    hook = Path('backend/modules/storage/hotplug/10-mount')
+    hook = Path('integration/istoreos-24.10/10-mount')
     assert sha(backend) == ('40164799c2fd03c128aeddccae00b18f69de097767f92d8bee8fba6a5fc5388e' if VOLUME_BOOT else 'f41bfc39bbf54fe12526a5d570cb745c37d276a1b9d37d4ae65beb70c426a877' if ONLINE_GROW else '7a2671fd3f13a3b2702c197baffb437355aef462b0e9e01ac57b4b72a489353f' if IDENTITY else (('8935ba3359f20b1f0b87beb0e7abdc39c9900f5c41248301ada93dab7ff8c317' if API_R2 else '28fd8cb441c60de932e98cb361159a21fcc73b20831f70ca156d9d7ff8817321') if API_MODE else verified['payloadOverrides']['usr/sbin/quickstart']))
     assert sha(guard) == ('2b45491fd5d89bb6e89977cfef0be06623edd0f038e70a6fef0a8e5d8401fac6' if VOLUME_BOOT else 'b3ced4370b49a04e295d4def53261fdd36862739aec70abbffe68a86b71c3999' if ONLINE_GROW else 'd1ebf5752a5a51e020d4c95d58cb04da389a440ad990e1d50d4c0a4d1b69ccd7' if IDENTITY else '5412e310121aeb05a6ec03fbe5d4b09d5bc4edc9c55a818252458e02cd2206d5')
     assert sha(archive) == web_proof['zipSHA256']

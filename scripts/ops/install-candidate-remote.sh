@@ -3,8 +3,8 @@ set -eu
 
 # This script runs on the OpenWrt target. Keep it dependency-light and pass
 # every deployment-specific value as a positional argument.
-[ "$#" -eq 16 ] || [ "$#" -eq 18 ] || [ "$#" -eq 19 ] || [ "$#" -eq 21 ] || {
-    echo "usage: $0 RELEASE_ID BINARY_TMP WEB_ZIP_TMP BINARY WEB_DIR TEMPLATE BACKUP_ROOT SERVICE BINARY_SHA INDEX_SHA EN_SHA ASSET_VERSION HEALTH_URL STAGE_ROOT HEALTH_ATTEMPTS CONFIG_ROOT [STYLE_SHA VENDOR_SHA [WEB_ONLY [HOOK_TMP HOOK_SHA]]]" >&2
+[ "$#" -eq 16 ] || [ "$#" -eq 18 ] || [ "$#" -eq 19 ] || {
+    echo "usage: $0 RELEASE_ID BINARY_TMP WEB_ZIP_TMP BINARY WEB_DIR TEMPLATE BACKUP_ROOT SERVICE BINARY_SHA INDEX_SHA EN_SHA ASSET_VERSION HEALTH_URL STAGE_ROOT HEALTH_ATTEMPTS CONFIG_ROOT [STYLE_SHA VENDOR_SHA [WEB_ONLY]]" >&2
     exit 2
 }
 
@@ -29,14 +29,6 @@ keep_path="${config_root%/}/lib/upgrade/keep.d/quickstart-state"
 expected_style_sha="${8:-}"
 expected_vendor_sha="${9:-}"
 web_only="${10:-0}"
-hook_tmp="${11:-}"
-expected_hook_sha="${12:-}"
-hook_path="${config_root%/}/etc/hotplug.d/block/10-mount"
-paired_hook=0
-if [ -n "$hook_tmp$expected_hook_sha" ]; then
-    [ "$web_only" = 0 ] && [ -n "$hook_tmp" ] && [ -n "$expected_hook_sha" ] || exit 2
-    paired_hook=1
-fi
 case "$web_only" in 0|1) ;; *) echo "invalid web-only mode" >&2; exit 2 ;; esac
 
 case "$release_id:$asset_version" in
@@ -83,10 +75,6 @@ restore_release() {
             "$remote_service" stop >/dev/null 2>&1 || true
             cp -p "${backup_dir}/quickstart" "$remote_binary" || true
             chmod 0755 "$remote_binary" 2>/dev/null || true
-            if [ "$paired_hook" = 1 ]; then
-                if [ -f "${backup_dir}/hook" ]; then cp -p "${backup_dir}/hook" "${hook_path}.quickstart-restore" && mv "${hook_path}.quickstart-restore" "$hook_path" || true
-                elif [ -f "${backup_dir}/hook.absent" ]; then rm -f "$hook_path"; fi
-            fi
         fi
         rm -rf "$remote_web_dir"
         cp -a "${backup_dir}/web" "$remote_web_dir" || true
@@ -170,16 +158,6 @@ actual_en_sha="$(sha256sum "${stage_web}/i18n/en.json" | cut -d ' ' -f1)"
 [ -z "$expected_style_sha" ] || [ "$(sha256sum "${stage_web}/style.css" | cut -d ' ' -f1)" = "$expected_style_sha" ]
 [ -z "$expected_vendor_sha" ] || [ "$(sha256sum "${stage_web}/vendor.js" | cut -d ' ' -f1)" = "$expected_vendor_sha" ]
 
-if [ "$paired_hook" = 1 ]; then
-    [ "$(sha256sum "$hook_tmp" | cut -d ' ' -f1)" = "$expected_hook_sha" ]
-    chmod 0755 "$binary_tmp"
-    [ "$("$binary_tmp" storage-guard hotplug-version)" = quickstart-block-hotplug-guard-v3 ]
-    grep -Fq '/usr/sbin/quickstart' "$hook_tmp"
-    grep -Fq 'storage-guard block-hotplug' "$hook_tmp"
-    # Reuse the service's no-symlink, ownership and permissions validator.
-    # A successful HTTP smoke check cannot prove storage writes are usable.
-    [ "$("$binary_tmp" storage-guard hotplug-install-check "$config_root")" = quickstart-block-hotplug-install-check-ok-v1 ]
-fi
 
 awk -v version="$asset_version" '
     {
@@ -209,9 +187,6 @@ awk -v version="$asset_version" '
 ' "$remote_template" >"$template_next"
 chmod 0644 "$template_next"
 
-if [ "$paired_hook" = 1 ]; then
-    if [ -f "$hook_path" ]; then cp -p "$hook_path" "${backup_dir}/hook"; else : >"${backup_dir}/hook.absent"; fi
-fi
 cp -p "$remote_binary" "${backup_dir}/quickstart"
 cp -a "$remote_web_dir" "${backup_dir}/web"
 cp -p "$remote_template" "${backup_dir}/main.htm"
@@ -235,12 +210,6 @@ if [ "$web_only" != 1 ]; then
     cp "$binary_tmp" "${remote_binary}.quickstart-next"
     chmod 0755 "${remote_binary}.quickstart-next"
     mv "${remote_binary}.quickstart-next" "$remote_binary"
-    if [ "$paired_hook" = 1 ]; then
-        mkdir -p "$(dirname "$hook_path")"
-        cp "$hook_tmp" "${hook_path}.quickstart-next"
-        chmod 0644 "${hook_path}.quickstart-next"
-        mv "${hook_path}.quickstart-next" "$hook_path"
-    fi
 fi
 mv "$remote_web_dir" "$previous_web"
 mv "$next_web" "$remote_web_dir"
@@ -281,10 +250,6 @@ grep -Fq "local asset_version = \"${asset_version}\"" "$remote_template"
 } >"${backup_dir}/config-sha.after"
 cmp "${backup_dir}/config-sha.before" "${backup_dir}/config-sha.after"
 
-if [ "$paired_hook" = 1 ]; then
-    [ "$(sha256sum "$hook_path" | cut -d ' ' -f1)" = "$expected_hook_sha" ]
-    [ "$("$remote_binary" storage-guard hotplug-ready "$config_root")" = quickstart-block-hotplug-ready-ok-v1 ]
-fi
 install_complete=1
 rollback_active=0
 rm -rf "$previous_web" "$stage_dir"

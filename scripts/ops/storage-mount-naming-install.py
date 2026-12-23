@@ -59,7 +59,7 @@ def main():
     assert old_hashes['/usr/libexec/quickstart-storage-guard'] == installed_manifest['quickstart-storage-guard.x86_64']
     assert m.remote('/usr/libexec/quickstart-storage-guard hotplug-install-check /').strip() == 'quickstart-block-hotplug-install-check-ok-v1'
     before_service = json.loads(m.remote(service))
-    backend, guard, hook = BIN / 'quickstart.amd64', BIN / 'quickstart-storage-guard.amd64', Path('backend/modules/storage/hotplug/10-mount')
+    backend, guard, hook = BIN / 'quickstart.amd64', BIN / 'quickstart-storage-guard.amd64', Path('integration/istoreos-24.10/10-mount')
     version = subprocess.check_output([str(backend), 'version', '--more'], text=True).strip()
     assert source in version and 'dirty' not in version
     before_manifest = m.remote('cat /usr/share/quickstart/MANIFEST')

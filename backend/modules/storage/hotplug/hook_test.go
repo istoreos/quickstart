@@ -8,6 +8,15 @@ import (
 	"testing"
 )
 
+func firmwareDemo(t *testing.T, name string) []byte {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "integration", "istoreos-24.10", name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return raw
+}
+
 // Run the real hook with task-owned commands; never invoke host block tools.
 func TestBlockMountHookUsesExactTemporaryNames(t *testing.T) {
 	for _, tc := range []struct {
@@ -46,7 +55,7 @@ func TestBlockMountHookUsesExactTemporaryNames(t *testing.T) {
 				}
 			}
 			hook := filepath.Join(root, "hook")
-			write(hook, strings.NewReplacer("/run/quickstart/storage-hotplug-skip.list", list, "/usr/sbin/quickstart", guard, "/sbin/block", native).Replace(string(hookContents)), 0600)
+			write(hook, strings.NewReplacer("/run/quickstart/storage-hotplug-skip.list", list, "/usr/sbin/quickstart", guard, "/sbin/block", native).Replace(string(firmwareDemo(t, "10-mount"))), 0600)
 			cmd := exec.Command("/bin/sh", "-c", `. "$1"`, "hook-test", hook)
 			cmd.Env = append(os.Environ(), "ACTION="+tc.action, "DEVNAME="+tc.device, "TRACE="+trace)
 			output, err := cmd.CombinedOutput()
@@ -87,7 +96,7 @@ func TestPortMountHookUsesSameNamesBeforeMounting(t *testing.T) {
 				}
 			}
 			hook := filepath.Join(root, "hook")
-			source := strings.NewReplacer("/run/quickstart/storage-hotplug-skip.list", list, "/usr/libexec/blockmount.sh", port).Replace(string(portHookContents))
+			source := strings.NewReplacer("/run/quickstart/storage-hotplug-skip.list", list, "/usr/libexec/blockmount.sh", port).Replace(string(firmwareDemo(t, "09-blockmount")))
 			if err := os.WriteFile(hook, []byte(source), 0600); err != nil {
 				t.Fatal(err)
 			}
@@ -108,10 +117,10 @@ func TestPortMountHookUsesSameNamesBeforeMounting(t *testing.T) {
 	}
 }
 
-func TestFenceHookAcknowledgesOnlyNewMatchingChange(t *testing.T) {
+func TestSystemMountDemoAcknowledgesOnlyNewMatchingChange(t *testing.T) {
 	root := t.TempDir()
 	request, ack, hook := filepath.Join(root, "request"), filepath.Join(root, "ack"), filepath.Join(root, "hook")
-	source := strings.NewReplacer("/run/quickstart/storage-hotplug-fence.request", request, "/run/quickstart/storage-hotplug-fence.ack", ack).Replace(string(fenceHookContents))
+	source := strings.NewReplacer("/run/quickstart/storage-hotplug-fence.request", request, "/run/quickstart/storage-hotplug-fence.ack", ack).Replace(string(firmwareDemo(t, "10-mount")))
 	if err := os.WriteFile(hook, []byte(source), 0700); err != nil {
 		t.Fatal(err)
 	}

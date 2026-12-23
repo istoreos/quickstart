@@ -1,0 +1,26 @@
+# quickstart-hotplug-skip-v2: shared temporary kernel-name scope and event fence.
+# Installed by block-mount in /etc/hotplug.d/block/10-mount.
+# Quickstart publishes only transient kernel names; the native mount path owns
+# every event that is not explicitly listed.
+if [ "$ACTION" = change ]; then
+    request=/run/quickstart/storage-hotplug-fence.request
+    if [ -f "$request" ] && [ ! -L "$request" ]; then
+        read -r device floor token < "$request"
+        case "$SEQNUM" in ''|*[!0-9]*) return 0 ;; esac
+        case "$floor" in ''|*[!0-9]*) return 0 ;; esac
+        case "$token" in ''|*[!0-9a-f]*) return 0 ;; esac
+        if [ "$DEVNAME" = "$device" ] && [ "$SEQNUM" -gt "$floor" ]; then
+            printf '%s\n' "$token" > /run/quickstart/storage-hotplug-fence.ack
+        fi
+    fi
+    return 0
+fi
+[ "$ACTION" = add -o "$ACTION" = remove ] || return 0
+skip_list=/run/quickstart/storage-hotplug-skip.list
+if [ -f "$skip_list" ] && [ ! -L "$skip_list" ] && grep -Fqx -- "$DEVNAME" "$skip_list"; then
+    return 0
+fi
+case "$DEVNAME" in
+    dm-*|loop*) /usr/sbin/quickstart storage-guard block-hotplug ;;
+    *) /sbin/block hotplug ;;
+esac

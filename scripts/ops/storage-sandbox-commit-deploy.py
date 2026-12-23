@@ -100,12 +100,12 @@ def main():
     try:
         fence()
         m.remote('umask 077\nmkdir ' + staging)
-        uploads = [(binary, 'backend'), (guard, 'guard'), (web, 'web.zip'), (Path('backend/modules/storage/hotplug/10-mount'), 'hook'), (Path('scripts/ops/install-candidate-remote.sh'), 'install.sh'), (inputs / 'service', 'service'), (inputs / 'gateway', 'gateway')]
+        uploads = [(binary, 'backend'), (guard, 'guard'), (web, 'web.zip'), (Path('integration/istoreos-24.10/10-mount'), 'hook'), (Path('scripts/ops/install-candidate-remote.sh'), 'install.sh'), (inputs / 'service', 'service'), (inputs / 'gateway', 'gateway')]
         for local, name in uploads:
             subprocess.run([*scp, str(local), 'root@127.0.0.1:' + staging + '/' + name], check=True, capture_output=True)
         fence()
         m.remote('set -eu\ncp -p /etc/init.d/quickstart ' + staging + '/service-before\ncp -p /usr/lib/lua/luci/controller/istore_backend.lua ' + staging + '/gateway-before\ncp ' + staging + '/service /etc/init.d/quickstart\nchmod 755 /etc/init.d/quickstart\ncp ' + staging + '/gateway /usr/lib/lua/luci/controller/istore_backend.lua\nchmod 644 /usr/lib/lua/luci/controller/istore_backend.lua\n/etc/init.d/quickstart enable\nchmod 755 ' + staging + '/install.sh')
-        argv = [staging + '/install.sh', release, staging + '/backend', staging + '/web.zip', '/usr/sbin/quickstart', '/www/luci-static/quickstart', '/usr/lib/lua/luci/view/quickstart/main.htm', '/tmp/quickstart-backups', '/etc/init.d/quickstart', sha(binary), hashes['index.js'], hashes['i18n/en.json'], release, 'unix:/var/run/quickstart/http.sock', '/tmp/quickstart-candidates', '5', '/', hashes['style.css'], hashes['vendor.js'], '0', staging + '/guard', staging + '/hook', sha(guard), sha(Path('backend/modules/storage/hotplug/10-mount'))]
+        argv = [staging + '/install.sh', release, staging + '/backend', staging + '/web.zip', '/usr/sbin/quickstart', '/www/luci-static/quickstart', '/usr/lib/lua/luci/view/quickstart/main.htm', '/tmp/quickstart-backups', '/etc/init.d/quickstart', sha(binary), hashes['index.js'], hashes['i18n/en.json'], release, 'unix:/var/run/quickstart/http.sock', '/tmp/quickstart-candidates', '5', '/', hashes['style.css'], hashes['vendor.js'], '0', staging + '/guard', staging + '/hook', sha(guard), sha(Path('integration/istoreos-24.10/10-mount'))]
         result = subprocess.run(m.SSH + [' '.join(map(shlex.quote, argv))], capture_output=True, text=True, timeout=120)
         (args.out / 'install.log').write_text(result.stdout + result.stderr)
         assert result.returncode == 0, 'installer failed; preserve backup and diagnostic evidence'

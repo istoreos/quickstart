@@ -46,14 +46,6 @@ log "release: ${release_stamp}"
 log "asset version: ${asset_version}"
 
 if [ "${DEPLOY_WEB_ONLY:-0}" != 1 ]; then copy_to_remote "$LOCAL_BINARY" "$REMOTE_TMP"; fi
-pair_args=""
-hook_sha=""
-if [ "${DEPLOY_WEB_ONLY:-0}" != 1 ]; then
-    test -f "$LOCAL_STORAGE_HOOK"
-    hook_sha="$(sha256sum "$LOCAL_STORAGE_HOOK" | cut -d ' ' -f1)"
-    copy_to_remote "$LOCAL_STORAGE_HOOK" "${REMOTE_TMP}.hook"
-    pair_args="'${REMOTE_TMP}.hook' '${hook_sha}'"
-fi
 copy_to_remote "$LOCAL_WEB_ZIP" "$REMOTE_WEB_ZIP"
 copy_to_remote "$LOCAL_REMOTE_INSTALLER" "$REMOTE_INSTALLER"
 
@@ -61,10 +53,10 @@ remote_shell "chmod 0755 '${REMOTE_INSTALLER}' && '${REMOTE_INSTALLER}' \
     '${release_stamp}' '${REMOTE_TMP}' '${REMOTE_WEB_ZIP}' '${REMOTE_BINARY}' \
     '${REMOTE_WEB_DIR}' '${REMOTE_TEMPLATE}' '${REMOTE_BACKUP_DIR}' '${REMOTE_SERVICE}' \
     '${local_sha}' '${index_sha}' '${en_sha}' '${asset_version}' '${REMOTE_HEALTH_URL}' \
-    '${REMOTE_STAGE_ROOT}' '5' '/' '${style_sha}' '${vendor_sha}' '${DEPLOY_WEB_ONLY:-0}' ${pair_args}"
+    '${REMOTE_STAGE_ROOT}' '5' '/' '${style_sha}' '${vendor_sha}' '${DEPLOY_WEB_ONLY:-0}'"
 
 remote_shell "rm -f '${REMOTE_INSTALLER}'"
 
 EXPECTED_BINARY_SHA="$local_sha" EXPECTED_INDEX_SHA="$index_sha" EXPECTED_EN_SHA="$en_sha" \
-    EXPECTED_HOOK_SHA="$hook_sha" EXPECTED_STYLE_SHA="$style_sha" EXPECTED_VENDOR_SHA="$vendor_sha" \
+    EXPECTED_STYLE_SHA="$style_sha" EXPECTED_VENDOR_SHA="$vendor_sha" \
     EXPECTED_ASSET_VERSION="$asset_version" "${SCRIPT_DIR}/verify.sh"

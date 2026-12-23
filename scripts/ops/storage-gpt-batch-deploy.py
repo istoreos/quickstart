@@ -96,7 +96,7 @@ def main():
         scp = ['scp', '-O', *m.SSH[1:]]
         scp[scp.index('-p')] = '-P'
         scp.pop()
-        hook = Path('backend/modules/storage/hotplug/10-mount')
+        hook = Path('integration/istoreos-24.10/10-mount')
         for local, name in [(backend, 'backend'), (guard, 'guard'), (Path(web['zip']), 'web.zip'), (hook, 'hook'), (Path('scripts/ops/install-candidate-remote.sh'), 'install.sh'), (platform / 'service', 'service'), (platform / 'gateway', 'gateway')]:
             subprocess.run([*scp, str(local), 'root@127.0.0.1:' + staging + '/' + name], capture_output=True, check=True)
         fence()

@@ -3,7 +3,6 @@ package hotplug
 import (
 	"bytes"
 	"context"
-	_ "embed"
 	"errors"
 	"fmt"
 	"io"
@@ -17,16 +16,11 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-// The installed hook must match the version checked before recovery writes.
-//
-//go:embed 10-mount
-var hookContents []byte
+// Firmware owns these scripts. Quickstart checks only the declared contract;
+// the reference implementation lives under integration/istoreos-24.10.
+const mountHookMarker = "# quickstart-hotplug-skip-v2:"
+const portHookMarker = "# quickstart-hotplug-skip-v1:"
 
-//go:embed 09-blockmount
-var portHookContents []byte
-
-//go:embed 09-quickstart
-var fenceHookContents []byte
 
 type Native struct{ Guard, HookPath string }
 
@@ -102,7 +96,7 @@ func (n Native) Ready(ctx context.Context) error {
 	if err != nil {
 		return errors.New("RECOVERY_HOTPLUG_PROBE_FAILED: 读取热插拔保护脚本失败，请核对存储与日志后重试；已有记录仍可查看")
 	}
-	if !bytes.Equal(raw, hookContents) {
+	if !bytes.HasPrefix(raw, []byte(mountHookMarker)) {
 		return errors.New("RECOVERY_HOTPLUG_HOOK_MISMATCH: 系统热插拔脚本版本不匹配，请安装配套保护组件；已有记录仍可查看")
 	}
 	// iStoreOS port mounting runs before block-mount's 10-mount hook. If it is
@@ -110,19 +104,11 @@ func (n Native) Ready(ctx context.Context) error {
 	portHook := filepath.Join(filepath.Dir(hook), "09-blockmount")
 	if err := trustedFile(portHook, 4096, false); err == nil {
 		raw, err = os.ReadFile(portHook)
-		if err != nil || !bytes.Equal(raw, portHookContents) {
+		if err != nil || !bytes.HasPrefix(raw, []byte(portHookMarker)) {
 			return errors.New("RECOVERY_HOTPLUG_PORT_HOOK_MISMATCH: 端口挂载脚本未支持分区编辑名单；已有记录仍可查看")
 		}
 	} else if !os.IsNotExist(err) {
 		return errors.New("RECOVERY_HOTPLUG_PORT_HOOK_UNTRUSTED: 端口挂载脚本或目录权限不可信；已有记录仍可查看")
-	}
-	fenceHook := filepath.Join(filepath.Dir(hook), "09-quickstart")
-	if err := trustedFile(fenceHook, 4096, true); err != nil {
-		return errors.New("RECOVERY_HOTPLUG_FENCE_HOOK_MISSING: 未安装配套的 Quickstart 热插拔事件确认脚本；已有记录仍可查看")
-	}
-	raw, err = os.ReadFile(fenceHook)
-	if err != nil || !bytes.Equal(raw, fenceHookContents) {
-		return errors.New("RECOVERY_HOTPLUG_FENCE_HOOK_MISMATCH: Quickstart 热插拔事件确认脚本版本不匹配；已有记录仍可查看")
 	}
 	probe, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
