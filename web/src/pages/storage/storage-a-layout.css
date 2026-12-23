@@ -217,6 +217,17 @@ body[theme=dark] .storage-workbench .storage-attention-entry{color:#ffd79a;borde
 @media(max-width:1050px) and (min-width:761px){.storage-volume-columns,.storage-workbench .storage-volume-row{grid-template-columns:minmax(115px,1.2fr) 80px 90px minmax(100px,1.2fr) 120px;gap:9px}}
 @media(max-width:760px){.storage-workbench .storage-volume-row{grid-template-columns:1fr 1fr;gap:16px 14px}.storage-volume-name{grid-column:1/-1}.volume-directory{grid-column:1/-1!important}.storage-volume-actions{grid-column:1/-1;justify-content:flex-end}.storage-volume-actions button,.storage-volume-actions>a,.storage-volume-actions>details>summary{min-height:44px}[data-storage-pools] .storage-pool-metrics>div{flex:1;display:grid;grid-template-columns:auto auto;padding:0 10px;gap:5px 8px}[data-storage-pools] .storage-pool-metrics progress{grid-column:1/-1;width:100%}}
 
+/* Keep the work area and disk filters in the same layout as the storage design. */
+.storage-workspace-surface{min-width:0;padding-bottom:24px;border:1px solid var(--storage-line);border-radius:12px;background:var(--storage-panel)}
+.storage-workspace-surface>.storage-workspace-bar{margin-bottom:0;border-radius:11px 11px 0 0;padding-inline:22px}
+.storage-workspace-surface>section>.storage-section-title{margin:26px 0 18px}
+.storage-device-filters{display:flex;align-items:center;flex-wrap:wrap;gap:12px 32px;margin:0 0 20px}
+.storage-device-filters .storage-loop-toggle{display:inline-flex;align-items:center;gap:7px;margin:0;white-space:nowrap;font-size:13px;cursor:pointer}
+.storage-device-filters .storage-loop-toggle input{width:16px;height:16px;margin:0;flex:none}
+.storage-workspace-surface .storage-partition-map{min-height:130px}
+@media(max-width:760px){.storage-workspace-surface>.storage-workspace-bar{padding-inline:5px}.storage-workspace-surface>section>.storage-section-title{margin:20px 0 14px}.storage-device-filters{gap:10px 20px}.storage-workspace-surface .storage-partition-map{min-height:96px}}
+@media(max-width:480px){.storage-device-filters{align-items:flex-start;flex-direction:column}.storage-device-filters .storage-loop-toggle{white-space:normal}}
+
 /* Match the volume detail drawer in the published storage interaction design. */
 .storage-workbench.storage-volume-detail-shade{background:#17203255}
 .storage-workbench .storage-volume-detail-drawer>header{padding:16px 20px 16px 24px}
