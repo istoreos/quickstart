@@ -7,35 +7,6 @@ import (
 	"testing"
 )
 
-func TestMBRResidualCannotClearUnknownUUIDTypeStartOrOrdinaryGPT(t *testing.T) {
-	for _, mode := range []string{"unknown-uuid", "unknown-type", "different-start", "ordinary-gpt"} {
-		t.Run(mode, func(t *testing.T) {
-			r, p, _, _, _ := mbrLayoutFixture(t, "vfat")
-			old, _ := p.MBR(context.Background(), r.s.Resources[0])
-			block := r.s.Resources[1]
-			op := EditorOperation{Kind: "create", Bounds: old.Partitions[0].Bounds, OldUUIDs: []string{r.s.Resources[2].Identity.UUID}}
-			w := &editorRun{p: EditorParameters{BeforeMBR: &old}}
-			if !w.knownMBRResidual(r.s, op, block) {
-				t.Fatal("known fixture was not recognized")
-			}
-			switch mode {
-			case "unknown-uuid":
-				r.s.Resources[2].Identity.UUID = "different"
-			case "unknown-type":
-				block.Filesystem = "crypto_LUKS"
-				r.s.Resources[2].Filesystem = "crypto_LUKS"
-			case "different-start":
-				op.Bounds.Start++
-			case "ordinary-gpt":
-				w.p.BeforeMBR = nil
-			}
-			if w.knownMBRResidual(r.s, op, block) {
-				t.Fatal("unreviewed residual permitted")
-			}
-		})
-	}
-}
-
 func TestMBRResidualCommandCannotFormatOrWriteOtherDisk(t *testing.T) {
 	ctx := context.WithValue(context.Background(), editorExecutionKey{}, true)
 	makeIntent := func() BlockIntent {

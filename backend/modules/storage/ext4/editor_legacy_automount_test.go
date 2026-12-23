@@ -42,6 +42,15 @@ type earlyMountProvider struct {
 	*batchEditorProvider
 	observation *earlyMountReader
 	residual    string
+	cleared     bool
+}
+
+func (p *earlyMountProvider) ClearEditorRange(ctx context.Context, intent EditorRangeClear) error {
+	if err := p.batchEditorProvider.ClearEditorRange(ctx, intent); err != nil {
+		return err
+	}
+	p.cleared = true
+	return nil
 }
 
 func (p *earlyMountProvider) EnsureNoAutoMount(ctx context.Context, uuid, target string) (bool, error) {
@@ -58,7 +67,7 @@ func (p *earlyMountProvider) RunBlock(ctx context.Context, phase, tool string, i
 	if err := p.batchEditorProvider.RunBlock(ctx, phase, tool, intent, args...); err != nil {
 		return err
 	}
-	if tool == "parted" && strings.Contains(strings.Join(args, " "), "mkpart") {
+	if tool == "parted" && strings.Contains(strings.Join(args, " "), "mkpart") && !p.cleared {
 		r := p.reader
 		r.mu.Lock()
 		for i := range r.s.Resources {

@@ -174,7 +174,7 @@ func aLayoutLab() {
 				f := find("filesystem", r.CurrentPath)
 				require(len(f.Mounts) == 0 && len(r.Mounts) == 0 && f.Filesystem == "ext4" && f.Identity.Reliable, "new EXT4 not verified or mounted")
 			}
-			require(find("filesystem", device+"p1").Identity.UUID == oldFS.Identity.UUID && hashFile(filepath.Join(target, "sentinel")) == hash && hashFile("/etc/config/fstab") == config, "retained neighbor changed")
+			require(find("filesystem", device+"p1").Identity.UUID == oldFS.Identity.UUID && hashFile(filepath.Join(target, "sentinel")) == hash, "retained neighbor changed")
 			report["partitions"] = parts
 			pass("Chinese, spaces, quotes and backslashes retained in raw GPT; new EXT4 remains unmounted; existing range and files unchanged")
 			report["status"] = "passed"

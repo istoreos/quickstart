@@ -294,6 +294,15 @@ func (m *Service) buildPhase(p Parameters, phase string) ([]execution.Step, erro
 				if op.Bounds.Start < table.First || op.Bounds.End > table.Last {
 					return errors.New("RANGE_CHANGED")
 				}
+				clearer, ok := m.provider.(interface {
+					ClearLayoutRange(context.Context, LayoutRangeClear) error
+				})
+				if !ok {
+					return errors.New("LAYOUT_RANGE_CLEAR_UNAVAILABLE")
+				}
+				if err = clearer.ClearLayoutRange(ctx, LayoutRangeClear{Disk: op.Parent, Bounds: op.Bounds, GPTDigest: table.Digest, OldUUIDs: op.OldUUIDs, Action: "ordinary-layout"}); err != nil {
+					return err
+				}
 				return m.partitionCommand(ctx, op, "创建指定扇区分区", state.before.Digest, "--script", "--align", "none", op.Parent.CurrentPath, "unit", "s", "mkpart", "quickstart", "ext4", fmt.Sprint(op.Bounds.Start)+"s", fmt.Sprint(op.Bounds.End)+"s")
 			})
 			add(label+"核对实际新分区与所有旁分区", func(ctx context.Context) error {

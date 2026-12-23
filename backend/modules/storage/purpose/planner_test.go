@@ -30,6 +30,10 @@ func (f *fixture) ClearHeader(context.Context, ext4.BlockIntent) error {
 	f.writes++
 	return errors.New("unexpected write")
 }
+func (f *fixture) ClearLayoutRange(context.Context, ext4.LayoutRangeClear) error {
+	f.writes++
+	return errors.New("unexpected write")
+}
 func (*fixture) ValidateFormat(context.Context, uint64) error       { return nil }
 func (*fixture) CheckMount(context.Context, ext4.MountIntent) error { return nil }
 func (f *fixture) Fstab(context.Context, string, string, bool) error {

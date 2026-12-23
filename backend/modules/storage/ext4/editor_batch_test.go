@@ -170,7 +170,7 @@ func TestEditorBatch128CompletesWithinNativeJournalBound(t *testing.T) {
 		}
 	}
 	raw, err := os.ReadFile(filepath.Join(dir, task.ID+".json"))
-	if err != nil || filesystems != 128 || len(p.calls) != 384 || len(raw) >= 512*1024 || len(task.Steps) >= 512 {
+	if err != nil || filesystems != 128 || len(p.calls) != 512 || len(raw) >= 512*1024 || len(task.Steps) >= 512 {
 		t.Fatalf("incomplete physical-call or journal proof: filesystems=%d calls=%d bytes=%d steps=%d error=%v", filesystems, len(p.calls), len(raw), len(task.Steps), err)
 	}
 	t.Logf("128 filesystem results, %d native effects, %d journal entries, %d durable bytes", len(p.calls), len(task.Steps), len(raw))

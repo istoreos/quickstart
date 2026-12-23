@@ -72,6 +72,7 @@ type Reader interface {
 type Blocks interface {
 	GPT(context.Context, inventory.Resource) (ext4.GPT, error)
 	RunBlock(context.Context, string, string, ext4.BlockIntent, ...string) error
+	ClearLayoutRange(context.Context, ext4.LayoutRangeClear) error
 	ClearHeader(context.Context, ext4.BlockIntent) error
 	ValidateFormat(context.Context, uint64) error
 	CheckMount(context.Context, ext4.MountIntent) error

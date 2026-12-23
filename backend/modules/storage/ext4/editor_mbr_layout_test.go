@@ -27,6 +27,14 @@ func (p *mbrLayoutProvider) EnsureNoAutoMountFilesystem(ctx context.Context, uui
 func (p *mbrLayoutProvider) BeginEditor(ctx context.Context, names []string) (context.Context, func(), error) {
 	return context.WithValue(ctx, editorExecutionKey{}, true), func() {}, nil
 }
+func (p *mbrLayoutProvider) ClearEditorRange(ctx context.Context, intent EditorRangeClear) error {
+	if err := p.layoutProvider.ClearEditorRange(ctx, intent); err != nil {
+		return err
+	}
+	p.residual = nil
+	p.effects = append(p.effects, "clear-range")
+	return nil
+}
 func (p *mbrLayoutProvider) RunBlock(ctx context.Context, phase, tool string, intent BlockIntent, args ...string) error {
 	if err := validateMBRCommand(ctx, tool, intent, args); err != nil {
 		return err
@@ -73,36 +81,6 @@ func (p *mbrLayoutProvider) RunBlock(ctx context.Context, phase, tool string, in
 	return nil
 }
 
-func (p *mbrLayoutProvider) ClearHeader(ctx context.Context, intent BlockIntent) error {
-	if err := validateFilesystemReplacementCommand(ctx, "clear-header", intent); err != nil {
-		return err
-	}
-	if err := verifyBlockScope(p.reader.Snapshot(ctx, true), intent); err != nil {
-		return err
-	}
-	if p.fail == "clear-header" {
-		return errors.New("injected clear-header")
-	}
-	p.reader.mu.Lock()
-	defer p.reader.mu.Unlock()
-	out := []inventory.Resource{}
-	for _, r := range p.reader.s.Resources {
-		if r.Kind == "filesystem" && len(r.Parents) == 1 && r.Parents[0] == intent.Source.ID {
-			continue
-		}
-		if r.ID == intent.Source.ID {
-			r.Filesystem = ""
-			delete(r.Details, "filesystemUUID")
-			r.Revision = "cleared-header"
-		}
-		out = append(out, r)
-	}
-	p.reader.s.Resources = out
-	p.effects = append(p.effects, "clear-header "+intent.Source.CurrentPath)
-	p.calls = append(p.calls, "clear-header")
-	return nil
-}
-
 func TestMBRLayoutHandlesOnlyVerifiedOldSignatureAtReusedGPTStart(t *testing.T) {
 	r, p, service, tasks, _ := mbrLayoutFixture(t, "vfat")
 	p.residual = &r.s.Resources[2]
@@ -128,8 +106,8 @@ func TestMBRLayoutHandlesOnlyVerifiedOldSignatureAtReusedGPTStart(t *testing.T) 
 	if result := done(t, tasks, task.ID); result.State != "succeeded" {
 		t.Fatalf("task state=%s error=%s steps=%+v effects=%v", result.State, result.Error, result.Steps, p.effects)
 	}
-	if len(p.effects) != 5 || !strings.HasPrefix(p.effects[3], "clear-header ") || !strings.HasPrefix(p.effects[4], "mkfs.ext4 ") {
-		t.Fatal("known residual did not use the original bounded clear then format", p.effects)
+	if len(p.effects) != 5 || p.effects[2] != "clear-range" || !strings.Contains(p.effects[3], "mkpart") || !strings.HasPrefix(p.effects[4], "mkfs.ext4 ") {
+		t.Fatal("known residual was not cleared before creating the new node", p.effects)
 	}
 }
 
@@ -163,7 +141,7 @@ func TestMBRLayoutClearsKnownVFATBeforeGuardedNameBoundary(t *testing.T) {
 	for _, step := range result.Steps {
 		reachedName = reachedName || strings.Contains(step.Error, "injected gpt-name")
 	}
-	if result.State != "failed" || !reachedName || len(p.effects) != 4 || !strings.HasPrefix(p.effects[3], "clear-header ") {
+	if result.State != "failed" || !reachedName || len(p.effects) != 4 || p.effects[2] != "clear-range" || !strings.Contains(p.effects[3], "mkpart") {
 		t.Fatalf("known residual must clear before the guarded name boundary; steps=%+v effects=%v", result.Steps, p.effects)
 	}
 	for _, call := range p.calls {
@@ -207,7 +185,7 @@ func TestMBRLayoutUsesOneOriginalTaskAndExistingGPTFilePhases(t *testing.T) {
 			if result := done(t, tasks, task.ID); result.State != "succeeded" {
 				t.Fatalf("task state=%s error=%s steps=%+v effects=%v", result.State, result.Error, result.Steps, p.effects)
 			}
-			if len(p.effects) != 4 || !strings.Contains(p.effects[0], " rm 1") || !strings.Contains(p.effects[1], "mklabel gpt") || !strings.Contains(p.effects[2], "mkpart") || !strings.HasPrefix(p.effects[3], "mkfs.ext4 ") {
+			if len(p.effects) != 5 || !strings.Contains(p.effects[0], " rm 1") || !strings.Contains(p.effects[1], "mklabel gpt") || p.effects[2] != "clear-range" || !strings.Contains(p.effects[3], "mkpart") || !strings.HasPrefix(p.effects[4], "mkfs.ext4 ") {
 				t.Fatal("wrong effect order", p.effects)
 			}
 			s := r.Snapshot(context.Background(), true)

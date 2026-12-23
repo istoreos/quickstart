@@ -319,6 +319,15 @@ func (w *editorRun) tables(ctx context.Context) error {
 		if err != nil || next != op.Number {
 			return errors.New("EDITOR_PARTITION_SLOT_CHANGED")
 		}
+		clearer, ok := w.m.provider.(interface {
+			ClearEditorRange(context.Context, EditorRangeClear) error
+		})
+		if !ok {
+			return errors.New("EDITOR_RANGE_CLEAR_UNAVAILABLE")
+		}
+		if err = clearer.ClearEditorRange(ctx, EditorRangeClear{Disk: w.p.Parent, Bounds: op.Bounds, GPTDigest: w.table.Digest, Expected: w.expectedRangeSignature(op)}); err != nil {
+			return err
+		}
 		if err = w.runTable(ctx, free, "--script", "--align", "none", w.p.Parent.CurrentPath, "unit", "s", "mkpart", "quickstart", "ext4", fmt.Sprint(op.Bounds.Start)+"s", fmt.Sprint(op.Bounds.End)+"s"); err != nil {
 			return err
 		}
@@ -346,10 +355,10 @@ func (w *editorRun) tables(ctx context.Context) error {
 					if r.CurrentPath != op.ExpectedPath || !strings.EqualFold(r.Identity.UUID, createdUUID) || !r.Identity.Reliable || r.ReadState != inventory.Fresh {
 						return false, errors.New("EDITOR_CREATED_NODE_MISMATCH")
 					}
-					if r.Filesystem != "" && !(w.p.BeforeMBR != nil && r.Filesystem == "ext4") && !w.knownMBRResidual(s, op, r) && !w.knownReviewedResidual(s, op, r) && !w.knownDeletedExt4(s, op, r) {
+					if r.Filesystem != "" {
 						return false, errors.New("EDITOR_UNEXPECTED_SIGNATURE")
 					}
-					if fs, ok := filesystem(s, r); ok && !contains(op.OldUUIDs, fs.Identity.UUID) {
+					if _, ok := filesystem(s, r); ok {
 						return false, errors.New("EDITOR_UNEXPECTED_FILESYSTEM")
 					}
 					w.blocks[op.ID] = r
@@ -364,23 +373,6 @@ func (w *editorRun) tables(ctx context.Context) error {
 		w.capture(observed, w.blocks[op.ID].ID)
 		if s, err = w.check(ctx, nil); err != nil {
 			return err
-		}
-		// A new GPT node can expose the exact old MBR data signature at
-		// its reused start. Clear only that signed residual before naming
-		// or owner metadata; those effects keep the ordinary erase guard.
-		block := w.blocks[op.ID]
-		if w.p.BeforeMBR != nil && block.Filesystem != "" && block.Filesystem != "ext4" {
-			_, block, err = w.clearMBRResidual(ctx, s, op, block)
-			if err != nil {
-				return err
-			}
-			w.blocks[op.ID] = block
-		} else if op.Residual != nil && op.Residual.Filesystem == "btrfs" {
-			_, block, err = w.clearBtrfsResidual(ctx, s, op, block)
-			if err != nil {
-				return err
-			}
-			w.blocks[op.ID] = block
 		}
 		if op.PartitionName != "" {
 			if err = w.runMetadata(ctx, w.blocks[op.ID], "gpt-name", fmt.Sprint(op.Number), op.PartitionName); err != nil {
@@ -473,10 +465,10 @@ func (w *editorRun) files(ctx context.Context) error {
 		if block.ID == "" {
 			return errors.New("EDITOR_NODE_MISSING")
 		}
-		if w.p.BeforeMBR != nil && block.Filesystem != "" && block.Filesystem != "ext4" {
-			s, block, err = w.clearMBRResidual(ctx, s, op, block)
-			if err != nil {
-				return err
+		if op.Kind == "create" {
+			_, hasFS := filesystem(s, block)
+			if block.Filesystem != "" || hasFS {
+				return errors.New("EDITOR_UNEXPECTED_SIGNATURE")
 			}
 		}
 		if op.Owner != nil {

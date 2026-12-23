@@ -23,7 +23,9 @@ type layoutProvider struct {
 	fail                   string
 	wrongNode              bool
 	omitResidualFilesystem bool
+	unexpectedAfterClear   *EditorResidual
 	residuals              map[Bounds]EditorResidual
+	removedResiduals       map[Bounds]EditorResidual
 	names                  map[uint32]string
 }
 
@@ -65,6 +67,28 @@ func (p *layoutProvider) EditorResiduals(_ context.Context, _ inventory.Resource
 func (p *layoutProvider) BeginEditor(ctx context.Context, names []string) (context.Context, func(), error) {
 	return ctx, func() {}, nil
 }
+func (p *layoutProvider) ClearEditorRange(ctx context.Context, intent EditorRangeClear) error {
+	p.calls = append(p.calls, "clear-range "+fmt.Sprint(intent.Bounds.Start)+"-"+fmt.Sprint(intent.Bounds.End))
+	table, err := p.GPT(ctx, intent.Disk)
+	if err != nil || table.Digest != intent.GPTDigest {
+		return errors.New("EDITOR_RANGE_CLEAR_GPT_CHANGED")
+	}
+	for _, part := range p.parts {
+		if overlaps(part, intent.Bounds) {
+			return errors.New("EDITOR_RANGE_CLEAR_PARTITION_OVERLAP")
+		}
+	}
+	residual, found := p.residuals[intent.Bounds]
+	if !found {
+		residual, found = p.removedResiduals[intent.Bounds]
+	}
+	if found != (intent.Expected != nil) || found && (residual.Filesystem != intent.Expected.Filesystem || !strings.EqualFold(residual.UUID, intent.Expected.UUID)) {
+		return errors.New("EDITOR_RANGE_CLEAR_SIGNATURE_CHANGED")
+	}
+	delete(p.residuals, intent.Bounds)
+	delete(p.removedResiduals, intent.Bounds)
+	return nil
+}
 func (p *layoutProvider) RunBlock(ctx context.Context, phase, tool string, intent BlockIntent, args ...string) error {
 	call := tool + " " + strings.Join(args, " ")
 	p.calls = append(p.calls, call)
@@ -77,13 +101,20 @@ func (p *layoutProvider) RunBlock(ctx context.Context, phase, tool string, inten
 	if tool == "parted" {
 		if strings.Contains(call, " rm ") {
 			n, _ := strconv.ParseUint(args[len(args)-1], 10, 32)
-			delete(p.parts, uint32(n))
 			removed := ""
 			for _, r := range r.s.Resources {
 				if r.Kind == "partition" && r.Details["partitionNumber"] == fmt.Sprint(n) {
 					removed = r.ID
+					if r.Filesystem != "" && r.Details["filesystemUUID"] != "" {
+						if p.removedResiduals == nil {
+							p.removedResiduals = map[Bounds]EditorResidual{}
+						}
+						bound := p.parts[uint32(n)]
+						p.removedResiduals[bound] = EditorResidual{Bounds: bound, Filesystem: r.Filesystem, UUID: r.Details["filesystemUUID"]}
+					}
 				}
 			}
+			delete(p.parts, uint32(n))
 			out := []inventory.Resource{}
 			for _, r := range r.s.Resources {
 				if r.ID != removed && !(len(r.Parents) == 1 && r.Parents[0] == removed) {
@@ -109,7 +140,11 @@ func (p *layoutProvider) RunBlock(ctx context.Context, phase, tool string, inten
 			bytes := fmt.Sprint((end - start + 1) * p.sector)
 			part := inventory.Resource{ID: fmt.Sprint("created-", n), Kind: "partition", Name: fmt.Sprint("testdisk", n), CurrentPath: path, Parents: []string{"disk"}, ReadState: inventory.Fresh, Revision: fmt.Sprint("created-v1-", n), Identity: inventory.Identity{Key: fmt.Sprint("part-", n), UUID: fmt.Sprintf("%08x-0000-0000-0000-000000000000", n), Reliable: true}, Capacity: inventory.Capacity{BlockBytes: &bytes}, Extent: ptrExtent(extent(Bounds{start, end}, p.sector)), Details: map[string]string{"majorMinor": fmt.Sprint("7:", n), "logicalSectorBytes": fmt.Sprint(p.sector), "partitionNumber": fmt.Sprint(n), "holdersState": "fresh", "kernelRangeState": "fresh", "kernelStart512": fmt.Sprint(start * p.sector / 512), "kernelLength512": fmt.Sprint((end - start + 1) * p.sector / 512)}}
 			r.s.Resources = append(r.s.Resources, part)
-			if residual, ok := p.residuals[Bounds{start, end}]; ok {
+			residual, ok := p.residuals[Bounds{start, end}]
+			if p.unexpectedAfterClear != nil && p.unexpectedAfterClear.Bounds == (Bounds{start, end}) {
+				residual, ok = *p.unexpectedAfterClear, true
+			}
+			if ok {
 				part.Filesystem = residual.Filesystem
 				part.Details["filesystemUUID"] = residual.UUID
 				r.s.Resources[len(r.s.Resources)-1] = part
@@ -598,18 +633,21 @@ func TestEditorReviewsAndClearsOldBtrfsSignatureBeforeFormatting(t *testing.T) {
 	if result := done(t, tasks, task.ID); result.State != "succeeded" {
 		t.Fatal(result, p.calls)
 	}
-	clear, format := -1, -1
+	clear, created, format := -1, -1, -1
 	for i, call := range p.calls {
-		if call == "clear-btrfs " {
+		if call == "clear-range 8192-73727" {
 			clear = i
+		}
+		if strings.Contains(call, " mkpart ") && created < 0 {
+			created = i
 		}
 		if strings.HasPrefix(call, "mkfs.ext4 ") {
 			format = i
 			break
 		}
 	}
-	if clear < 0 || format < 0 || clear >= format {
-		t.Fatal("Btrfs signature was not cleared before formatting", p.calls)
+	if clear < 0 || created < 0 || format < 0 || clear >= created || created >= format {
+		t.Fatal("Btrfs signature was not cleared before partition creation", p.calls)
 	}
 }
 
@@ -622,6 +660,7 @@ func TestEditorStopsWhenNewPartitionCannotVerifyReviewedExt4(t *testing.T) {
 		t.Fatal(err)
 	}
 	p.omitResidualFilesystem = true
+	p.unexpectedAfterClear = &EditorResidual{Bounds: first, Filesystem: "ext4", UUID: p.residuals[first].UUID}
 	task, err := s.ApplyEditor(context.Background(), preview.Plan, "editor-unverified-ext4-residual", preview.Confirmation, true, true, "")
 	if err != nil {
 		t.Fatal(err)

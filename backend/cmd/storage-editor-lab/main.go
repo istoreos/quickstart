@@ -83,7 +83,7 @@ func main() {
 		must(fmt.Errorf("unexpected loop result"))
 	}
 	// Fixture setup only. Product operations below use the production service.
-	command(ctx, "parted", "--script", device, "mklabel", "gpt", "mkpart", "quickstart", "ext4", "1MiB", "65MiB")
+	command(ctx, "parted", "--script", device, "mklabel", "gpt", "mkpart", "quickstart", "ext4", "4MiB", "68MiB")
 	part := device + "p1"
 	command(ctx, "mkfs.ext4", "-F", part)
 	target := "/mnt/quickstart-" + name
@@ -136,8 +136,8 @@ func main() {
 	block := find("partition", part)
 	preview, err := service.PreflightEditor(ctx, *status.Ready, []ext4.EditorDraft{
 		{ID: "old", Kind: "delete", ResourceID: block.ID},
-		{ID: "first", Kind: "create", StartSector: "2048", Bytes: "33554432", MountPoint: target + "-first"},
-		{ID: "second", Kind: "create", StartSector: "67584", Bytes: "16777216", MountPoint: target + "-second"},
+		{ID: "first", Kind: "create", StartSector: "8192", Bytes: "33554432", MountPoint: target + "-first"},
+		{ID: "second", Kind: "create", StartSector: "73728", Bytes: "16777216", MountPoint: target + "-second"},
 	}, true)
 	must(err)
 	afterGPT, err := (ext4.System{}).GPT(ctx, find("disk", device))

@@ -329,6 +329,9 @@ func (w *layoutRun) createPartition(ctx context.Context, part Part) error {
 	if part.Bounds.Start < w.p.Clear.Start || part.Bounds.End > w.p.Clear.End {
 		return errors.New("PURPOSE_WRITE_OUTSIDE_APPROVED_RANGE")
 	}
+	if err = w.service.blocks.ClearLayoutRange(ctx, ext4.LayoutRangeClear{Disk: w.p.Parent, Bounds: part.Bounds, GPTDigest: w.table.Digest, OldUUIDs: w.p.OldUUIDs, Action: "purpose-layout"}); err != nil {
+		return err
+	}
 	args := []string{"--script", "--align", "none", w.p.Parent.CurrentPath, "unit", "s", "mkpart", part.Name, "ext4", fmt.Sprint(part.Bounds.Start) + "s", fmt.Sprint(part.Bounds.End) + "s"}
 	if err = w.runParted(ctx, "在确认范围创建用途分区", target, args...); err != nil {
 		return err

@@ -238,6 +238,13 @@ func (p *fakeProvider) GPT(context.Context, inventory.Resource) (GPT, error) {
 	image := gptImage(p.sector, 128*1024*1024, p.parts)
 	return readGPT(image, p.sector, 128*1024*1024)
 }
+func (p *fakeProvider) ClearLayoutRange(_ context.Context, intent LayoutRangeClear) error {
+	if intent.Action != "ordinary-layout" || intent.GPTDigest == "" || intent.Disk.ID != "disk" {
+		return errors.New("invalid range clear")
+	}
+	p.calls = append(p.calls, "clear-range")
+	return nil
+}
 func (p *fakeProvider) CheckMount(context.Context, MountIntent) error { return nil }
 func (p *fakeProvider) Mount(ctx context.Context, r inventory.Resource, path string) error {
 	p.calls = append(p.calls, "mount")
@@ -358,6 +365,18 @@ func TestWholeDiskPlanFailureRetainsNewPartitionAndNeverMounts(t *testing.T) {
 	result := done(t, tasks, task.ID)
 	if result.State != "failed" || strings.Contains(strings.Join(p.calls, " "), "mount") || p.fileData != "partially overwritten" {
 		t.Fatal(result, p.calls, p.fileData)
+	}
+	clear, create := -1, -1
+	for i, call := range p.calls {
+		if call == "clear-range" {
+			clear = i
+		}
+		if strings.Contains(call, " mkpart ") {
+			create = i
+		}
+	}
+	if clear < 0 || create < 0 || clear >= create {
+		t.Fatal("new partition became visible before the signed range was cleared", p.calls)
 	}
 	found := false
 	for _, r := range result.ObservedResources {
