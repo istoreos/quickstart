@@ -93,7 +93,7 @@ func (m *Service) checkInitial(ctx context.Context, op Operation) error {
 			return errors.New("GPT_CHANGED: 分区表已改变，请重新预检")
 		}
 	}
-	if op.Kind != "unmount" && op.MountPoint != "" {
+	if op.Kind != "unmount" && op.Kind != "unmount-filesystem" && op.MountPoint != "" {
 		if err := writeguard.ValidateMountDestination(snapshot, r.CurrentPath, op.MountPoint); err != nil {
 			return err
 		}
@@ -176,7 +176,7 @@ func (m *Service) buildPhase(p Parameters, phase string) ([]execution.Step, erro
 		state := state
 		op := state.op
 		label := op.Resource.Name + " · "
-		if op.Kind == "unmount" {
+		if op.Kind == "unmount" || op.Kind == "unmount-filesystem" {
 			add(label+"卸载文件系统（保留开机配置）", func(ctx context.Context) error {
 				if err := m.checkInitial(ctx, op); err != nil {
 					return err
@@ -208,7 +208,7 @@ func (m *Service) buildPhase(p Parameters, phase string) ([]execution.Step, erro
 			})
 			continue
 		}
-		if op.Kind != "mount-existing-ext4" && len(op.OldUUIDs) > 0 {
+		if op.Kind != "mount-existing-ext4" && op.Kind != "mount-existing-filesystem" && len(op.OldUUIDs) > 0 {
 			add(label+"停用将被替换的UUID开机挂载项", func(ctx context.Context) error {
 				if err := m.checkInitial(ctx, op); err != nil {
 					return err
@@ -322,7 +322,7 @@ func (m *Service) buildPhase(p Parameters, phase string) ([]execution.Step, erro
 				})
 			})
 		}
-		if op.Kind != "mount-existing-ext4" {
+		if op.Kind != "mount-existing-ext4" && op.Kind != "mount-existing-filesystem" {
 			add(label+"格式化已确认文件区为EXT4", func(ctx context.Context) error {
 				snapshot, err := m.currentParent(ctx, op)
 				if err != nil {
@@ -387,14 +387,18 @@ func (m *Service) buildPhase(p Parameters, phase string) ([]execution.Step, erro
 				return m.provider.RunBlock(ctx, "EXT4格式化", "mkfs.ext4", BlockIntent{Source: current, Request: request, Fingerprint: check.Fingerprint, GPTDigest: verifiedGPTDigest, UsageRevision: op.UsageRevision}, args...)
 			})
 		}
-		add(label+"核实EXT4类型与预期UUID", func(ctx context.Context) error {
-			return m.wait(ctx, "等待真实EXT4 UUID", func(s inventory.Snapshot) (bool, error) {
+		expectedFilesystem := "ext4"
+		if op.Kind == "mount-existing-filesystem" {
+			expectedFilesystem = op.FilesystemBinding.Filesystem
+		}
+		add(label+"核实文件系统类型与预期UUID", func(ctx context.Context) error {
+			return m.wait(ctx, "等待真实文件系统 UUID", func(s inventory.Snapshot) (bool, error) {
 				block, ok := s.Resource(state.block.ID)
 				if !ok {
 					return false, nil
 				}
 				fs, ok := filesystem(s, block)
-				if !ok || fs.Filesystem != "ext4" || fs.Identity.UUID != op.FSUUID {
+				if !ok || fs.Filesystem != expectedFilesystem || !strings.EqualFold(fs.Identity.UUID, op.FSUUID) {
 					return false, nil
 				}
 				if op.FilesystemBinding != nil {
@@ -419,7 +423,10 @@ func (m *Service) buildPhase(p Parameters, phase string) ([]execution.Step, erro
 			if err = writeguard.ValidateMountDestination(snapshot, state.block.CurrentPath, op.MountPoint); err != nil {
 				return err
 			}
-			guard := writeguard.Request{Action: "ordinary-ext4", Targets: []writeguard.Target{{ID: state.block.ID, Mode: "mount"}}, Capabilities: []string{"mount"}}
+			guard := writeguard.Request{Action: ordinaryAction(op), Targets: []writeguard.Target{{ID: state.block.ID, Mode: "mount"}}, Capabilities: []string{"mount"}}
+			if op.Kind == "mount-existing-filesystem" {
+				guard.Capabilities = append(guard.Capabilities, "mount:"+op.FilesystemBinding.Filesystem)
+			}
 			if op.FilesystemBinding != nil {
 				guard.MountBindings = map[string]writeguard.FilesystemBinding{state.block.ID: *op.FilesystemBinding}
 			}
@@ -438,6 +445,13 @@ func (m *Service) buildPhase(p Parameters, phase string) ([]execution.Step, erro
 			}
 			if err = m.provider.CheckMount(ctx, MountIntent{UUID: op.FSUUID, Source: state.block.CurrentPath, Target: op.MountPoint, ReplacedUUIDs: op.OldUUIDs, Mounted: false, RestoreOnly: hasApps(snapshot, state.block)}); err != nil {
 				return err
+			}
+			if op.Kind == "mount-existing-filesystem" {
+				mounter, ok := m.provider.(existingFilesystemMounter)
+				if !ok {
+					return errors.New("FILESYSTEM_MOUNT_UNAVAILABLE")
+				}
+				return mounter.MountExistingFilesystem(ctx, state.block, op.MountPoint, *op.FilesystemBinding)
 			}
 			if op.FilesystemBinding != nil {
 				return m.provider.MountFilesystem(ctx, state.block, op.MountPoint, *op.FilesystemBinding)
@@ -467,6 +481,17 @@ func (m *Service) buildPhase(p Parameters, phase string) ([]execution.Step, erro
 				return false, nil
 			}); err != nil {
 				return err
+			}
+			if op.Kind == "mount-existing-filesystem" {
+				policy, ok := m.provider.(editorFilesystemMountPolicy)
+				if !ok {
+					return errors.New("FILESYSTEM_POLICY_UNAVAILABLE")
+				}
+				automatic := op.AutoMount == nil || *op.AutoMount
+				if err := policy.ConfigureFilesystemMount(ctx, op.FSUUID, op.MountPoint, automatic, op.FilesystemBinding.Filesystem); err != nil {
+					return err
+				}
+				return policy.CheckFilesystemFstabMode(ctx, op.FSUUID, op.MountPoint, automatic, op.FilesystemBinding.Filesystem)
 			}
 			return m.saveMountPolicy(ctx, op.FSUUID, op.MountPoint, op.AutoMount)
 		})
@@ -499,16 +524,23 @@ func (m *Service) partitionCommand(ctx context.Context, op Operation, phase, exp
 	return m.provider.RunBlock(ctx, phase, "parted", BlockIntent{Source: current, Request: request, Fingerprint: check.Fingerprint, GPTDigest: expectedGPT}, args...)
 }
 
+func ordinaryAction(op Operation) string {
+	if dataMountKind(op.Kind) {
+		return "ordinary-filesystem"
+	}
+	return "ordinary-ext4"
+}
+
 func ordinaryGuard(op Operation) writeguard.Request {
 	mode := "erase"
-	if op.Kind == "mount-existing-ext4" {
+	if op.Kind == "mount-existing-ext4" || op.Kind == "mount-existing-filesystem" {
 		mode = "mount"
 	}
-	if op.Kind == "unmount" {
+	if op.Kind == "unmount" || op.Kind == "unmount-filesystem" {
 		mode = "unmount"
 	}
 	caps := []string{}
-	if op.Kind != "delete-unused-partition" && op.Kind != "unmount" && op.Kind != "mount-existing-ext4" {
+	if op.Kind != "delete-unused-partition" && op.Kind != "unmount" && op.Kind != "unmount-filesystem" && op.Kind != "mount-existing-ext4" && op.Kind != "mount-existing-filesystem" {
 		caps = append(caps, "ext4")
 	}
 	if op.Kind == "prepare-ext4-disk" || op.Kind == "create-ext4-in-range" || op.Kind == "delete-unused-partition" {
@@ -516,14 +548,17 @@ func ordinaryGuard(op Operation) writeguard.Request {
 	}
 	if op.MountPoint != "" {
 		caps = append(caps, "mount")
-		if op.EditorMBR == nil {
+		if op.EditorMBR == nil && !dataMountKind(op.Kind) {
 			caps = append(caps, "ext4-mount")
 		}
 	}
-	if op.Kind != "unmount" && op.MountPoint != "" {
+	if op.Kind == "mount-existing-filesystem" {
+		caps = append(caps, "mount:"+op.FilesystemBinding.Filesystem)
+	}
+	if op.Kind != "unmount" && op.Kind != "unmount-filesystem" && op.MountPoint != "" {
 		caps = append(caps, "persistent-mount")
 	}
-	request := writeguard.Request{Action: "ordinary-ext4", Targets: []writeguard.Target{{ID: op.Resource.ID, Mode: mode}}, Capabilities: caps}
+	request := writeguard.Request{Action: ordinaryAction(op), Targets: []writeguard.Target{{ID: op.Resource.ID, Mode: mode}}, Capabilities: caps}
 	request.MBRRebuild = op.EditorMBR
 	if op.FilesystemBinding != nil {
 		request.MountBindings = map[string]writeguard.FilesystemBinding{op.Resource.ID: *op.FilesystemBinding}
@@ -549,6 +584,9 @@ func verifyFilesystemInstance(s inventory.Snapshot, op Operation) error {
 func operationFilesystemBinding(s inventory.Snapshot, op Operation) (writeguard.FilesystemBinding, error) {
 	if op.EditorMBR != nil && op.Kind == "unmount" {
 		return writeguard.BindMBRFilesystem(s, op.Resource.ID)
+	}
+	if dataMountKind(op.Kind) {
+		return writeguard.BindDataFilesystem(s, op.Resource.ID)
 	}
 	return writeguard.BindFilesystem(s, op.Resource.ID)
 }

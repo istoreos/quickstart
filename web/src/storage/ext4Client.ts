@@ -1,4 +1,4 @@
-export type Ext4Kind = 'mount-existing-ext4' | 'unmount' | 'format-ext4' | 'prepare-ext4-disk' | 'create-ext4-in-range' | 'delete-unused-partition'
+export type Ext4Kind = 'mount-existing-ext4' | 'unmount' | 'mount-existing-filesystem' | 'unmount-filesystem' | 'format-ext4' | 'prepare-ext4-disk' | 'create-ext4-in-range' | 'delete-unused-partition'
 export interface Ext4Draft { kind: Ext4Kind; resourceId: string; mountPoint?: string; autoMount?: boolean; formatOnly?: boolean }
 export interface Ext4Impact { resourceId:string; identity:{key:string;reliable:boolean;wwn?:string;serial?:string};model:string; name:string; path:string; effect:string; range:{startSector:string;lengthSectors:string;logicalSectorBytes:string}; metadata:{startSector:string;lengthSectors:string;logicalSectorBytes:string}[]; preserved:string[] }
 export interface Ext4Preview { plan:Record<string,unknown>; impacts:Ext4Impact[]; steps:string[]; confirmation:string }
@@ -43,5 +43,13 @@ export async function applyEXT4(preview:Ext4Preview,key:string,confirmation:stri
 export function verifyExistingMountPreview(preview:Ext4Preview,expected:{resourceId:string;fsUUID:string;mountPoint:string;autoMount:boolean}){
  const request=preview.plan.request as {action?:string;parameters?:{operations?:{kind?:string;resource?:{id?:string};fsUUID?:string;mountPoint?:string;autoMount?:boolean}[]}}|undefined,ops=request?.parameters?.operations,op=ops?.[0]
  if(request?.action!=='ordinary-ext4'||!Array.isArray(ops)||ops.length!==1||op?.kind!=='mount-existing-ext4'||op.resource?.id!==expected.resourceId||!expected.fsUUID||op.fsUUID!==expected.fsUUID||op.mountPoint!==expected.mountPoint||op.autoMount!==undefined&&typeof op.autoMount!=='boolean'||(op.autoMount!==false)!==expected.autoMount)throw new Error('挂载计划的原文件系统、目录或开机策略未核实，请返回核对。')
+ return preview
+}
+
+export function verifyDataFilesystemPreview(preview:Ext4Preview,expected:{resourceId:string;filesystem:'btrfs'|'exfat'|'ntfs';fsUUID:string;operation:'mount'|'unmount';mountPoint:string;autoMount?:boolean}){
+ const request=preview.plan.request as {action?:string;targets?:{id:string;mode:string}[];capabilities?:string[];mountBindings?:Record<string,{filesystem?:string;UUID?:string}>;parameters?:{operations?:{kind?:string;resource?:{id?:string};fsUUID?:string;mountPoint?:string;autoMount?:boolean;filesystemBinding?:{filesystem?:string;UUID?:string}}[]}}|undefined
+ const ops=request?.parameters?.operations,op=ops?.[0],binding=request?.mountBindings?.[expected.resourceId]
+ const kind=expected.operation==='mount'?'mount-existing-filesystem':'unmount-filesystem'
+ if(request?.action!=='ordinary-filesystem'||!Array.isArray(ops)||ops.length!==1||op?.kind!==kind||op.resource?.id!==expected.resourceId||!expected.fsUUID||op.fsUUID?.toLowerCase()!==expected.fsUUID.toLowerCase()||op.mountPoint!==expected.mountPoint||op.filesystemBinding?.filesystem!==expected.filesystem||op.filesystemBinding?.UUID?.toLowerCase()!==expected.fsUUID.toLowerCase()||binding?.filesystem!==expected.filesystem||binding?.UUID?.toLowerCase()!==expected.fsUUID.toLowerCase()||!Array.isArray(request.targets)||request.targets.length!==1||request.targets[0]?.id!==expected.resourceId||request.targets[0]?.mode!==expected.operation||!request.capabilities?.includes('mount')||expected.operation==='mount'&&(!request.capabilities.includes('mount:'+expected.filesystem)||!request.capabilities.includes('persistent-mount')||(op.autoMount!==false)!==expected.autoMount)||expected.operation==='unmount'&&op.autoMount!==undefined)throw new Error('计划的文件系统、来源或挂载位置与本次选择不一致，请重新核对。')
  return preview
 }

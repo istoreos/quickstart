@@ -3,7 +3,14 @@ package ext4
 import (
 	"context"
 	"errors"
+
+	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
+	"github.com/istoreos/quickstart/backend/modules/storage/writeguard"
 )
+
+type existingFilesystemMounter interface {
+	MountExistingFilesystem(context.Context, inventory.Resource, string, writeguard.FilesystemBinding) error
+}
 
 // ConfigureMount is the existing complete UUID policy writer shared with LVM.
 // The legacy Fstab(false) only disables existing entries; it cannot establish

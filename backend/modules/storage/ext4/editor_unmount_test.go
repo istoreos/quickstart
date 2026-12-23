@@ -95,6 +95,38 @@ func preparationFixture(t *testing.T) (*fakeReader, *preparationProvider, *Servi
 	return r, p, s, tasks, dir, fixture.DiskID
 }
 
+func TestEditorOffersIndividualDataFilesystemUnmountInMixedLayout(t *testing.T) {
+	r, p, service, _, _, diskID := preparationFixture(t)
+	partID := ""
+	for i := range r.s.Resources {
+		fs := &r.s.Resources[i]
+		if fs.Kind != "filesystem" || len(fs.Parents) != 1 {
+			continue
+		}
+		partID = fs.Parents[0]
+		fs.Filesystem = "exfat"
+		fs.Identity.UUID = "ABCD-1234"
+		for j := range r.s.Resources {
+			if r.s.Resources[j].ID == partID {
+				r.s.Resources[j].Filesystem = "exfat"
+				r.s.Resources[j].Details["filesystemUUID"] = "ABCD-1234"
+			}
+		}
+		break
+	}
+	if partID == "" {
+		t.Fatal("fixture has no filesystem")
+	}
+	whole, err := service.InspectEditor(context.Background(), EditorScope{DiskID: diskID}, true)
+	if err != nil || whole.Unmount != nil || len(p.calls) != 0 {
+		t.Fatal("mixed layout did not preserve individual preparation", err, p.calls)
+	}
+	scoped, err := service.InspectEditor(context.Background(), EditorScope{DiskID: diskID, RangeID: partID}, true)
+	if err != nil || scoped.Unmount == nil || scoped.Unmount.Plan.Request.Action != "ordinary-filesystem" || len(p.calls) != 0 {
+		t.Fatal("scoped data unmount preview unavailable", err, p.calls)
+	}
+}
+
 func TestEditorPreparationConfirmedChangesStopBeforeFirstEffect(t *testing.T) {
 	for _, name := range []string{"uuid", "mount-record", "protected", "application", "unknown-source", "gpt", "expired", "unacknowledged", "forbidden"} {
 		t.Run(name, func(t *testing.T) {

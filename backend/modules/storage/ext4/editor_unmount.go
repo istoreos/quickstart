@@ -20,7 +20,7 @@ func validateOperations(p Parameters) error {
 		return validateMBRUnmount(p)
 	}
 	for _, op := range p.Operations {
-		if op.EditorMBR != nil || op.FilesystemBinding != nil && op.FilesystemBinding.Filesystem != "" {
+		if op.EditorMBR != nil || op.FilesystemBinding != nil && op.FilesystemBinding.Filesystem != "" && !dataMountKind(op.Kind) {
 			return errors.New("MBR_UNMOUNT_SCOPE_INVALID")
 		}
 	}

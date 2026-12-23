@@ -42,7 +42,7 @@ export function storageGroups(resources:StorageResource[]) {
 export const operationName=(action:string)=>({
  'loop-image':'管理文件虚拟磁盘',
  'backup-create':'备份所选目录','backup-restore':'恢复文件并校验','recovery-create':'创建恢复点','recovery-restore':'使用恢复点','recovery-clone':'克隆主机','recovery-delete':'删除恢复点','recovery-inspect':'核对恢复点',
- 'docker-migrate':'Docker 存储接入与迁移','ordinary-ext4':'普通 EXT4 存储操作','ordinary-editor-layout':'硬盘分区调整','system-lvm':'系统应用池与卷操作','purpose-layout':'存储用途规划',
+ 'docker-migrate':'Docker 存储接入与迁移','ordinary-ext4':'普通 EXT4 存储操作','ordinary-filesystem':'普通文件系统挂卸载','ordinary-editor-layout':'硬盘分区调整','system-lvm':'系统应用池与卷操作','purpose-layout':'存储用途规划',
  'raid-create':'创建 RAID','raid-add':'扩充 RAID 成员','raid-remove':'移除 RAID 成员','raid-recover':'恢复 RAID 成员','raid-delete':'删除 RAID','raid-autofix':'扫描恢复 RAID',
  'maintenance-run':'存储维护','maintenance-configure':'配置维护计划','raid-restore':'恢复选定阵列','host-handoff':'LightHost 存储交接','lighthost-handoff':'LightHost 存储交接','selected-raid-restore':'恢复选定阵列','storage-maintenance':'存储维护'
  } as Record<string,string>)[action]||'存储操作'

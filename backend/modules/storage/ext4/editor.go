@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"slices"
 	"sort"
 	"strings"
 
@@ -73,7 +74,12 @@ func (m *Service) RecommendedMount(ctx context.Context, id string) (string, erro
 		if err != nil {
 			return "", err
 		}
-		if _, err = writeguard.BindFilesystem(snapshot, block.ID); err != nil {
+		if block.Filesystem == "btrfs" || block.Filesystem == "exfat" || block.Filesystem == "ntfs" {
+			_, err = writeguard.BindDataFilesystem(snapshot, block.ID)
+		} else {
+			_, err = writeguard.BindFilesystem(snapshot, block.ID)
+		}
+		if err != nil {
 			return "", err
 		}
 	}
@@ -401,10 +407,19 @@ func (m *Service) InspectEditor(ctx context.Context, scope EditorScope, allowed 
 	drafts := []Draft{}
 	for _, r := range resources {
 		if r.Kind == "filesystem" && len(r.Mounts) > 0 {
-			drafts = append(drafts, Draft{Kind: "unmount", ResourceID: r.ID})
+			kind := "unmount"
+			if r.Filesystem == "btrfs" || r.Filesystem == "exfat" || r.Filesystem == "ntfs" {
+				kind = "unmount-filesystem"
+			}
+			drafts = append(drafts, Draft{Kind: kind, ResourceID: r.ID})
 		}
 	}
 	if len(drafts) > 0 {
+		if !scope.RebuildGPT && len(drafts) > 1 && slices.ContainsFunc(drafts, func(d Draft) bool { return d.Kind == "unmount-filesystem" }) {
+			// The preparation screen offers individual unmounts. A mixed batch
+			// cannot be represented by one ordinary filesystem plan.
+			return status, nil
+		}
 		var preview Preview
 		var e error
 		if scope.RebuildGPT {

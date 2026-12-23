@@ -28,3 +28,12 @@ test('actual unmount form shows the qualification before preflight and disables 
  const app=createSSRApp(load('StorageMountFlow.vue').default,{resource:disk,filesystem,operation:'unmount',...access});
  const html=await renderToString(app);assert.match(html,/已读到 EXT4 文件系统 UUID/);assert.match(html,/<button[^>]*disabled[^>]*>核对卸载<\/button>/);
 });
+test('existing NTFS mount and unmount use independent operation qualifications',()=>{
+ const part={...structuredClone(disk),filesystem:'ntfs',readState:'fresh',identity:{...disk.identity,reliable:true},operations:[{name:'mount-filesystem',allowed:true,reasons:[]},{name:'unmount-filesystem',allowed:true,reasons:[]}]};
+ const fs={...structuredClone(filesystem),filesystem:'ntfs',identity:{...filesystem.identity,uuid:'1234567890ABCDEF'}};
+ assert.equal(mountOperationIssue(part,fs,'mount',access),'');
+ assert.equal(mountOperationIssue(part,fs,'unmount',access),'');
+ part.operations[0]={name:'mount-filesystem',allowed:false,reasons:[{code:'CAPABILITY_UNAVAILABLE',message:'内核尚未报告 ntfs3 挂载能力'}]};
+ assert.match(mountOperationIssue(part,fs,'mount',access),/ntfs3/);
+ assert.equal(mountOperationIssue(part,fs,'unmount',access),'');
+});

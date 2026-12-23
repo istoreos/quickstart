@@ -633,6 +633,12 @@ func (system System) MountEditorFilesystem(ctx context.Context, resource invento
 	}
 	return system.mount(ctx, resource, path, filesystem, &binding)
 }
+func (system System) MountExistingFilesystem(ctx context.Context, resource inventory.Resource, path string, binding writeguard.FilesystemBinding) error {
+	if resource.Kind != "partition" || binding.BlockID != resource.ID || binding.Path != resource.CurrentPath || (binding.Filesystem != "btrfs" && binding.Filesystem != "exfat" && binding.Filesystem != "ntfs") || !dataFilesystemUUID(binding.Filesystem, binding.UUID) {
+		return errors.New("FILESYSTEM_MOUNT_BINDING_INVALID")
+	}
+	return system.mount(ctx, resource, path, binding.Filesystem, &binding)
+}
 func (system System) mount(ctx context.Context, resource inventory.Resource, path, filesystem string, binding *writeguard.FilesystemBinding) error {
 	if err := mountPath(path); err != nil {
 		return err

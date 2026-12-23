@@ -1,4 +1,4 @@
-// DESIGN ONLY: existing EXT4 qualification and memory operations, no system calls.
+// DESIGN ONLY: existing data filesystem qualification and memory operations, no system calls.
 import {workbench,findPart,nextId,mountPathIssue,rememberMount,type Drive,type Part,type Job} from './storageWorkbenchPrototype'
 import {requireFeatures} from './storageCapabilitiesPrototype'
 
@@ -6,7 +6,7 @@ export function mountConfigurationIssue(p:Part){return p.mountConfigState==='con
 export function existingMountIssue(d:Drive,p:Part){
  if(workbench.readState!=='fresh'||!d.connected)return '设备或挂载状态尚未核实，暂停操作。'
  if(workbench.busy||workbench.changes.length)return '请先处理正在执行的任务或待应用方案。'
- if(p.kind!=='files'||p.fs.toLowerCase()!=='ext4'||p.protected||p.owner)return '此范围受保护或由所属模块管理。'
+ if(p.kind!=='files'||!['ext4','btrfs','exfat','ntfs'].includes(p.fs.toLowerCase())||p.protected||p.owner)return '此范围受保护、格式未支持或由所属模块管理。'
  if(p.filesystemProof==='duplicate')return '发现重复 UUID，不能确定文件来源；暂停挂载和卸载。'
  if(p.filesystemProof==='unknown'||d.identityReliable===false&&p.filesystemProof!=='verified')return '文件系统 UUID、当前节点或设备实例尚未核实，暂停操作。'
  if(p.readOnly)return '文件系统为只读；当前入口不改变只读策略，请先核对原因。'

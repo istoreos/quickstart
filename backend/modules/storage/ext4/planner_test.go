@@ -256,6 +256,12 @@ func (p *fakeProvider) Mount(ctx context.Context, r inventory.Resource, path str
 func (p *fakeProvider) MountEditorFilesystem(ctx context.Context, r inventory.Resource, path, filesystem string) error {
 	return p.Mount(ctx, r, path)
 }
+func (p *fakeProvider) MountExistingFilesystem(ctx context.Context, r inventory.Resource, path string, binding writeguard.FilesystemBinding) error {
+	if binding.BlockID != r.ID || binding.Filesystem == "" {
+		return errors.New("invalid existing filesystem binding")
+	}
+	return p.Mount(ctx, r, path)
+}
 func (p *fakeProvider) ConfigureFilesystemMount(ctx context.Context, uuid, target string, enabled bool, filesystem string) error {
 	p.configuredFilesystem = filesystem
 	if err := p.Fstab(ctx, uuid, target, enabled); err != nil {

@@ -18,7 +18,7 @@
   </section>
 
   <dl class="spr-facts sd-facts">
-   <template v-if="part.kind==='files'"><dt>挂载目录</dt><dd><div v-if="part.mount" class="sd-directory"><code tabindex="0" aria-label="挂载目录，可选择复制">{{part.mount}}</code><button class="sd-copy" aria-label="复制挂载目录" @click="copyPath">复制</button></div><span v-else>尚未挂载</span></dd><template v-if="part.fs.toLowerCase()==='ext4'&&!part.owner"><dt>开机自动挂载</dt><dd>{{mountConfiguration}}<span v-if="differentMountPath" class="sd-config-path">配置目录：<code>{{part.mountConfig!.path}}</code></span></dd></template></template>
+   <template v-if="part.kind==='files'"><dt>挂载目录</dt><dd><div v-if="part.mount" class="sd-directory"><code tabindex="0" aria-label="挂载目录，可选择复制">{{part.mount}}</code><button class="sd-copy" aria-label="复制挂载目录" @click="copyPath">复制</button></div><span v-else>尚未挂载</span></dd><template v-if="ordinaryFilesystem&&!part.owner"><dt>开机自动挂载</dt><dd>{{mountConfiguration}}<span v-if="differentMountPath" class="sd-config-path">配置目录：<code>{{part.mountConfig!.path}}</code></span></dd></template></template>
    <template v-else-if="part.mount"><dt>挂载目录</dt><dd>{{part.mount}}</dd></template>
    <template v-if="part.owner"><dt>管理归属</dt><dd>{{part.owner}}</dd></template>
   </dl>
@@ -43,7 +43,7 @@
     <button class="spr-danger" :disabled="!!editBlock" @click="$emit('action','delete')">删除分区</button><p v-if="editBlock" class="sd-hint">{{editBlock}}</p>
    </div>
   </details>
-  <details class="sd-disclosure spr-technical"><summary>技术信息</summary><dl><dt>{{part.kind==='free'?'所在设备':'设备路径'}}</dt><dd>/dev/{{part.kind==='free'?disk.id:part.id}}</dd><template v-if="part.partitionName"><dt>GPT 分区名称</dt><dd>{{part.partitionName}}</dd></template><dt>范围</dt><dd>起点 {{part.start}} GiB · {{part.size}} GiB</dd><dt>所在硬盘序列号</dt><dd>{{disk.serial||'未提供硬件序列号'}}</dd><template v-if="part.fs.toLowerCase()==='ext4'"><dt>文件系统来源</dt><dd>{{part.filesystemProof==='verified'?'唯一 UUID、节点与设备实例已核实（演示）':part.filesystemProof==='duplicate'?'重复 UUID，暂停挂卸载':part.filesystemProof==='unknown'||disk.identityReliable===false?'尚未核实':'示例来源已核实'}}</dd></template></dl><p v-if="part.kind==='files'" class="spr-context">普通 EXT4 不提供 LVM 恢复点；当前目录备份消费受管理卷 / 主机的只读恢复点视图。此文件区可用作合格的备份仓库或独立恢复目标。</p><p v-if="disk.loop" class="spr-context">Loop 是文件映射的块设备，不提供物理硬盘 S.M.A.R.T. 检测。</p></details>
+  <details class="sd-disclosure spr-technical"><summary>技术信息</summary><dl><dt>{{part.kind==='free'?'所在设备':'设备路径'}}</dt><dd>/dev/{{part.kind==='free'?disk.id:part.id}}</dd><template v-if="part.partitionName"><dt>GPT 分区名称</dt><dd>{{part.partitionName}}</dd></template><dt>范围</dt><dd>起点 {{part.start}} GiB · {{part.size}} GiB</dd><dt>所在硬盘序列号</dt><dd>{{disk.serial||'未提供硬件序列号'}}</dd><template v-if="ordinaryFilesystem"><dt>文件系统来源</dt><dd>{{part.filesystemProof==='verified'?'唯一 UUID、节点与设备实例已核实（演示）':part.filesystemProof==='duplicate'?'重复 UUID，暂停挂卸载':part.filesystemProof==='unknown'||disk.identityReliable===false?'尚未核实':'示例来源已核实'}}</dd></template></dl><p v-if="part.kind==='files'" class="spr-context">普通文件分区不提供 LVM 恢复点；当前目录备份消费受管理卷 / 主机的只读恢复点视图。此文件区可用作合格的备份仓库或独立恢复目标。</p><p v-if="disk.loop" class="spr-context">Loop 是文件映射的块设备，不提供物理硬盘 S.M.A.R.T. 检测。</p></details>
  </section>
 </template>
 <script setup lang="ts">
@@ -60,7 +60,8 @@ const message=ref('')
 // Last-known usage is not live usage; never derive available from total minus used.
 const usage=computed(()=>props.disk.connected&&workbench.readState==='fresh'?fileUsage(props.disk,props.part):undefined)
 const available=computed(()=>{const n=usage.value?.available;return n!==undefined&&Number.isFinite(n)&&n>=0&&n<=usage.value!.total?n:undefined})
-const status=computed(()=>!props.disk.connected?'设备未连接':workbench.readState!=='fresh'?'状态待核实':props.part.kind==='files'?props.part.protected?'系统保护':props.part.readOnly?'只读文件系统':props.part.fs.toLowerCase()!=='ext4'?'文件系统受限':props.part.mount?'已挂载':'尚未挂载':props.disk.identityReliable===false?'身份待核实':({system:'系统保护',free:'未分配',apps:'应用存储',hosts:'LightHost 管理',raid:'RAID 成员',raw:'结构待核实'} as Record<string,string>)[props.part.kind])
+const ordinaryFilesystem=computed(()=>['ext4','btrfs','exfat','ntfs'].includes(props.part.fs.toLowerCase()))
+const status=computed(()=>!props.disk.connected?'设备未连接':workbench.readState!=='fresh'?'状态待核实':props.part.kind==='files'?props.part.protected?'系统保护':props.part.readOnly?'只读文件系统':!ordinaryFilesystem.value?'文件系统受限':props.part.mount?'已挂载':'尚未挂载':props.disk.identityReliable===false?'身份待核实':({system:'系统保护',free:'未分配',apps:'应用存储',hosts:'LightHost 管理',raid:'RAID 成员',raw:'结构待核实'} as Record<string,string>)[props.part.kind])
 const editBlock=computed(()=>reason({...props.part,mount:''})),blocked=computed(()=>reason(props.part)),mountIssue=computed(()=>existingMountIssue(props.disk,props.part)),formatIssue=computed(()=>requireFeatures(['ext4'])),writeIssue=computed(()=>freePartitionIssue(props.disk,props.part,['partition'])||blocked.value||requireFeatures(['partition']))
 const mountConfiguration=computed(()=>props.part.mountConfigState==='conflict'?'存在冲突，请核对配置':props.part.mountConfigState==='unknown'?'尚未核实':props.part.mountConfig?props.part.mountConfig.enabled?'已配置':'未启用':'未配置')
 const differentMountPath=computed(()=>!!props.part.mountConfig&&(!props.part.mount||props.part.mountConfig.path!==props.part.mount))

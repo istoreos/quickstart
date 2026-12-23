@@ -89,10 +89,24 @@ func mountPath(path string) error {
 	}
 	return nil
 }
+func dataMountKind(kind string) bool {
+	return kind == "mount-existing-filesystem" || kind == "unmount-filesystem"
+}
 func (m *Service) compile(ctx context.Context, s inventory.Snapshot, drafts []Draft, strict bool) (writeguard.Request, []Impact, error) {
 	request := writeguard.Request{Action: "ordinary-ext4", Targets: []writeguard.Target{}, Capabilities: []string{}}
 	if len(drafts) == 0 || len(drafts) > 16 {
 		return request, nil, errors.New("PLAN_SIZE_INVALID: 一份计划需有1–16项普通存储操作")
+	}
+	if dataMountKind(drafts[0].Kind) {
+		if len(drafts) != 1 {
+			return request, nil, errors.New("FILESYSTEM_PLAN_SCOPE_INVALID")
+		}
+		request.Action = "ordinary-filesystem"
+	}
+	for _, draft := range drafts {
+		if dataMountKind(draft.Kind) != (request.Action == "ordinary-filesystem") {
+			return request, nil, errors.New("FILESYSTEM_PLAN_SCOPE_INVALID")
+		}
 	}
 	parameters := Parameters{Operations: []Operation{}}
 	impacts := []Impact{}
@@ -117,7 +131,7 @@ func (m *Service) compile(ctx context.Context, s inventory.Snapshot, drafts []Dr
 		if err != nil {
 			return request, nil, err
 		}
-		if issue := inventory.MDLayoutIssue(parent); issue != "" && draft.Kind != "mount-existing-ext4" && draft.Kind != "unmount" {
+		if issue := inventory.MDLayoutIssue(parent); issue != "" && draft.Kind != "mount-existing-ext4" && draft.Kind != "unmount" && !dataMountKind(draft.Kind) {
 			return request, nil, errors.New(issue)
 		}
 		size, sector, err := geometry(parent)
@@ -147,11 +161,17 @@ func (m *Service) compile(ctx context.Context, s inventory.Snapshot, drafts []Dr
 			op.OldUUIDs = append(op.OldUUIDs, fs.Identity.UUID)
 		}
 		switch draft.Kind {
-		case "mount-existing-ext4", "unmount":
-			if !hasFS || fs.Filesystem != "ext4" || fs.Identity.UUID == "" {
-				return request, nil, errors.New("EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID")
+		case "mount-existing-ext4", "unmount", "mount-existing-filesystem", "unmount-filesystem":
+			dataMount := dataMountKind(draft.Kind)
+			if !hasFS || fs.Identity.UUID == "" || (!dataMount && fs.Filesystem != "ext4") || (dataMount && fs.Filesystem != "btrfs" && fs.Filesystem != "exfat" && fs.Filesystem != "ntfs") {
+				return request, nil, errors.New("FILESYSTEM_IDENTITY_REQUIRED: 需要唯一、可信的已有文件系统UUID")
 			}
-			binding, err := writeguard.BindFilesystem(s, r.ID)
+			var binding writeguard.FilesystemBinding
+			if dataMount {
+				binding, err = writeguard.BindDataFilesystem(s, r.ID)
+			} else {
+				binding, err = writeguard.BindFilesystem(s, r.ID)
+			}
 			if err != nil {
 				return request, nil, err
 			}
@@ -165,10 +185,24 @@ func (m *Service) compile(ctx context.Context, s inventory.Snapshot, drafts []Dr
 				}
 			}
 			caps["mount"] = true
-			caps["ext4-mount"] = true
-			if draft.Kind == "mount-existing-ext4" {
+			if dataMount {
+				if draft.Kind == "mount-existing-filesystem" {
+					caps["mount:"+fs.Filesystem] = true
+				}
+			} else {
+				caps["ext4-mount"] = true
+			}
+			if draft.Kind == "mount-existing-ext4" || draft.Kind == "mount-existing-filesystem" {
 				mode = "mount"
 				caps["persistent-mount"] = true
+				if dataMount {
+					if _, ok := m.provider.(existingFilesystemMounter); !ok {
+						return request, nil, errors.New("FILESYSTEM_MOUNT_UNAVAILABLE")
+					}
+					if _, ok := m.provider.(editorFilesystemMountPolicy); !ok {
+						return request, nil, errors.New("FILESYSTEM_POLICY_UNAVAILABLE")
+					}
+				}
 				if err := mountPath(op.MountPoint); err != nil {
 					return request, nil, err
 				}
@@ -338,10 +372,10 @@ func (m *Service) compile(ctx context.Context, s inventory.Snapshot, drafts []Dr
 		default:
 			return request, nil, errors.New("OPERATION_UNSUPPORTED")
 		}
-		if err := m.checkMountPolicy(ctx, op.AutoMount, draft.Kind != "unmount" && draft.Kind != "delete-unused-partition" && op.MountPoint != "" && !draft.FormatOnly, hasApps(s, r)); err != nil {
+		if err := m.checkMountPolicy(ctx, op.AutoMount, draft.Kind != "unmount" && draft.Kind != "unmount-filesystem" && draft.Kind != "delete-unused-partition" && op.MountPoint != "" && !draft.FormatOnly, hasApps(s, r)); err != nil {
 			return request, nil, err
 		}
-		if strict && draft.Kind != "mount-existing-ext4" && draft.Kind != "unmount" && draft.Kind != "delete-unused-partition" {
+		if strict && draft.Kind != "mount-existing-ext4" && draft.Kind != "mount-existing-filesystem" && draft.Kind != "unmount" && draft.Kind != "unmount-filesystem" && draft.Kind != "delete-unused-partition" {
 			var err error
 			op.FSUUID, err = newUUID()
 			if err != nil {
@@ -357,7 +391,7 @@ func (m *Service) compile(ctx context.Context, s inventory.Snapshot, drafts []Dr
 			}
 			mountDestinations = append(mountDestinations, op.MountPoint)
 		}
-		if draft.Kind != "unmount" && op.MountPoint != "" && strict {
+		if draft.Kind != "unmount" && draft.Kind != "unmount-filesystem" && op.MountPoint != "" && strict {
 			if err := writeguard.ValidateMountDestination(s, r.CurrentPath, op.MountPoint); err != nil {
 				return request, nil, err
 			}
@@ -426,7 +460,7 @@ func (m *Service) compile(ctx context.Context, s inventory.Snapshot, drafts []Dr
 			}
 		}
 	}
-	for _, cap := range []string{"partition", "ext4", "mount", "ext4-mount", "persistent-mount"} {
+	for _, cap := range []string{"partition", "ext4", "mount", "ext4-mount", "persistent-mount", "mount:btrfs", "mount:exfat", "mount:ntfs"} {
 		if caps[cap] {
 			request.Capabilities = append(request.Capabilities, cap)
 		}
@@ -469,7 +503,7 @@ func (m *Service) Preflight(ctx context.Context, drafts []Draft, allowed bool) (
 func confirmation(p Parameters) string {
 	names := []string{}
 	for _, op := range p.Operations {
-		if op.Kind != "mount-existing-ext4" && op.Kind != "unmount" {
+		if op.Kind != "mount-existing-ext4" && op.Kind != "mount-existing-filesystem" && op.Kind != "unmount" && op.Kind != "unmount-filesystem" {
 			name := op.Resource.Name
 			if op.Kind == "create-ext4-in-range" {
 				name = op.Parent.Name
@@ -481,7 +515,7 @@ func confirmation(p Parameters) string {
 }
 func decodeParameters(plan execution.Plan) (Parameters, error) {
 	var p Parameters
-	if plan.Request.Action != "ordinary-ext4" {
+	if plan.Request.Action != "ordinary-ext4" && plan.Request.Action != "ordinary-filesystem" {
 		return p, errors.New("PLAN_TYPE_MISMATCH")
 	}
 	if err := json.Unmarshal(plan.Request.Parameters, &p); err != nil {
@@ -489,6 +523,19 @@ func decodeParameters(plan execution.Plan) (Parameters, error) {
 	}
 	if err := validateOperations(p); err != nil {
 		return p, err
+	}
+	if plan.Request.Action == "ordinary-filesystem" && (len(p.Operations) != 1 || !dataMountKind(p.Operations[0].Kind) || p.Operations[0].FilesystemBinding == nil || p.Operations[0].FilesystemBinding.Filesystem == "") {
+		return p, errors.New("FILESYSTEM_PLAN_SCOPE_INVALID")
+	}
+	if plan.Request.Action == "ordinary-filesystem" && (p.MBRPreparation != nil || p.EditorPreparation != nil || plan.Request.MBRRebuild != nil || len(plan.Request.Targets) != 1 || len(plan.Request.MountBindings) != 1) {
+		return p, errors.New("FILESYSTEM_PLAN_SCOPE_INVALID")
+	}
+	if plan.Request.Action == "ordinary-ext4" {
+		for _, op := range p.Operations {
+			if dataMountKind(op.Kind) {
+				return p, errors.New("FILESYSTEM_PLAN_SCOPE_INVALID")
+			}
+		}
 	}
 	if p.MBRPreparation != nil {
 		if digest(plan.Request.MBRRebuild) != digest(p.Operations[0].EditorMBR) || len(plan.Request.Targets) != len(p.Operations) || len(plan.Request.MountBindings) != len(p.Operations) || len(plan.Request.Capabilities) != 1 || !contains(plan.Request.Capabilities, "mount") {
@@ -545,7 +592,7 @@ func (m *Service) Describe(snapshot inventory.Snapshot) inventory.Snapshot {
 	for i := range snapshot.Resources {
 		r := &snapshot.Resources[i]
 		options := []inventory.Operation{}
-		candidates := []struct{ kind, name string }{{"mount-existing-ext4", "mount"}, {"unmount", "unmount"}, {"format-ext4", "format"}, {"prepare-ext4-disk", "prepare"}, {"create-ext4-in-range", "create-range"}, {"delete-unused-partition", "delete"}}
+		candidates := []struct{ kind, name string }{{"mount-existing-ext4", "mount"}, {"unmount", "unmount"}, {"mount-existing-filesystem", "mount-filesystem"}, {"unmount-filesystem", "unmount-filesystem"}, {"format-ext4", "format"}, {"prepare-ext4-disk", "prepare"}, {"create-ext4-in-range", "create-range"}, {"delete-unused-partition", "delete"}}
 		for _, candidate := range candidates {
 			_, _, err := m.compile(context.Background(), snapshot, []Draft{{Kind: candidate.kind, ResourceID: r.ID, MountPoint: "/mnt/quickstart-preview"}}, false)
 			operation := inventory.Operation{Name: candidate.name, Allowed: err == nil, Reasons: []inventory.Reason{}}

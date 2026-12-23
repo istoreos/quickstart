@@ -67,7 +67,7 @@ func RegisterLayoutRoutes(router *httprouter.Router, files *ext4.Service, apps *
 			task, err = files.ApplyGPTRepair(ctx, input.Plan, input.Key, input.Confirmation, input.Acknowledged, allowed)
 		case "ordinary-editor-layout":
 			task, err = files.ApplyEditor(ctx, input.Plan, input.Key, input.Confirmation, input.Acknowledged, allowed, r.Header.Get("X-Forwarded-Sid"))
-		case "ordinary-ext4":
+		case "ordinary-ext4", "ordinary-filesystem":
 			task, err = files.Apply(ctx, input.Plan, input.Key, input.Confirmation, input.Acknowledged, allowed)
 		case "system-lvm":
 			task, err = apps.Apply(ctx, input.Plan, input.Key, input.Confirmation, input.Acknowledged, allowed)
