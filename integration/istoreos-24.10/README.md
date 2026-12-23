@@ -21,6 +21,9 @@ scripts' contract markers before admitting a storage editor task. Quickstart
 does not install or replace these system-owned files. Its package's
 `09-quickstart` hook is unchanged.
 
+The migration steps and release gates for removing the remaining guard calls
+are in [STORAGE_GUARD_REMOVAL.md](STORAGE_GUARD_REMOVAL.md).
+
 The `change` acknowledgment is a queue barrier. It matches a fresh kernel
 `SEQNUM` and a one-time token in `/run/quickstart/storage-hotplug-fence.request`,
 then writes the token to `/run/quickstart/storage-hotplug-fence.ack`. The mount
