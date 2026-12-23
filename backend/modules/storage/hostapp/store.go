@@ -14,9 +14,30 @@ import (
 
 	"github.com/istoreos/quickstart/backend/modules/storage/appmount"
 	"github.com/istoreos/quickstart/backend/modules/storage/appvolume"
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 )
 
-type Store struct{ Path string }
+type Store struct {
+	Path       string
+	VGListPath string // Optional in fixtures; enabled for the production state.
+}
+
+func (s Store) vgListPath() string {
+	if s.VGListPath != "" {
+		return s.VGListPath
+	}
+	if s.Path == StatePath {
+		return hotplug.HostAppVGListPath
+	}
+	return ""
+}
+
+func stateVGs(s State) []string {
+	if s.Pool == nil || s.Pool.VGUUID == "" {
+		return nil
+	}
+	return []string{s.Pool.VGUUID}
+}
 
 func digest(raw []byte) string { sum := sha256.Sum256(raw); return hex.EncodeToString(sum[:]) }
 func validState(s State) bool {
@@ -92,7 +113,7 @@ func (s Store) Save(state State, previous []byte) ([]byte, error) {
 		return nil, err
 	}
 	defer dir.Close()
-	_, raw, err := s.Load()
+	priorState, raw, err := s.Load()
 	if err != nil {
 		return nil, err
 	}
@@ -126,11 +147,22 @@ func (s Store) Save(state State, previous []byte) ([]byte, error) {
 	if !bytes.Equal(actual, previous) {
 		return nil, errors.New("LIGHTHOST_STATE_CHANGED")
 	}
+	vgList := s.vgListPath()
+	if vgList != "" {
+		if err = hotplug.StageOwnedVGList(vgList, stateVGs(priorState), stateVGs(state)); err != nil {
+			return nil, err
+		}
+	}
 	if err = os.Rename(f.Name(), s.Path); err != nil {
 		return nil, err
 	}
 	if err = dir.Sync(); err != nil {
 		return nil, err
+	}
+	if vgList != "" {
+		if err = hotplug.PublishOwnedVGList(vgList, stateVGs(state)); err != nil {
+			return nil, err
+		}
 	}
 	return raw, nil
 }

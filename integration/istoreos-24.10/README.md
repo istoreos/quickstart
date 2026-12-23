@@ -28,17 +28,21 @@ script does not acquire an editor lock. Keep this branch before the normal
 `add`/`remove` handling so delayed remove events finish before the list is
 cleared.
 
-## Future device-mapper integration
+## Device-mapper ownership
 
 `dm-N` is a recyclable kernel number, not a volume identity. The volume
-module can atomically publish the compact VG UUIDs it owns in a separate
-root-owned file. For an `add` event, firmware may read
-`/sys/class/block/dm-N/dm/uuid`, compare its LVM VG UUID with that list, and
-leave matching volumes to their owner; foreign mappings keep the native mount
-path. Do not put `dm-N` in a persistent ownership list.
+modules atomically publish compact VG UUIDs to two root-owned files:
+`/etc/quickstart/storage/hotplug-owned-vgs.system.list` and
+`/etc/quickstart/storage/hotplug-owned-vgs.hostapp.list`. The separate files
+prevent one owner from erasing the other's registration. Quickstart refreshes
+them on ownership changes and startup; its ordinary package does not install
+the firmware script. For an `add` event, the reference `10-mount` reads
+`/sys/class/block/dm-N/dm/uuid` and skips native mounting when its VG UUID is
+listed. Unknown mappings still pass through the existing guard, which pins
+the device before native mounting. Do not put `dm-N` in a persistent list.
 
 A `remove` event can arrive after its sysfs identity disappears or the number
 is reused. The current guard suppresses DM removes for this reason. A firmware
 policy must define how third-party mapping owners unmount before removal or
 carry an event-time identity through the system event path before the guard
-can be removed. This patch leaves that behavior unchanged.
+can be removed. This patch leaves `remove` handling unchanged.

@@ -32,9 +32,6 @@ var (
 func startMain(httpAddr, unixAddr string) error {
 	l.Debugln("start HTTP socket at", httpAddr, "internal socket at", unixAddr)
 	service.WarmManufData()
-	startupContext, stopSkipReconcile := context.WithCancel(context.Background())
-	defer stopSkipReconcile()
-	go hotplug.ReconcileSkipList(startupContext)
 
 	lis, err := listenUnix(httpAddr)
 	if err != nil {
@@ -52,6 +49,14 @@ func startMain(httpAddr, unixAddr string) error {
 		}
 		defer local.Close()
 	}
+	startupContext, stopSkipReconcile := context.WithCancel(context.Background())
+	defer stopSkipReconcile()
+	go hotplug.ReconcileSkipList(startupContext)
+	go func() {
+		if err := storageguard.ReconcileOwnedVGLists(startupContext); err != nil && startupContext.Err() == nil {
+			l.Warnln("volume hotplug ownership projection pending:", err)
+		}
+	}()
 
 	serviceBackend := service.NewServiceBackend()
 	httpRouter := server.RouterInit(serviceBackend)

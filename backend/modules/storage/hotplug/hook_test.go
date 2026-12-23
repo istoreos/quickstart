@@ -149,3 +149,54 @@ func TestSystemMountDemoAcknowledgesOnlyNewMatchingChange(t *testing.T) {
 		})
 	}
 }
+
+func TestSystemMountDemoUsesStableVGOwnershipOnlyForDMAdd(t *testing.T) {
+	const owned = "vm20PlUd5rfpeRypaZct4n64Nw8ov0PT"
+	for _, tc := range []struct {
+		name, action, uuid, list, want string
+	}{
+		{"owned-system", "add", "LVM-" + owned + strings.Repeat("a", 32), "system", ""},
+		{"owned-hostapp", "add", "LVM-" + owned + strings.Repeat("a", 32), "hostapp", ""},
+		{"foreign", "add", "LVM-" + strings.Repeat("b", 64), "system", "guard:add:storage-guard:block-hotplug\n"},
+		{"malformed-short-id", "add", "LVM-" + owned, "system", "guard:add:storage-guard:block-hotplug\n"},
+		{"remove-stays-guarded", "remove", "LVM-" + owned + strings.Repeat("a", 32), "system", "guard:remove:storage-guard:block-hotplug\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			root := t.TempDir()
+			trace, guard, hook := filepath.Join(root, "trace"), filepath.Join(root, "guard"), filepath.Join(root, "hook")
+			sys := filepath.Join(root, "sys/class/block/dm-0/dm")
+			lists := filepath.Join(root, "lists")
+			if err := os.MkdirAll(sys, 0700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.MkdirAll(lists, 0700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(sys, "uuid"), []byte(tc.uuid+"\n"), 0600); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(lists, "hotplug-owned-vgs."+tc.list+".list"), []byte(owned+"\n"), 0600); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(guard, []byte("#!/bin/sh\nprintf 'guard:%s:%s:%s\\n' \"$ACTION\" \"$1\" \"$2\" >> \"$TRACE\"\n"), 0700); err != nil {
+				t.Fatal(err)
+			}
+			source := strings.NewReplacer("/usr/sbin/quickstart", guard, "/sys/class/block/", filepath.Join(root, "sys/class/block")+"/", "/etc/quickstart/storage/", lists+"/").Replace(string(firmwareDemo(t, "10-mount")))
+			if err := os.WriteFile(hook, []byte(source), 0600); err != nil {
+				t.Fatal(err)
+			}
+			cmd := exec.Command("/bin/sh", "-c", `. "$1"`, "hook-test", hook)
+			cmd.Env = append(os.Environ(), "ACTION="+tc.action, "DEVNAME=dm-0", "TRACE="+trace)
+			if output, err := cmd.CombinedOutput(); err != nil {
+				t.Fatalf("hook failed: %v: %s", err, output)
+			}
+			actual, err := os.ReadFile(trace)
+			if err != nil && !os.IsNotExist(err) {
+				t.Fatal(err)
+			}
+			if string(actual) != tc.want {
+				t.Fatalf("trace=%q want=%q", actual, tc.want)
+			}
+		})
+	}
+}

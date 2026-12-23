@@ -21,6 +21,33 @@ if [ -f "$skip_list" ] && [ ! -L "$skip_list" ] && grep -Fqx -- "$DEVNAME" "$ski
     return 0
 fi
 case "$DEVNAME" in
-    dm-*|loop*) /usr/sbin/quickstart storage-guard block-hotplug ;;
+    dm-*)
+        # Volume ownership is keyed by VG UUID, never by a reusable dm-N.
+        if [ "$ACTION" = add ]; then
+            case "${DEVNAME#dm-}" in
+                ''|*[!0-9]*) ;;
+                *)
+                    if [ -r "/sys/class/block/$DEVNAME/dm/uuid" ] && read -r dm_uuid < "/sys/class/block/$DEVNAME/dm/uuid"; then
+                        case "$dm_uuid" in
+                            LVM-*)
+                                ids=$(printf '%s' "${dm_uuid#LVM-}" | cut -c1-64)
+                                case "$ids" in *[!A-Za-z0-9]*) ids= ;; esac
+                                if [ "${#ids}" -eq 64 ]; then
+                                    vg=$(printf '%s' "$ids" | cut -c1-32)
+                                    for list in /etc/quickstart/storage/hotplug-owned-vgs.system.list /etc/quickstart/storage/hotplug-owned-vgs.hostapp.list; do
+                                        if [ -f "$list" ] && [ ! -L "$list" ] && grep -Fqx -- "$vg" "$list"; then
+                                            return 0
+                                        fi
+                                    done
+                                fi
+                                ;;
+                        esac
+                    fi
+                    ;;
+            esac
+        fi
+        /usr/sbin/quickstart storage-guard block-hotplug
+        ;;
+    loop*) /usr/sbin/quickstart storage-guard block-hotplug ;;
     *) /sbin/block hotplug ;;
 esac

@@ -15,6 +15,8 @@ import (
 	"syscall"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 )
 
 const Path = "/etc/quickstart/storage/system-volumes.json"
@@ -155,7 +157,30 @@ func ValidInitialAlias(value string) bool {
 	return utf8.ValidString(value) && strings.TrimSpace(value) == value && utf8.RuneCountInString(value) <= 48 && strings.IndexFunc(value, unicode.IsControl) < 0
 }
 
-type Store struct{ Path string }
+type Store struct {
+	Path       string
+	VGListPath string // Optional in fixtures; enabled for the production registry.
+}
+
+func (s Store) vgListPath() string {
+	if s.VGListPath != "" {
+		return s.VGListPath
+	}
+	if s.Path == Path {
+		return hotplug.SystemVGListPath
+	}
+	return ""
+}
+
+func poolVGs(r Registry) []string {
+	var out []string
+	for _, p := range r.Pools {
+		if p.VGUUID != "" {
+			out = append(out, p.VGUUID)
+		}
+	}
+	return out
+}
 
 func (s Store) trusted() error {
 	if !filepath.IsAbs(s.Path) || filepath.Clean(s.Path) != s.Path {
@@ -222,7 +247,7 @@ func (s Store) Save(r Registry, original []byte) error {
 	if len(raw) > maxBytes {
 		return errors.New("OWNERSHIP_TOO_LARGE")
 	}
-	_, current, err := s.Load()
+	prior, current, err := s.Load()
 	if err != nil {
 		return err
 	}
@@ -254,6 +279,12 @@ func (s Store) Save(r Registry, original []byte) error {
 	if !bytes.Equal(current, original) {
 		return errors.New("OWNERSHIP_CHANGED")
 	}
+	vgList := s.vgListPath()
+	if vgList != "" {
+		if err = hotplug.StageOwnedVGList(vgList, poolVGs(prior), poolVGs(r)); err != nil {
+			return err
+		}
+	}
 	if err = os.Rename(f.Name(), s.Path); err != nil {
 		return err
 	}
@@ -262,5 +293,11 @@ func (s Store) Save(r Registry, original []byte) error {
 		return err
 	}
 	defer dir.Close()
-	return dir.Sync()
+	if err = dir.Sync(); err != nil {
+		return err
+	}
+	if vgList != "" {
+		return hotplug.PublishOwnedVGList(vgList, poolVGs(r))
+	}
+	return nil
 }
