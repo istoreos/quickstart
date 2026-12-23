@@ -27,7 +27,7 @@ type Native struct{ Guard, HookPath string }
 func (n Native) paths() (guard, hook string) {
 	guard, hook = n.Guard, n.HookPath
 	if guard == "" {
-		guard = "/usr/libexec/quickstart-storage-guard"
+		guard = "/usr/sbin/quickstart"
 	}
 	if hook == "" {
 		hook = "/etc/hotplug.d/block/10-mount"
@@ -101,7 +101,7 @@ func (n Native) Ready(ctx context.Context) error {
 	}
 	probe, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(probe, guard, "hotplug-version")
+	cmd := exec.CommandContext(probe, guard, "storage-guard", "hotplug-version")
 	cmd.WaitDelay = 200 * time.Millisecond
 	output := &protocolOutput{}
 	cmd.Stdout, cmd.Stderr = output, io.Discard

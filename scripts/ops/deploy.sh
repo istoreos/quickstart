@@ -47,16 +47,12 @@ log "asset version: ${asset_version}"
 
 if [ "${DEPLOY_WEB_ONLY:-0}" != 1 ]; then copy_to_remote "$LOCAL_BINARY" "$REMOTE_TMP"; fi
 pair_args=""
-guard_sha=""
 hook_sha=""
 if [ "${DEPLOY_WEB_ONLY:-0}" != 1 ]; then
-    test -x "$LOCAL_STORAGE_GUARD"
     test -f "$LOCAL_STORAGE_HOOK"
-    guard_sha="$(sha256sum "$LOCAL_STORAGE_GUARD" | cut -d ' ' -f1)"
     hook_sha="$(sha256sum "$LOCAL_STORAGE_HOOK" | cut -d ' ' -f1)"
-    copy_to_remote "$LOCAL_STORAGE_GUARD" "${REMOTE_TMP}.guard"
     copy_to_remote "$LOCAL_STORAGE_HOOK" "${REMOTE_TMP}.hook"
-    pair_args="'${REMOTE_TMP}.guard' '${REMOTE_TMP}.hook' '${guard_sha}' '${hook_sha}'"
+    pair_args="'${REMOTE_TMP}.hook' '${hook_sha}'"
 fi
 copy_to_remote "$LOCAL_WEB_ZIP" "$REMOTE_WEB_ZIP"
 copy_to_remote "$LOCAL_REMOTE_INSTALLER" "$REMOTE_INSTALLER"
@@ -70,5 +66,5 @@ remote_shell "chmod 0755 '${REMOTE_INSTALLER}' && '${REMOTE_INSTALLER}' \
 remote_shell "rm -f '${REMOTE_INSTALLER}'"
 
 EXPECTED_BINARY_SHA="$local_sha" EXPECTED_INDEX_SHA="$index_sha" EXPECTED_EN_SHA="$en_sha" \
-    EXPECTED_GUARD_SHA="$guard_sha" EXPECTED_HOOK_SHA="$hook_sha" EXPECTED_STYLE_SHA="$style_sha" EXPECTED_VENDOR_SHA="$vendor_sha" \
+    EXPECTED_HOOK_SHA="$hook_sha" EXPECTED_STYLE_SHA="$style_sha" EXPECTED_VENDOR_SHA="$vendor_sha" \
     EXPECTED_ASSET_VERSION="$asset_version" "${SCRIPT_DIR}/verify.sh"

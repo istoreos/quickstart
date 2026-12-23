@@ -42,9 +42,6 @@ mkdir -p "$release_dir"
 cp "${BUILD_DIR}/quickstart.arm64" "${release_dir}/quickstart.aarch64"
 cp "${BUILD_DIR}/quickstart.amd64" "${release_dir}/quickstart.x86_64"
 cp "${BUILD_DIR}/quickstart.armv7" "${release_dir}/quickstart.arm"
-cp "${BUILD_DIR}/quickstart-storage-guard.amd64" "${release_dir}/quickstart-storage-guard.x86_64"
-cp "${BUILD_DIR}/quickstart-storage-guard.arm64" "${release_dir}/quickstart-storage-guard.aarch64"
-cp "${BUILD_DIR}/quickstart-storage-guard.armv7" "${release_dir}/quickstart-storage-guard.arm"
 mkdir -p "${release_dir}/web"
 cp -a "${web_build_dir}/luci-static" "${release_dir}/web/luci-static"
 
@@ -67,9 +64,7 @@ printf '%s\n' \
     "quickstart.x86_64=${binary_amd64_sha}" \
     "quickstart.aarch64=${binary_arm64_sha}" \
     "quickstart.arm=${binary_arm_sha}" \
-    "quickstart-storage-guard.x86_64=$(sha256sum "${release_dir}/quickstart-storage-guard.x86_64" | awk '{print $1}')" \
-    "quickstart-storage-guard.aarch64=$(sha256sum "${release_dir}/quickstart-storage-guard.aarch64" | awk '{print $1}')" \
-    "quickstart-storage-guard.arm=$(sha256sum "${release_dir}/quickstart-storage-guard.arm" | awk '{print $1}')" \
+    "storage_guard_mode=embedded" \
     "web.index.js=${index_sha}" \
     "web.i18n.en.json=${en_sha}" \
     "web.style.css=${style_sha}" \
@@ -78,11 +73,14 @@ printf '%s\n' \
 
 tar --sort=name --mtime="@${source_date_epoch}" --owner=0 --group=0 --numeric-owner \
     -C "$BUILD_DIR" -cf - "$release_name" | gzip -n >"$release_tarball"
-if command -v shasum >/dev/null 2>&1; then
-    shasum -a 256 "$release_tarball" | tee "$release_sha256"
-else
-    sha256sum "$release_tarball" | tee "$release_sha256"
-fi
+(
+    cd "$BUILD_DIR"
+    if command -v shasum >/dev/null 2>&1; then
+        shasum -a 256 "${release_name}.tar.gz"
+    else
+        sha256sum "${release_name}.tar.gz"
+    fi
+) | tee "$release_sha256"
 
 log "release tarball: ${release_tarball}"
 log "release sha256: ${release_sha256}"

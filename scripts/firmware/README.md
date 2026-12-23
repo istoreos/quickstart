@@ -4,6 +4,8 @@
 
 `root-sandbox-stage.py` 只接收带 `.qs-firmware-owned` 标记的离线固件目录，以及明确构建的静态 guard 和 thin_check。`mount_root` 必须与 iStoreOS 24.10 已核实版本的 SHA256 `e0035736317e79d4f5f884eb6e997973eb939c25d5ed1ee26ac0a98fb3fd2ccb` 完全一致；修改后的文件不能重复套补丁。重新构建从原始文件开始。额外的 `!ventoy` 目录不是内核版本。固件清单绑定确切内核和七个启动依赖，运行期只从只读 SquashFS 核对，不从根 upper 的替换文件判断启动能力。
 
+新单程序固件使用 `--quickstart <静态 quickstart 二进制> --root-commit` 生成 v6 清单，启动脚本调用 `/usr/sbin/quickstart storage-guard ...`；清单校验同一 ROM 中的主程序。`--guard` 仅用于已有 v1–v5 固件的历史构建流程，旧清单和恢复点继续按原协议读取，不把在线软件包升级视为新固件启动资格。
+
 接缝顺序：原生 LVM preinit → 原生基础 overlay 挂载 → `root-sandbox-prepare` → 原生 OverlayFS 建立 → `root-sandbox-bind` → pivot → ROM 中的 `root-sandbox-verify`。无受管关联时退出码 10，保留原生 extroot 行为；有关联但未通过核实时不重放旧 extroot 或 reset/commit 标记。失败后观察到基础根不能记为“开启成功”，也不承诺所有业务自动回滚。脚本没有修改 Docker、LightHost 或 Incus 的 init 文件。
 
 沙箱关联固定为 `/overlay/upper/etc/quickstart/sandbox/root.json`。卷仍为 generic，保留其原池、LV UUID 与未来 FS UUID。实际来源/VG/thin-pool/LV/EXT4 使用现有库存与 LVM 身份核对；挂载复用现有固定句柄 EXT4 校验。卷内私有 marker 绑定 VG/LV/FS，不绑定某一次任务，以免后续维护任务使同一卷的标记失效。关联本身不等于已启动。

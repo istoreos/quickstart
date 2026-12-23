@@ -152,12 +152,19 @@ func compareRuntimeLayers(ctx context.Context, expected RuntimeIdentity, layers 
 	if !expected.Valid() {
 		return errors.New("ROOT_RESET_BASE_RUNTIME_UNVERIFIED")
 	}
-	for _, item := range []struct {
+	items := []struct {
 		path, digest string
 		executable   bool
 	}{
-		{"usr/sbin/quickstart", expected.BackendSHA256, true}, {"usr/libexec/quickstart-storage-guard", expected.GuardSHA256, true}, {"etc/init.d/quickstart", expected.ServiceSHA256, true}, {"www/luci-static/quickstart/index.js", expected.WebSHA256, false},
-	} {
+		{"usr/sbin/quickstart", expected.BackendSHA256, true}, {"etc/init.d/quickstart", expected.ServiceSHA256, true}, {"www/luci-static/quickstart/index.js", expected.WebSHA256, false},
+	}
+	if expected.Protocol == RuntimeProtocol {
+		items = append(items, struct {
+			path, digest string
+			executable   bool
+		}{"usr/libexec/quickstart-storage-guard", expected.GuardSHA256, true})
+	}
+	for _, item := range items {
 		if err := ctx.Err(); err != nil {
 			return err
 		}

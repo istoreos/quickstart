@@ -25,10 +25,3 @@ log "building ${output}"
     CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" GOARM="$GOARM" \
         "$GO" build -a -trimpath -buildvcs=false -ldflags "$ldflags" -o "$output" ./cmd/backend
 )
-guard_output="${BUILD_DIR}/quickstart-storage-guard.${output##*.}"
-log "building ${guard_output}"
-(
-    cd "$BACKEND_ROOT"
-    CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" GOARM="$GOARM" \
-        "$GO" build -trimpath -buildvcs=false -ldflags '-s -w' -o "$guard_output" ./cmd/storage-guard
-)

@@ -51,20 +51,18 @@ run_installer() {
     health="$3"
     attempts="$4"
     web_only="${5:-0}"
-    binary_sha="$(sha256sum "$fixture/new-binary" | cut -d ' ' -f1)"
-    if [ "$web_only" = 1 ]; then binary_sha="$(sha256sum "$fixture/root/usr/sbin/quickstart" | cut -d ' ' -f1)"; fi
     index_sha="$(sha256sum "$fixture/input/luci-static/quickstart/index.js" | cut -d ' ' -f1)"
     en_sha="$(sha256sum "$fixture/input/luci-static/quickstart/i18n/en.json" | cut -d ' ' -f1)"
     style_sha="${QUICKSTART_TEST_STYLE_SHA:-$(sha256sum "$fixture/input/luci-static/quickstart/style.css" | cut -d ' ' -f1)}"
     vendor_sha="$(sha256sum "$fixture/input/luci-static/quickstart/vendor.js" | cut -d ' ' -f1)"
     set --
     if [ "${QUICKSTART_TEST_PAIR:-0}" = 1 ]; then
-        mkdir -p "$fixture/root/usr/libexec" "$fixture/root/etc/hotplug.d/block"
-        printf 'old-guard\n' >"$fixture/root/usr/libexec/quickstart-storage-guard"
+        mkdir -p "$fixture/root/etc/hotplug.d/block"
         printf 'old-hook\n' >"$fixture/root/etc/hotplug.d/block/10-mount"
-        cat >"$fixture/new-guard" <<'EOF'
+        cat >"$fixture/new-binary" <<'EOF'
 #!/bin/sh
-case "$1" in
+test "$1" = storage-guard || exit 2
+case "$2" in
     hotplug-version) printf 'quickstart-block-hotplug-guard-v3\n' ;;
     hotplug-install-check)
         [ "${QUICKSTART_TEST_GUARD_FAIL:-}" != install ] || exit 1
@@ -75,9 +73,12 @@ case "$1" in
     *) exit 2 ;;
 esac
 EOF
-        printf '# quickstart-storage-guard\n' >"$fixture/new-hook"
-        set -- "$fixture/new-guard" "$fixture/new-hook" "$(sha256sum "$fixture/new-guard" | cut -d ' ' -f1)" "$(sha256sum "$fixture/new-hook" | cut -d ' ' -f1)"
+        chmod 0755 "$fixture/new-binary"
+        printf '# /usr/sbin/quickstart storage-guard block-hotplug\n' >"$fixture/new-hook"
+        set -- "$fixture/new-hook" "$(sha256sum "$fixture/new-hook" | cut -d ' ' -f1)"
     fi
+    binary_sha="$(sha256sum "$fixture/new-binary" | cut -d ' ' -f1)"
+    if [ "$web_only" = 1 ]; then binary_sha="$(sha256sum "$fixture/root/usr/sbin/quickstart" | cut -d ' ' -f1)"; fi
     QUICKSTART_TEST_SERVICE_STATE="$fixture/service.state" \
         "$SCRIPT_DIR/install-candidate-remote.sh" \
         "$release" "$fixture/new-binary" "$fixture/web.zip" \
@@ -209,28 +210,25 @@ printf 'web-only release and rollback preserve backend process boundary\n'
 paired_fixture="$test_root/paired"
 prepare_fixture "$paired_fixture"
 QUICKSTART_TEST_PAIR=1 run_installer "$paired_fixture" paired - 1 >/dev/null
-grep -Fqx 'old-guard' "$paired_fixture/backups/paired/guard"
-cmp "$paired_fixture/new-guard" "$paired_fixture/root/usr/libexec/quickstart-storage-guard"
+[ "$("$paired_fixture/root/usr/sbin/quickstart" storage-guard hotplug-version)" = quickstart-block-hotplug-guard-v3 ]
 cmp "$paired_fixture/new-hook" "$paired_fixture/root/etc/hotplug.d/block/10-mount"
 paired_failure="$test_root/paired-failure"
 prepare_fixture "$paired_failure"
 if QUICKSTART_TEST_PAIR=1 run_installer "$paired_failure" paired-failure http://127.0.0.1:1 1 >/dev/null 2>&1; then
     echo 'paired failure was accepted' >&2; exit 1
 fi
-grep -Fxq old-guard "$paired_failure/root/usr/libexec/quickstart-storage-guard"
 grep -Fxq old-hook "$paired_failure/root/etc/hotplug.d/block/10-mount"
 grep -Fxq old-binary "$paired_failure/root/usr/sbin/quickstart"
-echo 'paired guard deployment and rollback passed'
+echo 'paired binary and hook deployment and rollback passed'
 
 # An untrusted installation path must stop before replacing or restarting.
 untrusted_fixture="$test_root/untrusted"
 prepare_fixture "$untrusted_fixture"
 if QUICKSTART_TEST_PAIR=1 QUICKSTART_TEST_GUARD_FAIL=install run_installer "$untrusted_fixture" untrusted - 1 >/dev/null 2>&1; then
-    echo 'untrusted guard installation was accepted' >&2; exit 1
+    echo 'untrusted binary installation was accepted' >&2; exit 1
 fi
 grep -Fxq old-binary "$untrusted_fixture/root/usr/sbin/quickstart"
 grep -Fxq old-index "$untrusted_fixture/root/www/luci-static/quickstart/index.js"
-grep -Fxq old-guard "$untrusted_fixture/root/usr/libexec/quickstart-storage-guard"
 test ! -e "$untrusted_fixture/service.state.calls"
 
 # Runtime component/path/protocol rejection must restore the paired release.
@@ -241,7 +239,6 @@ if QUICKSTART_TEST_PAIR=1 QUICKSTART_TEST_GUARD_FAIL=ready run_installer "$unrea
 fi
 grep -Fxq old-binary "$unready_fixture/root/usr/sbin/quickstart"
 grep -Fxq old-index "$unready_fixture/root/www/luci-static/quickstart/index.js"
-grep -Fxq old-guard "$unready_fixture/root/usr/libexec/quickstart-storage-guard"
 grep -Fxq old-hook "$unready_fixture/root/etc/hotplug.d/block/10-mount"
 grep -Fxq running "$unready_fixture/service.state"
-echo 'guard pre-install rejection and runtime rejection rollback passed'
+echo 'binary pre-install rejection and runtime rejection rollback passed'

@@ -74,7 +74,6 @@ load_target_env() {
     : "${REMOTE_LOG_COMMAND:=logread -e quickstart}"
     : "${LOCAL_BINARY:=${BUILD_DIR}/quickstart.amd64}"
     : "${LOCAL_WEB_ZIP:=${PROJECT_ROOT}/web/dist/quickstart_web.zip}"
-    : "${LOCAL_STORAGE_GUARD:=${BUILD_DIR}/quickstart-storage-guard.amd64}"
     : "${LOCAL_STORAGE_HOOK:=${PROJECT_ROOT}/backend/modules/storage/hotplug/10-mount}"
     : "${LOCAL_REMOTE_INSTALLER:=${PROJECT_ROOT}/scripts/ops/install-candidate-remote.sh}"
     : "${PROTECT_CRITICAL_GATEWAY:=0}"

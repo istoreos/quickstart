@@ -14,25 +14,33 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-// RuntimeIdentity is independent of filesystem consistency and retains the
-// established creation-time root-point JSON protocol.
+// RuntimeIdentity is independent of filesystem consistency. V1 keeps the
+// historical guard hash; V2 records the single installed backend binary.
 const RuntimeProtocol = "quickstart-root-runtime-v1"
+const RuntimeProtocolV2 = "quickstart-root-runtime-v2"
 
 var rootStartupName = regexp.MustCompile(`^S[0-9]{2}quickstart$`)
 
 type RuntimeIdentity struct {
 	Protocol      string `json:"protocol"`
 	BackendSHA256 string `json:"backendSHA256"`
-	GuardSHA256   string `json:"guardSHA256"`
+	GuardSHA256   string `json:"guardSHA256,omitempty"`
 	ServiceSHA256 string `json:"serviceSHA256"`
 	WebSHA256     string `json:"webSHA256"`
 }
 
 func (r RuntimeIdentity) Valid() bool {
-	if r.Protocol != RuntimeProtocol {
+	if r.Protocol != RuntimeProtocol && r.Protocol != RuntimeProtocolV2 {
 		return false
 	}
-	for _, hash := range []string{r.BackendSHA256, r.GuardSHA256, r.ServiceSHA256, r.WebSHA256} {
+	if r.Protocol == RuntimeProtocolV2 && r.GuardSHA256 != "" {
+		return false
+	}
+	hashes := []string{r.BackendSHA256, r.ServiceSHA256, r.WebSHA256}
+	if r.Protocol == RuntimeProtocol {
+		hashes = append(hashes, r.GuardSHA256)
+	}
+	for _, hash := range hashes {
 		decoded, err := hex.DecodeString(hash)
 		if err != nil || len(decoded) != 32 {
 			return false
@@ -46,7 +54,7 @@ func (r RuntimeIdentity) Valid() bool {
 type RuntimePaths struct{ Backend, Self, Guard, Service, Web, Startup string }
 
 func CurrentRuntime() (RuntimeIdentity, error) {
-	return InspectRuntimeFiles(RuntimePaths{Backend: "/usr/sbin/quickstart", Self: "/proc/self/exe", Guard: GuardPath, Service: "/etc/init.d/quickstart", Web: "/www/luci-static/quickstart/index.js", Startup: "/etc/rc.d"})
+	return InspectRuntimeFiles(RuntimePaths{Backend: BackendPath, Self: "/proc/self/exe", Service: "/etc/init.d/quickstart", Web: "/www/luci-static/quickstart/index.js", Startup: "/etc/rc.d"})
 }
 
 func runtimeFileHash(path string, executable bool) (string, error) {
@@ -96,7 +104,10 @@ func hashRuntimeDescriptor(pinned *os.File, executable, overlayFlags bool) (stri
 }
 
 func InspectRuntimeFiles(paths RuntimePaths) (RuntimeIdentity, error) {
-	r := RuntimeIdentity{Protocol: RuntimeProtocol}
+	r := RuntimeIdentity{Protocol: RuntimeProtocolV2}
+	if paths.Guard != "" {
+		r.Protocol = RuntimeProtocol
+	}
 	var e error
 	if r.BackendSHA256, e = runtimeFileHash(paths.Backend, true); e != nil {
 		return r, e
@@ -113,11 +124,19 @@ func InspectRuntimeFiles(paths RuntimePaths) (RuntimeIdentity, error) {
 	if e != nil || hex.EncodeToString(h.Sum(nil)) != r.BackendSHA256 {
 		return r, errors.New("ROOT_RUNTIME_BACKEND_NOT_INSTALLED")
 	}
-	for _, item := range []struct {
+	items := []struct {
 		path       string
 		target     *string
 		executable bool
-	}{{paths.Guard, &r.GuardSHA256, true}, {paths.Service, &r.ServiceSHA256, true}, {paths.Web, &r.WebSHA256, false}} {
+	}{{paths.Service, &r.ServiceSHA256, true}, {paths.Web, &r.WebSHA256, false}}
+	if paths.Guard != "" {
+		items = append(items, struct {
+			path       string
+			target     *string
+			executable bool
+		}{paths.Guard, &r.GuardSHA256, true})
+	}
+	for _, item := range items {
 		if *item.target, e = runtimeFileHash(item.path, item.executable); e != nil {
 			return r, e
 		}

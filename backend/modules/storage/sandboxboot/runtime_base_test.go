@@ -13,7 +13,7 @@ import (
 )
 
 func TestBaseRuntimeUsesOnlyMatchingTrustedBaseViewAndRealStartup(t *testing.T) {
-	for _, mode := range []string{"valid-upper", "valid-rom", "valid-rom-mode-bits", "opaque-complete", "opaque-startup-hidden", "wrong-backend", "parent-link", "leaf-link", "fifo", "writable-parent", "opaque", "redirect", "metacopy", "missing-service", "startup-foreign", "startup-disabled", "startup-upper-only"} {
+	for _, mode := range []string{"valid-upper", "valid-rom", "valid-rom-mode-bits", "valid-single", "opaque-complete", "opaque-startup-hidden", "wrong-backend", "parent-link", "leaf-link", "fifo", "writable-parent", "opaque", "redirect", "metacopy", "missing-service", "startup-foreign", "startup-disabled", "startup-upper-only"} {
 		t.Run(mode, func(t *testing.T) {
 			root := t.TempDir()
 			upperPath, romPath := filepath.Join(root, "upper"), filepath.Join(root, "rom")
@@ -45,6 +45,15 @@ func TestBaseRuntimeUsesOnlyMatchingTrustedBaseViewAndRealStartup(t *testing.T) 
 						t.Fatal(err)
 					}
 					if err := os.WriteFile(path, raw, item.mode); err != nil {
+						t.Fatal(err)
+					}
+				}
+			}
+			if mode == "valid-single" {
+				expected.Protocol = RuntimeProtocolV2
+				expected.GuardSHA256 = ""
+				for _, layer := range []string{upperPath, romPath} {
+					if err := os.Remove(filepath.Join(layer, "usr/libexec/quickstart-storage-guard")); err != nil {
 						t.Fatal(err)
 					}
 				}
@@ -130,7 +139,7 @@ func TestBaseRuntimeUsesOnlyMatchingTrustedBaseViewAndRealStartup(t *testing.T) 
 			if err == nil {
 				err = compareBaseRuntime(context.Background(), expected, upper, rom, names)
 			}
-			allowed := mode == "valid-upper" || mode == "valid-rom" || mode == "valid-rom-mode-bits" || mode == "opaque-complete" || mode == "startup-upper-only"
+			allowed := mode == "valid-upper" || mode == "valid-rom" || mode == "valid-rom-mode-bits" || mode == "valid-single" || mode == "opaque-complete" || mode == "startup-upper-only"
 			if (err == nil) != allowed {
 				t.Fatal(mode, err)
 			}

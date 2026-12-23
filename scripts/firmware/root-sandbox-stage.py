@@ -16,6 +16,7 @@ import tempfile
 
 BASE_SHA = "e0035736317e79d4f5f884eb6e997973eb939c25d5ed1ee26ac0a98fb3fd2ccb"
 FILES = ["/usr/sbin/mount_root", "/usr/libexec/quickstart-storage-guard", "/usr/sbin/thin_check", "/sbin/lvm", "/sbin/dmsetup", "/usr/bin/lsblk", "/lib/preinit/80_lvm2"]
+FILES_V6 = ["/usr/sbin/mount_root", "/usr/sbin/quickstart", "/usr/sbin/thin_check", "/sbin/lvm", "/sbin/dmsetup", "/usr/bin/lsblk", "/lib/preinit/80_lvm2"]
 
 
 def replace_once(raw, before, after):
@@ -24,7 +25,7 @@ def replace_once(raw, before, after):
     return raw.replace(before, after, 1)
 
 
-def patch(raw, root_commit=False):
+def patch(raw, root_commit=False, single_binary=False):
     raw = replace_once(raw, "mount_extroot()\n{\n", """mount_extroot()
 {
 	# Managed root selection precedes the legacy extroot configuration.
@@ -76,6 +77,9 @@ def patch(raw, root_commit=False):
         if raw.count(before) != 2:
             raise ValueError('v5 overlay profile seam changed')
         raw = raw.replace(before, 'mount -o noatime,index=off,nfs_export=off,metacopy=off,redirect_dir=nofollow,lowerdir=')
+    if single_binary:
+        raw = raw.replace('/rom/usr/libexec/quickstart-storage-guard ', '/rom/usr/sbin/quickstart storage-guard ')
+        raw = raw.replace('/usr/libexec/quickstart-storage-guard ', '/usr/sbin/quickstart storage-guard ')
     return raw
 
 
@@ -107,7 +111,9 @@ def stage_runtime_entry(root):
         entry.symlink_to('thin_check')
 
 
-def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_config=False, root_commit=False):
+def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_config=False, root_commit=False, single_binary=False):
+    if single_binary and not root_commit:
+        raise ValueError("v6 single-binary stage requires the reviewed root-commit seam")
     root = root.resolve(strict=True)
     protected = [Path(p) for p in ("/rom", "/overlay", "/ext_overlay")]
     if root == Path("/") or any(root == p or p in root.parents for p in protected) or not (root / ".qs-firmware-owned").is_file():
@@ -117,7 +123,8 @@ def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_co
     if hashlib.sha256(original).hexdigest() != BASE_SHA:
         raise ValueError("mount_root is not the reviewed baseline")
     # Validate the entire input and all hooks before any output mutation.
-    patched = patch(original.decode(), root_commit=root_commit).encode()
+    patched = patch(original.decode(), root_commit=root_commit, single_binary=single_binary).encode()
+    files = FILES_V6 if single_binary else FILES
     if root_commit:
         estimator_entry(root)  # Refuse a conflicting entry before any writes.
     for src in (guard, thin):
@@ -127,12 +134,12 @@ def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_co
     kernels = [p for p in (root / "lib/modules").iterdir() if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:[-.A-Za-z0-9_]*)", p.name)]
     if len(kernels) != 1 or not kernels[0].is_dir():
         raise ValueError("one exact firmware kernel required")
-    for name in FILES:
+    for name in files:
         target = root / name.lstrip("/")
-        if name not in (FILES[1], FILES[2]) and (not target.is_file() or target.is_symlink()):
+        if name not in (files[1], files[2]) and (not target.is_file() or target.is_symlink()):
             raise ValueError("missing immutable dependency: " + name)
     manifest_target = root / "usr/share/quickstart/root-sandbox.json"
-    for path in [root / name.lstrip("/") for name in FILES] + [manifest_target]:
+    for path in [root / name.lstrip("/") for name in files] + [manifest_target]:
         for component in (path, *path.parents):
             if component == root:
                 break
@@ -140,13 +147,13 @@ def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_co
                 raise ValueError("refuse output symlink: " + str(component))
     # Preserve the descriptor walk trust policy in the NEW offline artifact.
     # The reviewed ROM has group-writable /usr/share metadata.
-    for path in [root / name.lstrip("/") for name in FILES] + [manifest_target]:
+    for path in [root / name.lstrip("/") for name in files] + [manifest_target]:
         for component in path.parents:
             if component == root:
                 break
             if component.exists():
                 component.chmod(component.stat().st_mode & ~0o022)
-    for src, name in ((guard, FILES[1]), (thin, FILES[2])):
+    for src, name in ((guard, files[1]), (thin, files[2])):
         target = root / name.lstrip("/")
         target.parent.mkdir(parents=True, exist_ok=True, mode=0o755)
         target.parent.chmod(target.parent.stat().st_mode & ~0o022)
@@ -158,8 +165,8 @@ def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_co
     script.chmod(0o755)
     if root_commit:
         stage_runtime_entry(root)
-    manifest = {"version": 5 if root_commit else 4 if root_reset_config else 3 if root_reset else 2 if root_restore else 1, "protocol": "quickstart-root-sandbox-v1", "kernel": kernels[0].name,
-                "files": {name: hashlib.sha256((root / name.lstrip("/")).read_bytes()).hexdigest() for name in FILES}}
+    manifest = {"version": 6 if single_binary else 5 if root_commit else 4 if root_reset_config else 3 if root_reset else 2 if root_restore else 1, "protocol": "quickstart-root-sandbox-v1", "kernel": kernels[0].name,
+                "files": {name: hashlib.sha256((root / name.lstrip("/")).read_bytes()).hexdigest() for name in files}}
     manifest_target.parent.mkdir(parents=True, exist_ok=True, mode=0o755)
     manifest_target.parent.chmod(manifest_target.parent.stat().st_mode & ~0o022)
     with tempfile.NamedTemporaryFile(mode="w", dir=manifest_target.parent, delete=False) as temporary:
@@ -174,7 +181,9 @@ def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_co
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--guard", type=Path, required=True)
+    executable = parser.add_mutually_exclusive_group(required=True)
+    executable.add_argument("--guard", type=Path, help="legacy v1-v5 guard")
+    executable.add_argument("--quickstart", type=Path, help="single quickstart binary for v6 images")
     parser.add_argument("--thin-check", type=Path, required=True)
     parser.add_argument("--root-restore", action="store_true", help="Version-2 external restore intent boot gate; requires matching new guard and separate cold-boot acceptance")
     parser.add_argument("--root-reset", action="store_true", help="Version-3 immutable reset owner (includes restore); requires matching new guard and separate cold-boot acceptance")
@@ -182,6 +191,6 @@ if __name__ == "__main__":
     parser.add_argument("--root-commit", action="store_true", help="Version-5 immutable base commit owner (includes reset/restore); requires mandatory offline base generation provisioning and separate cold-boot acceptance")
     args = parser.parse_args()
     try:
-        stage(args.root, args.guard, args.thin_check, args.root_restore, args.root_reset, args.root_reset_config, args.root_commit)
+        stage(args.root, args.quickstart or args.guard, args.thin_check, args.root_restore, args.root_reset, args.root_reset_config, args.root_commit, args.quickstart is not None)
     except (OSError, ValueError) as exc:
         sys.exit(str(exc))

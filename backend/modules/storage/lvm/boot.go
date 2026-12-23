@@ -16,7 +16,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-const volumeBootScript = "#!/bin/sh /etc/rc.common\n# quickstart-generic-volumes-boot-v1\nSTART=19\nboot() {\n /usr/libexec/quickstart-storage-guard volume-boot\n}\n"
+const volumeBootScript = "#!/bin/sh /etc/rc.common\n# quickstart-generic-volumes-boot-v1\nSTART=19\nboot() {\n /usr/sbin/quickstart storage-guard volume-boot\n}\n"
 
 // The feature owns its own boot entry, not LVM, block-mount or application init.
 // A service restart never remounts an explicitly unmounted generic volume.

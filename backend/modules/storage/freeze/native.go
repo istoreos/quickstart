@@ -12,7 +12,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-const GuardPath = "/usr/libexec/quickstart-storage-guard"
+const GuardPath = "/usr/sbin/quickstart"
 
 // Linux uapi linux/fs.h: _IOWR('X',119/120,int). The supported amd64,
 // arm64 and ARM EABI targets share this ioctl encoding.
@@ -33,7 +33,7 @@ func (n Native) available(ctx context.Context, mode, protocol string) error {
 	}
 	probe, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(probe, n.guard(), mode)
+	cmd := exec.CommandContext(probe, n.guard(), "storage-guard", mode)
 	cmd.WaitDelay = 200 * time.Millisecond
 	out := &commandOutput{}
 	cmd.Stdout = out

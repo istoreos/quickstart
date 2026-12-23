@@ -14,9 +14,9 @@ func TestOwnedBlockMountHookKeepsNativeFallbackWithoutBypassingGuardFailure(t *t
 		name, action, guard, want string
 		code                      int
 	}{
-		{"guard-add", "add", "installed", "guard:add:block-hotplug\n", 0},
-		{"guard-remove", "remove", "installed", "guard:remove:block-hotplug\n", 0},
-		{"guard-failure", "add", "failed", "guard:add:block-hotplug\n", 7},
+		{"guard-add", "add", "installed", "guard:add:storage-guard:block-hotplug\n", 0},
+		{"guard-remove", "remove", "installed", "guard:remove:storage-guard:block-hotplug\n", 0},
+		{"guard-failure", "add", "failed", "guard:add:storage-guard:block-hotplug\n", 7},
 		{"no-guard-add", "add", "missing", "native:add:hotplug\n", 0},
 		{"no-guard-remove", "remove", "missing", "native:remove:hotplug\n", 0},
 		{"dangling-guard", "add", "dangling", "", 127},
@@ -33,14 +33,14 @@ func TestOwnedBlockMountHookKeepsNativeFallbackWithoutBypassingGuardFailure(t *t
 			}
 			write(native, "#!/bin/sh\nprintf 'native:%s:%s\\n' \"$ACTION\" \"$1\" >> \"$TRACE\"\n")
 			if tc.guard == "installed" || tc.guard == "failed" {
-				write(guard, "#!/bin/sh\nprintf 'guard:%s:%s\\n' \"$ACTION\" \"$1\" >> \"$TRACE\"\nexit \"$GUARD_EXIT\"\n")
+				write(guard, "#!/bin/sh\nprintf 'guard:%s:%s:%s\\n' \"$ACTION\" \"$1\" \"$2\" >> \"$TRACE\"\nexit \"$GUARD_EXIT\"\n")
 			} else if tc.guard == "dangling" {
 				if err := os.Symlink(filepath.Join(root, "absent"), guard); err != nil {
 					t.Fatal(err)
 				}
 			}
 			hook := filepath.Join(root, "hook")
-			write(hook, strings.NewReplacer("/usr/libexec/quickstart-storage-guard", guard, "/sbin/block", native).Replace(string(hookContents)))
+			write(hook, strings.NewReplacer("/usr/sbin/quickstart", guard, "/sbin/block", native).Replace(string(hookContents)))
 			cmd := exec.Command("/bin/sh", "-c", `. "$1"`, "hook-test", hook)
 			guardExit := "0"
 			if tc.guard == "failed" {

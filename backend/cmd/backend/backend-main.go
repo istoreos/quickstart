@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/istoreos/quickstart/backend/dhns"
+	"github.com/istoreos/quickstart/backend/internal/storageguard"
 	"github.com/istoreos/quickstart/backend/models"
 	"github.com/istoreos/quickstart/backend/modules/storage/loopdisk"
 	"github.com/istoreos/quickstart/backend/server"
@@ -29,6 +30,7 @@ var (
 
 func startMain(httpAddr, unixAddr string) error {
 	l.Debugln("start HTTP socket at", httpAddr, "internal socket at", unixAddr)
+	service.WarmManufData()
 
 	lis, err := listenUnix(httpAddr)
 	if err != nil {
@@ -104,6 +106,9 @@ func startMain(httpAddr, unixAddr string) error {
 }
 
 func main() {
+	if len(os.Args) >= 2 && os.Args[1] == "storage-guard" {
+		os.Exit(storageguard.Run(os.Args[2:]))
+	}
 	cliApp := &cli.App{
 		Name:  "quickstart",
 		Usage: "quickstart for iStoreOS.",

@@ -21,6 +21,7 @@ import (
 
 const ManifestPath = "/usr/share/quickstart/root-sandbox.json"
 const GuardPath = "/usr/libexec/quickstart-storage-guard"
+const BackendPath = "/usr/sbin/quickstart"
 const BaseControl = "/overlay/upper/etc/quickstart/storage"
 const Stage = "/tmp/extroot/overlay"
 
@@ -33,12 +34,20 @@ type Firmware struct {
 
 var digestPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
 var firmwareFiles = []string{"/usr/sbin/mount_root", GuardPath, "/usr/sbin/thin_check", "/sbin/lvm", "/sbin/dmsetup", "/usr/bin/lsblk", "/lib/preinit/80_lvm2"}
+var firmwareFilesV6 = []string{"/usr/sbin/mount_root", BackendPath, "/usr/sbin/thin_check", "/sbin/lvm", "/sbin/dmsetup", "/usr/bin/lsblk", "/lib/preinit/80_lvm2"}
+
+func (f Firmware) files() []string {
+	if f.Version == 6 {
+		return firmwareFilesV6
+	}
+	return firmwareFiles
+}
 
 func (f Firmware) Validate() error {
-	if (f.Version != 1 && f.Version != 2 && f.Version != 3 && f.Version != 4 && f.Version != 5) || f.Protocol != ownership.SandboxProtocol || f.Kernel == "" || len(f.Kernel) > 128 || strings.ContainsAny(f.Kernel, "/\x00\r\n") || len(f.Files) != len(firmwareFiles) {
+	if (f.Version < 1 || f.Version > 6) || f.Protocol != ownership.SandboxProtocol || f.Kernel == "" || len(f.Kernel) > 128 || strings.ContainsAny(f.Kernel, "/\x00\r\n") || len(f.Files) != len(f.files()) {
 		return errors.New("SANDBOX_FIRMWARE_INVALID")
 	}
-	for _, path := range firmwareFiles {
+	for _, path := range f.files() {
 		if !digestPattern.MatchString(f.Files[path]) {
 			return errors.New("SANDBOX_FIRMWARE_FILES_INVALID")
 		}
@@ -118,7 +127,7 @@ func auditFiles(root, kernel string) (Firmware, error) {
 	if kernel != f.Kernel {
 		return f, errors.New("SANDBOX_FIRMWARE_KERNEL_CHANGED")
 	}
-	for _, path := range firmwareFiles {
+	for _, path := range f.files() {
 		raw, err = readFirmwareFile(root, path, 64*1024*1024)
 		if err != nil {
 			return f, err

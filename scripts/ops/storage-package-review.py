@@ -79,8 +79,12 @@ def main():
         assert fields['Architecture'] == ('all' if name.startswith('luci-') else 'x86_64'), fields
         binaries = {}
         if name == 'quickstart':
-            for path, source in [('usr/sbin/quickstart', 'quickstart.x86_64'),
-                                 ('usr/libexec/quickstart-storage-guard', 'quickstart-storage-guard.x86_64')]:
+            payloads = [('usr/sbin/quickstart', 'quickstart.x86_64')]
+            if manifest.get('storage_guard_mode') == 'embedded':
+                assert 'usr/libexec/quickstart-storage-guard' not in data
+            else:
+                payloads.append(('usr/libexec/quickstart-storage-guard', 'quickstart-storage-guard.x86_64'))
+            for path, source in payloads:
                 assert data[path] == (a.runtime / source).read_bytes()
                 assert digest(data[path]) == manifest[source]
                 binaries[path] = elf(data[path])
@@ -90,7 +94,7 @@ def main():
             assert 'etc/hotplug.d/block/10-mount' not in data, 'block-mount owns this path'
             assert '/var/run/quickstart/http.sock' in data['etc/init.d/quickstart'].decode()
             assert '/etc/config/quickstart' in control['conffiles'].decode().splitlines()
-            r['checks'].append('QuickStart installs exact manifest backend/guard and keeps control state without duplicate hook ownership')
+            r['checks'].append('QuickStart installs exact manifest executable payloads and keeps control state without duplicate hook ownership')
         elif name == 'luci-app-quickstart':
             assets = a.runtime / 'web/luci-static/quickstart'
             source_files = {str(v.relative_to(assets)): v.read_bytes() for v in assets.rglob('*') if v.is_file()}
