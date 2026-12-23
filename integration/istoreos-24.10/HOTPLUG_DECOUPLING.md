@@ -1,64 +1,115 @@
-# Decouple firmware block hotplug from Quickstart
+# 系统挂载路径与 Quickstart 解耦：实施里程碑
 
-## Goal
+## 最终目标和边界
 
-The system-owned `10-mount` and the earlier iStoreOS port-mount path must not
-execute `/usr/sbin/quickstart`, `quickstart storage-guard`, or the historical
-`/usr/libexec/quickstart-storage-guard`. They read data published by Quickstart
-and call only system-owned mount code. Quickstart still ships one executable;
-its own boot, sandbox and recovery workers may run as separate processes.
-Removing the internal `storage-guard` compatibility command or upgrading the
-root-sandbox ROM is **not** an acceptance condition for this goal.
+固件拥有的 `10-mount`、更早执行的 `09-blockmount`/`blockmount.sh`，以及
+它们调用的系统挂载工具，不执行 `/usr/sbin/quickstart` 或历史路径
+`/usr/libexec/quickstart-storage-guard`。Quickstart 只原子发布约定文件；
+固件读取数据并作出挂载决定。Quickstart 不安装或替换系统脚本。
 
-Quickstart does not install or replace either system-owned hotplug script.
-This directory is a firmware integration reference. The current `10-mount` and
-`hotplug-skip.patch` are v2 examples that still call Quickstart for dm/loop.
-Do not mark them v3 by changing only their comment header.
+Quickstart 自己的卷启动、根沙箱和冻结恢复仍可在同一个二进制中以独立进程
+执行。删除内部兼容命令、升级根沙箱 v7 ROM 均不属于本目标。当前
+`10-mount` 和 `hotplug-skip.patch` 是仍调用 Quickstart 的 v2 参考实现，
+不能只改注释就宣称完成。
 
-## Task tree
+**总验收：** 固件源码和实际安装的系统挂载调用链均没有 Quickstart 命令；
+Quickstart 停止或二进制不可用时，普通磁盘和第三方 dm/loop 仍按产品规则
+挂载；受管设备不会被系统抢挂；延迟事件不会卸载编号复用后的新设备。
 
-- [x] Quickstart atomically publishes the temporary exact-`DEVNAME` skip list,
-  queue-fence data and two stable VG UUID ownership lists. The v2 reference
-  scripts use the skip list for ordinary disk edits.
-- [x] Quickstart recognizes a future `quickstart-hotplug-policy-v3` marker
-  without executing its hotplug guard probe. The v2 readiness path remains
-  available while the old firmware scripts are installed.
-- [ ] Firmware developer defines one system-owned classifier used by **both**
-  `10-mount` and `09-blockmount`/`blockmount.sh`. The existing port-mount
-  script runs before `10-mount` and currently knows only the temporary skip
-  list; otherwise it can mount a device before the v2 guard sees the event.
-- [ ] Keep the ordinary-disk skip and queue-fence behavior. For owned LVM
-  `add`, match the compact VG UUID from the mapping identity to the published
-  lists. For foreign LVM and other DM `add`, preserve native automatic mounting
-  and pin/recheck the mapping before admitting it. A bare sysfs read followed
-  by `block hotplug` is insufficient because `dm-N` can be reused.
-- [ ] For Quickstart guest loop `add`, inspect the pinned loop status and its
-  `quickstart-guest-<id>` label plus read-only/autoclear flags. Preserve native
-  automatic mounting for other programs' loop devices. Do not persist
-  `loopN` as an ownership key. Implement this in firmware/fstools or a
-  system-owned helper; the shell hook stays short.
-- [ ] Set the virtual-device `remove` rule. Recommended initial rule: neither
-  DM nor loop `remove` goes through a name-only native unmount; each owner
-  unmounts before destroying its device. If third-party automatic unmount is a
-  product requirement, firmware must instead carry an event-time identity to
-  its unmount operation. An absent sysfs node or reused `dm-N`/`loopN` must
-  never authorize unmounting a replacement.
-- [ ] Update the reference `10-mount`, `09-blockmount` and firmware patch to
-  the reviewed system policy. Update Quickstart's v3 readiness check to verify
-  the installed **combined** contract, including the port-mount path when it
-  is enabled. Only then publish the v3 marker in the installed `10-mount`.
-- [ ] On the disposable VM, test ordinary disk edit/fence, owned and foreign
-  LVM adds, Quickstart guest and foreign loop adds, delayed removes after
-  number reuse, and the port-mount-enabled path. Verify that the system mount
-  scripts still work when Quickstart is stopped or absent. Cold-boot the
-  resulting firmware image and check both scripts installed by their owners.
+## M1：冻结设备归属和系统接口
 
-## Completion check
+**负责人：** Quickstart 与固件开发者共同确定规则。**交付物：** 完整调用链、
+事件决策表、v3 契约和第三方设备卸载规则。
 
-Inspect the *installed* `10-mount`, `09-blockmount`, `blockmount.sh` and any
-system helper, as well as the reference patch. No system-owned mount path may
-invoke a Quickstart command. The firmware's v3 marker must mean the entire
-add/remove and port-mount behavior above passed, not only that one script was
-edited. Quickstart's v3 readiness must accept that firmware contract without
-executing a guard command. Internal boot/recovery commands and old ROM
-compatibility may remain.
+- [x] 普通磁盘编辑使用精确 `DEVNAME` 名单与 `SEQNUM` 栅栏；Quickstart
+  已原子发布两份 VG UUID 名单。
+- [ ] 盘点 `10-mount`、`09-blockmount`、`blockmount.sh`、`/sbin/block`
+  和其他消费相同 block 事件的固件脚本，记录顺序、所属软件包、
+  `port_mount=0/1` 两条路径。
+- [ ] 确定 `add` 规则：受管 VG 的 LV 和标签为
+  `quickstart-guest-<32 位十六进制 ID>` 且只读、autoclear 的访客 loop
+  不由系统挂载；外部 LVM、其他 DM 和外部 loop 保持系统自动挂载。
+- [ ] 确定 `remove` 规则。建议由 dm/loop 所有者销毁前自行卸载，系统不按
+  可复用的 `dm-N`/`loopN` 名称卸载。若要求第三方自动卸载，先设计事件
+  发生时的身份传递，不能只查询事后的 sysfs。
+- [ ] 分别定义临时名单与 VG 归属名单缺失/异常时的处理，覆盖 Quickstart
+  未安装、尚未启动以及已管理卷但名单损坏三种状态；定义系统分类器接口和
+  v3 标记对 `10-mount`、端口挂载路径的共同承诺。
+- [ ] 将决策表固化为可运行夹具：输入 `ACTION`、`DEVNAME`、映射身份、
+  名单内容与 `port_mount`，输出“跳过/系统挂载/所有者卸载/拒绝”及原因。
+
+**通过测试：** 决策表列出普通磁盘、MD、受管/外部 LVM、其他 DM、受管/外部
+loop 的 `add/remove`，并列出 Quickstart 停止、名单异常、设备号复用和
+`port_mount=1` 的预期结果；夹具校验脚本证明这些分支均有断言，
+固件开发者确认卸载规则后进入 M2。
+
+## M2：固件实现，系统挂载入口不执行 Quickstart
+
+**负责人：** 固件开发者；Quickstart 仓库维护参考补丁及测试。**交付物：**
+两条入口共用的系统分类器与更新后的系统脚本。优先在 `/sbin/block` 或
+系统所属组件实现身份判断，让 `10-mount` 维持短小。
+
+- [ ] 两条入口先处理精确跳过名单；`10-mount` 继续完成栅栏应答。
+- [ ] `dm-* add` 固定设备身份后检查映射 UUID 和两份 VG UUID 名单：
+  受管 VG 跳过，外部映射交给原生挂载；身份检查到挂载期间保持同一设备
+  或重新验证。不能只读一次 sysfs 后按 `dm-N` 挂载。
+- [ ] `loop* add` 固定身份后读取 loop 状态、标签和标志：受管访客 loop
+  跳过，其他 loop 走原生路径；不能持久保存 `loopN` 作为归属键。
+- [ ] `remove` 遵循 M1 规则，异常身份不触发可能损害其他挂载的操作。
+- [ ] 更新 `10-mount`、`09-blockmount`、相关系统 helper 和参考补丁，
+  移除其调用链中所有 Quickstart 命令；旧 v2 材料仅作历史参考。
+
+**通过测试：** 分类器单元测试和 shell 调用记录覆盖 M1 决策表；注入
+“第一次识别后编号被替换”的竞态，确认没有挂载/卸载替换者；
+`port_mount=1` 时 `09-blockmount` 不抢先挂载受管 dm/loop；静态调用链
+检查与运行时子进程记录均没有 Quickstart。
+
+## M3：Quickstart 接入 v3 契约
+
+**负责人：** Quickstart。**交付物：** 组合契约就绪检查与名单生命周期测试。
+
+- [x] Quickstart 已支持 `quickstart-hotplug-policy-v3` 分支，且该分支
+  不执行 guard 就绪探测；旧 v2 分支继续支持旧固件。
+- [ ] v3 检查同时验证实际安装的 `10-mount`、存在时的
+  `09-blockmount`/`blockmount.sh`（即使当前 `port_mount=0`）和系统分类器版本或固件能力声明；
+  不能只看 `10-mount` 第一行。
+- [ ] 覆盖名单发布、更新、启动恢复清理和任务完成清理。系统不满足 v3
+  契约时编辑器拒绝执行并给出可理解错误，普通系统挂载不依赖服务运行。
+
+**通过测试：** Go 测试及脚本夹具覆盖完整 v3、旧 v2、缺文件、错误权限、
+错误版本和“只更新 `10-mount`”等情况；只有完整组件组合通过才放行
+编辑器。M2 通过后，固件才能发布 v3 标记。
+
+## M4：192.168.30.7 虚拟机行为矩阵
+
+**负责人：** Quickstart 与固件开发者。测试前保存脚本及挂载状态；
+仅在测试机手动安装固件脚本，Quickstart 软件包仍不覆盖系统文件。
+
+| 场景 | 可观察的通过条件 |
+| --- | --- |
+| 普通磁盘 `add/remove` | 未列名时走原生路径；列名时两条入口均跳过精确设备名，相似名称不受影响。 |
+| MD 与名单异常 | MD 保持原生行为；临时跳过名单缺失视为空；VG 名单缺失、符号链接、错误格式或不可信权限严格按 M1 的安全规则处理，不能误挂受管设备。 |
+| 编辑栅栏 | 旧序号或错误设备不应答；匹配的新事件应答；任务完成及服务重启后没有遗留抑制。 |
+| 受管/外部 LVM、其他 DM `add` | 受管 VG 的 LV 不被系统挂载；外部映射保持自动挂载；`port_mount=1` 结果相同。 |
+| 访客/外部 loop `add` | 正确标签和标志的访客 loop 不被系统挂载；外部 loop 自动挂载；标签相同但标志错误不能冒充受管设备。 |
+| 延迟 `remove` 与编号复用 | 旧事件遵循 M1 卸载规则；替换映射和挂载点不变。 |
+| Quickstart 停止或二进制暂不可用 | 系统原生路径仍运行；进程记录没有 Quickstart 子进程。 |
+
+**通过测试：** 每格保存事件输入、分类决定、调用记录、`mountinfo`
+前后差异和退出码；失败格修复后重跑完整矩阵。不能仅靠静态搜索通过。
+
+## M5：固件镜像、升级与回退验收
+
+**负责人：** 固件开发者交付镜像，Quickstart 验证契约。**交付物：**
+系统软件包补丁、镜像、冷启动及升级/回退记录。
+
+- [ ] `block-mount` 和 iStoreOS 系统包安装 M2 实现；Quickstart 包
+  只安装自身文件，不覆盖 `10-mount` 或 `09-blockmount`。
+- [ ] 实际镜像和设备上的脚本/系统分类器与测试版本一致；冷启动后重跑
+  M4 矩阵，旧固件回退不误报 v3。
+- [ ] 复查所有系统挂载调用链无 Quickstart 执行；二进制不可用时系统
+  原生挂载仍成功。通过后对外声明“挂载路径已解耦”。
+
+**通过测试：** 镜像文件清单、安装文件哈希和软件包归属、冷启动日志、
+M4 证据与回退结果齐全；M1–M4 均通过。内部 `storage-guard` 兼容命令
+是否保留不影响这个结论。
