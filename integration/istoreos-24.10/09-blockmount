@@ -1,8 +1,11 @@
-# quickstart-hotplug-skip-v1: shared temporary kernel-name scope.
-if [ "$ACTION" = "add" ]; then
-    skip_list=/run/quickstart/storage-hotplug-skip.list
-    if [ -f "$skip_list" ] && [ ! -L "$skip_list" ] && grep -Fqx -- "$DEVNAME" "$skip_list"; then
-        return 0
-    fi
-    [ "`uci -q get fstab.@global[0].port_mount`" = "1" ] && /usr/libexec/blockmount.sh
+# quickstart-hotplug-port-v3: firmware-owned port mount policy.
+[ "$ACTION" = add ] || return 0
+skip_list=/run/quickstart/storage-hotplug-skip.list
+if [ -f "$skip_list" ] && [ ! -L "$skip_list" ] && grep -Fqx -- "$DEVNAME" "$skip_list"; then
+    return 0
 fi
+[ "`uci -q get fstab.@global[0].port_mount`" = "1" ] || return 0
+case "$DEVNAME" in
+    dm-*|loop*) /usr/libexec/block-hotplug-policy port ;;
+    *) /usr/libexec/blockmount.sh ;;
+esac

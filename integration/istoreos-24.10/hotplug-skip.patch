@@ -1,28 +1,29 @@
 diff --git a/package/istoreos-files/files/etc/hotplug.d/block/09-blockmount b/package/istoreos-files/files/etc/hotplug.d/block/09-blockmount
-index 0fe6211..f125ecc 100644
 --- a/package/istoreos-files/files/etc/hotplug.d/block/09-blockmount
 +++ b/package/istoreos-files/files/etc/hotplug.d/block/09-blockmount
-@@ -1,3 +1,8 @@
-+# quickstart-hotplug-skip-v1: shared temporary kernel-name scope.
- if [ "$ACTION" = "add" ]; then
-+    skip_list=/run/quickstart/storage-hotplug-skip.list
-+    if [ -f "$skip_list" ] && [ ! -L "$skip_list" ] && grep -Fqx -- "$DEVNAME" "$skip_list"; then
-+        return 0
-+    fi
-     [ "`uci -q get fstab.@global[0].port_mount`" = "1" ] && /usr/libexec/blockmount.sh
+@@ -1,3 +1,11 @@
+-if [ "$ACTION" = "add" ]; then
+-    [ "`uci -q get fstab.@global[0].port_mount`" = "1" ] && /usr/libexec/blockmount.sh
++# quickstart-hotplug-port-v3: firmware-owned port mount policy.
++[ "$ACTION" = add ] || return 0
++skip_list=/run/quickstart/storage-hotplug-skip.list
++if [ -f "$skip_list" ] && [ ! -L "$skip_list" ] && grep -Fqx -- "$DEVNAME" "$skip_list"; then
++    return 0
 -fi
 \ No newline at end of file
 +fi
++[ "`uci -q get fstab.@global[0].port_mount`" = "1" ] || return 0
++case "$DEVNAME" in
++    dm-*|loop*) /usr/libexec/block-hotplug-policy port ;;
++    *) /usr/libexec/blockmount.sh ;;
++esac
 diff --git a/package/system/fstools/files/mount.hotplug b/package/system/fstools/files/mount.hotplug
-index 550e57c..c499e01 100644
 --- a/package/system/fstools/files/mount.hotplug
 +++ b/package/system/fstools/files/mount.hotplug
-@@ -1 +1,53 @@
+@@ -1 +1,24 @@
 -[ "$ACTION" = "add" -o "$ACTION" = "remove" ] && /sbin/block hotplug
-+# quickstart-hotplug-skip-v2: shared temporary kernel-name scope and event fence.
-+# Installed by block-mount in /etc/hotplug.d/block/10-mount.
-+# Quickstart publishes only transient kernel names; the native mount path owns
-+# every event that is not explicitly listed.
++# quickstart-hotplug-policy-v3: firmware-owned block hotplug policy.
++# Installed by block-mount; Quickstart only publishes the data files.
 +if [ "$ACTION" = change ]; then
 +    request=/run/quickstart/storage-hotplug-fence.request
 +    if [ -f "$request" ] && [ ! -L "$request" ]; then
@@ -42,33 +43,6 @@ index 550e57c..c499e01 100644
 +    return 0
 +fi
 +case "$DEVNAME" in
-+    dm-*)
-+        # Volume ownership is keyed by VG UUID, never by a reusable dm-N.
-+        if [ "$ACTION" = add ]; then
-+            case "${DEVNAME#dm-}" in
-+                ''|*[!0-9]*) ;;
-+                *)
-+                    if [ -r "/sys/class/block/$DEVNAME/dm/uuid" ] && read -r dm_uuid < "/sys/class/block/$DEVNAME/dm/uuid"; then
-+                        case "$dm_uuid" in
-+                            LVM-*)
-+                                ids=$(printf '%s' "${dm_uuid#LVM-}" | cut -c1-64)
-+                                case "$ids" in *[!A-Za-z0-9]*) ids= ;; esac
-+                                if [ "${#ids}" -eq 64 ]; then
-+                                    vg=$(printf '%s' "$ids" | cut -c1-32)
-+                                    for list in /etc/quickstart/storage/hotplug-owned-vgs.system.list /etc/quickstart/storage/hotplug-owned-vgs.hostapp.list; do
-+                                        if [ -f "$list" ] && [ ! -L "$list" ] && grep -Fqx -- "$vg" "$list"; then
-+                                            return 0
-+                                        fi
-+                                    done
-+                                fi
-+                                ;;
-+                        esac
-+                    fi
-+                    ;;
-+            esac
-+        fi
-+        /usr/sbin/quickstart storage-guard block-hotplug
-+        ;;
-+    loop*) /usr/sbin/quickstart storage-guard block-hotplug ;;
++    dm-*|loop*) /usr/libexec/block-hotplug-policy block ;;
 +    *) /sbin/block hotplug ;;
 +esac

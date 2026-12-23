@@ -1,51 +1,22 @@
-# Storage hotplug skip list for iStoreOS 24.10
+# iStoreOS 24.10 系统挂载参考实现
 
-`hotplug-skip.patch` changes the two system-owned block hotplug scripts. The
-resulting files are also shown here as `10-mount` and `09-blockmount`:
+固件开发者将 `hotplug-skip.patch` 应用到系统所属的 `block-mount` 和
+`istoreos-files` 源码，并将 `block-hotplug-policy.c` 编译安装为
+`/usr/libexec/block-hotplug-policy`。它是**固件组件**，不由 Quickstart
+编译、打包或安装。参考 C 文件可用目标平台工具链编译：
 
-- `block-mount` (`fstools/files/mount.hotplug`, installed as `10-mount`)
-- `istoreos-files` (`09-blockmount`)
+```sh
+${TARGET_CC} -std=c11 -O2 -Wall -Wextra -o block-hotplug-policy block-hotplug-policy.c
+```
 
-Both scripts skip an `add` or `remove` event only when its complete kernel
-`DEVNAME` is listed in `/run/quickstart/storage-hotplug-skip.list`. Quickstart
-publishes that file atomically before editing a disk. The system's `10-mount`
-script acknowledges a later block `change` event, after earlier queued events
-finish; Quickstart then removes the list. The normal disk mount path reads
-only the file and does not execute Quickstart. Device-mapper and loop events
-retain the existing guard until their separate ownership policy is migrated.
+`10-mount` 和 `09-blockmount` 先读取 Quickstart 原子发布的临时
+`/run/quickstart/storage-hotplug-skip.list`；普通磁盘走系统原生路径。
+`10-mount` 还应答编辑任务的 `change` 事件栅栏。对于 dm/loop，
+两个入口调用同一系统 helper：它固定设备句柄、判断 Quickstart 管理的
+VG UUID 或访客 loop 标签/标志；受管设备跳过，外部设备调用原生挂载。
+dm/loop `remove` 不按可能复用的设备编号卸载，由设备所有者先卸载再销毁。
 
-This patch is an integration demo for firmware developers. Apply its design to
-the `istoreos-24.10` firmware source before building the `block-mount` and
-`istoreos-files` packages. The Quickstart backend checks the installed system
-scripts' contract markers before admitting a storage editor task. Quickstart
-does not install or replace these system-owned files. Its package's
-`09-quickstart` hook is unchanged.
-
-The goal, task tree and acceptance checks for decoupling system hotplug from
-Quickstart are in [HOTPLUG_DECOUPLING.md](HOTPLUG_DECOUPLING.md).
-
-The `change` acknowledgment is a queue barrier. It matches a fresh kernel
-`SEQNUM` and a one-time token in `/run/quickstart/storage-hotplug-fence.request`,
-then writes the token to `/run/quickstart/storage-hotplug-fence.ack`. The mount
-script does not acquire an editor lock. Keep this branch before the normal
-`add`/`remove` handling so delayed remove events finish before the list is
-cleared.
-
-## Device-mapper ownership
-
-`dm-N` is a recyclable kernel number, not a volume identity. The volume
-modules atomically publish compact VG UUIDs to two root-owned files:
-`/etc/quickstart/storage/hotplug-owned-vgs.system.list` and
-`/etc/quickstart/storage/hotplug-owned-vgs.hostapp.list`. The separate files
-prevent one owner from erasing the other's registration. Quickstart refreshes
-them on ownership changes and startup; its ordinary package does not install
-the firmware script. For an `add` event, the reference `10-mount` reads
-`/sys/class/block/dm-N/dm/uuid` and skips native mounting when its VG UUID is
-listed. Unknown mappings still pass through the existing guard, which pins
-the device before native mounting. Do not put `dm-N` in a persistent list.
-
-A `remove` event can arrive after its sysfs identity disappears or the number
-is reused. The current guard suppresses DM removes for this reason. A firmware
-policy must define how third-party mapping owners unmount before removal or
-carry an event-time identity through the system event path before the guard
-can be removed. This patch leaves `remove` handling unchanged.
+Quickstart 只检查已安装的两条脚本及 helper 是否符合 v3 契约，
+不执行任何 Quickstart 热插拔命令。此目录是参考实现；上线仍需在
+固件源码中集成并按 [HOTPLUG_DECOUPLING.md](HOTPLUG_DECOUPLING.md)
+完成虚拟机和冷启动测试。Quickstart 自身不修改系统脚本。

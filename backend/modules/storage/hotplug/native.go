@@ -21,8 +21,36 @@ import (
 const mountHookMarker = "# quickstart-hotplug-skip-v2:"
 const firmwareHookMarker = "# quickstart-hotplug-policy-v3:"
 const portHookMarker = "# quickstart-hotplug-skip-v1:"
+const firmwarePortMarker = "# quickstart-hotplug-port-v3:"
+const firmwarePolicyVersion = "system-block-hotplug-policy-v3"
 
-type Native struct{ Guard, HookPath string }
+func validFirmwareHook(raw []byte) bool {
+	return bytes.HasPrefix(raw, []byte(firmwareHookMarker)) &&
+		bytes.Contains(raw, []byte("storage-hotplug-skip.list")) &&
+		bytes.Contains(raw, []byte("storage-hotplug-fence.request")) &&
+		bytes.Contains(raw, []byte("/usr/libexec/block-hotplug-policy block")) &&
+		bytes.Contains(raw, []byte("/sbin/block hotplug")) &&
+		!bytes.Contains(raw, []byte("/usr/sbin/quickstart")) &&
+		!bytes.Contains(raw, []byte("/usr/libexec/quickstart-storage-guard"))
+}
+
+func validFirmwarePortHook(raw []byte) bool {
+	return bytes.HasPrefix(raw, []byte(firmwarePortMarker)) &&
+		bytes.Contains(raw, []byte("storage-hotplug-skip.list")) &&
+		bytes.Contains(raw, []byte("/usr/libexec/block-hotplug-policy port")) &&
+		bytes.Contains(raw, []byte("/usr/libexec/blockmount.sh")) &&
+		!bytes.Contains(raw, []byte("/usr/sbin/quickstart")) &&
+		!bytes.Contains(raw, []byte("/usr/libexec/quickstart-storage-guard"))
+}
+
+type Native struct{ Guard, HookPath, PolicyPath string }
+
+func (n Native) policyPath() string {
+	if n.PolicyPath != "" {
+		return n.PolicyPath
+	}
+	return "/usr/libexec/block-hotplug-policy"
+}
 
 func (n Native) paths() (guard, hook string) {
 	guard, hook = n.Guard, n.HookPath
@@ -100,20 +128,43 @@ func (n Native) Ready(ctx context.Context) error {
 	if !firmwarePolicy && !bytes.HasPrefix(raw, []byte(mountHookMarker)) {
 		return errors.New("RECOVERY_HOTPLUG_HOOK_MISMATCH: 系统热插拔脚本版本不匹配，请安装配套保护组件；已有记录仍可查看")
 	}
+	if firmwarePolicy && !validFirmwareHook(raw) {
+		return errors.New("RECOVERY_HOTPLUG_HOOK_MISMATCH: 系统热插拔脚本缺少完整策略；已有记录仍可查看")
+	}
 	// iStoreOS port mounting runs before block-mount's 10-mount hook. If it is
 	// installed, it must honor the same temporary skip list.
 	portHook := filepath.Join(filepath.Dir(hook), "09-blockmount")
 	if err := trustedFile(portHook, 4096, false); err == nil {
 		raw, err = os.ReadFile(portHook)
-		if err != nil || !bytes.HasPrefix(raw, []byte(portHookMarker)) {
+		if err != nil || (firmwarePolicy && !validFirmwarePortHook(raw)) || (!firmwarePolicy && !bytes.HasPrefix(raw, []byte(portHookMarker))) {
 			return errors.New("RECOVERY_HOTPLUG_PORT_HOOK_MISMATCH: 端口挂载脚本未支持分区编辑名单；已有记录仍可查看")
 		}
 	} else if !os.IsNotExist(err) {
 		return errors.New("RECOVERY_HOTPLUG_PORT_HOOK_UNTRUSTED: 端口挂载脚本或目录权限不可信；已有记录仍可查看")
+	} else if firmwarePolicy {
+		// iStoreOS may enable port mounting later. Its installed helper must
+		// have a matching hotplug gate even when port_mount is currently off.
+		if _, err := os.Lstat("/usr/libexec/blockmount.sh"); err == nil {
+			return errors.New("RECOVERY_HOTPLUG_PORT_HOOK_MISMATCH: 端口挂载脚本未安装；已有记录仍可查看")
+		} else if !os.IsNotExist(err) {
+			return errors.New("RECOVERY_HOTPLUG_PORT_HOOK_UNTRUSTED: 无法检查端口挂载组件；已有记录仍可查看")
+		}
 	}
 	// The v3 firmware owns DM/loop policy and never executes Quickstart from
 	// hotplug. Its root-owned script contract is sufficient for this gate.
 	if firmwarePolicy {
+		if err := trustedFile(n.policyPath(), 1024*1024, true); err != nil {
+			return errors.New("RECOVERY_HOTPLUG_POLICY_UNAVAILABLE: 系统挂载策略组件未安装或权限不可信；已有记录仍可查看")
+		}
+		probe, cancel := context.WithTimeout(ctx, 2*time.Second)
+		defer cancel()
+		cmd := exec.CommandContext(probe, n.policyPath(), "--version")
+		cmd.WaitDelay = 200 * time.Millisecond
+		output := &protocolOutput{}
+		cmd.Stdout, cmd.Stderr = output, io.Discard
+		if err := cmd.Run(); err != nil || strings.TrimSpace(output.String()) != firmwarePolicyVersion {
+			return errors.New("RECOVERY_HOTPLUG_POLICY_MISMATCH: 系统挂载策略版本不匹配；已有记录仍可查看")
+		}
 		return nil
 	}
 	if err := trustedFile(guard, 64*1024*1024, true); err != nil {

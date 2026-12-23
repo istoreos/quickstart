@@ -60,3 +60,19 @@ func TestProtocolOutputLimitCannotBeBypassedByIOCopy(t *testing.T) {
 		t.Fatal("protocol output limit bypassed", output.Len(), err)
 	}
 }
+
+func TestFirmwarePolicyMarkerNeedsRealSystemCalls(t *testing.T) {
+	mount := []byte(firmwareDemo(t, "10-mount"))
+	port := []byte(firmwareDemo(t, "09-blockmount"))
+	if !validFirmwareHook(mount) || !validFirmwarePortHook(port) {
+		t.Fatal("reference policy contract was rejected")
+	}
+	if validFirmwareHook([]byte(firmwareHookMarker + " only a marker\n")) ||
+		validFirmwarePortHook([]byte(firmwarePortMarker + " only a marker\n")) {
+		t.Fatal("a marker alone authorized storage editing")
+	}
+	if validFirmwareHook([]byte(strings.ReplaceAll(string(mount), "/usr/libexec/block-hotplug-policy block", "/usr/sbin/quickstart storage-guard block-hotplug"))) ||
+		validFirmwarePortHook([]byte(strings.ReplaceAll(string(port), "/usr/libexec/block-hotplug-policy port", "/usr/sbin/quickstart storage-guard block-hotplug"))) {
+		t.Fatal("a system hook still executing Quickstart was accepted")
+	}
+}

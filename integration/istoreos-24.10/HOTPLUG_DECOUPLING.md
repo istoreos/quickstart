@@ -8,8 +8,8 @@ Quickstart 命令。Quickstart 只发布临时跳过名单和受管 VG UUID 名�
 Quickstart 内部保留 `storage-guard` 或其他独立进程不影响本目标。
 
 完成时应看到三个结果：普通磁盘照常自动挂载，Quickstart 管理的 dm/loop
-不被系统抢挂，其他程序的 dm/loop 仍可自动挂载。现有参考 `10-mount`
-仍调用 Quickstart，属于待迁移的 v2 脚本。
+不被系统抢挂，其他程序的 dm/loop 仍可自动挂载。本目录已提供不调用
+Quickstart 的 v3 参考脚本；正式固件仍需集成和验收。
 
 ## 里程碑 1：两条系统挂载入口不调用 Quickstart
 
@@ -21,8 +21,8 @@ Quickstart 内部保留 `storage-guard` 或其他独立进程不影响本目标�
 **任务：**
 
 - [x] Quickstart 已原子发布跳过名单，并在任务完成及启动恢复时清理。
-- [ ] 固件开发者更新两个系统脚本；Quickstart 仓库同步参考脚本和补丁。
-- [ ] 给 `port_mount=0` 和 `port_mount=1` 各留一个脚本测试用例。
+- [x] Quickstart 仓库更新两条参考脚本、固件补丁，并测试
+  `port_mount=0/1`。固件开发者仍需将补丁集成到系统包。
 
 **通过测试：** 虚拟机上未列名的普通磁盘仍自动挂载；列名磁盘的
 `add/remove` 被两条入口跳过，相似名称不被误跳过；新事件栅栏应答后
@@ -39,10 +39,10 @@ Quickstart 内部保留 `storage-guard` 或其他独立进程不影响本目标�
 **任务：**
 
 - [x] Quickstart 已发布两份 VG UUID 名单，供系统判断受管 LVM。
-- [ ] 固件侧为 `10-mount` 和端口挂载路径使用同一判断；需要读取 loop
-  状态或固定映射身份时，由系统所属组件完成，`10-mount` 保持短小。
-- [ ] dm/loop 的 `remove` 暂按简单规则处理：设备所有者在销毁前卸载，
-  系统不凭可能复用的 `dm-N`/`loopN` 名称卸载。
+- [x] 参考系统 helper 让两条入口使用同一判断；它读取 loop 状态并固定
+  映射身份，`10-mount` 保持短小。固件开发者仍需按目标架构编译安装。
+- [x] 参考实现的 dm/loop `remove` 采用简单规则：设备所有者在销毁前
+  卸载，系统不凭可能复用的 `dm-N`/`loopN` 名称卸载。
 
 **通过测试：** 在虚拟机创建一个受管 VG、一个外部 VG、一个访客 loop
 和一个外部 loop；触发 `add` 后，受管 VG 与访客 loop 不被系统挂载，
@@ -58,8 +58,8 @@ Quickstart 内部保留 `storage-guard` 或其他独立进程不影响本目标�
 
 - [x] Quickstart 已识别未来的 v3 系统脚本标记，不在该分支执行 guard
   就绪探测；旧固件仍使用 v2 兼容路径。
-- [ ] Quickstart 的 v3 就绪检查同时覆盖 `10-mount`、端口挂载路径和
-  系统判断组件；不能只看 `10-mount` 的版本注释。
+- [x] Quickstart 的 v3 就绪检查覆盖 `10-mount`、端口挂载路径和
+  系统 helper；仅修改版本注释不放行。
 - [ ] 固件包安装经里程碑 1、2 测试的脚本；Quickstart 包不覆盖它们。
 
 **通过测试：** 只更新 `10-mount`、漏装端口挂载规则或系统判断组件时，
@@ -70,3 +70,12 @@ Quickstart 子进程。
 
 以上三关通过后，才声明“系统挂载路径不依赖 Quickstart”。不要求
 删除 Quickstart 内部的 `storage-guard` 命令，也不要求升级根沙箱 ROM。
+
+## 本轮验证范围
+
+参考实现已在 `192.168.30.7` 手动安装并验证：普通磁盘挂载/移除、
+精确跳过名单、受管 dm 跳过、外部 dm/loop 自动挂载、访客 loop 跳过、
+`port_mount=1`、dm 编号复用后的延迟 `remove`，以及 Quickstart 二进制
+暂不可用时外部设备继续挂载。冷启动后脚本和 helper 仍就绪。
+测试用 fstab 条目、loop、dm 映射及临时镜像已经清理。
+**尚未完成的是将参考补丁和 helper 纳入正式固件包并测试正式镜像。**
