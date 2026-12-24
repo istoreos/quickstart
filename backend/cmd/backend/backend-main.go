@@ -27,7 +27,7 @@ var (
 	BuildDate    string
 )
 
-func startMain(laddr, unixAddr string, reconcilePolicies bool) error {
+func startMain(laddr, unixAddr string) error {
 	l.Debugln("start serve at", laddr, "unix at", unixAddr)
 
 	serviceBackend := service.NewServiceBackend()
@@ -41,9 +41,7 @@ func startMain(laddr, unixAddr string, reconcilePolicies bool) error {
 	defer lis.Close()
 	policyContext, stopPolicies := context.WithCancel(context.Background())
 	defer stopPolicies()
-	if reconcilePolicies {
-		serviceBackend.StartLANPolicyReconciliation(policyContext)
-	}
+	serviceBackend.StartLANPolicyReconciliation(policyContext)
 
 	if unixAddr != "" {
 		go func() {
@@ -128,13 +126,9 @@ func main() {
 						Name:  "unix",
 						Value: "",
 					},
-					&cli.BoolFlag{
-						Name:  "no-policy-reconciliation",
-						Usage: "disable startup and periodic LAN access reconciliation for a secondary test instance; API operations still affect the device",
-					},
 				},
 				Action: func(c *cli.Context) error {
-					return startMain(c.String("addr"), c.String("unix"), !c.Bool("no-policy-reconciliation"))
+					return startMain(c.String("addr"), c.String("unix"))
 				},
 			},
 			{
