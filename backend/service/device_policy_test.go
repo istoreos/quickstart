@@ -80,6 +80,27 @@ func availablePolicyStore() *fakeDevicePolicyStore {
 	}}
 }
 
+func TestStaticPolicyCapabilityAllowsManualIPv4ReservationForStableMAC(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		name       string
+		mac        string
+		wantState  string
+		wantReason string
+	}{
+		{name: "current IPv4 device", mac: "AA:BB:CC:DD:EE:01", wantState: "available"},
+		{name: "IPv6-only device with stable MAC", mac: "AA:BB:CC:DD:EE:02", wantState: "available"},
+		{name: "device without stable MAC", wantState: "disabled", wantReason: "需要可识别的 MAC 地址"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			capability := staticPolicyCapability(tc.mac)
+			if string(capability.State) != tc.wantState || capability.Reason != tc.wantReason {
+				t.Fatalf("capability = %#v", capability)
+			}
+		})
+	}
+}
+
 func TestDevicePolicyAppliesAndReturnsAuthoritativePolicy(t *testing.T) {
 	t.Parallel()
 	store := availablePolicyStore()
