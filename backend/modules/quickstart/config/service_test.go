@@ -278,3 +278,26 @@ func requireQuickstartConfig(t *testing.T, got *models.QuickstartConfigResponseR
 		t.Fatalf("unexpected config\nwant: %#v\n got: %#v", want, got)
 	}
 }
+
+func TestDraftWriteChecksSnapshotBeforeChangingUCI(t *testing.T) {
+	ctx := context.Background()
+	store := &fakeStore{output: "quickstart.main=quickstart"}
+	service := NewService(store)
+	old := ""
+	req := models.QuickstartConfigRequest{Key: "ddnsto_draft", Type: "option", Values: []string{"null"}, ExpectedDraft: &old}
+	if _, err := service.Set(ctx, req); err != nil {
+		t.Fatal(err)
+	}
+	store.output += "\nquickstart.main.ddnsto_draft='{\"pending\":true}'"
+	if _, err := service.Set(ctx, req); err == nil || len(store.runs) != 1 {
+		t.Fatal("stale deletion overwrote the pending draft")
+	}
+	old = `{"pending":true}`
+	if _, err := service.Set(ctx, req); err != nil {
+		t.Fatal(err)
+	}
+	store.outputErr = errors.New("uci failed")
+	if _, err := service.Set(ctx, req); err == nil || len(store.runs) != 2 {
+		t.Fatal("failed read must preserve draft")
+	}
+}

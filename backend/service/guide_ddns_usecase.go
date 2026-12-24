@@ -77,6 +77,9 @@ func newGuideDDNSService() *GuideDDNSService {
 func (service *GuideDdnstoEnableService) Enable(ctx context.Context, input GuideDdnstoEnableInput) (*models.SDKNormalResponse, error) {
 	stderr, err := service.writer.EnableDdnsto(ctx, input)
 	if err != nil {
+		if input.PreserveAccount || input.VerifyOnly {
+			return nil, err
+		}
 		return nil, errors.New("ddnsto启动失败" + stderr)
 	}
 	success := models.ResponseSuccess(int64(0))

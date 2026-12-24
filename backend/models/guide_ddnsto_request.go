@@ -4,5 +4,7 @@ package models
 type GuideDdnstoRequest struct {
 
 	// ddnsto token
-	Token string `json:"token,omitempty"`
+	VerifyOnly      bool   `json:"verifyOnly,omitempty"`
+	PreserveAccount bool   `json:"preserveAccount,omitempty"`
+	Token           string `json:"token,omitempty"`
 }

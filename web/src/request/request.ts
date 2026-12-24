@@ -53,6 +53,9 @@ const Request1 = <T>(url: string, data: RequestInit) => {
     return res;
   });
 };
+export const DdnstoDraft = {
+  save(draft: string, expectedDraft: string) { return Request<null>("/quickstart/set/", { method: "POST", body: JSON.stringify({key: "ddnsto_draft", type: "option", values: [draft], expectedDraft}) }); },
+};
 export const Network = {
   InterfaceStatus: {
     GET() {
@@ -774,7 +777,7 @@ export const Guide = {
     },
   },
   Ddnsto: {
-    POST(data: { token: string }) {
+    POST(data: { token: string; preserveAccount?: boolean; verifyOnly?: boolean }) {
       return Request<null>("/guide/ddnsto/", {
         method: "POST",
         headers: {

@@ -42,7 +42,7 @@ const addrURL = computed(() => {
     const { domain, token, sign, routerId, netaddr } = props.config
     const a = encodeURIComponent(domain)
     const b = encodeURIComponent(netaddr)
-    return `https://www.kooldns.cn/bind/#/domain?domain=${a}&sign=${sign}&token=${token}&routerId=${routerId}&netaddr=${b}`
+    return `https://web.ddnsto.com/bind/#/domain?domain=${a}&sign=${sign}&token=${token}&routerId=${routerId}&netaddr=${b}`
 })
 const onCallback = (e: MessageEvent<{
     auth?: string,
