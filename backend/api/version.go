@@ -1,3 +1,3 @@
 package api
 
-const VERSION = "0.19.1-rc"
+const VERSION = "0.19.2-rc"
