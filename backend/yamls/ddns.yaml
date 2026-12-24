@@ -25,6 +25,10 @@ definitions:
   GuideDdnstoRequest:
     type: object
     properties:
+      preserveAccount:
+        type: boolean
+      verifyOnly:
+        type: boolean
       token:
         type: string
         description: "ddnsto token"
@@ -54,6 +58,41 @@ definitions:
           netAddr:
             type: string
             description: "net_addr"
+
+          runtime:
+            $ref: "#/definitions/DdnstoRuntime"
+
+  DdnstoRuntime:
+    type: object
+    required: [installedPluginIds, installed, enabled, running, target, draft, targets]
+    properties:
+      installedPluginIds:
+        x-go-name: InstalledPluginIDs
+        type: array
+        items: {type: string}
+      discoveryError: {type: string}
+      installed: {type: boolean, x-nullable: false}
+      enabled: {type: boolean, x-nullable: false}
+      running: {type: boolean, x-nullable: false}
+      target: {type: string, x-nullable: false}
+      draft: {type: string, x-nullable: false}
+      targets:
+        type: array
+        items:
+          $ref: "#/definitions/DdnstoServiceTarget"
+
+  DdnstoServiceTarget:
+    type: object
+    x-nullable: false
+    required: [id, name, localAddress, running]
+    properties:
+      id: {type: string, x-nullable: false}
+      name: {type: string, x-nullable: false}
+      localAddress: {type: string, x-nullable: false}
+      running: {type: boolean, x-nullable: false}
+      separateRpc: {type: boolean, x-go-name: SeparateRPC}
+      configUrl: {type: string}
+      warning: {type: string}
 
   GuideDdnsResponse:
     type: object

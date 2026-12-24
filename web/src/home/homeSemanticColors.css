@@ -83,3 +83,34 @@ body[data-quickstart-theme=dark] :is(.ordered-home,.network-dialog).home-semanti
  --qs-card-good:var(--c-good);--qs-card-warning:var(--c-warning);--qs-card-error:var(--c-error);
  --qs-card-focus:var(--home-focus);--qs-card-disabled:var(--c-disabled);
 }
+
+/* Shared segmented tabs: storage, downloads and remote access only. */
+.ordered-home.home-semantic-colors .layout-widget .native-business-surface:is(.native-sharing,.native-downloads,.native-remote) .content > .tab {
+ display:flex;align-items:stretch;gap:4px;box-sizing:border-box;padding:4px;
+ margin:0 0 16px;border:1px solid var(--c-line);border-radius:7px;background:var(--c-soft);
+}
+.ordered-home.home-semantic-colors .layout-widget .native-business-surface:is(.native-sharing,.native-downloads,.native-remote) .content > .tab > button.item {
+ flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-width:0;min-height:54px;box-sizing:border-box;gap:3px;padding:7px 4px!important;
+ border:1px solid transparent;border-radius:4px;background:transparent;color:var(--c-muted);
+ text-align:center;box-shadow:none;transition:background-color 140ms,border-color 140ms,color 140ms;
+}
+.ordered-home.home-semantic-colors .layout-widget .native-business-surface:is(.native-sharing,.native-downloads,.native-remote) .content > .tab > button.item:hover {
+ background:var(--c-hover);
+}
+.ordered-home.home-semantic-colors .layout-widget .native-business-surface:is(.native-sharing,.native-downloads,.native-remote) .content > .tab > button.item.active {
+ background:var(--c-panel);border-color:color-mix(in srgb,var(--c-accent) 40%,var(--c-panel));color:var(--c-accent);
+}
+.ordered-home.home-semantic-colors .layout-widget .native-business-surface:is(.native-sharing,.native-downloads,.native-remote) .content > .tab > button.item:focus-visible {
+ outline:2px solid var(--home-focus);outline-offset:1px;
+}
+.ordered-home.home-semantic-colors .layout-widget .native-business-surface:is(.native-sharing,.native-downloads,.native-remote) .content > .tab > button.item > svg {display:none}
+.ordered-home.home-semantic-colors .layout-widget .native-business-surface:is(.native-sharing,.native-downloads,.native-remote) .content > .tab > button.item > .title {
+ margin:0;max-width:100%;font-size:13px;line-height:18px;font-weight:500;color:inherit;overflow-wrap:anywhere;
+}
+.ordered-home.home-semantic-colors .layout-widget .native-business-surface:is(.native-sharing,.native-downloads,.native-remote) .content > .tab > button.item > span {
+ margin:0;font-size:11px;line-height:16px;color:inherit;
+}
+@media(prefers-reduced-motion:reduce){
+ .ordered-home.home-semantic-colors .layout-widget .native-business-surface:is(.native-sharing,.native-downloads,.native-remote) .content > .tab > button.item {transition:none}
+}

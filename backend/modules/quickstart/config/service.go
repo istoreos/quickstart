@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+	"sync"
 
 	"github.com/istoreos/quickstart/backend/models"
 	"github.com/istoreos/quickstart/backend/utils"
@@ -25,12 +26,40 @@ func NewService(store Store) *Service {
 	return &Service{store: store}
 }
 
+var ddnstoDraftMu sync.Mutex // Services are constructed per request.
+
 func (service *Service) Set(ctx context.Context, req models.QuickstartConfigRequest) (*models.SDKNormalResponse, error) {
 	if err := service.store.EnsureConfig(ctx); err != nil {
 		return nil, err
 	}
 	if !validKey(req.Key) || (req.Type != "" && req.Type != "option" && req.Type != "list") || !validValues(req.Values) {
 		return nil, errors.New("配置参数错误")
+	}
+	if req.Key == "ddnsto_draft" {
+		ddnstoDraftMu.Lock()
+		defer ddnstoDraftMu.Unlock()
+		if req.ExpectedDraft == nil || req.Type == "list" || len(req.Values) != 1 {
+			return nil, errors.New("请刷新页面后再更新待扫码记录")
+		}
+		// A successful section read distinguishes an absent option from a UCI failure.
+		section, err := service.store.Output(ctx, []string{"uci show quickstart.main"})
+		if err != nil {
+			return nil, errors.New("读取待扫码记录失败")
+		}
+		current := ""
+		for _, line := range strings.Split(section, "\n") {
+			if strings.HasPrefix(line, "quickstart.main.ddnsto_draft=") {
+				values, err := parseOptionValues(line)
+				if err != nil || len(values) != 1 {
+					return nil, errors.New("待扫码记录格式错误")
+				}
+				current = values[0]
+				break
+			}
+		}
+		if current != *req.ExpectedDraft {
+			return nil, errors.New("待扫码记录已在其他页面变化，请刷新后重试")
+		}
 	}
 	if err := service.store.Run(ctx, BuildSetCommands(req)); err != nil {
 		return nil, errors.New("设置失败")
@@ -56,6 +85,10 @@ func (service *Service) Get(ctx context.Context, req models.QuickstartGetConfigR
 func (service *Service) Delete(ctx context.Context, req models.QuickstartDeleteConfigRequest) (*models.SDKNormalResponse, error) {
 	if !validKey(req.Key) {
 		return nil, errors.New("配置参数错误")
+	}
+	if req.Key == "ddnsto_draft" {
+		ddnstoDraftMu.Lock()
+		defer ddnstoDraftMu.Unlock()
 	}
 	if err := service.store.Run(ctx, BuildDeleteCommands(req.Key)); err != nil {
 		return nil, errors.New("删除失败")
