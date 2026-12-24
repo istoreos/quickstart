@@ -32,23 +32,7 @@ func defaultReadDdnstoRuntime(ctx context.Context) (*models.DdnstoRuntime, error
 	if net.ParseIP(host) == nil {
 		host = ""
 	}
-	endpoint := func(port string) string {
-		n, err := strconv.Atoi(port)
-		if host == "" || err != nil || n < 1 || n > 65535 {
-			return ""
-		}
-		return "http://" + net.JoinHostPort(host, port)
-	}
-	listen := strings.Fields(option("uhttpd.main.listen_http"))
-	target := ""
-	for _, value := range listen {
-		if _, port, err := net.SplitHostPort(value); err == nil {
-			target = endpoint(port)
-			if target != "" {
-				break
-			}
-		}
-	}
+	target := ddnstoLANEndpoint(host, option)
 	runtime := &models.DdnstoRuntime{Installed: installed, Enabled: option("ddnsto.@ddnsto[0].enabled") == "1", Running: installed && ddnstoRuntimeRunning("ddnsto"), Target: target, Draft: option("quickstart.main.ddnsto_draft"), Targets: []models.DdnstoServiceTarget{}}
 	var discoveryErr error
 	runtime.Targets, runtime.InstalledPluginIDs, discoveryErr = ddnstoDiscoverServices(ctx, host, option)
@@ -57,4 +41,29 @@ func defaultReadDdnstoRuntime(ctx context.Context) (*models.DdnstoRuntime, error
 	}
 
 	return runtime, nil
+}
+
+func ddnstoLANEndpoint(host string, option func(string) string) string {
+	ip := net.ParseIP(host)
+	if ip == nil {
+		return ""
+	}
+	for _, scheme := range []string{"http", "https"} {
+		for _, listener := range strings.Fields(option("uhttpd.main.listen_" + scheme)) {
+			addr, port, err := net.SplitHostPort(listener)
+			if err != nil {
+				continue
+			}
+			bound := net.ParseIP(addr)
+			wildcard := bound.IsUnspecified() && (bound.To4() == nil) == (ip.To4() == nil)
+			if addr != "" && !bound.Equal(ip) && !wildcard {
+				continue
+			}
+			n, err := strconv.Atoi(port)
+			if err == nil && n >= 1 && n <= 65535 {
+				return scheme + "://" + net.JoinHostPort(host, port)
+			}
+		}
+	}
+	return ""
 }

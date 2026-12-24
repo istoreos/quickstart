@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 
 	"github.com/istoreos/quickstart/backend/utils"
 )
@@ -55,7 +56,11 @@ func ddnstoTokenIsAbsent(ctx context.Context) bool {
 	return !exists
 }
 
+var ddnstoBindingMu sync.Mutex // A different writer can handle each HTTP request.
+
 func (writer *defaultGuideDDNSWriter) EnableDdnsto(ctx context.Context, input GuideDdnstoEnableInput) (string, error) {
+	ddnstoBindingMu.Lock()
+	defer ddnstoBindingMu.Unlock()
 	if input.PreserveAccount || input.VerifyOnly {
 		token, err := readGuideDDNSUciGet(ctx, "ddnsto.@ddnsto[0].token")
 		if err != nil && (input.VerifyOnly || !ddnstoTokenIsAbsent(ctx)) {

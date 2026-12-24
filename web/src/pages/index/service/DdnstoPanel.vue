@@ -82,7 +82,7 @@ const links = computed<Link[]>(() => {
     const values = ddnsto.links.filter(l => l.id !== 'device' && !draftTargets.value.some(d => d.id === l.id));
     if (!discardedDeviceUrl(props.domain) && safeUrl(props.domain) && !draftTargets.value.some(t => t.id === 'device')) values.unshift({
         ...cached, id: 'device', name: '本设备', url: safeUrl(props.domain),
-        localAddress: cached?.localAddress || 'http://127.0.0.1:80',
+        localAddress: cached?.localAddress || ddnsto.runtime?.target || '',
         domainPrefix: new URL(props.domain!).hostname.split('.')[0],
     });
     return values;
@@ -111,8 +111,18 @@ function dismissSuggestions() {
     try { localStorage.setItem(key, JSON.stringify(ids)); }
     catch { Toast.Message('已隐藏本次提醒，但浏览器未能保存，下次打开可能再次显示。'); }
 }
-const status = computed(() => ddnsto.error ? '状态待确认' : draftTargets.value.length ? '待扫码' : !ddnsto.runtime?.installed ? '未安装' : !ddnsto.runtime?.enabled ? '未启用' : !ddnsto.runtime?.running ? '服务离线' : '已启用');
-watch([status, links, () => ddnsto.loading], () => emit('state', ddnsto.loading ? '读取中' : ddnsto.error ? '待确认' : draftTargets.value.length ? '待扫码' : links.value.length ? `${status.value}（${links.value.length}/5）` : '未开启'), { immediate: true });
+const label = (zh: string, en: string) => window.vue_lang === 'en' ? en : zh;
+const status = computed(() => ddnsto.error ? label('状态待确认', 'Status unknown')
+    : draftTargets.value.length ? label('待扫码', 'Awaiting scan')
+    : !ddnsto.runtime?.installed ? label('未安装', 'Not installed')
+    : !ddnsto.runtime.enabled ? label('未启用', 'Disabled')
+    : !ddnsto.runtime.running ? label('服务离线', 'Offline') : label('已启用', 'Enabled'));
+watch([status, links, () => ddnsto.loading], () => {
+    const count = links.value.length;
+    const text = ddnsto.loading ? label('读取中', 'Loading') : ddnsto.error ? label('待确认', 'Status unknown')
+        : draftTargets.value.length ? status.value : count ? status.value + label(`（${count}/5）`, ` (${count}/5)`) : label('未开启', 'Not enabled');
+    emit('state', text);
+}, { immediate: true });
 function isInstalled(id: string) { return id === 'device' ? ddnsto.runtime?.installed : (ddnsto.runtime?.discoveryError ? true : ddnsto.runtime?.installedPluginIds?.includes(id) ?? ddnsto.runtime?.targets.some(t => t.id === id)); }
 function open(view: string) { openAction(ActionDdnsto, { url: links.value.find(t => t.id === 'device')?.url || '', view }); }
 async function remove(id: string) { try { const targets = draftTargets.value.filter(t => t.id !== id); const pendingIds = pendingDraftIds(ddnsto.draft).filter(value => value !== id); await saveDraft(targets.length ? { targets, pending: pendingIds.length > 0, pendingIds } : null); } catch (e) { message.value = String(e); } }
@@ -182,6 +192,12 @@ async function synced(values: Link[]) {
         if (!alive || syncTargets.value !== session || ddnsto.uid !== uid) return;
         const blocked = (ddnsto.draft?.targets || []).map(t => t.id);
         if (safeUrl(props.domain) !== syncAddress) blocked.push('device');
+        // A legacy shared URL has no verified local endpoint in a fresh browser.
+        // A negative lookup for today's LAN address cannot establish its deletion.
+        if (syncAddress && !values.some(t => t.id === 'device') &&
+            !syncSnapshot.some(t => t.id === 'device' && safeUrl(t.url) === syncAddress && safeUrl(t.localAddress))) {
+            blocked.push('device');
+        }
         if (!quiet && session.some(t => t.id === 'device')) {
             const shared = resultData(await request.Guide.GetDdns.GET()) as GuideDdns;
             if (safeUrl(shared.ddnstoDomain) !== syncAddress) blocked.push('device');

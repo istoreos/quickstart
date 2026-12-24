@@ -48,7 +48,7 @@ const Request1 = <T>(url: string, data: RequestInit) => {
   });
 };
 export const DdnstoDraft = {
-  save(draft: string) { return Request<null>("/quickstart/set/", { method: "POST", body: JSON.stringify({key: "ddnsto_draft", type: "option", values: [draft]}) }); },
+  save(draft: string, expectedDraft: string) { return Request<null>("/quickstart/set/", { method: "POST", body: JSON.stringify({key: "ddnsto_draft", type: "option", values: [draft], expectedDraft}) }); },
 };
 export const Network = {
   Statistics: {

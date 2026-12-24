@@ -5,6 +5,7 @@ import (
 	"errors"
 	simplejson "github.com/bitly/go-simplejson"
 	"reflect"
+	"strings"
 	"sync"
 	"testing"
 )
@@ -173,5 +174,32 @@ func TestDdnstoFirstBindingRequiresConfirmedMissingToken(t *testing.T) {
 				t.Fatalf("allowed=%v writes=%d error=%v", fixture.allowed, writes-before, err)
 			}
 		})
+	}
+}
+
+func TestConcurrentFirstBindingsKeepOneAccount(t *testing.T) {
+	oldRead, oldWrite := readGuideDDNSUciGet, writeGuideDDNSBatchOutErr
+	defer func() { readGuideDDNSUciGet, writeGuideDDNSBatchOutErr = oldRead, oldWrite }()
+	var token string
+	readGuideDDNSUciGet = func(context.Context, string) (string, error) { return token, nil }
+	writes := 0
+	writeGuideDDNSBatchOutErr = func(_ context.Context, cmds []string, _ int) (string, string, error) {
+		token = strings.TrimPrefix(cmds[1], "uci set ddnsto.@ddnsto[0].token=")
+		writes++
+		return "", "", nil
+	}
+	start := make(chan struct{})
+	results := make(chan error, 2)
+	for _, account := range []string{"first", "second"} {
+		go func() {
+			<-start
+			_, err := newDefaultGuideDDNSWriter().EnableDdnsto(context.Background(), GuideDdnstoEnableInput{Token: account, PreserveAccount: true})
+			results <- err
+		}()
+	}
+	close(start)
+	first, second := <-results, <-results
+	if (first == nil) == (second == nil) || writes != 1 {
+		t.Fatalf("expected one successful binding, got %v, %v (%d writes)", first, second, writes)
 	}
 }

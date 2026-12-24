@@ -42,8 +42,11 @@ export function refreshDdnsto() {
     })();
     return refreshing;
 }
-export async function saveDraft(draft: Draft | null) {
-    resultData(await request.DdnstoDraft.save(JSON.stringify(draft)));
+export async function saveDraft(draft: Draft | null, expected = ddnsto.runtime?.draft) {
+    if (expected === undefined) throw new Error('请刷新后重试。');
+    const raw = JSON.stringify(draft);
+    resultData(await request.DdnstoDraft.save(raw, expected));
+    if (ddnsto.runtime) ddnsto.runtime.draft = raw;
     ddnsto.draft = draft;
 }
 export function saveLinks(links: Link[], uid: string, replace = false) {

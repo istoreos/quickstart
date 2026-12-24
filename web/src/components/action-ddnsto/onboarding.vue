@@ -70,7 +70,7 @@ async function persistDraft(next: Draft | null) {
     const config = resultData(await request.Guide.DdntoConfig.GET()) as GuideDdntoConfig;
     if (disposed || (routerUid && config.deviceId !== routerUid)) throw new Error('设备状态已变化，请重新打开。');
     if (!config.runtime || JSON.stringify(readDraft(config.runtime.draft)) !== draftSnapshot) throw new Error('待扫码记录已在其他页面变化，请关闭后重新打开，原记录已保留。');
-    await saveDraft(next);
+    await saveDraft(next, config.runtime.draft);
     draftSnapshot = JSON.stringify(next);
 }
 const fields = ref<Record<string, { domainPrefix: string; protocol: string; address: string; note: string }>>({});
@@ -82,7 +82,7 @@ const managedLinks = computed<Link[]>(() => {
     const url = safeUrl(props.domain);
     if (url) {
         const cached = ddnsto.links.find(link => link.id === 'device' && safeUrl(link.url) === url);
-        links.unshift({ ...cached, id: 'device', name: '本设备', url, domainPrefix: new URL(url).hostname.split('.')[0], localAddress: cached?.localAddress || 'http://127.0.0.1:80' });
+        links.unshift({ ...cached, id: 'device', name: '本设备', url, domainPrefix: new URL(url).hostname.split('.')[0], localAddress: cached?.localAddress || ddnsto.runtime?.target || '' });
     }
     return links;
 });

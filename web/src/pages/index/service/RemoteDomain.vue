@@ -59,7 +59,7 @@ import ActionDomain from "/@/components/action-domain"
 const { $gettext } = useGettext()
 
 import DdnstoPanel from "./DdnstoPanel.vue"
-const ddnstoLabel = ref("读取中")
+const ddnstoLabel = ref(t("读取中", "Loading"))
 const activeIndex = ref(0)
 const hasUserSelectedTab = ref(false)
 const tabChange = (index: number) => {

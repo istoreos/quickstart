@@ -69,14 +69,15 @@ test('explicit recovery resets only the selected pending service',async()=>{
  await x.context.api.beforeCreate(x.a.domainPrefix);
  assert.deepEqual(new Set(x.state.draft.pendingIds),new Set([x.a.id,x.b.id]));
 });
-function panelSetup(props = {}, storage = new Map()) {
+function panelSetup(props = {}, storage = new Map(), language = 'zh') {
  const state={uid:'uid',links:[{id:'a',name:'A',domainPrefix:'prefix-a',localAddress:'http://local.test',url:'https://a.test'}],draft:null,runtime:{},loading:false,error:''};
- const c={...syncContext.exports,serviceEligibility,resultData:x=>x,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},URL,Map,Set,Date,setTimeout:()=>1,clearTimeout,document:{hidden:false},
- ref:value=>({value}),computed:fn=>({get value(){return fn()}}),watch(){},onMounted(){},onUnmounted(){},defineAsyncComponent(){},defineProps:()=>props,defineEmits:()=>()=>{},useOwnedBusinessActions:()=>()=>{},
+ const emitted = [];
+ const c={window:{vue_lang:language},...syncContext.exports,serviceEligibility,resultData:x=>x,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},URL,Map,Set,Date,setTimeout:()=>1,clearTimeout,document:{hidden:false},
+ ref:value=>({value}),computed:fn=>({get value(){return fn()}}),watch(_sources, cb, options){if(options?.immediate)cb()},onMounted(){},onUnmounted(){},defineAsyncComponent(){},defineProps:()=>props,defineEmits:()=>((event, value)=>emitted.push([event,value])),useOwnedBusinessActions:()=>()=>{},
  ddnsto:state,safeUrl:v=>v||'',refreshDdnsto:async()=>{},readLinks:()=>state.links.map(t=>({...t})),saveLinks:values=>{state.links=values},request:{Guide:{Ddnsto:{POST:async()=>({})},GetDdns:{GET:async()=>({ddnstoDomain:props.domain})},DdntoConfig:{GET:async()=>({deviceId:state.uid})},DdnstoAddress:{POST:async()=>({})}}}};
  const raw=fs.readFileSync(path.join(__dirname,'../src/pages/index/service/DdnstoPanel.vue'),'utf8').split('<script setup lang="ts">')[1].split('</script>')[0].replace(/^import .*;\n/gm,'');
  vm.createContext(c);vm.runInContext(ts.transpileModule(raw+'\nglobalThis.api={synchronize,synced,poll,syncTargets,checkSyncAccount,links,available,suggested,dismissSuggestions};',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,c);
- return {state,api:c.api,context:c};
+ return {state,api:c.api,context:c,emitted};
 }
 test('sync removes deleted links without discarding concurrently added links',async()=>{
  const {state,api}=panelSetup();await api.synchronize(true);
@@ -97,7 +98,7 @@ test('pending draft does not block sync of confirmed links',async()=>{
 
 test('cloud-deleted device fallback stays absent after a page reload, scoped to device and URL',async()=>{
  const storage=new Map(),props={domain:'https://old.example.test/'};
- const first=panelSetup(props,storage);first.state.links=[];first.state.runtime.target='http://192.168.1.1';
+ const first=panelSetup(props,storage);first.state.links=[{id:'device',url:props.domain,localAddress:'http://192.168.1.1'}];first.state.runtime.target='http://192.168.1.1';
  assert.equal(first.api.links.value.length,1);
  await first.api.synchronize(false);await first.api.checkSyncAccount('fixture');await first.api.synced([]);
  assert.equal(first.api.links.value.length,0);
@@ -224,4 +225,25 @@ test('late address reply cannot write after device/session changes or overwrite 
   finish({});await saving;
   assert.equal(x.state.links.some(t=>t.id==='device'),false);
  }
+});
+
+test('a negative lookup from a fresh browser preserves the shared device URL', async () => {
+ const props = { domain: 'https://existing.example/' };
+ for (const quiet of [false, true]) {
+  const {state, api, context} = panelSetup(props);
+  state.runtime.target = 'https://192.168.1.1:8443';
+  const writes = [];
+  context.request.Guide.DdnstoAddress.POST = async body => { writes.push(body); return {}; };
+  await api.synchronize(quiet);
+  assert.equal(api.syncTargets.value.find(t => t.id === 'device').localAddress, state.runtime.target);
+  if (!quiet) await api.checkSyncAccount('fixture');
+  await api.synced([]);
+  assert.equal(writes.length, 0);
+  assert.equal(api.links.value.find(t => t.id === 'device').url, props.domain);
+ }
+});
+
+test('DDNSTO status follows the selected homepage language', () => {
+ assert.equal(panelSetup({}, new Map(), 'en').emitted[0][1], 'Not installed (1/5)');
+ assert.equal(panelSetup({}, new Map(), 'zh').emitted[0][1], '未安装（1/5）');
 });

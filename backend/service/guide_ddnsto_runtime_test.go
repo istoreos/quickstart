@@ -43,3 +43,18 @@ func TestDdnstoRuntimeUsesLANAndReadsOnlyWhitelistedState(t *testing.T) {
 		t.Fatal("invalid LAN address must not create guessed targets")
 	}
 }
+
+func TestDdnstoLANEndpointSelectsReachableListener(t *testing.T) {
+	options := map[string]string{"uhttpd.main.listen_http": "127.0.0.1:80", "uhttpd.main.listen_https": "[::]:443 192.168.1.1:8443"}
+	opt := func(k string) string { return options[k] }
+	if target := ddnstoLANEndpoint("192.168.1.1", opt); target != "https://192.168.1.1:8443" {
+		t.Fatal(target)
+	}
+	if target := ddnstoLANEndpoint("fd00::1", opt); target != "https://[fd00::1]:443" {
+		t.Fatal(target)
+	}
+	delete(options, "uhttpd.main.listen_https")
+	if target := ddnstoLANEndpoint("192.168.1.1", opt); target != "" {
+		t.Fatal(target)
+	}
+}
