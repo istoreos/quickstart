@@ -31,6 +31,9 @@ type Location struct {
 }
 
 func managementBinding(s inventory.Snapshot, r inventory.Resource, path, mount string) (appvolume.Binding, error) {
+	if !managementVolume(s, r) {
+		return appvolume.Binding{}, errors.New("LIGHTHOST_MANAGEMENT_LV_REQUIRED: 请先在 Quickstart 应用存储池创建并挂载 EXT4 管理卷")
+	}
 	if len(r.Mounts) != 1 || !appmount.Clean(r.Mounts[0]) {
 		return appvolume.Binding{}, errors.New("LIGHTHOST_UNIQUE_MOUNT_REQUIRED: 请先在磁盘管理核实EXT4的唯一挂载位置")
 	}
@@ -47,6 +50,14 @@ func managementBinding(s inventory.Snapshot, r inventory.Resource, path, mount s
 		return appvolume.Binding{}, errors.New("LIGHTHOST_PATH_INVALID")
 	}
 	return appvolume.Proof(s, r.ID, path, mount, "/", true, "lighthost-management")
+}
+
+func managementVolume(s inventory.Snapshot, r inventory.Resource) bool {
+	if len(r.Parents) != 1 {
+		return false
+	}
+	parent, ok := s.Resource(r.Parents[0])
+	return ok && parent.Kind == "lv" && parent.Owner == "system" && parent.Details["systemOwnershipState"] == "verified" && (parent.Details["systemVolumePurpose"] == "generic" || parent.Details["systemVolumePurpose"] == "lighthost-management")
 }
 
 func (s *Service) Locations(ctx context.Context, allowed bool) Locations {
@@ -72,7 +83,7 @@ func (s *Service) Locations(ctx context.Context, allowed bool) Locations {
 		}
 		result.Items = append(result.Items, item)
 	}
-	// Prefer qualified ordinary file storage, keeping historical/generic LV IDs.
+	// Show qualified management LVs first, followed by reasons for other EXT4 locations.
 	parentKind := func(r inventory.Resource) string {
 		if len(r.Parents) != 1 {
 			return ""
@@ -86,7 +97,7 @@ func (s *Service) Locations(ctx context.Context, allowed bool) Locations {
 			return a.Eligible
 		}
 		if (parentKind(a.Resource) == "lv") != (parentKind(b.Resource) == "lv") {
-			return parentKind(a.Resource) != "lv"
+			return parentKind(a.Resource) == "lv"
 		}
 		return a.Resource.ID < b.Resource.ID
 	})

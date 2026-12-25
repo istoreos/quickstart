@@ -29,7 +29,8 @@ func fixture() inventory.Snapshot {
 	for _, id := range []string{"management", "host"} {
 		s.Resources = append(s.Resources, inventory.Resource{ID: id, Name: id, Kind: "disk", Identity: inventory.Identity{Key: "serial:" + id, Reliable: true}, ReadState: inventory.Fresh, Revision: "one", CurrentPath: "/dev/" + id, Capacity: inventory.Capacity{BlockBytes: ptr("2147483648")}, Details: map[string]string{"logicalSectorBytes": "512"}, Mounts: []string{}, Consumers: []inventory.Consumer{}})
 	}
-	s.Resources = append(s.Resources, inventory.Resource{ID: "fs", Name: "management", Kind: "filesystem", Filesystem: "ext4", Parents: []string{"management"}, Identity: inventory.Identity{Key: "fs:uuid", UUID: "uuid", Reliable: true}, ReadState: inventory.Fresh, Revision: "one", Capacity: inventory.Capacity{FilesystemBytes: ptr("2147483648")}, Details: map[string]string{}, Mounts: []string{"/mnt/manage"}, Consumers: []inventory.Consumer{}})
+	s.Resources = append(s.Resources, inventory.Resource{ID: "fs", Name: "management", Kind: "filesystem", Filesystem: "ext4", Parents: []string{"fixture-lv"}, Identity: inventory.Identity{Key: "fs:uuid", UUID: "uuid", Reliable: true}, ReadState: inventory.Fresh, Revision: "one", Capacity: inventory.Capacity{FilesystemBytes: ptr("2147483648")}, Details: map[string]string{}, Mounts: []string{"/mnt/manage"}, Consumers: []inventory.Consumer{}})
+	s.Resources = append(s.Resources, inventory.Resource{ID: "fixture-lv", Kind: "lv", Owner: "system", Parents: []string{"management"}, Identity: inventory.Identity{Key: "lv:fixture", UUID: "fixture-lv", Reliable: true}, ReadState: inventory.Fresh, Revision: "one", Details: map[string]string{"systemOwnershipState": "verified", "systemVolumePurpose": "generic", "systemVolumeState": "mounted"}})
 	return s
 }
 
@@ -372,15 +373,30 @@ func TestCompositionMustRunOwnerVerification(t *testing.T) {
 	}
 }
 
-func TestOrdinaryFilesCanShareFilesystemWithSeparateApplicationDirectories(t *testing.T) {
+func TestManagementLVRejectsOtherApplicationConsumers(t *testing.T) {
 	s, _, _, r := setup(t)
 	r.s.Resources[2].Consumers = []inventory.Consumer{{ID: "app:dockerd:/mnt/manage/docker", Destination: "/mnt/manage/docker"}}
-	if _, e := s.Preflight(context.Background(), Draft{Kind: "management", ResourceID: "fs"}, true); e != nil {
-		t.Fatal(e)
-	}
-	r.s.Resources[2].Consumers[0].Destination = "/mnt/manage/lighthost/child"
 	if _, e := s.Preflight(context.Background(), Draft{Kind: "management", ResourceID: "fs"}, true); e == nil {
-		t.Fatal("overlapping application directory accepted")
+		t.Fatal("management LV shared with Docker was accepted")
+	}
+}
+
+func TestExistingOrdinaryManagementRecordRemainsReadableAndResumable(t *testing.T) {
+	s, p, _, r := setup(t)
+	r.s.Resources[2].Parents = []string{"management"}
+	binding, err := appvolume.Proof(r.s, "fs", "/mnt/manage/lighthost", "/mnt/manage", "/", true, "lighthost-management")
+	if err != nil {
+		t.Fatal(err)
+	}
+	state := State{Version: 1, Phase: "preparing", Management: binding, ConfigDigest: p.config, Intent: Parameters{Kind: "management", Management: binding, ConfigDigest: p.config, OwnerKey: "existing", ReturnTo: "/storage?tab=pools"}}
+	if _, err = s.store.Save(state, nil); err != nil {
+		t.Fatal(err)
+	}
+	if status := s.Status(context.Background(), "session"); status.State == nil || status.State.Management.ResourceID != "fs" {
+		t.Fatal(status)
+	}
+	if _, err = s.Preflight(context.Background(), Draft{Kind: "resume"}, true); err != nil {
+		t.Fatal(err)
 	}
 }
 

@@ -175,7 +175,7 @@ func (s *Service) Status(ctx context.Context, session string) Status {
 	}
 	if len(raw) == 0 {
 		out.CanPlan = installationError == nil
-		out.Reason = "尚未交接；请先在选择的EXT4位置安装LightHost配套运行时"
+		out.Reason = "尚未交接；请选择 Quickstart 应用池管理卷，LightHost 将在交接任务中准备运行时"
 		if installationError != nil {
 			out.Reason = installationError.Error()
 		}
