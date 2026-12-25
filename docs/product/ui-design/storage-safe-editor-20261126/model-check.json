@@ -1,0 +1,19 @@
+{
+  "status": "passed-design-only",
+  "checks": [
+    "before preparation no destructive edits, no unmount without confirmation",
+    "unmount failure preserves files, layout, mount and config, blocks editing",
+    "unmount first, delete plus two creates remain drafts until final confirmation, ordered writes and neighbor preserved",
+    "undo deletion removes dependent creates; discard does not remount or alter existing files",
+    "software, hidden mount, unknown and failed checks block preparation",
+    "remount or device replacement invalidates readiness and forbids layout writes",
+    "each execution failure stops remaining steps; partial result and untouched neighbor are retained",
+    "system range visible and protected, ordinary scope only, root never unmounted or rewritten",
+    "absent LightHost never turns existing managed resources into free disk",
+    "ordinary formatting independently gated, app plan can apply without LightHost",
+    "identity replaced during application stops before first layout mutation",
+    "whole-device filesystem never classified as empty or offered partition deletion",
+    "formatting keeps partition geometry and can reuse its own confirmed mount directory",
+    "ordinary EXT4 independently works without LVM tools or thin support"
+  ]
+}

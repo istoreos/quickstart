@@ -1,0 +1,468 @@
+{
+  "status": "passed-new-immutable-native-base-boot-only",
+  "checks": [
+    "new exact dedicated VM and disks without any root association",
+    "immutable owner audits exact kernel firmware and all seven dependencies",
+    "runtime and immutable boot dependency bytes agree",
+    "immutable toolbox provides a working original metadata-size command",
+    "base overlay and ROM retain actual complete mount reachability",
+    "fresh base UUID matches the new offline artifact",
+    "original offline initial generation is reachable and exact",
+    "all four native package versions remain installed after first boot",
+    "live backend guard Web gateway hook and Docker bytes match SDK",
+    "native boot starts one canonical Unix-socket backend",
+    "native serving process executes the exact installed backend",
+    "product observes fresh base state without a managed sandbox",
+    "prepared dedicated pool retains original disk identity and capacity",
+    "fresh blank dedicated ui target exposed by actual API",
+    "only explicitly prepared original tasks exist without replay"
+  ],
+  "storageApplyCount": 0,
+  "packageInstallRequests": 0,
+  "rebootRequests": 0,
+  "manualServiceStarts": 0,
+  "rootRuntimeQualified": false,
+  "dmi": "QS-M5-ROOTQUAL-20261203",
+  "bootId": "c5e83b2a-195b-4e70-b487-fe233bfd4312",
+  "sshPort": 28472,
+  "webPort": 28480,
+  "firmwareAudit": {
+    "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1"
+  },
+  "installedHashes": [
+    "7a5f87b87ff8945ddfacb744b6926b433fd6dbca9e76850c7d09a2d8794ca4cf  /etc/init.d/quickstart",
+    "8198a7c109852110043e726b51687f7d1db109e2a29a6c4f4a7ebc5c379e28a9  /usr/libexec/quickstart/dhcpvalid.sh",
+    "646ca2f2eed21a1cbd220893f6c72ec79f1189646fcb254f2efd53bf5585d863  /usr/libexec/quickstart-storage-guard",
+    "e5ca474ab62c8fb9e776634297415b469405ca95060970aecf682d27507d5b66  /usr/sbin/quickstart",
+    "3780812751e99f80a8d0d21447a2d7c5f866c92258ad4c1edf6fccff200d5277  /usr/share/quickstart/MANIFEST",
+    "bc9bbae2223207dd705c4c0dd37fa07cd1c8a5851f82531be08a6dd92daa45d9  /usr/share/quickstart/manuf",
+    "ba94966b7235b0328ee6d60fc843e2fdd2273baa9e3b75385882c80239a7c890  /usr/lib/lua/luci/controller/istore_backend.lua",
+    "5c131dea16e3eaf03c9a327965e1d86c38b360ae743b541d8b9dfae5e47d3795  /usr/lib/lua/luci/controller/quickstart.lua",
+    "6ced435182d425be4d46d496ef7104b716ee9f44bc9d4483482bb4cb1739b6f7  /usr/lib/lua/luci/view/quickstart/home.htm",
+    "fc1b819fcdecdd2a0850e6a31887928474ab5d1071ade74d5c6236692022e7d0  /usr/lib/lua/luci/view/quickstart/main.htm",
+    "ee3cc6f2b3a91ff3032c4119881dd558f951c4eb3b3d6418e572635536968164  /usr/libexec/quickstart/auto_setup.sh",
+    "5bd75fd574e340756dc09a593f4247871d5a74b492748490c65087f894c1ee26  /www/luci-static/quickstart/FastnetInstallDialog.js",
+    "f5ecd67f4e5d60213413612079392d551c04115490224797950550c81b638bd4  /www/luci-static/quickstart/app.js",
+    "74adb16e5710e4206768873ef583cf8410fb2a970ab7b8df28bb177275c02d9c  /www/luci-static/quickstart/card-runtime-v1.js",
+    "14b2b7ab688d6245a26db5046f3b0ca86cd44c60fdbd36d55be5feac7a79d94f  /www/luci-static/quickstart/device-icons/access-point.webp",
+    "c0e54cc7ad393c841305ef733aebc84e558ad42c2f123f66f9c0ff8e3f31f565  /www/luci-static/quickstart/device-icons/air-conditioner.webp",
+    "672faae9d2402c13da85b48186d1e4200542ebab8e9daf68b7c0ae26fe622fc6  /www/luci-static/quickstart/device-icons/camera.webp",
+    "82bb257156dc0dc2d457913cf3ab937d6c89509f99221864794f4c9fa7188189  /www/luci-static/quickstart/device-icons/computer.webp",
+    "036f4d5390606a91b53d2e12afaa2574107da672e6b31088d3acd11f70d161a5  /www/luci-static/quickstart/device-icons/desktop.webp",
+    "c42d86fd75aeb665f9066ade02e5cad7946c4ef2267cc13348e558fc532e4473  /www/luci-static/quickstart/device-icons/door-lock.webp",
+    "b4e6e7f9a9a1f8add0bb36d944680e14c0b52f34cdf859178103d5a5d76329e6  /www/luci-static/quickstart/device-icons/e-reader.webp",
+    "4206a5805bf63af3fd2dd3b43f0021de658ade8d8cef89f0014a71f108cf5293  /www/luci-static/quickstart/device-icons/game-console.webp",
+    "085dd683126431571e8040ebaf9e438c14b495bafb3388656d2fdbd4f1d76e48  /www/luci-static/quickstart/device-icons/gaming.webp",
+    "e60ed0dbda76dbfd9729d881bc7c56c4003baa02da71e3860abbeb47a61d4996  /www/luci-static/quickstart/device-icons/handheld-game.webp",
+    "65890c82967d579e801efdb30de338408a96ef956411a944ab74f97a06b126f9  /www/luci-static/quickstart/device-icons/home-server.webp",
+    "b5bd95e817420998d8134a5dca82d00800284640144f48931c6e744d37a2d0fe  /www/luci-static/quickstart/device-icons/laptop.webp",
+    "393f9be7ca9252a94646a8111814df2a9e07690cd5777392fab85053b36e7309  /www/luci-static/quickstart/device-icons/manifest.json",
+    "d5fd123d4e3792fd6f4cfe3b2f319022bf120092b7d577786d86e9fcd39d12a2  /www/luci-static/quickstart/device-icons/network-bridge.webp",
+    "ce53010376bd3ed847bff478c03eaf032368f430611d6a3403ae7dbd0be0c8eb  /www/luci-static/quickstart/device-icons/network-switch.webp",
+    "99ad870128e25713c73276064969629d0f7dd637946e0087ebabab2fc69493e1  /www/luci-static/quickstart/device-icons/network.webp",
+    "15639ef366a0602dc90aef6df68ce3cc7a2f403c52dde4c9d1510e15cd6842ea  /www/luci-static/quickstart/device-icons/phone.webp",
+    "98963de59f526c38eea9861d4276e4a67a7377bc6c209de18ee248e3dcdcb1eb  /www/luci-static/quickstart/device-icons/printer.webp",
+    "df70cb8ce47f9d3c19d9cfa71b940e2c33c723786162aa40ab5a49842ff1e212  /www/luci-static/quickstart/device-icons/projector.webp",
+    "818178d38f30d54923eb134e992182a4105deb39b4bf2aca0710ffde8f9adf7e  /www/luci-static/quickstart/device-icons/robot-vacuum.webp",
+    "e222377ea4916504d49974fa87d3b2e58145d9f81edb6df07e8e93522a2fd3c3  /www/luci-static/quickstart/device-icons/sensor.webp",
+    "8712b0ad0d1c6e3a371e824735854eff92f756db82e9d90ffdd88cf5edcc3da4  /www/luci-static/quickstart/device-icons/set-top-box.webp",
+    "82f8e187cc1a643a75f656c24cd18aa9c21290b9332ccfcdf9fb7638ce7bbf94  /www/luci-static/quickstart/device-icons/smart-bulb.webp",
+    "ec1694171dfdeede9bd5d2f8f075a6a8fed00a2e877ccca25d3edf3ab4288c23  /www/luci-static/quickstart/device-icons/smart-home.webp",
+    "a501cc7ea35f3660af0248b57773272c673959b8574689a9d32e3116ac8987ce  /www/luci-static/quickstart/device-icons/smart-speaker.webp",
+    "797b4c4ebe880dfddd8c94f98ee2d13a910f9dbd6787ea690cddeec49a3a0cf5  /www/luci-static/quickstart/device-icons/storage.webp",
+    "557b1d381a1d02809e7e64a12f7f9aa55a5fa888539a0d2a3769b08bfba3fc06  /www/luci-static/quickstart/device-icons/tablet.webp",
+    "34966b0ea77c04ae05cccbe1af11bd5cf93e8ccf9aa538f120fba4d3be7df02d  /www/luci-static/quickstart/device-icons/thermostat.webp",
+    "79077d3a0ff8dc84acbd90694833332b42e19f5793fb555f370bf849a201b2bd  /www/luci-static/quickstart/device-icons/tv.webp",
+    "586f82007312632c62a888778f24e7283430db40e86d5e60ed7595c264fb1813  /www/luci-static/quickstart/device-icons/unknown.webp",
+    "4da8efb8ec12fd9113569a8fbfa39c78c8f2ada9beec29d783057e07878be319  /www/luci-static/quickstart/device-icons/wearable.webp",
+    "25c59cac2589d685d750258f9666f4cd2576cbae51b62c90023a3cc64183c5af  /www/luci-static/quickstart/i18n/en.json",
+    "799a23b2c098bf689311a3cb54dead69d472234861cc84c1ecb2f116f5bea1f3  /www/luci-static/quickstart/i18n/zh-cn.json",
+    "1520d12475b881d7d40c9940ea675fb51106620453d32da66ff33645571ba4ce  /www/luci-static/quickstart/index.js",
+    "1016f029b1f38b2ed2ef5bc6e1cf64369b83511a7f5baf0ad92b8aba8f06f2e5  /www/luci-static/quickstart/installClient.js",
+    "a805f7a3c967d42c90494199532f35b3bf91554a2c44434d2a1e383f1b3bc44c  /www/luci-static/quickstart/style.css",
+    "14ac2626cbb8041de4f2544bc163d181dc4e863a69d37f052dac4c5a5b37a3c8  /www/luci-static/quickstart/vendor.js",
+    "5b63e68c354a111800c832c5cd12cf8423243262e34f6c6d13a298738da99d08  /etc/hotplug.d/block/10-mount",
+    "4410b9dddb5a6fa0b9103e8e49bfda023bf9bb2e0a345938a95c7c7c52ac21f9  /sbin/block",
+    "36573a8260be9392a9adc1e19a5874480a133681bcfcf08b41a214d2ffbad49b  /etc/init.d/dockerd",
+    "c80dfe1647ca64f31ff81788708181c38694bca86fd5bfe89d801dea0f68db5b  /usr/bin/docker-proxy",
+    "8f208b897efc0d289cbb7975262c0fde0b37117ab42c4a76b1193c895312b2bc  /usr/bin/dockerd"
+  ],
+  "sandboxBefore": {
+    "state": "off",
+    "association": null,
+    "readState": "fresh",
+    "bootId": "c5e83b2a-195b-4e70-b487-fe233bfd4312",
+    "sampledAt": "2026-12-04T03:11:39.324865911Z",
+    "current": {
+      "name": "sda3",
+      "path": "/dev/sda3",
+      "identityReliable": false,
+      "kind": "base",
+      "root": {
+        "upper": "/overlay/upper",
+        "work": "/overlay/work",
+        "lower": "/",
+        "mountPoint": "/overlay",
+        "device": "8:3",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:c92c42330c606d73d1d2a6163a364aa5",
+      "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+      "uuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+      "lvUuid": "",
+      "vgUuid": "",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": "2147483648",
+        "usedBytes": "1286144",
+        "availableBytes": "1914937344",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-12-04T03:11:39.324865911Z"
+      }
+    },
+    "candidates": [],
+    "reason": "",
+    "enableReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+    "resumeReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+    "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_REVIEW_REQUIRED: 每项维护需单独核对原卷与影响范围",
+    "exitReason": "SANDBOX_EXIT_UNAVAILABLE: 当前后端或固件尚未核实退出能力",
+    "reenterReason": "SANDBOX_REENTER_UNAVAILABLE: 当前后端或固件尚未核实重新开启能力",
+    "releaseReason": "SANDBOX_RELEASE_UNAVAILABLE: 当前后端尚未核实解除关联能力",
+    "resetReason": "SANDBOX_RESET_UNAVAILABLE: 当前后端或固件尚未核实离线重置能力",
+    "commitReason": "ROOT_COMMIT_UNAVAILABLE: 当前后端或固件尚未核实基础回写能力"
+  },
+  "batchDisk": {
+    "id": "disk:b15cd192904e617ba04feb2bb30be966",
+    "kind": "disk",
+    "name": "nvme0n1",
+    "parents": [],
+    "owner": "system",
+    "currentPath": "/dev/nvme0n1",
+    "identity": {
+      "key": "serial:QS-M5-ROOTQUAL-BATCH",
+      "reliable": true,
+      "serial": "QS-M5-ROOTQUAL-BATCH"
+    },
+    "revision": "822743a900f7048f6cf567503829900d",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "8589934592",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-04T03:11:39.007479927Z"
+    },
+    "extent": null,
+    "consumers": [
+      {
+        "id": "signature",
+        "purpose": "已有 LVM2_member 结构，未获准接管"
+      },
+      {
+        "id": "holder:dm-0",
+        "purpose": "块设备被 dm-0 使用"
+      },
+      {
+        "id": "holder:dm-1",
+        "purpose": "块设备被 dm-1 使用"
+      }
+    ],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OWNER_SYSTEM",
+            "message": "OWNER_SYSTEM: 系统应用存储只能通过所属卷操作修改"
+          }
+        ]
+      },
+      {
+        "name": "prepare",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OWNER_SYSTEM",
+            "message": "OWNER_SYSTEM: 系统应用存储只能通过所属卷操作修改"
+          }
+        ]
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "LVM_UNAVAILABLE",
+            "message": "LVM_LAYOUT_REQUIRED: 现有结构不能直接接管；请通过用途布局明确保留与清空范围"
+          }
+        ]
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OWNER_SYSTEM",
+            "message": "OWNER_SYSTEM: 系统应用存储只能通过所属卷操作修改"
+          }
+        ]
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "filesystem": "LVM2_member",
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "c5e83b2a-195b-4e70-b487-fe233bfd4312",
+      "diskSequence": "9",
+      "filesystemUUID": "PV0SjV-n1XW-fHzN-jL1y-nXDH-bMFi-BYk5vP",
+      "holdersState": "fresh",
+      "kernelName": "nvme0n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:0",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512",
+      "pvUUID": "PV0SjV-n1XW-fHzN-jL1y-nXDH-bMFi-BYk5vP",
+      "vgUUID": "TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU"
+    }
+  },
+  "uiDisk": {
+    "id": "disk:a3410713b284bfb4375c05f2b9578192",
+    "kind": "disk",
+    "name": "nvme1n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme1n1",
+    "identity": {
+      "key": "serial:QS-M5-ROOTQUAL-UI",
+      "reliable": true,
+      "serial": "QS-M5-ROOTQUAL-UI"
+    },
+    "revision": "c368be3403c3936b14870783798fe0d3",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "2147483648",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-04T03:11:39.007479927Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "c5e83b2a-195b-4e70-b487-fe233bfd4312",
+      "diskSequence": "10",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme1n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:1",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "dockerBefore": {
+    "canPlan": true,
+    "runtime": {
+      "path": "/mnt/volume-e4f64648c1eef2d3ce47f90a/docker",
+      "configDigest": "ad48423f7650a4a76985a1757ae853fd54c6fbc839a3a3ffdde28c85586da9cf",
+      "running": true,
+      "liveRestore": false,
+      "driver": "overlay2",
+      "bytes": "245845",
+      "containers": 0,
+      "containerIds": []
+    },
+    "handoff": {
+      "configuredDigest": "ad48423f7650a4a76985a1757ae853fd54c6fbc839a3a3ffdde28c85586da9cf",
+      "version": 1,
+      "phase": "active",
+      "parameters": {
+        "kind": "migrate",
+        "source": {
+          "resourceId": "filesystem:c92c42330c606d73d1d2a6163a364aa5",
+          "identity": "disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0303",
+          "uuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+          "ancestry": [
+            "disk:f42810e0bf51a8d433d74b68b8ab84f5|/dev/sda",
+            "filesystem:c92c42330c606d73d1d2a6163a364aa5|disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0303",
+            "partition:800dbbe89cb2d87eb4daffa5b9ac3d80|disk:f42810e0bf51a8d433d74b68b8ab84f5:fe638594-e6b3-fa9f-3a56-4d4f9cfc0303"
+          ],
+          "mountPoint": "/overlay/upper/opt/docker",
+          "mountRoot": "/upper/opt/docker",
+          "path": "/overlay/upper/opt/docker",
+          "filesystemBytes": "2147483648",
+          "inode": "111"
+        },
+        "target": {
+          "resourceId": "filesystem:1f53b515cc52e8e4e9ecaeef6fd49619",
+          "identity": "lv:bUD63F-Woo0-kBmc-H6nC-FD43-YOcB-d3QDpp",
+          "uuid": "4ee51624-69f8-4c97-bf4e-3f9bed50293f",
+          "ancestry": [
+            "disk:b15cd192904e617ba04feb2bb30be966|serial:QS-M5-ROOTQUAL-BATCH",
+            "filesystem:1f53b515cc52e8e4e9ecaeef6fd49619|lv:bUD63F-Woo0-kBmc-H6nC-FD43-YOcB-d3QDpp",
+            "lv:ZXoaek-qBoq-hoAu-cZ9o-X5us-EzTW-q8Ta8V|lv:ZXoaek-qBoq-hoAu-cZ9o-X5us-EzTW-q8Ta8V",
+            "lv:bUD63F-Woo0-kBmc-H6nC-FD43-YOcB-d3QDpp|lv:bUD63F-Woo0-kBmc-H6nC-FD43-YOcB-d3QDpp",
+            "vg:TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU|vg:TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU"
+          ],
+          "mountPoint": "/mnt/volume-e4f64648c1eef2d3ce47f90a",
+          "mountRoot": "/",
+          "path": "/mnt/volume-e4f64648c1eef2d3ce47f90a/docker",
+          "filesystemBytes": "1073741824",
+          "inode": "13"
+        },
+        "runtime": {
+          "path": "/overlay/upper/opt/docker",
+          "configDigest": "492632ff409aee32d93eb50dcecca257c87b375cc0f0a6535dbd694aa6fc204f",
+          "running": true,
+          "liveRestore": false,
+          "driver": "overlay2",
+          "bytes": "245845",
+          "containers": 0,
+          "containerIds": []
+        },
+        "requiredBytes": "17047645",
+        "stateDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "updatedAt": "2026-12-04T03:11:29.070842873Z"
+    },
+    "ready": true,
+    "reason": "",
+    "recovery": "新目录已投入使用；原目录保留。两处可能已有不同写入，不提供自动回退。"
+  },
+  "taskIDsBefore": [
+    "c965de63616b29792acf0ed12c28518662dc2daae6883964441983b1d6fa6982",
+    "f0dbc89e31e3b79caf1a6ac85462d1679644ffb37c33c33691014506254a734a",
+    "8bff731d688f4998c9474705cdcebfe5c3a55ec62a88fcdcd9f7a693001484e3"
+  ],
+  "preparationProofSHA256": "b61d37e595215780ede670767102d12fbf03d52637405a4cb057ce590470acb0",
+  "preparationStorageApplyCount": 3
+}

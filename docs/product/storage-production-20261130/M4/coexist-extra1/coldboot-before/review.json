@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "checks": [
+    "explicit CPU profile and unchanged 512 MiB memory allocation",
+    "same owned final guest, native container ready",
+    "actual boot verified by immutable root owner",
+    "actual root still uses standard managed upper/work",
+    "unique writable complete filesystem: /ext_overlay",
+    "unique kernel device: /ext_overlay",
+    "original filesystem UUID: /ext_overlay",
+    "unique writable complete filesystem: /mnt/m4c-data",
+    "unique kernel device: /mnt/m4c-data",
+    "original filesystem UUID: /mnt/m4c-data",
+    "original LV/VG UUID and size: Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+    "original LV/VG UUID and size: kLCoPp-2WvI-9jf2-MwUa-gw1H-sYmh-8BbSVk",
+    "global control remains outside root sandbox",
+    "historical enable result retained without replay",
+    "native Docker init script unchanged",
+    "same persistent container and image running on independent data",
+    "container started in this kernel boot",
+    "current container verifies contents, hardlinks, mode, owner and xattr",
+    "native data-root and service startup enabled"
+  ],
+  "bootId": "9b59a750-0eb1-4615-a739-7b77d21abf89",
+  "cpuCount": 1,
+  "memTotalKiB": 483176,
+  "association": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "537781d591d6d3ad997025fa33394de99ca73c0766e152843feb7fcbd9b9efaf",
+    "beforeBootId": "203bacdb-9657-4924-a9bb-c17139553894",
+    "observedBootId": "9b59a750-0eb1-4615-a739-7b77d21abf89",
+    "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "ff3e1229ecab42222047d575",
+      "source": {
+        "key": "serial:QS-M4-ROOT-20261130",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.ff3e1229ecab42222047d575",
+      "vgName": "qs_ff3e1229ecab42222047d575",
+      "poolName": "apps",
+      "pvUUID": "AlAyS8-xkId-IjKS-cjUl-9hTB-7w6e-PZ1CjF",
+      "vgUUID": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee",
+      "poolUUID": "c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "e46b46405cae59e91dcc8aae",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "poolId": "ff3e1229ecab42222047d575",
+      "name": "vol_e46b46405cae59e91dcc8aae",
+      "purpose": "generic",
+      "fsUUID": "27842762-2031-43fa-86d8-03c2c07672fb",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-11-30T12:50:35.681684961Z"
+  },
+  "filesystems": {
+    "/ext_overlay": {
+      "device": "253:4",
+      "info": "/dev/dm-4: UUID=\"27842762-2031-43fa-86d8-03c2c07672fb\" VERSION=\"1.0\" MOUNT=\"/ext_overlay\" TYPE=\"ext4\""
+    },
+    "/mnt/m4c-data": {
+      "device": "253:5",
+      "info": "/dev/dm-5: UUID=\"3b49616a-1c7b-4258-b919-1fd57477c826\" VERSION=\"1.0\" MOUNT=\"/mnt/m4c-data\" TYPE=\"ext4\""
+    }
+  },
+  "volumeIdentities": {
+    "Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7": {
+      "lv_uuid": "Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "vg_uuid": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee",
+      "lv_size": "4294967296"
+    },
+    "kLCoPp-2WvI-9jf2-MwUa-gw1H-sYmh-8BbSVk": {
+      "lv_uuid": "kLCoPp-2WvI-9jf2-MwUa-gw1H-sYmh-8BbSVk",
+      "vg_uuid": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee",
+      "lv_size": "134217728"
+    }
+  },
+  "originalTask": {
+    "id": "537781d591d6d3ad997025fa33394de99ca73c0766e152843feb7fcbd9b9efaf",
+    "state": "succeeded",
+    "response": {
+      "bootId": "67b4a852-94a5-4fae-bf13-b590b9a18e4b",
+      "lvUuid": "Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "vgUuid": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee",
+      "fsUuid": "27842762-2031-43fa-86d8-03c2c07672fb",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "253:4",
+        "filesystem": "ext4"
+      }
+    }
+  },
+  "sentinel": "36dd1faa3318600cfe4364198fd260e3600ce5f5aab5af06f8b7d0b4a7d3f07c  /mnt/m4c-data/m4c-sentinel\n640 0 0",
+  "configurationHashes": [
+    "437666cf14c5695cc1fcdb861ab19b5aebe6241af1650b1149687159d734e4d5  /etc/config/fstab",
+    "d48fd3ccbf149a48d5fa0a29160bc3c9dcd3e22e7665191064e53e2b3e943984  /etc/config/dockerd",
+    "385e9f9ad76bcdec7ddfcf9462020124d101b8e763e77ac6c09bccdd78883f89  /etc/init.d/dockerd",
+    "d72d31bc39d47347158fb5dd7b9fbc98971b277bbd0f0dbb37070e30edca04f2  /etc/quickstart/storage/docker.json"
+  ],
+  "container": {
+    "id": "45feed936ce31b553b0cfdec939a15cf1489a39577e398d492ad35afe6fbbd0b",
+    "image": "sha256:f64d8f9225098700e50fe3d430b5eb16b6e5f616f55f8a547a6b9542ceae323e",
+    "startedAt": "2026-11-30T13:51:14.245669639Z",
+    "upper": "/mnt/m4c-data/docker/overlay2/83d25c26356dfb60db07a2df5c7db1b2eacbc58444a95abb07f0fcdbb3539e43/diff",
+    "verification": "QS_M3_DOCKER_FIXTURE_OK 9c910023631f10076af99348ea1811a83529cec7600e2578f6c003faea70d76b\nQS_M3_DOCKER_FIXTURE_OK 9c910023631f10076af99348ea1811a83529cec7600e2578f6c003faea70d76b"
+  },
+  "nativeDataRoot": "/mnt/m4c-data/docker"
+}

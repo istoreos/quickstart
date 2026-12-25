@@ -1,0 +1,25 @@
+Fri Dec  4 08:43:49 2026 user.notice dockerd-init: Bridge device 'docker0' already defined in network config
+Fri Dec  4 08:43:50 2026 user.notice dockerd-init: Drop traffic from eth0 to docker0
+Fri Dec  4 08:43:50 2026 daemon.notice procd: /etc/rc.d/S99dockerd: Ignoring deprecated --wait-interval option.
+Fri Dec  4 08:44:15 2026 daemon.err dockerd[8935]: time="2026-12-04T00:44:15.369695956Z" level=info msg="loading plugin \"io.containerd.event.v1.publisher\"..." runtime=io.containerd.runc.v2 type=io.containerd.event.v1
+Fri Dec  4 08:44:15 2026 daemon.err dockerd[8935]: time="2026-12-04T00:44:15.370005759Z" level=info msg="loading plugin \"io.containerd.internal.v1.shutdown\"..." runtime=io.containerd.runc.v2 type=io.containerd.internal.v1
+Fri Dec  4 08:44:15 2026 daemon.err dockerd[8935]: time="2026-12-04T00:44:15.370033660Z" level=info msg="loading plugin \"io.containerd.ttrpc.v1.task\"..." runtime=io.containerd.runc.v2 type=io.containerd.ttrpc.v1
+Fri Dec  4 08:44:15 2026 daemon.err dockerd[8935]: time="2026-12-04T00:44:15.370124046Z" level=info msg="loading plugin \"io.containerd.ttrpc.v1.pause\"..." runtime=io.containerd.runc.v2 type=io.containerd.ttrpc.v1
+Fri Dec  4 08:44:19 2026 daemon.err dockerd[8935]: time="2026-12-04T00:44:19.840245834Z" level=warning msg="WARNING: No swap limit support"
+
+shim-runtime
+Name:	containerd-shim
+State:	S (sleeping)
+PPid:	1
+SigQ:	0/1870
+SigPnd:	0000000000000000
+SigBlk:	fffffffc3bba2800
+SigIgn:	0000000000000000
+SigCgt:	fffffffd7fc1feff
+futex_wait_queue[<0>] futex_wait_queue+0x60/0x90
+[<0>] futex_wait+0x14b/0x220
+[<0>] do_futex+0xca/0x1a0
+[<0>] __x64_sys_futex+0xd3/0x110
+[<0>] x64_sys_call+0x1afd/0x1c90
+[<0>] do_syscall_64+0x3d/0x90
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0xe2

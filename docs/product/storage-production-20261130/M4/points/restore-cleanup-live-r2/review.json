@@ -1,0 +1,89 @@
+{
+  "status": "passed-explicit-cleanup-without-restore-or-reboot",
+  "checks": [
+    "fixed disposable VM and original restored boot",
+    "continue only original already successful cleanup task",
+    "explicit cleanup succeeded with no reboot stage",
+    "background owner completes intent after child task terminal",
+    "selected history retained as used with exact cleanup lineage",
+    "sibling point registration unchanged",
+    "only exact selected snapshot physically absent all sibling origins retained",
+    "root UUID files original failed history enable history and immutable ROM retained",
+    "same real boot and restored data independent data attributes",
+    "sandbox modifying pause released after cleanup only"
+  ],
+  "key": "f3f-explicit-cleanup-v2-20261201-r1",
+  "restoreTaskId": "64658be88a2347247cd76b98a7bdd3735829ef1bd095c9134d2416e168b8dd38",
+  "restoreApplyPosts": 0,
+  "cleanupApplyPosts": 0,
+  "rebootRequests": 0,
+  "proofBefore": "9520bf50b78167f16d50b9a76e110ed44d864e07126d4c00ce63c33ac7fe0164  /overlay/upper/etc/quickstart/sandbox/root.json\n2cbeb66ef36ef5206b3a5e50a165d99cd2d6d2a6fd6347c76092a6a09de018e7  /overlay/upper/etc/quickstart/storage/tasks/07c92eed51ab20875e36f0237b748f112cd43bb05c987117bba5bb6a3e3f6f58.json\n0d1905ad5261eb927c8ef262cf077dfb6a34d6a57d2291356440a5fdba085dfb  /overlay/upper/etc/quickstart/storage/tasks/64658be88a2347247cd76b98a7bdd3735829ef1bd095c9134d2416e168b8dd38.json\n54df9987026c2b059e6eec255baa5740db23447d5360f5a485a5cfb1b2d3a240  /root/qs-f3-v2-anchor\n1487c8dcfd5c60ecbe31e6d0de1f6479f635be75520ab68df1eba75b0883e21a  /root/qs-f3-v2-version\n210d66080b5ee58c5165d5e2d51665db318efe66160072f0976317aa692c72cd  /mnt/f3-v2-independent/f3-independent\n2266f2915d9b2522ecdbfc6fcc54bebecf687665ae7a716cac7689803a2a48e7  /rom/usr/share/quickstart/root-sandbox.json\n526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa  /rom/usr/libexec/quickstart-storage-guard\n",
+  "priorCleanupApplyPosts": 1,
+  "taskId": "a961c85df9fb6e8e3ad34fed005edac1df11266efa8649df856143a1694a25ed",
+  "taskState": "succeeded",
+  "steps": [
+    {
+      "name": "仅清理已用于恢复的点，不再复制或重启",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "删除已登记的根只读恢复点并核实解除",
+      "state": "succeeded"
+    }
+  ],
+  "response": {
+    "cleanupState": "done",
+    "pointId": "2b6f704b4e99bcdc696f3a0f108acc5c",
+    "restoreTaskId": "64658be88a2347247cd76b98a7bdd3735829ef1bd095c9134d2416e168b8dd38"
+  },
+  "nativeMetadata": {
+    "report": [
+      {
+        "lv": [
+          {
+            "lv_name": "apps",
+            "lv_uuid": "DsLKc5-38KQ-20is-0LJo-D332-mX22-ctCVQe",
+            "origin": "",
+            "origin_uuid": "",
+            "thin_id": "",
+            "lv_size": "8501854208",
+            "lv_attr": "twi-aotz--",
+            "vg_uuid": "kcg5sp-v5iC-n4t8-9cAz-lgvu-IC5e-FlDF3b"
+          },
+          {
+            "lv_name": "qs_point_6d3f46e827a8f0fa800b7f80c833178d",
+            "lv_uuid": "R3AO8g-yZxB-gOFc-dD7u-MDur-J2G6-CsB2fa",
+            "origin": "vol_b1b2ca72c71cca2933d47ed4",
+            "origin_uuid": "syuK1e-E38R-fQkE-FldB-7P34-5vYv-p5A9O2",
+            "thin_id": "4",
+            "lv_size": "4294967296",
+            "lv_attr": "Vri---tz-k",
+            "vg_uuid": "kcg5sp-v5iC-n4t8-9cAz-lgvu-IC5e-FlDF3b"
+          },
+          {
+            "lv_name": "vol_282785785093cc573c3469f4",
+            "lv_uuid": "gLnJcw-kzr5-4Zl9-eaoz-sq1r-f5ML-HB1YZK",
+            "origin": "",
+            "origin_uuid": "",
+            "thin_id": "2",
+            "lv_size": "134217728",
+            "lv_attr": "Vwi-aotz--",
+            "vg_uuid": "kcg5sp-v5iC-n4t8-9cAz-lgvu-IC5e-FlDF3b"
+          },
+          {
+            "lv_name": "vol_b1b2ca72c71cca2933d47ed4",
+            "lv_uuid": "syuK1e-E38R-fQkE-FldB-7P34-5vYv-p5A9O2",
+            "origin": "",
+            "origin_uuid": "",
+            "thin_id": "1",
+            "lv_size": "4294967296",
+            "lv_attr": "Vwi-aotz--",
+            "vg_uuid": "kcg5sp-v5iC-n4t8-9cAz-lgvu-IC5e-FlDF3b"
+          }
+        ]
+      }
+    ]
+  },
+  "proofAfter": "9520bf50b78167f16d50b9a76e110ed44d864e07126d4c00ce63c33ac7fe0164  /overlay/upper/etc/quickstart/sandbox/root.json\n2cbeb66ef36ef5206b3a5e50a165d99cd2d6d2a6fd6347c76092a6a09de018e7  /overlay/upper/etc/quickstart/storage/tasks/07c92eed51ab20875e36f0237b748f112cd43bb05c987117bba5bb6a3e3f6f58.json\n0d1905ad5261eb927c8ef262cf077dfb6a34d6a57d2291356440a5fdba085dfb  /overlay/upper/etc/quickstart/storage/tasks/64658be88a2347247cd76b98a7bdd3735829ef1bd095c9134d2416e168b8dd38.json\n54df9987026c2b059e6eec255baa5740db23447d5360f5a485a5cfb1b2d3a240  /root/qs-f3-v2-anchor\n1487c8dcfd5c60ecbe31e6d0de1f6479f635be75520ab68df1eba75b0883e21a  /root/qs-f3-v2-version\n210d66080b5ee58c5165d5e2d51665db318efe66160072f0976317aa692c72cd  /mnt/f3-v2-independent/f3-independent\n2266f2915d9b2522ecdbfc6fcc54bebecf687665ae7a716cac7689803a2a48e7  /rom/usr/share/quickstart/root-sandbox.json\n526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa  /rom/usr/libexec/quickstart-storage-guard\n"
+}

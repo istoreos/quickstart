@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "fixture": "points",
+  "checks": [
+    "exact final disposable guest boot, DMI and NVMe",
+    "completed and unknown root point evidence retained before peer writes",
+    "original active root association retained",
+    "verified shared pool retains inherited root protection",
+    "same key returns original create-system-volume",
+    "actual task succeeded: create-system-volume",
+    "one new ordinary generic LV beside root",
+    "new EXT4 has exact independent mount",
+    "sentinel absent before owned creation",
+    "same key returns original unmount-system-volume",
+    "actual task succeeded: unmount-system-volume",
+    "normal unmount actually removed mount",
+    "same key returns original mount-system-volume",
+    "actual task succeeded: mount-system-volume",
+    "remount retains actual file, mode and UUID",
+    "generic root mutation refused: unmount-system-volume",
+    "generic root mutation refused: delete-system-volume",
+    "generic root mutation refused: grow-system-volume",
+    "legacy global owner rejects nas/sandbox",
+    "legacy global owner rejects nas/sandbox/commit",
+    "legacy global owner rejects nas/sandbox/reset",
+    "legacy global owner rejects nas/sandbox/exit",
+    "root and control association untouched throughout peer operations",
+    "peer lifecycle does not mutate root point journal",
+    "live root file hash and attributes retained"
+  ],
+  "tasks": [
+    {
+      "id": "984a47a2d2201f3e7ff9b9f4e3c58f285a89e1b1feea2c245f9a24b2aa1fcc69",
+      "key": "m4f-points-peer-create-20261130-r1",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "f92b39833d519187dfc5360bc50e9c19a30461944ac5b9d3c2484d58b3f7ea80",
+      "key": "m4f-points-peer-unmount-20261130-r1",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：unmount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "33805519fbae972678b40f5e94d43e9334f37869b9f531fd537a529ef436e14f",
+      "key": "m4f-points-peer-remount-20261130-r1",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：mount-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "peer": {
+    "resourceId": "lv:gNkAc4-anER-5g1e-VXu5-cLcd-ecCL-3APdRc",
+    "filesystemId": "filesystem:2469f48fcc5f4d2ad41f5e4175dfb9ea",
+    "lvUuid": "gNkAc4-anER-5g1e-VXu5-cLcd-ecCL-3APdRc",
+    "fsUuid": "63a9f76b-150b-4cea-a2ea-f77216b96095",
+    "mountPoint": "/mnt/m4f-points-data"
+  },
+  "sentinel": "36dd1faa3318600cfe4364198fd260e3600ce5f5aab5af06f8b7d0b4a7d3f07c  /mnt/m4f-points-data/m4c-sentinel\n640 0 0",
+  "associationSHA256": "52986dcd0d9304ed4c15df5ff96f47048cb58dfc08e61e80452366f3efb102f1"
+}

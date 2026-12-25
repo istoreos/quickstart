@@ -1,0 +1,32 @@
+{
+  "status": "stopped-E1-after-three-rounds-not-qualified",
+  "completedQ3Commit": "f97a51ee",
+  "rounds": [
+    {
+      "round": 1,
+      "proof": "e1-copy-r1/review.json",
+      "result": "observer rejected BusyBox fractional sleep; original migration succeeded; zero signals"
+    },
+    {
+      "round": 2,
+      "proof": "e1-copy-r2/review.json",
+      "result": "native observer probe passed; native nested mount rejected before actual copy; zero signals"
+    },
+    {
+      "round": 3,
+      "proof": "e1-copy-r3-native-stop/review.json",
+      "result": "one new-VM native stop 2.284 seconds; no kill or orphan; original failure not reproduced"
+    }
+  ],
+  "sourceFixtureBytes": 268435456,
+  "sourceFixtureFiles": 128,
+  "actualCopyInterruptions": 0,
+  "copyResumeQualified": false,
+  "browserQualified": false,
+  "nativeStopCauseConfirmed": false,
+  "originalFailureGuestReboots": 0,
+  "originalFailureGuestUnmounts": 0,
+  "preservationProof": "e1-preservation.json",
+  "preservationChecks": 7,
+  "next": "additional one evidence-first diagnostic round requires user approval"
+}

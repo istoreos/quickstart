@@ -1,0 +1,629 @@
+{
+  "status": "read-only-evidence-after-authorized-extra-round-timeout",
+  "checks": [
+    {
+      "name": "same original task is durably failed with no resubmission",
+      "passed": true
+    },
+    {
+      "name": "no new-filesystem format command was recorded",
+      "passed": true
+    },
+    {
+      "name": "all remaining batch filesystems stay unmounted",
+      "passed": true
+    },
+    {
+      "name": "remaining partition and filesystem UUIDs match frozen original data",
+      "passed": true
+    },
+    {
+      "name": "all thirteen UI UUIDs and exact mount choices retained",
+      "passed": true
+    },
+    {
+      "name": "UI sentinel SHA retained",
+      "passed": true
+    },
+    {
+      "name": "Docker registry and base generation unchanged",
+      "passed": true
+    },
+    {
+      "name": "managed root remains unassociated",
+      "passed": true
+    },
+    {
+      "name": "native primary/backup GPT CRCs match with exactly fifty old entries removed",
+      "passed": true
+    },
+    {
+      "name": "all frozen original backing hashes unchanged",
+      "passed": true
+    }
+  ],
+  "taskId": "ec3ab75a244e0740d504b5f55b6201443fcf8e9da096cbcb13fe4b3aa6530e11",
+  "taskState": "failed",
+  "createdAt": "2026-12-02T12:48:50.010213397Z",
+  "updatedAt": "2026-12-02T12:53:40.132565229Z",
+  "failedSteps": [
+    {
+      "name": "应用已确认的整份硬盘调整方案",
+      "state": "failed",
+      "error": "FACT_TIMEOUT: 等待内核移除原分区；保留当前状态，不重放写命令"
+    },
+    {
+      "name": "完成全部分区变更并核对实际范围",
+      "state": "failed",
+      "error": "FACT_TIMEOUT: 等待内核移除原分区；保留当前状态，不重放写命令"
+    }
+  ],
+  "successfulTableCommands": 50,
+  "formatCommands": 0,
+  "rebootRequests": 0,
+  "replayCount": 0,
+  "remainingPartitionCount": 78,
+  "actualGPTPartitionNumbers": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128
+  ],
+  "lastDelete": {
+    "id": "delete-50",
+    "number": 50,
+    "expectedPath": "/dev/nvme0n1p50",
+    "oldUUIDs": [
+      "7f8dd2d3-2024-4e0c-b964-2f193825ad5b"
+    ]
+  },
+  "lastDeleteOriginalResourceId": "partition:8a8934f5c28278f708110ca74784d19c",
+  "lastDeleteKernelNodeNow": "absent",
+  "lastDeleteResourceNowInInventory": false,
+  "freshInventorySeconds": 1.079,
+  "inventoryReadState": "fresh",
+  "coreSources": [
+    {
+      "id": "blocks",
+      "readState": "fresh"
+    },
+    {
+      "id": "mounts",
+      "readState": "fresh"
+    },
+    {
+      "id": "swap",
+      "readState": "fresh"
+    },
+    {
+      "id": "ranges:disk:f42810e0bf51a8d433d74b68b8ab84f5",
+      "readState": "fresh"
+    },
+    {
+      "id": "ranges:disk:e207a8ff7cbe99799d2a2ea247ec2df0",
+      "readState": "fresh"
+    },
+    {
+      "id": "ranges:disk:82b6a8b6908e04b449659ea6eaef7bbe",
+      "readState": "fresh"
+    },
+    {
+      "id": "ranges:disk:de73a1bcba588ae95e5036de15e14135",
+      "readState": "fresh"
+    },
+    {
+      "id": "incus",
+      "readState": "unavailable"
+    },
+    {
+      "id": "ownership",
+      "readState": "fresh"
+    },
+    {
+      "id": "system-ownership",
+      "readState": "fresh"
+    },
+    {
+      "id": "lvm",
+      "readState": "fresh"
+    },
+    {
+      "id": "applications",
+      "readState": "fresh"
+    },
+    {
+      "id": "root-maintenance",
+      "readState": "fresh"
+    },
+    {
+      "id": "root-restore",
+      "readState": "fresh"
+    },
+    {
+      "id": "root-sandbox",
+      "readState": "fresh"
+    },
+    {
+      "id": "maintenance",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:8a9004a25f45297d18d9234db0ab80a2",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:eafe35bd3a60cf4aea12cf926dfe1da0",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:3f1c8eedecc9dec94ab383f917199b4c",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:1dbfe9c8ff190782abf0ddf1f3ebaca9",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:446cc19d87d9cb6d00c786354206c190",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:ed39b773b7d36985fb9587f34b9ed273",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:f749a6bfb08fa5de23fdf5836c7f0d90",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:5854f761ddf778246a34cfada42af7b8",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:c1adf128db5d50477611a0cc4a85676a",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:a53c15c8da2d185fb3ad24562aa426a1",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:57f23ebc7c9c3d8dbdc317d6aa6a2af1",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:69cdb986067be723d88f15397b23e8be",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:a18dc3e2f870c031ed20db48e58e0897",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:3e168f91e92dbe84b98ef0e1a06efc85",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:33c4d168aecc45618d1391b7de972851",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:0ddda1070841fb736ae21630acda6832",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:ba3bb70cd67a18823e87ee22eeeb1d9a",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:fba87406957cb533d903b19c27bd226a",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:7ab3aabe9eb90999f7c14f6b9ef598e4",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:176bd915b8100e08ded76e401158c13d",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:a6ba95709ffc65d62d06160cc1f5d2c7",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:3f6a60c9cf4eb2c9d84ba9b62e58b777",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:b864519df94a204dbe7c69811bc962dd",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:7a544d286ace1fcfc57cb5dc48375739",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:af6b4507e4e71557bdd79acbc822a005",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:7d416a9e6fbc58b9cf6e81838610305c",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:840dd8e60d93b04940d88d74d2e00a2d",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:c0d93f50cc83063c19843e6955d2928e",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:d8d2a592b4cb3c16a2c8b5649b3e4502",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:0c01c7799ce42a9a7f57f423a6d6d7ee",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:fd0b398de111105f00b3aa14e5e3ac77",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:5c36c74ea0a982a7ae7569ba210e0f34",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:a9b19e425d05866d5983432c74fada72",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:42bb885f38ddff447a7b76164037f363",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:07571eb19881ec3d663a342edb8062bc",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:2ee1ae5a32cd7c3041935a4ca43f32d7",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:3fb84adaa6eb4389328003dda2dc584c",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:0f5e71b6de4ddedf8cb6e338b190fdb3",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:9351987e91efb9dbfc2fba6fbdc737a8",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:356cfd1955ac15157ad1bacb98f18958",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:687ea30493c740999a07d5682f7e8f61",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:6590d7849e1453f27db6d377a7e432fd",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:a3dca4329d74e0c8c9be3c8098cdf674",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:16618ce97c743abb756b5cb399c01021",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:d3387f3957a8611c5c5872a8dfda3e6f",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:2e2032838577d1e971b3e1c1b9ef0363",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:bd209b4fa7f3a6b6f79fb32ab492c460",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:3ec58d15608885bf73f4fb944b9a0b16",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:be4add75362d004359a11cce8ddb14d9",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:a9bc60c206e3a714592a062d8a9751d4",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:ea0c7eb2ecc8b417d2d9e7b589d6d26e",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:3668e532a183b6751ee54ad86d4d4cb5",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:42c6466e17474063e6363589081e74ec",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:7d84a96bf2fb3dec6a099994f2933b86",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:e03e4cc367b6329b0d448b137b4ad7e4",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:4c0b58cb08b246146ae60787b9d53c72",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:232275e6801ad7929810e91e607df6bf",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:07680ef508b6f00298020f4e53ad9591",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:bbd6a3360d9660a6fe69c61c16c22f80",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:f42efb3012f996ad3efa31291e963639",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:ef9d44245993365aea4113a1ac9d65ed",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:ea0ff398ffd60f06a79a48a31f82eac3",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:4a36c05bb6641afedbe1f5cbd7bd3db2",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:7c22b4ba43b46a7348c6efc6b953a468",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:132bd9608ddb67a4bfe507172a41434d",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:55fd38a2f92dd7d1160de9ba817818a2",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:a4fcf435ab3260d375cf81efd6c499d8",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:8eb91c4401deecd1a844c46e85dd9bb9",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:6875b8063aabb88ce1625318fd010c29",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:517e563effc496d6bb4f3478cbc4e505",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:01ea05758ff1e11657e083e5355541f1",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:44e1eadaeb6ae06429b07bc0b2a1d830",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:69385091b18877efdd06d425cdfd4d5b",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:2a98f3e19dc3f8365be8b09c19ee9c30",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:cd7f6d88ef75b4c18f25c5af8a1bdf9a",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:5e71a5eee2a66f51d9b48e9bb27b686d",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:8d3a59a6203ab5f6a6e9f599f94fb82a",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:60ffa6b30caf356247d93fd64aa9efb5",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:621e812bd12b3244406069f9c7acb65a",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:ec2d7590a2a2c5b23889fadfc2ba6c79",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:ae25d39db217d23917fbca1ab9cad2f1",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:211ee78fb69b24940b9aa5207be30b2d",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:3ae678fceea029f3eddd01fc3e3593e8",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:c9bbf6c8b3ebc4326b589b96a2a56d87",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:edaf05261b2bf79f218c3e10a6d57be8",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:6529183b565563bcfc53f8c4fa31c219",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:942d61f55ec3c4697b53b94facdabb2b",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:67b3e9e9c61b97956c039fb5bd271a09",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:195c05e834f7ad12a28e1ff182d4f1c2",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:a75c5aa9dd6ea6f0f288c3572979b451",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:0f934dd08ee9c56a1d5cf444229e6f47",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:36584c4a7c4f916854de540df254bc0e",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:83e7fbd85b5b20d3d02a00df4907ccde",
+      "readState": "fresh"
+    },
+    {
+      "id": "ext4-geometry:filesystem:29db7dc691e1beb3c3431ae109e6c225",
+      "readState": "fresh"
+    },
+    {
+      "id": "system-volumes",
+      "readState": "fresh"
+    },
+    {
+      "id": "system-recovery",
+      "readState": "fresh"
+    },
+    {
+      "id": "root-recovery",
+      "readState": "fresh"
+    },
+    {
+      "id": "file-images",
+      "readState": "fresh"
+    }
+  ],
+  "configurationProof": "c063e9b06e7072f9f4624f06d4e31c9e66b9db57a28a7bb1a21a46295e0bbdc2  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "uiFileSHA256": "9407cbcbad708d960ac05f1349edf8660314d8e6b14e38892f64aad6b9ec92a9",
+  "originalBackingHashes": {
+    "base": "286925a4243b19e287e805c785416d7f0a7a946ba690920892797d6a3a4d5423",
+    "batch": "296a3156aabc9e1939360840fe87c7cc19b4c53e17c8e6b367e1a06fc7e42984",
+    "ui": "08587a3503226a49b8739afba6a79783190995c042d6f0c330a988bd44ec0d49"
+  },
+  "kernelErrors": ""
+}

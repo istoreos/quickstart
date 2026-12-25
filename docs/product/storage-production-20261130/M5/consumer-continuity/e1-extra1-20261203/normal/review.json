@@ -1,0 +1,239 @@
+{
+  "status": "stopped-preserve-extra1-native-migration-and-both-directories",
+  "mode": "normal",
+  "bootId": "8de3b91c-7814-4e21-af13-bd5708d40e03",
+  "root": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "9125143f00aac824e441bd1dba2f6a0cf3e1d98b932ade68ec534889b3a8d108",
+    "beforeBootId": "9915cca3-613c-44d4-8421-0b68ee335b37",
+    "observedBootId": "8de3b91c-7814-4e21-af13-bd5708d40e03",
+    "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+    "baseUuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+    "pool": {
+      "id": "2944ded0587d8f57622fd6a8",
+      "source": {
+        "key": "serial:QS-M5-ROOTQUAL-BATCH",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.2944ded0587d8f57622fd6a8",
+      "vgName": "qs_2944ded0587d8f57622fd6a8",
+      "poolName": "apps",
+      "pvUUID": "SXc1G3-dvGP-n7Jx-2tHM-aSNK-myIT-aDokCG",
+      "vgUUID": "vrmW2D-tBJA-Qduv-DxNe-mpax-nX3A-CbhcK3",
+      "poolUUID": "THNHqe-eB4T-Xekz-C6Qs-w23M-s57q-A371g0",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "4dac29d8925cb29143311827",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "I5NgcY-pC23-KI9L-XGJB-QzIj-WGBU-SR6oV2",
+      "poolId": "2944ded0587d8f57622fd6a8",
+      "name": "vol_4dac29d8925cb29143311827",
+      "purpose": "generic",
+      "fsUUID": "b1947959-81d1-4ec4-a810-80578ebd33e7",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-04T00:43:39.554233244Z"
+  },
+  "checks": [
+    "qualified original managed root and boot still running",
+    "original independent container and active source ready",
+    "one original generic EXT4 create format mount workflow succeeds",
+    "separate UUID and backend generated mount are verified",
+    "owned 256 MiB fixture and original container contents retained",
+    "signed review binds original source and exact separate target without mutation"
+  ],
+  "tasks": [
+    {
+      "label": "target",
+      "id": "66d98cefb93269452b1c45cfe4335644407937faec555758d0edd0b2f47552d3",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "label": "migration",
+      "id": "73064be9501ed3430cd3494360a69b5a58a55e98f9b2bb6351e191eb40ad5922",
+      "state": "failed",
+      "steps": [
+        {
+          "name": "登记并核对本次迁移",
+          "state": "succeeded"
+        },
+        {
+          "name": "准备并核对目标UUID挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "停止Docker并确认所有写入停止",
+          "state": "failed",
+          "error": "DOCKER_STOP_NOT_CONFIRMED: 仍有daemon或容器进程，未开始复制"
+        },
+        {
+          "name": "复制Docker数据（保留原目录）",
+          "state": "not-run"
+        },
+        {
+          "name": "校验内容、硬链接与文件属性",
+          "state": "not-run"
+        },
+        {
+          "name": "原子切换单一data-root",
+          "state": "not-run"
+        },
+        {
+          "name": "核对后通过原生服务启动Docker",
+          "state": "not-run"
+        },
+        {
+          "name": "核对Docker实际目录与容器记录",
+          "state": "not-run"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ],
+      "error": "执行失败；已完成步骤不会自动回滚"
+    }
+  ],
+  "lvmApplyCount": 1,
+  "migrationApplyCount": 1,
+  "signalCount": 0,
+  "manualServiceStarts": 0,
+  "rebootRequests": 0,
+  "rootProofBefore": "9342c1b73453cf08878398e171553e780f06352b388dfffc8b670a803f81437c  /overlay/upper/etc/quickstart/sandbox/root.json\nc04ee6769d219b5fe395905ac49d8d004864f9d1ac327fa0de9065c64d355ab4  /overlay/upper/etc/quickstart/storage/root-points.json\n94fea67dea6d5aba39b6b90b1d7ba9fb83f6f29590706e31b983bbdf382bd32d  /overlay/upper/etc/quickstart/storage/root-restore.json\n58bb674c67f21fbaa5d3ba82ef9a42dc89f9793550bb50218e9a03e82249b287  /overlay/upper/etc/quickstart/storage/root-maintenance.json\n5fee8a42d6edee502cb3d37dce4e9dfddaa370324818c0809fe145d716950ec9  /overlay/upper/etc/quickstart/storage/tasks/9125143f00aac824e441bd1dba2f6a0cf3e1d98b932ade68ec534889b3a8d108.json\n",
+  "dockerConfigBefore": "07894471cfc47e41d5486f929ba79e613f4ba13d02d8b3c2656baa2cafa7612d  /etc/config/dockerd\n",
+  "sourcePath": "/mnt/volume-348d0166040c774d780b7b99/docker",
+  "targetVolume": {
+    "id": "77f1b47eae550a3e7aadcbe3",
+    "state": "ready",
+    "reservationBytes": "1073741824",
+    "uuid": "xvjwE0-BvQD-nWfz-3qOg-R36c-kiQx-ruJCiH",
+    "poolId": "2944ded0587d8f57622fd6a8",
+    "name": "vol_77f1b47eae550a3e7aadcbe3",
+    "purpose": "generic",
+    "fsUUID": "2f38d02c-15f8-416c-9505-c33eb9a147ba",
+    "initialization": "mount",
+    "mountPoint": "/mnt/volume-77f1b47eae550a3e7aadcbe3",
+    "autoMount": true
+  },
+  "targetPath": "/mnt/volume-77f1b47eae550a3e7aadcbe3/docker",
+  "targetFilesystemID": "filesystem:b2d59efe2ac009853eec7a363d5ba10a",
+  "sourceFixtureProof": "11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  000.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  001.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  002.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  003.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  004.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  005.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  006.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  007.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  008.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  009.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  010.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  011.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  012.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  013.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  014.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  015.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  016.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  017.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  018.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  019.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  020.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  021.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  022.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  023.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  024.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  025.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  026.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  027.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  028.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  029.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  030.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  031.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  032.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  033.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  034.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  035.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  036.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  037.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  038.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  039.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  040.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  041.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  042.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  043.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  044.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  045.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  046.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  047.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  048.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  049.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  050.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  051.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  052.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  053.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  054.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  055.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  056.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  057.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  058.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  059.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  060.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  061.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  062.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  063.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  064.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  065.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  066.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  067.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  068.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  069.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  070.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  071.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  072.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  073.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  074.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  075.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  076.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  077.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  078.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  079.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  080.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  081.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  082.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  083.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  084.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  085.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  086.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  087.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  088.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  089.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  090.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  091.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  092.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  093.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  094.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  095.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  096.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  097.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  098.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  099.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  100.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  101.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  102.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  103.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  104.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  105.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  106.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  107.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  108.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  109.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  110.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  111.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  112.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  113.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  114.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  115.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  116.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  117.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  118.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  119.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  120.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  121.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  122.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  123.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  124.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  125.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  126.bin\n11f9abb2428d6d60d47e9d91a3da67b619fb5e11c34baee1acb23d94f16e5fe0  127.bin\n640:0:0:2\n640:0:0:2\n000.bin\n",
+  "migrationTaskID": "73064be9501ed3430cd3494360a69b5a58a55e98f9b2bb6351e191eb40ad5922",
+  "handoffAfter": {
+    "version": 1,
+    "phase": "blocked",
+    "parameters": {
+      "kind": "migrate",
+      "source": {
+        "resourceId": "filesystem:f14eb4780defe775f120fc98cb354485",
+        "identity": "lv:BCXwr0-wI46-qBgd-AgUc-lVAK-fP1s-yXwJ17",
+        "uuid": "cad30875-9a93-476d-87a4-1e1a1ee77f10",
+        "ancestry": [
+          "disk:b15cd192904e617ba04feb2bb30be966|serial:QS-M5-ROOTQUAL-BATCH",
+          "filesystem:f14eb4780defe775f120fc98cb354485|lv:BCXwr0-wI46-qBgd-AgUc-lVAK-fP1s-yXwJ17",
+          "lv:BCXwr0-wI46-qBgd-AgUc-lVAK-fP1s-yXwJ17|lv:BCXwr0-wI46-qBgd-AgUc-lVAK-fP1s-yXwJ17",
+          "lv:THNHqe-eB4T-Xekz-C6Qs-w23M-s57q-A371g0|lv:THNHqe-eB4T-Xekz-C6Qs-w23M-s57q-A371g0",
+          "vg:vrmW2D-tBJA-Qduv-DxNe-mpax-nX3A-CbhcK3|vg:vrmW2D-tBJA-Qduv-DxNe-mpax-nX3A-CbhcK3"
+        ],
+        "mountPoint": "/mnt/volume-348d0166040c774d780b7b99",
+        "mountRoot": "/",
+        "path": "/mnt/volume-348d0166040c774d780b7b99/docker",
+        "filesystemBytes": "1073741824",
+        "inode": "13"
+      },
+      "target": {
+        "resourceId": "filesystem:b2d59efe2ac009853eec7a363d5ba10a",
+        "identity": "lv:xvjwE0-BvQD-nWfz-3qOg-R36c-kiQx-ruJCiH",
+        "uuid": "2f38d02c-15f8-416c-9505-c33eb9a147ba",
+        "ancestry": [
+          "disk:b15cd192904e617ba04feb2bb30be966|serial:QS-M5-ROOTQUAL-BATCH",
+          "filesystem:b2d59efe2ac009853eec7a363d5ba10a|lv:xvjwE0-BvQD-nWfz-3qOg-R36c-kiQx-ruJCiH",
+          "lv:THNHqe-eB4T-Xekz-C6Qs-w23M-s57q-A371g0|lv:THNHqe-eB4T-Xekz-C6Qs-w23M-s57q-A371g0",
+          "lv:xvjwE0-BvQD-nWfz-3qOg-R36c-kiQx-ruJCiH|lv:xvjwE0-BvQD-nWfz-3qOg-R36c-kiQx-ruJCiH",
+          "vg:vrmW2D-tBJA-Qduv-DxNe-mpax-nX3A-CbhcK3|vg:vrmW2D-tBJA-Qduv-DxNe-mpax-nX3A-CbhcK3"
+        ],
+        "mountPoint": "/mnt/volume-77f1b47eae550a3e7aadcbe3",
+        "mountRoot": "/",
+        "path": "/mnt/volume-77f1b47eae550a3e7aadcbe3/docker",
+        "filesystemBytes": "1073741824",
+        "inode": "13"
+      },
+      "runtime": {
+        "path": "/mnt/volume-348d0166040c774d780b7b99/docker",
+        "configDigest": "07894471cfc47e41d5486f929ba79e613f4ba13d02d8b3c2656baa2cafa7612d",
+        "running": true,
+        "liveRestore": false,
+        "driver": "overlay2",
+        "bytes": "273885699",
+        "containers": 1,
+        "containerIds": [
+          "a8fa6fb576e4bae954c0680b73f3fa3db5218159a14873211e170bbe22b8f5a0"
+        ]
+      },
+      "requiredBytes": "318051484",
+      "stateDigest": "0f91c10bedceb64ddb017fcd8c976759827725431419e16e6857ab398645602b"
+    },
+    "updatedAt": "2026-12-04T00:46:15.771048201Z"
+  },
+  "error": "normal migration succeeds before the interrupted case"
+}

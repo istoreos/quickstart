@@ -1,0 +1,238 @@
+{
+  "status": "failed",
+  "case": "767f615da7b9",
+  "uuid": "43da753f-0105-472e-a84f-77a1b4403893",
+  "checks": [],
+  "tasks": [],
+  "device": "/dev/loop39",
+  "originalHeader": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+  "initial": {
+    "block": {
+      "id": "disk:0bee1bc93edcb5bb34274fe00c0c8ffa",
+      "kind": "disk",
+      "name": "loop39",
+      "parents": [],
+      "owner": "unknown",
+      "currentPath": "/dev/loop39",
+      "identity": {
+        "key": "/dev/loop39",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "revision": "42c8429c913aca50cf6849846eed89ea",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-11-26T08:07:04.863878509Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "MOUNT_SCOPE_UNSUPPORTED: 需要唯一的当前挂载位置；多重挂载须先由归属模块处理"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "IDENTITY_UNRELIABLE",
+              "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "IDENTITY_UNRELIABLE",
+              "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        },
+        {
+          "name": "create-system-pool",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "LVM_UNAVAILABLE",
+              "message": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围"
+            }
+          ]
+        },
+        {
+          "name": "prepare-purpose-layout",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "IDENTITY_UNRELIABLE",
+              "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [],
+      "details": {
+        "blockType": "loop",
+        "bootID": "451b0841-dee8-4a2b-a460-3f328e5a21c9",
+        "diskSequence": "152",
+        "filesystemUUID": "43da753f-0105-472e-a84f-77a1b4403893",
+        "holdersState": "fresh",
+        "kernelName": "loop39",
+        "logicalSectorBytes": "512",
+        "majorMinor": "7:39",
+        "mountRecords": "",
+        "mountState": "fresh",
+        "physicalSectorBytes": "512"
+      }
+    },
+    "filesystem": {
+      "id": "filesystem:4cb52d961b2360184c50fe6cae15448f",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "disk:0bee1bc93edcb5bb34274fe00c0c8ffa"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/loop39",
+      "identity": {
+        "key": "/dev/loop39",
+        "reliable": false,
+        "uuid": "43da753f-0105-472e-a84f-77a1b4403893",
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "revision": "4393503eab99dcdd546422fce402b87f",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": "33554432",
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-26T08:07:04.863878509Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "mount",
+          "allowed": true,
+          "reasons": []
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "MOUNT_SCOPE_UNSUPPORTED: 需要唯一的当前挂载位置；多重挂载须先由归属模块处理"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "IDENTITY_UNRELIABLE",
+              "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "IDENTITY_UNRELIABLE",
+              "message": "IDENTITY_UNRELIABLE: 不能确认稳定身份"
+            }
+          ]
+        },
+        {
+          "name": "create-range",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "OPERATION_UNAVAILABLE",
+              "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [],
+      "details": {
+        "ext4GeometrySampledAt": "2026-11-26T08:07:04.863878509Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "true",
+        "ext4SuperblockState": "1",
+        "kernelName": "loop39",
+        "label": "QS_UUID_CASE",
+        "majorMinor": "7:39",
+        "mountRecords": "",
+        "mountState": "fresh"
+      }
+    }
+  },
+  "failure": "Command '['/var/cache/build-cache/run.sh', '--', 'node', 'scripts/ops/storage-uuid-mount-ui.cjs']' returned non-zero exit status 1."
+}

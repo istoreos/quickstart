@@ -1,0 +1,7 @@
+{
+  "status": "diagnosed",
+  "scope": "read-only single desktop replay before design bridge fix; no device writes",
+  "observed": "Clicking actual home tool opened production StorageSandboxDialog with actual-status-read-failed text; expected data-sandbox-prototype absent",
+  "cause": "vite.design.config.ts transform matched old template, current LauncherToolAction imports production StorageSandboxDialog directly",
+  "fix": "Design configuration only: replace current StorageSandboxDialog import with prototype component; production configuration untouched"
+}

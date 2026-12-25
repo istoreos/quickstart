@@ -3,10 +3,10 @@ package server
 import (
 	"context"
 
-	"github.com/julienschmidt/httprouter"
 	"github.com/istoreos/quickstart/backend/models"
 	"github.com/istoreos/quickstart/backend/modules/share"
 	"github.com/istoreos/quickstart/backend/service"
+	"github.com/julienschmidt/httprouter"
 )
 
 type shareBackend struct{}
@@ -63,4 +63,16 @@ func (backend shareBackend) GetShareSambaConfig(ctx context.Context) (*models.Sh
 
 func (backend shareBackend) PostShareSambaConfig(ctx context.Context, req models.ShareProtocolSambaConfig) (*models.SDKNormalResponse, error) {
 	return service.ShareSambaConfigUpdateTyped(ctx, req)
+}
+
+func (backend shareBackend) GetShareRuntime(ctx context.Context) (*models.ShareRuntimeResponse, error) {
+	return service.ShareRuntime(ctx)
+}
+
+func (backend shareBackend) PostShareRuntime(ctx context.Context, req models.ShareRuntimeConfig) (*models.SDKNormalResponse, error) {
+	return service.ShareRuntimeUpdateTyped(ctx, req)
+}
+
+func (backend shareBackend) PostShareQuickSetup(ctx context.Context, req models.ShareQuickSetupRequest) (*models.SDKNormalResponse, error) {
+	return service.ShareQuickSetup(ctx, req)
 }

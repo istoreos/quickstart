@@ -1,0 +1,55 @@
+{
+  "status": "stopped-after-three-C-rounds-ordinary-boot-acceptance-incomplete",
+  "productionCommit": "5305ac7e",
+  "prototypeChanged": false,
+  "backendLocal": "full storage/RAID/NAS/server/service/cmd and related race passed",
+  "frontendLocal": {
+    "tests": 198,
+    "types": "passed",
+    "productionBuild": "passed"
+  },
+  "pairedCandidateDeploymentChecks": 10,
+  "productionBrowser": {
+    "checks": 24,
+    "screens": 20,
+    "scope": "512 full desktop/mobile light/dark matrix plus independent native 4K mobile-dark flow"
+  },
+  "nativeReadbackChecks": 20,
+  "sourceReadonlyRetentionChecks": 6,
+  "actualProductRequests": {
+    "ordinaryUnmountPreparation": 2,
+    "layout": 2,
+    "ordinaryMountCycle": 3,
+    "reboots": 1
+  },
+  "newEXT4Filesystems": 4,
+  "mountCycleChecks": 5,
+  "ordinaryBoot": {
+    "status": "stopped-preserve-MBR-result-original-tasks-and-files",
+    "completedChecks": 0,
+    "reason": "observer calls fence before readiness loop; SSH returned 255 during reboot",
+    "additionalRebootRequests": 0
+  },
+  "preservation": {
+    "status": "readonly-preservation-only-not-full-boot-acceptance",
+    "dmi": "QS-M5-GPT-20261202",
+    "beforeBootId": "e5f1dc9e-987c-4600-a136-e2c476d3f37a",
+    "observedBootId": "a527056d-48e0-42f7-882f-4d7515b1b274",
+    "newBootObserved": true,
+    "rootAssociationAbsent": true,
+    "originalLayoutAndUnmountTaskBytesUnchanged": true,
+    "storageApplyCount": 0,
+    "rebootRequests": 0,
+    "scope": "one bounded metadata read after harness transport refusal; no inventory/file/mount complete boot assertions rerun",
+    "pending": "fix observer ordering and resume readonly same boot gate only after user grants one extra round"
+  },
+  "remaining": [
+    "complete readonly same-boot ordinary mount/file/UUID/config/task reconciliation",
+    "M5.3 consumer continuity and formal native packages",
+    "M5.4 full A and formal deployment",
+    "native NTFS/exFAT fixtures, empty/four-slot native MBR variants",
+    "outer VM / ARM / physical disks"
+  ],
+  "counterClarification": "boot-request report inherits 3 historical mount-cycle receipts; request phase sent zero storage apply, only one reboot. Do not count inherited receipts as replay.",
+  "requestScope": "VM11 C3 only; earlier C1/C2 failed receipts separately retained"
+}

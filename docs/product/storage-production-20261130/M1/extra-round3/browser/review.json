@@ -1,0 +1,276 @@
+{
+  "status": "passed",
+  "checks": [
+    "explicit empty fixture reused after aborted read-only review; no prior final submission replayed",
+    "1440-light default one, plus splits into two",
+    "1440-light custom removal confirmation, Escape and undo retain draft",
+    "1440-light exact real preview; back retains name; no layout writes before confirmation",
+    "1440-dark default one, plus splits into two",
+    "1440-dark custom removal confirmation, Escape and undo retain draft",
+    "1440-dark exact real preview; back retains name; no layout writes before confirmation",
+    "390-light default one, plus splits into two",
+    "390-light custom removal confirmation, Escape and undo retain draft",
+    "390-light exact real preview; back retains name; no layout writes before confirmation",
+    "390-dark default one, plus splits into two",
+    "390-dark custom removal confirmation, Escape and undo retain draft",
+    "390-dark real 30s background poll keeps DOM, focus, input and scroll",
+    "390-dark exact real preview; back retains name; no layout writes before confirmation",
+    "actual mobile final apply creates exact 32/16 MiB EXT4 with names, verified UUIDs and no mounts",
+    "result action enters shared real preserve-file mount flow",
+    "actual existing EXT4 unmount/remount preserves UUID and file hash; unmount preserves boot configuration"
+  ],
+  "screens": [
+    "planning-1440-light.png",
+    "review-1440-light.png",
+    "planning-1440-dark.png",
+    "review-1440-dark.png",
+    "preflight-denial-390-light.png",
+    "planning-390-light.png",
+    "review-390-light.png",
+    "planning-390-dark.png",
+    "review-390-dark.png",
+    "actual-result-mobile-dark.png"
+  ],
+  "errors": [],
+  "tasks": [
+    {
+      "id": "38b904c1a94c8588cf693b3569efe98faa9c6c276677d315cfd5b5684d391299",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 5,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部文件系统准备",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop41p1 · 格式化已确认文件区为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop41p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop41p2 · 格式化已确认文件区为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop41p2 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "2e6cb5f0d7be9e9484790362f968205c4e99e0bbe05f1cb3facfcd6cc43f1855",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "4518b3c5b5bb28f53295e910e7a5dbe3f435552a2aa325dbca7889f19a80bdd8",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 卸载文件系统（保留开机配置）",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 核实实际卸载结果",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "42976ab99af0b0870c468760f1107fd4b615b78abeb55a6ece1883e82dec9af9",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "preflights": [
+    {
+      "status": 200,
+      "at": 1796006313622,
+      "success": 0
+    },
+    {
+      "status": 200,
+      "at": 1796006329272,
+      "success": 0
+    },
+    {
+      "status": 200,
+      "at": 1796006346268,
+      "success": -1,
+      "error": "PROCESS_BUSY: 验收故障注入，目标仍有软件占用"
+    },
+    {
+      "status": 200,
+      "at": 1796006353128,
+      "success": 0
+    },
+    {
+      "status": 200,
+      "at": 1796006400941,
+      "success": 0
+    },
+    {
+      "status": 200,
+      "at": 1796006418496,
+      "success": 0
+    }
+  ],
+  "faultChecks": [
+    "injected denial is visible, focused, preserves drafts, makes no layout writes"
+  ],
+  "imageID": "361d18f6439990ad6bb2692e7fb245ff",
+  "imagePath": "/mnt/quickstart-m07-3d0a-files/quickstart-images/361d18f6439990ad6bb2692e7fb245ff.img",
+  "filesystems": [
+    {
+      "partID": "partition:3f7cd88b2fd259f022065aa954b46a2f",
+      "path": "/dev/loop41p1",
+      "uuid": "ea0348c3-4f74-4c4b-9e7c-0dd20ec19d92",
+      "name": "照片 与下载 \"A\"",
+      "bytes": "33554432"
+    },
+    {
+      "partID": "partition:113e58ba0dff7cba11e1a83bc505bb5f",
+      "path": "/dev/loop41p2",
+      "uuid": "3af8d140-495f-4388-88bb-76efbfbe5408",
+      "name": "归档资料",
+      "bytes": "16777216"
+    }
+  ],
+  "mount": "/mnt/qs-a-gpt-361d18f64399",
+  "retainedFile": {
+    "uuid": "ea0348c3-4f74-4c4b-9e7c-0dd20ec19d92",
+    "sha256": "92c3b756bc77cd0d0822eab66b0644b21945957740025fd79a7f0b27416b3248",
+    "mount": "/mnt/qs-a-gpt-361d18f64399-manual",
+    "unmountFstabSHA256": "7adf881642cc4a07bf8096c0cb8f5e4f2b65b4dbb1f66150ef6d9a888292f0e6"
+  }
+}

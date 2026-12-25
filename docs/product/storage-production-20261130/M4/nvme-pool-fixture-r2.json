@@ -1,0 +1,1763 @@
+{
+  "kind": "owned-M4-NVMe-pool-fixture",
+  "sourceID": "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+  "sourceIdentity": "serial:QS-M4-ROOT-20261130",
+  "preview": {
+    "plan": {
+      "request": {
+        "action": "system-lvm",
+        "targets": [
+          {
+            "id": "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+            "mode": "erase"
+          }
+        ],
+        "capabilities": [
+          "lvm",
+          "thin",
+          "thin-check",
+          "thin-size"
+        ],
+        "parameters": {
+          "operations": [
+            {
+              "kind": "create-system-pool",
+              "source": {
+                "id": "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+                "kind": "disk",
+                "name": "nvme0n1",
+                "parents": [],
+                "owner": "unknown",
+                "currentPath": "/dev/nvme0n1",
+                "identity": {
+                  "key": "serial:QS-M4-ROOT-20261130",
+                  "reliable": true,
+                  "serial": "QS-M4-ROOT-20261130"
+                },
+                "revision": "02b11e1109845263e0bb37f855a19854",
+                "readState": "fresh",
+                "capacity": {
+                  "blockBytes": "8589934592",
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "lsblk",
+                  "sampledAt": "2026-11-30T08:12:59.760861051Z"
+                },
+                "extent": null,
+                "consumers": [],
+                "operations": [
+                  {
+                    "name": "prepare",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "format",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "delete",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "mount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "unmount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "grow",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "create-volume",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  }
+                ],
+                "protected": false,
+                "readOnly": false,
+                "model": "QEMU NVMe Ctrl",
+                "transport": "nvme",
+                "mounts": [],
+                "details": {
+                  "blockType": "disk",
+                  "bootID": "02f1a888-39c0-4a20-988f-c286bb453008",
+                  "diskSequence": "9",
+                  "filesystemUUID": "",
+                  "holdersState": "fresh",
+                  "kernelName": "nvme0n1",
+                  "logicalSectorBytes": "512",
+                  "majorMinor": "259:0",
+                  "mountRecords": "",
+                  "mountState": "fresh",
+                  "physicalSectorBytes": "512"
+                }
+              },
+              "scopeFingerprint": "4c0a04055d41a8485904babbc8aabc9df5c9dadce7fc434b96b5251bea9f63ac",
+              "pool": {
+                "id": "ff3e1229ecab42222047d575",
+                "source": {
+                  "key": "serial:QS-M4-ROOT-20261130",
+                  "bytes": "8589934592",
+                  "sector": "512"
+                },
+                "tag": "quickstart.ff3e1229ecab42222047d575",
+                "vgName": "qs_ff3e1229ecab42222047d575",
+                "poolName": "apps",
+                "state": "preparing"
+              },
+              "policy": {
+                "extentBytes": "4194304",
+                "chunkBytes": "65536",
+                "metadataBytes": "16777216",
+                "spareBytes": "16777216",
+                "vgReserveBytes": "50331648",
+                "dataBytes": "8501854208",
+                "vgBytes": "8585740288",
+                "maxVolumes": 32,
+                "metadataMaxThins": 256
+              },
+              "target": {
+                "id": "",
+                "kind": "",
+                "name": "",
+                "parents": null,
+                "owner": "",
+                "currentPath": "",
+                "identity": {
+                  "key": "",
+                  "reliable": false
+                },
+                "revision": "",
+                "readState": "",
+                "capacity": {
+                  "blockBytes": null,
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "",
+                  "sampledAt": ""
+                },
+                "extent": null,
+                "consumers": null,
+                "operations": null,
+                "protected": false,
+                "readOnly": false,
+                "mounts": null
+              },
+              "filesystem": {
+                "id": "",
+                "kind": "",
+                "name": "",
+                "parents": null,
+                "owner": "",
+                "currentPath": "",
+                "identity": {
+                  "key": "",
+                  "reliable": false
+                },
+                "revision": "",
+                "readState": "",
+                "capacity": {
+                  "blockBytes": null,
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "",
+                  "sampledAt": ""
+                },
+                "extent": null,
+                "consumers": null,
+                "operations": null,
+                "protected": false,
+                "readOnly": false,
+                "mounts": null
+              },
+              "volume": {
+                "id": "",
+                "state": "",
+                "reservationBytes": "",
+                "poolId": "",
+                "name": "",
+                "purpose": "",
+                "fsUUID": ""
+              },
+              "targetBytes": "0",
+              "registryDigest": "",
+              "poolLayout": null
+            }
+          ]
+        }
+      },
+      "check": {
+        "fingerprint": "1e271cc5abfa5ab3c733474dcc9b21b278c48c9b9a80db84ec6666328616e9c1",
+        "lockKeys": [
+          "disk:d7da5ecc26d24d272626ff925e8eb6f2"
+        ],
+        "resources": [
+          {
+            "id": "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+            "kind": "disk",
+            "name": "nvme0n1",
+            "parents": [],
+            "owner": "unknown",
+            "currentPath": "/dev/nvme0n1",
+            "identity": {
+              "key": "serial:QS-M4-ROOT-20261130",
+              "reliable": true,
+              "serial": "QS-M4-ROOT-20261130"
+            },
+            "revision": "02b11e1109845263e0bb37f855a19854",
+            "readState": "fresh",
+            "capacity": {
+              "blockBytes": "8589934592",
+              "filesystemBytes": null,
+              "usedBytes": null,
+              "availableBytes": null,
+              "metadataUsedPercent": null,
+              "dataUsedPercent": null,
+              "vgFreeBytes": null,
+              "source": "lsblk",
+              "sampledAt": "2026-11-30T08:12:59.760861051Z"
+            },
+            "extent": null,
+            "consumers": [],
+            "operations": [
+              {
+                "name": "prepare",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "format",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "delete",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "mount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "unmount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "grow",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "create-volume",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              }
+            ],
+            "protected": false,
+            "readOnly": false,
+            "model": "QEMU NVMe Ctrl",
+            "transport": "nvme",
+            "mounts": [],
+            "details": {
+              "blockType": "disk",
+              "bootID": "02f1a888-39c0-4a20-988f-c286bb453008",
+              "diskSequence": "9",
+              "filesystemUUID": "",
+              "holdersState": "fresh",
+              "kernelName": "nvme0n1",
+              "logicalSectorBytes": "512",
+              "majorMinor": "259:0",
+              "mountRecords": "",
+              "mountState": "fresh",
+              "physicalSectorBytes": "512"
+            }
+          }
+        ]
+      },
+      "expiresAt": "2026-11-30T08:18:00.215306334Z",
+      "signature": "15c888ad02532cfc5ecd24084d7f12937171c4315ad2d70166138920e63d4ed4"
+    },
+    "steps": [
+      "\u91cd\u65b0\u6838\u5bf9\u6765\u6e90/\u8303\u56f4\u4e0e\u80fd\u529b",
+      "\u6301\u4e45\u767b\u8bb0\u521b\u5efa\u610f\u56fe",
+      "\u521b\u5efa\u5e76\u6838\u5b9ePV UUID",
+      "\u521b\u5efa\u5e76\u6838\u5b9e\u7cfb\u7edfVG UUID",
+      "\u521b\u5efa\u5e76\u6838\u5b9ethin\u6570\u636e/\u5143\u6570\u636e/\u5907\u7528\u5377",
+      "\u6838\u5b9e\u6ee1\u6c60\u7b56\u7565\u5e76\u5b8c\u6210\u6240\u6709\u6743\u767b\u8bb0"
+    ],
+    "impacts": [
+      "\u4ec5\u521d\u59cb\u5316 nvme0n1 \u5df2\u786e\u8ba4\u8303\u56f4\uff1b\u4e0d\u63a5\u7ba1\u5916\u6765VG\uff0c\u4e0d\u63a5\u5165\u5e94\u7528",
+      "\u6c60\u6570\u636e 8501854208 \u5b57\u8282\uff0c\u5143\u6570\u636e 16777216 \u5b57\u8282\uff0c\u5907\u7528\u5143\u6570\u636e 16777216 \u5b57\u8282\uff0cVG\u7ef4\u62a4\u4f59\u91cf 50331648 \u5b57\u8282",
+      "\u5931\u8d25\u4fdd\u7559\u5df2\u5b8c\u6210\u7ed3\u6784\u4e0e\u4efb\u52a1\uff0c\u4e0d\u81ea\u52a8\u56de\u6eda\u6216\u91cd\u590d\u521d\u59cb\u5316"
+    ],
+    "confirmation": "nvme0n1"
+  },
+  "idempotencyKey": "m4-nvme-pool-3fd7235eb1c2c1fe3ef1",
+  "status": "passed",
+  "taskID": "aa70ee110ea3d200a377ce8384df6cacea969416256d2871696e4b1281c7fd23",
+  "task": {
+    "id": "aa70ee110ea3d200a377ce8384df6cacea969416256d2871696e4b1281c7fd23",
+    "digest": "ede3ee972d8921dce42e23c62b8500aa71a063d02497da0f76b48fa8f220d97e",
+    "plan": {
+      "request": {
+        "action": "system-lvm",
+        "targets": [
+          {
+            "id": "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+            "mode": "erase"
+          }
+        ],
+        "capabilities": [
+          "lvm",
+          "thin",
+          "thin-check",
+          "thin-size"
+        ],
+        "parameters": {
+          "operations": [
+            {
+              "kind": "create-system-pool",
+              "source": {
+                "id": "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+                "kind": "disk",
+                "name": "nvme0n1",
+                "parents": [],
+                "owner": "unknown",
+                "currentPath": "/dev/nvme0n1",
+                "identity": {
+                  "key": "serial:QS-M4-ROOT-20261130",
+                  "reliable": true,
+                  "serial": "QS-M4-ROOT-20261130"
+                },
+                "revision": "02b11e1109845263e0bb37f855a19854",
+                "readState": "fresh",
+                "capacity": {
+                  "blockBytes": "8589934592",
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "lsblk",
+                  "sampledAt": "2026-11-30T08:12:59.760861051Z"
+                },
+                "extent": null,
+                "consumers": [],
+                "operations": [
+                  {
+                    "name": "prepare",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "format",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "delete",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "mount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "unmount",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "grow",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "create-volume",
+                    "allowed": false,
+                    "reasons": [
+                      {
+                        "code": "BACKEND_NOT_CONNECTED",
+                        "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                      }
+                    ]
+                  }
+                ],
+                "protected": false,
+                "readOnly": false,
+                "model": "QEMU NVMe Ctrl",
+                "transport": "nvme",
+                "mounts": [],
+                "details": {
+                  "blockType": "disk",
+                  "bootID": "02f1a888-39c0-4a20-988f-c286bb453008",
+                  "diskSequence": "9",
+                  "filesystemUUID": "",
+                  "holdersState": "fresh",
+                  "kernelName": "nvme0n1",
+                  "logicalSectorBytes": "512",
+                  "majorMinor": "259:0",
+                  "mountRecords": "",
+                  "mountState": "fresh",
+                  "physicalSectorBytes": "512"
+                }
+              },
+              "scopeFingerprint": "4c0a04055d41a8485904babbc8aabc9df5c9dadce7fc434b96b5251bea9f63ac",
+              "pool": {
+                "id": "ff3e1229ecab42222047d575",
+                "source": {
+                  "key": "serial:QS-M4-ROOT-20261130",
+                  "bytes": "8589934592",
+                  "sector": "512"
+                },
+                "tag": "quickstart.ff3e1229ecab42222047d575",
+                "vgName": "qs_ff3e1229ecab42222047d575",
+                "poolName": "apps",
+                "state": "preparing"
+              },
+              "policy": {
+                "extentBytes": "4194304",
+                "chunkBytes": "65536",
+                "metadataBytes": "16777216",
+                "spareBytes": "16777216",
+                "vgReserveBytes": "50331648",
+                "dataBytes": "8501854208",
+                "vgBytes": "8585740288",
+                "maxVolumes": 32,
+                "metadataMaxThins": 256
+              },
+              "target": {
+                "id": "",
+                "kind": "",
+                "name": "",
+                "parents": null,
+                "owner": "",
+                "currentPath": "",
+                "identity": {
+                  "key": "",
+                  "reliable": false
+                },
+                "revision": "",
+                "readState": "",
+                "capacity": {
+                  "blockBytes": null,
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "",
+                  "sampledAt": ""
+                },
+                "extent": null,
+                "consumers": null,
+                "operations": null,
+                "protected": false,
+                "readOnly": false,
+                "mounts": null
+              },
+              "filesystem": {
+                "id": "",
+                "kind": "",
+                "name": "",
+                "parents": null,
+                "owner": "",
+                "currentPath": "",
+                "identity": {
+                  "key": "",
+                  "reliable": false
+                },
+                "revision": "",
+                "readState": "",
+                "capacity": {
+                  "blockBytes": null,
+                  "filesystemBytes": null,
+                  "usedBytes": null,
+                  "availableBytes": null,
+                  "metadataUsedPercent": null,
+                  "dataUsedPercent": null,
+                  "vgFreeBytes": null,
+                  "source": "",
+                  "sampledAt": ""
+                },
+                "extent": null,
+                "consumers": null,
+                "operations": null,
+                "protected": false,
+                "readOnly": false,
+                "mounts": null
+              },
+              "volume": {
+                "id": "",
+                "state": "",
+                "reservationBytes": "",
+                "poolId": "",
+                "name": "",
+                "purpose": "",
+                "fsUUID": ""
+              },
+              "targetBytes": "0",
+              "registryDigest": "",
+              "poolLayout": null
+            }
+          ]
+        }
+      },
+      "check": {
+        "fingerprint": "1e271cc5abfa5ab3c733474dcc9b21b278c48c9b9a80db84ec6666328616e9c1",
+        "lockKeys": [
+          "disk:d7da5ecc26d24d272626ff925e8eb6f2"
+        ],
+        "resources": [
+          {
+            "id": "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+            "kind": "disk",
+            "name": "nvme0n1",
+            "parents": [],
+            "owner": "unknown",
+            "currentPath": "/dev/nvme0n1",
+            "identity": {
+              "key": "serial:QS-M4-ROOT-20261130",
+              "reliable": true,
+              "serial": "QS-M4-ROOT-20261130"
+            },
+            "revision": "02b11e1109845263e0bb37f855a19854",
+            "readState": "fresh",
+            "capacity": {
+              "blockBytes": "8589934592",
+              "filesystemBytes": null,
+              "usedBytes": null,
+              "availableBytes": null,
+              "metadataUsedPercent": null,
+              "dataUsedPercent": null,
+              "vgFreeBytes": null,
+              "source": "lsblk",
+              "sampledAt": "2026-11-30T08:12:59.760861051Z"
+            },
+            "extent": null,
+            "consumers": [],
+            "operations": [
+              {
+                "name": "prepare",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "format",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "delete",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "mount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "unmount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "grow",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "create-volume",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              }
+            ],
+            "protected": false,
+            "readOnly": false,
+            "model": "QEMU NVMe Ctrl",
+            "transport": "nvme",
+            "mounts": [],
+            "details": {
+              "blockType": "disk",
+              "bootID": "02f1a888-39c0-4a20-988f-c286bb453008",
+              "diskSequence": "9",
+              "filesystemUUID": "",
+              "holdersState": "fresh",
+              "kernelName": "nvme0n1",
+              "logicalSectorBytes": "512",
+              "majorMinor": "259:0",
+              "mountRecords": "",
+              "mountState": "fresh",
+              "physicalSectorBytes": "512"
+            }
+          }
+        ]
+      },
+      "expiresAt": "2026-11-30T08:18:00.215306334Z",
+      "signature": "15c888ad02532cfc5ecd24084d7f12937171c4315ad2d70166138920e63d4ed4"
+    },
+    "state": "succeeded",
+    "createdAt": "2026-11-30T08:13:01.573944337Z",
+    "updatedAt": "2026-11-30T08:13:15.197120391Z",
+    "steps": [
+      {
+        "name": "\u521b\u5efa\u7cfb\u7edf\u5e94\u7528\u6c60\u5e76\u9010\u9636\u6bb5\u6838\u5b9e",
+        "state": "succeeded"
+      },
+      {
+        "name": "\u8bfb\u53d6\u6267\u884c\u540e\u5b9e\u9645\u72b6\u6001",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "\u6301\u4e45\u4fdd\u5b58\u7cfb\u7edf\u6c60\u521b\u5efa\u5f52\u5c5e",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "\u521b\u5efa\u4e13\u5c5ePV",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "\u6301\u4e45\u4fdd\u5b58\u7cfb\u7edf\u6c60\u521b\u5efa\u5f52\u5c5e",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "\u521b\u5efa\u7cfb\u7edf\u5e94\u7528VG",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "\u6301\u4e45\u4fdd\u5b58\u7cfb\u7edf\u6c60\u521b\u5efa\u5f52\u5c5e",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "\u521b\u5efa\u7cfb\u7edfthin-pool",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "\u6301\u4e45\u4fdd\u5b58\u7cfb\u7edf\u6c60\u521b\u5efa\u5f52\u5c5e",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "\u8bbe\u7f6e\u6ee1\u6c60\u505c\u6b62\u5206\u914d\u7b56\u7565",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "\u6301\u4e45\u4fdd\u5b58\u7cfb\u7edf\u6c60\u521b\u5efa\u5f52\u5c5e",
+        "state": "succeeded"
+      }
+    ],
+    "observedResources": [
+      {
+        "id": "disk:d7da5ecc26d24d272626ff925e8eb6f2",
+        "kind": "disk",
+        "name": "nvme0n1",
+        "parents": [],
+        "owner": "system",
+        "currentPath": "/dev/nvme0n1",
+        "identity": {
+          "key": "serial:QS-M4-ROOT-20261130",
+          "reliable": true,
+          "serial": "QS-M4-ROOT-20261130"
+        },
+        "revision": "390b3cae18182865614fc4711738cbca",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "8589934592",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk",
+          "sampledAt": "2026-11-30T08:13:14.669402641Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "signature",
+            "purpose": "\u5df2\u6709 LVM2_member \u7ed3\u6784\uff0c\u672a\u83b7\u51c6\u63a5\u7ba1"
+          },
+          {
+            "id": "holder:dm-0",
+            "purpose": "\u5757\u8bbe\u5907\u88ab dm-0 \u4f7f\u7528"
+          },
+          {
+            "id": "holder:dm-1",
+            "purpose": "\u5757\u8bbe\u5907\u88ab dm-1 \u4f7f\u7528"
+          }
+        ],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "filesystem": "LVM2_member",
+        "model": "QEMU NVMe Ctrl",
+        "transport": "nvme",
+        "mounts": [],
+        "details": {
+          "blockType": "disk",
+          "bootID": "02f1a888-39c0-4a20-988f-c286bb453008",
+          "diskSequence": "9",
+          "filesystemUUID": "AlAyS8-xkId-IjKS-cjUl-9hTB-7w6e-PZ1CjF",
+          "holdersState": "fresh",
+          "kernelName": "nvme0n1",
+          "logicalSectorBytes": "512",
+          "majorMinor": "259:0",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "physicalSectorBytes": "512",
+          "pvUUID": "AlAyS8-xkId-IjKS-cjUl-9hTB-7w6e-PZ1CjF",
+          "vgUUID": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+        }
+      },
+      {
+        "id": "lv:OaAz7G-pa3T-cV4t-90q3-UySi-guAN-FTB4hy",
+        "kind": "lv",
+        "name": "[apps_tmeta]",
+        "parents": [
+          "vg:pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/dm-0",
+        "identity": {
+          "key": "lv:OaAz7G-pa3T-cV4t-90q3-UySi-guAN-FTB4hy",
+          "reliable": true,
+          "uuid": "OaAz7G-pa3T-cV4t-90q3-UySi-guAN-FTB4hy"
+        },
+        "revision": "ca0bd41f4a4c3aafeaca31e76daa3983",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "16777216",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lvs",
+          "sampledAt": "2026-11-30T08:13:14.669402641Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "holder:dm-2",
+            "purpose": "\u5757\u8bbe\u5907\u88ab dm-2 \u4f7f\u7528"
+          }
+        ],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "mounts": [],
+        "details": {
+          "blockType": "lvm",
+          "chunk_size": "0",
+          "discards": "",
+          "dmName": "qs_ff3e1229ecab42222047d575-apps_tmeta",
+          "dmUUID": "LVM-pn85MN8ChtFGldVPCNGejuwYSgVuuSeeOaAz7Gpa3TcV4t90q3UySiguANFTB4hy-tmeta",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelName": "dm-0",
+          "logicalSectorBytes": "512",
+          "lv_attr": "ewi-XX----",
+          "lv_health_status": "",
+          "lv_metadata_size": "",
+          "lv_role": "private,thin,pool,metadata",
+          "lv_tags": "",
+          "majorMinor": "253:0",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "origin": "",
+          "physicalSectorBytes": "512",
+          "pool_lv": "",
+          "seg_monitor": "",
+          "segtype": "linear",
+          "systemOwnershipState": "verified",
+          "systemPoolID": "ff3e1229ecab42222047d575",
+          "vgUUID": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+        }
+      },
+      {
+        "id": "lv:c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi",
+        "kind": "thin-pool",
+        "name": "apps",
+        "parents": [
+          "vg:pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/dm-2",
+        "identity": {
+          "key": "lv:c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi",
+          "reliable": true,
+          "uuid": "c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi"
+        },
+        "revision": "f6b81ab4afe70d97ebc4987d9c8052c0",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "8501854208",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": 10.3759765625,
+          "dataUsedPercent": 0,
+          "vgFreeBytes": null,
+          "source": "lvs+dmsetup",
+          "sampledAt": "2026-11-30T08:13:14.669402641Z"
+        },
+        "extent": null,
+        "consumers": [],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "mounts": [],
+        "details": {
+          "blockType": "lvm",
+          "chunk_size": "65536",
+          "discards": "passdown",
+          "dmName": "qs_ff3e1229ecab42222047d575-apps",
+          "dmUUID": "LVM-pn85MN8ChtFGldVPCNGejuwYSgVuuSeec0Ef6bmH9O65RctZzgECQSjVF1gCrbNi-tpool",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelName": "dm-2",
+          "logicalSectorBytes": "512",
+          "lv_attr": "twi-XXtz--",
+          "lv_health_status": "",
+          "lv_metadata_size": "16777216",
+          "lv_role": "private",
+          "lv_tags": "quickstart.ff3e1229ecab42222047d575",
+          "majorMinor": "253:2",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "origin": "",
+          "physicalSectorBytes": "512",
+          "pool_lv": "",
+          "seg_monitor": "",
+          "segtype": "thin-pool",
+          "systemOwnershipState": "verified",
+          "systemPoolID": "ff3e1229ecab42222047d575",
+          "thinDataTotalBlocks": "129728",
+          "thinDataUsedBlocks": "0",
+          "thinDiscard": "discard_passdown",
+          "thinFullPolicy": "error_if_no_space",
+          "thinKernelSectors512": "16605184",
+          "thinMetadataLowWatermark": "1024",
+          "thinMetadataTotalBlocks": "4096",
+          "thinMetadataUsedBlocks": "425",
+          "thinMode": "rw",
+          "thinNeedsCheck": "-",
+          "thinStatusSampledAt": "2026-11-30T08:13:14.669402641Z",
+          "thinStatusSource": "dmsetup-status--noflush",
+          "thinStatusState": "fresh",
+          "vgUUID": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+        }
+      },
+      {
+        "id": "lv:vkF2v7-vk2G-55kF-3ot5-XIzQ-xCCw-YZgCp7",
+        "kind": "lv",
+        "name": "[apps_tdata]",
+        "parents": [
+          "vg:pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/dm-1",
+        "identity": {
+          "key": "lv:vkF2v7-vk2G-55kF-3ot5-XIzQ-xCCw-YZgCp7",
+          "reliable": true,
+          "uuid": "vkF2v7-vk2G-55kF-3ot5-XIzQ-xCCw-YZgCp7"
+        },
+        "revision": "18a2dc5bffdf830a018b224199e4b58a",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "8501854208",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lvs",
+          "sampledAt": "2026-11-30T08:13:14.669402641Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "holder:dm-2",
+            "purpose": "\u5757\u8bbe\u5907\u88ab dm-2 \u4f7f\u7528"
+          }
+        ],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "mounts": [],
+        "details": {
+          "blockType": "lvm",
+          "chunk_size": "0",
+          "discards": "",
+          "dmName": "qs_ff3e1229ecab42222047d575-apps_tdata",
+          "dmUUID": "LVM-pn85MN8ChtFGldVPCNGejuwYSgVuuSeevkF2v7vk2G55kF3ot5XIzQxCCwYZgCp7-tdata",
+          "filesystemUUID": "",
+          "holdersState": "fresh",
+          "kernelName": "dm-1",
+          "logicalSectorBytes": "512",
+          "lv_attr": "Twi-XX----",
+          "lv_health_status": "",
+          "lv_metadata_size": "",
+          "lv_role": "private,thin,pool,data",
+          "lv_tags": "",
+          "majorMinor": "253:1",
+          "mountRecords": "",
+          "mountState": "fresh",
+          "origin": "",
+          "physicalSectorBytes": "512",
+          "pool_lv": "",
+          "seg_monitor": "",
+          "segtype": "linear",
+          "systemOwnershipState": "verified",
+          "systemPoolID": "ff3e1229ecab42222047d575",
+          "vgUUID": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+        }
+      },
+      {
+        "id": "vg:pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee",
+        "kind": "vg",
+        "name": "qs_ff3e1229ecab42222047d575",
+        "parents": [
+          "disk:d7da5ecc26d24d272626ff925e8eb6f2"
+        ],
+        "owner": "system",
+        "currentPath": "",
+        "identity": {
+          "key": "vg:pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee",
+          "reliable": true,
+          "uuid": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+        },
+        "revision": "c1c06685469a1434cb58ac912436e500",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "8585740288",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": "50331648",
+          "source": "vgs",
+          "sampledAt": "2026-11-30T08:13:14.669402641Z"
+        },
+        "extent": null,
+        "consumers": [],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "mounts": [],
+        "details": {
+          "pvCount": "1",
+          "systemOwnershipState": "verified",
+          "systemPoolID": "ff3e1229ecab42222047d575",
+          "vgExtentBytes": "4194304",
+          "vgTags": "quickstart.ff3e1229ecab42222047d575"
+        }
+      },
+      {
+        "id": "lv:T7xVkc-619g-jmUe-Xs0P-4C5w-ZR5t-3dHPRT",
+        "kind": "lv",
+        "name": "[lvol0_pmspare]",
+        "parents": [
+          "vg:pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+        ],
+        "owner": "system",
+        "currentPath": "",
+        "identity": {
+          "key": "lv:T7xVkc-619g-jmUe-Xs0P-4C5w-ZR5t-3dHPRT",
+          "reliable": true,
+          "uuid": "T7xVkc-619g-jmUe-Xs0P-4C5w-ZR5t-3dHPRT"
+        },
+        "revision": "db3175a316cefeca35e182958f79c4b6",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "16777216",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lvs",
+          "sampledAt": "2026-11-30T08:13:14.669402641Z"
+        },
+        "extent": null,
+        "consumers": [],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "mounts": [],
+        "details": {
+          "chunk_size": "0",
+          "discards": "",
+          "lv_attr": "ewi-XX----",
+          "lv_health_status": "",
+          "lv_metadata_size": "",
+          "lv_role": "private,pool,spare",
+          "lv_tags": "",
+          "origin": "",
+          "pool_lv": "",
+          "seg_monitor": "",
+          "segtype": "linear",
+          "systemOwnershipState": "verified",
+          "systemPoolID": "ff3e1229ecab42222047d575",
+          "vgUUID": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+        }
+      }
+    ],
+    "observedReadState": "fresh",
+    "observedTopology": "be15c5904c6e52ca9ac2414a4cb5e691"
+  },
+  "pool": {
+    "id": "lv:c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi",
+    "kind": "thin-pool",
+    "name": "apps",
+    "parents": [
+      "vg:pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+    ],
+    "owner": "system",
+    "currentPath": "/dev/dm-2",
+    "identity": {
+      "key": "lv:c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi",
+      "reliable": true,
+      "uuid": "c0Ef6b-mH9O-65Rc-tZzg-ECQS-jVF1-gCrbNi"
+    },
+    "revision": "f6b81ab4afe70d97ebc4987d9c8052c0",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "8501854208",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": 10.3759765625,
+      "dataUsedPercent": 0,
+      "vgFreeBytes": null,
+      "source": "lvs+dmsetup",
+      "sampledAt": "2026-11-30T08:13:16.236939798Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: \u6b64\u6765\u6e90\u4e0d\u5c5e\u4e8e\u5df2\u9a8c\u8bc1\u7684\u666e\u901a\u72ec\u7acb\u786c\u76d8\u5e03\u5c40"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: \u6b64\u6765\u6e90\u4e0d\u5c5e\u4e8e\u5df2\u9a8c\u8bc1\u7684\u666e\u901a\u72ec\u7acb\u786c\u76d8\u5e03\u5c40"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: \u6b64\u6765\u6e90\u4e0d\u5c5e\u4e8e\u5df2\u9a8c\u8bc1\u7684\u666e\u901a\u72ec\u7acb\u786c\u76d8\u5e03\u5c40"
+          }
+        ]
+      },
+      {
+        "name": "prepare",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: \u6b64\u6765\u6e90\u4e0d\u5c5e\u4e8e\u5df2\u9a8c\u8bc1\u7684\u666e\u901a\u72ec\u7acb\u786c\u76d8\u5e03\u5c40"
+          }
+        ]
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: \u6b64\u6765\u6e90\u4e0d\u5c5e\u4e8e\u5df2\u9a8c\u8bc1\u7684\u666e\u901a\u72ec\u7acb\u786c\u76d8\u5e03\u5c40"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "LAYOUT_UNSUPPORTED: \u6b64\u6765\u6e90\u4e0d\u5c5e\u4e8e\u5df2\u9a8c\u8bc1\u7684\u666e\u901a\u72ec\u7acb\u786c\u76d8\u5e03\u5c40"
+          }
+        ]
+      },
+      {
+        "name": "create-system-volume",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-system-volume-raw",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-system-volume-format",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "mounts": [],
+    "details": {
+      "blockType": "lvm",
+      "chunk_size": "65536",
+      "discards": "passdown",
+      "dmName": "qs_ff3e1229ecab42222047d575-apps",
+      "dmUUID": "LVM-pn85MN8ChtFGldVPCNGejuwYSgVuuSeec0Ef6bmH9O65RctZzgECQSjVF1gCrbNi-tpool",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "dm-2",
+      "logicalSectorBytes": "512",
+      "lv_attr": "twi-XXtz--",
+      "lv_health_status": "",
+      "lv_metadata_size": "16777216",
+      "lv_role": "private",
+      "lv_tags": "quickstart.ff3e1229ecab42222047d575",
+      "majorMinor": "253:2",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "origin": "",
+      "physicalSectorBytes": "512",
+      "pool_lv": "",
+      "seg_monitor": "",
+      "segtype": "thin-pool",
+      "systemOwnershipState": "verified",
+      "systemPoolID": "ff3e1229ecab42222047d575",
+      "systemVolumeAvailableBytes": "8501854208",
+      "thinDataTotalBlocks": "129728",
+      "thinDataUsedBlocks": "0",
+      "thinDiscard": "discard_passdown",
+      "thinFullPolicy": "error_if_no_space",
+      "thinKernelSectors512": "16605184",
+      "thinMetadataLowWatermark": "1024",
+      "thinMetadataTotalBlocks": "4096",
+      "thinMetadataUsedBlocks": "425",
+      "thinMode": "rw",
+      "thinNeedsCheck": "-",
+      "thinStatusSampledAt": "2026-11-30T08:13:16.236939798Z",
+      "thinStatusSource": "dmsetup-status--noflush",
+      "thinStatusState": "fresh",
+      "vgUUID": "pn85MN-8Cht-FGld-VPCN-Geju-wYSg-VuuSee"
+    }
+  }
+}

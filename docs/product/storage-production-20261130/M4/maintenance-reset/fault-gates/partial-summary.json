@@ -1,0 +1,33 @@
+{
+  "status": "passed-real-partial-reset-and-later-boot-gates",
+  "productionGuardUnchanged": true,
+  "testFirmwareOnly": true,
+  "firmwareId": "16bed54205a1a79d088a4fec0ee130f3ddc38349fdf7cb315192bd2364a9697a",
+  "taskId": "f0e11a3d36f79afa41cbb6115b93800c82e3fc9a060a85b23b5afe16ca0386cb",
+  "actualPartialBoot": "1bee71d0-2ced-4c9b-b2cb-8c9d7bb8580c",
+  "laterBoot": "c07137f8-d3ba-47b4-ab6d-87b523ab89b7",
+  "partialChecks": 12,
+  "laterChecks": 11,
+  "newPlanRefusals": 3,
+  "resetApplyCount": 1,
+  "ordinaryTestRebootRequests": 1,
+  "rootMountsByVerifier": 0,
+  "durableWritingObjects": 4118,
+  "deletedLeaf": "f003904",
+  "retainedLeaf": "f004032",
+  "rootReadonlyCopySHA256": "2cf3bcd8e7be4f55625e2f9be48875e8210da0fbfa779e904906cd295d217f6e",
+  "sourceArtifact": "partial-firmware-readback-r2.json",
+  "failedRounds": [
+    "R1 test wrapper rejected padded serial before production guard, preserved off",
+    "R2 raw preparation explicit STORAGE_BUSY; original key not found and NVMe still blank; no sandbox/reset"
+  ],
+  "thirdRound": "same original rejected pool key; only one enable and one reset accepted in new R2 VM; actual SIGKILL partial unlink proven; later ordinary boot no replay",
+  "productionBrowserVerified": false,
+  "unverified": [
+    "C3 production reset frontend/schema/receipt/browser",
+    "Docker/Incus continuity after reset",
+    "F4d/full A/M5",
+    "physical power loss/media/ARM/outer deployment",
+    "loss/corruption of both canonical task and maintenance journals"
+  ]
+}

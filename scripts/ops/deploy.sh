@@ -6,6 +6,7 @@ SCRIPT_DIR="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
 . "${SCRIPT_DIR}/common.sh"
 
 load_target_env
+case "${DEPLOY_WEB_ONLY:-0}" in 0|1) ;; *) die "DEPLOY_WEB_ONLY must be 0 or 1" ;; esac
 ensure_local_candidate
 
 if [ "$PROTECT_CRITICAL_GATEWAY" = 1 ] && [ "$ALLOW_CRITICAL_GATEWAY_DEPLOY" != 1 ]; then
@@ -17,12 +18,17 @@ for value_name in REMOTE_BINARY REMOTE_TMP REMOTE_WEB_ZIP REMOTE_INSTALLER REMOT
     validate_safe_deploy_value "$value_name"
 done
 
-local_sha="$(sha256sum "$LOCAL_BINARY" | awk '{print $1}')"
+if [ "${DEPLOY_WEB_ONLY:-0}" = 1 ]; then
+    local_sha="$(remote_shell "sha256sum '${REMOTE_BINARY}' | cut -d ' ' -f1")"
+    local_version="unchanged backend; web-only candidate"
+else
+    local_sha="$(sha256sum "$LOCAL_BINARY" | awk '{print $1}')"
+    local_version="$("$LOCAL_BINARY" version --more 2>/dev/null || true)"
+fi
 index_sha="$(unzip -p "$LOCAL_WEB_ZIP" luci-static/quickstart/index.js | sha256sum | awk '{print $1}')"
 en_sha="$(unzip -p "$LOCAL_WEB_ZIP" luci-static/quickstart/i18n/en.json | sha256sum | awk '{print $1}')"
 style_sha="$(unzip -p "$LOCAL_WEB_ZIP" luci-static/quickstart/style.css | sha256sum | awk '{print $1}')"
 vendor_sha="$(unzip -p "$LOCAL_WEB_ZIP" luci-static/quickstart/vendor.js | sha256sum | awk '{print $1}')"
-local_version="$("$LOCAL_BINARY" version --more 2>/dev/null || true)"
 project_version="$(project_version)"
 release_stamp="${DEPLOY_RELEASE:-${project_version}-$(git -C "$PROJECT_ROOT" rev-parse --short=12 HEAD)-$(date -u +%Y%m%d%H%M%S)}"
 asset_version="${ASSET_VERSION:-${project_version}-candidate-$(printf '%s%s%s%s' "$index_sha" "$en_sha" "$style_sha" "$vendor_sha" | sha256sum | cut -c1-12)}"
@@ -39,7 +45,7 @@ log "expected sha256: ${local_sha}"
 log "release: ${release_stamp}"
 log "asset version: ${asset_version}"
 
-copy_to_remote "$LOCAL_BINARY" "$REMOTE_TMP"
+if [ "${DEPLOY_WEB_ONLY:-0}" != 1 ]; then copy_to_remote "$LOCAL_BINARY" "$REMOTE_TMP"; fi
 copy_to_remote "$LOCAL_WEB_ZIP" "$REMOTE_WEB_ZIP"
 copy_to_remote "$LOCAL_REMOTE_INSTALLER" "$REMOTE_INSTALLER"
 
@@ -47,7 +53,7 @@ remote_shell "chmod 0755 '${REMOTE_INSTALLER}' && '${REMOTE_INSTALLER}' \
     '${release_stamp}' '${REMOTE_TMP}' '${REMOTE_WEB_ZIP}' '${REMOTE_BINARY}' \
     '${REMOTE_WEB_DIR}' '${REMOTE_TEMPLATE}' '${REMOTE_BACKUP_DIR}' '${REMOTE_SERVICE}' \
     '${local_sha}' '${index_sha}' '${en_sha}' '${asset_version}' '${REMOTE_HEALTH_URL}' \
-    '${REMOTE_STAGE_ROOT}' '5' '/' '${style_sha}' '${vendor_sha}'"
+    '${REMOTE_STAGE_ROOT}' '5' '/' '${style_sha}' '${vendor_sha}' '${DEPLOY_WEB_ONLY:-0}'"
 
 remote_shell "rm -f '${REMOTE_INSTALLER}'"
 

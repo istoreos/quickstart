@@ -1,0 +1,23 @@
+{
+  "status": "passed-limited-content-primitive",
+  "scope": "private content primitive only; no production root restore",
+  "checks": [
+    "original root control/registry/task/file/attributes unchanged",
+    "first source full readback verified after sync",
+    "second sibling source full readback verified after sync",
+    "all LV UUID/thin IDs/origin relationships unchanged after both copies and interruption",
+    "both source block hashes unchanged",
+    "EXT4 UUID unchanged",
+    "file mode ownership and hardlink preserved",
+    "injected error after exactly one 64 KiB write retained durable writing state",
+    "partial test origin never mounted or automatically replayed"
+  ],
+  "proofBefore": "55d915ce-7827-4d6e-ab0b-9630c20b3f8b\n12d438927a2f04c6042a220f8546ca90ed0b32d558b7468923f6d22211b54af9  /overlay/upper/etc/quickstart/sandbox/root.json\ne3c5f6f084a3cb31dde6d8dc1f15775f1da748da8b2c4c90b0c619a3ed5d0a21  /overlay/upper/etc/quickstart/storage/system-volumes.json\nb31db4e877721ec5cae393d5366cb0e44198d9a43fc1fc24aff1b45871ac954c  /overlay/upper/etc/quickstart/storage/tasks/880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be.json\nec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved\n640:0:0\n",
+  "binarySHA256": "11a9f42a21808d583487b5d886977a0f861fd650cf14319b4d5ef6eaa5086421",
+  "fixtureSHA256": "d3df4c7cd85aec5634e85f09e707e9902e6ea7e8279e66558a9faceafcdaae12",
+  "exitCode": 0,
+  "proofAfter": "55d915ce-7827-4d6e-ab0b-9630c20b3f8b\n12d438927a2f04c6042a220f8546ca90ed0b32d558b7468923f6d22211b54af9  /overlay/upper/etc/quickstart/sandbox/root.json\ne3c5f6f084a3cb31dde6d8dc1f15775f1da748da8b2c4c90b0c619a3ed5d0a21  /overlay/upper/etc/quickstart/storage/system-volumes.json\nb31db4e877721ec5cae393d5366cb0e44198d9a43fc1fc24aff1b45871ac954c  /overlay/upper/etc/quickstart/storage/tasks/880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be.json\nec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved\n640:0:0\n",
+  "rootProofUnchanged": true,
+  "productionRootRestoreAcceptance": false,
+  "scopeLimit": "Private primitive in a test binary on new disposable /dev/sdb only. No HTTP/production root owner, real pre-root boot, power loss or restore task reconciliation."
+}

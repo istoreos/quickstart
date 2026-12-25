@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "checks": [
+    "1440 light generic target selection, independent migration review and return without apply",
+    "1440 dark generic target selection, independent migration review and return without apply",
+    "390 light generic target selection, independent migration review and return without apply",
+    "390 dark generic target selection, independent migration review and return without apply",
+    "four read-only browser reviews preserve actual source files and data-root",
+    "lost Docker acceptance response finds the original key and clears pending without duplicate apply",
+    "final mobile confirmation accepts one durable task; closing UI does not cancel it",
+    "original Docker workflow completes stop copy verify switch start exactly once",
+    "new data-root and container identity verified; files hardlinks mode owner symlink xattr survive; original files retained",
+    "volume stays generic while inventory reports Docker as its consumer"
+  ],
+  "screens": [
+    "docker-review-1440-light.png",
+    "docker-review-1440-dark.png",
+    "docker-review-390-light.png",
+    "docker-review-390-dark.png",
+    "docker-accepted-mobile-dark.png"
+  ],
+  "errors": [],
+  "preflights": [
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    },
+    {
+      "success": 0,
+      "status": 200
+    }
+  ],
+  "tasks": [
+    {
+      "id": "17e887fead240fa19466aac504ed442e34dd4fceb7d035094e3ab87f3031653d",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "登记并核对本次迁移",
+          "state": "succeeded"
+        },
+        {
+          "name": "准备并核对目标UUID挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "停止Docker并确认所有写入停止",
+          "state": "succeeded"
+        },
+        {
+          "name": "复制Docker数据（保留原目录）",
+          "state": "succeeded"
+        },
+        {
+          "name": "校验内容、硬链接与文件属性",
+          "state": "succeeded"
+        },
+        {
+          "name": "原子切换单一data-root",
+          "state": "succeeded"
+        },
+        {
+          "name": "核对后通过原生服务启动Docker",
+          "state": "succeeded"
+        },
+        {
+          "name": "核对Docker实际目录与容器记录",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 3,
+          "name": "核对空间、复制或校验已绑定的Docker目录",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子切换Docker data-root",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "before": {
+    "containerID": "92a94f06934e74b9cb9482525f1aafa15a847021e3d77dab8ce372bfb9863be5",
+    "imageID": "sha256:fc118f1e217a486d60c835e507491954e0a90429f5a2f72de4e7574ef12686c7",
+    "upper": "/mnt/qs-m5-consumer-source-r3/docker/overlay2/4c5cf8d4ef9bb7fcc00c34d3d82337a15c24b653df3ad07c4a64e423e44e0540/diff",
+    "runtime": {
+      "path": "/mnt/qs-m5-consumer-source-r3/docker",
+      "configDigest": "5ea15d1498e3b5ce52d0395429cb9d231e6834b52834e50e099684ac252790d8",
+      "running": true,
+      "liveRestore": false,
+      "driver": "overlay2",
+      "bytes": "3343325",
+      "containers": 1,
+      "containerIds": [
+        "92a94f06934e74b9cb9482525f1aafa15a847021e3d77dab8ce372bfb9863be5"
+      ]
+    },
+    "file": {
+      "sha256": "9c910023631f10076af99348ea1811a83529cec7600e2578f6c003faea70d76b",
+      "attributes": "640:1234:2345:2"
+    }
+  },
+  "unknownAcceptedID": "17e887fead240fa19466aac504ed442e34dd4fceb7d035094e3ab87f3031653d",
+  "after": {
+    "ready": true,
+    "dataRoot": "/mnt/volume-1c22c1e9142c5e34434e58a4/docker",
+    "containerID": "92a94f06934e74b9cb9482525f1aafa15a847021e3d77dab8ce372bfb9863be5",
+    "imageID": "sha256:fc118f1e217a486d60c835e507491954e0a90429f5a2f72de4e7574ef12686c7",
+    "upper": "/mnt/volume-1c22c1e9142c5e34434e58a4/docker/overlay2/4c5cf8d4ef9bb7fcc00c34d3d82337a15c24b653df3ad07c4a64e423e44e0540/diff",
+    "file": {
+      "sha256": "9c910023631f10076af99348ea1811a83529cec7600e2578f6c003faea70d76b",
+      "attributes": "640:1234:2345:2"
+    },
+    "containerVerification": "QS_M3_DOCKER_FIXTURE_OK 9c910023631f10076af99348ea1811a83529cec7600e2578f6c003faea70d76b"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "checks": [
+    "fixed owned guest",
+    "same running root before native gate",
+    "native test executable hash read back"
+  ],
+  "scope": "native root origin queued I/O cancellation, not full LVM freeze sequence",
+  "proofBefore": "c314b144-f2e3-4fcf-ac96-df266564d191\n52986dcd0d9304ed4c15df5ff96f47048cb58dfc08e61e80452366f3efb102f1  /overlay/upper/etc/quickstart/sandbox/root.json\na6d3dd1fc1a06e1e415a2bd774b0b91c752857faef9065a2416ba1325e8d21bf  /overlay/upper/etc/quickstart/storage/root-points.json\nec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved\n36dd1faa3318600cfe4364198fd260e3600ce5f5aab5af06f8b7d0b4a7d3f07c  /mnt/m4f-points-data/m4c-sentinel\n640:0:0\n640:0:0",
+  "artifactSHA256": "3910e628961d7a3984e5ab943fe34a934f150ba4fec9efdf85acc71472686fab",
+  "nativeExitCode": 1,
+  "nativeOutput": "=== RUN   TestNativeRootFrozenIOCancellationOwnedM4\n    root_command_native_m4_test.go:221: NATIVE_ROOT_FROZEN_IO_M4 {\"childOutput\":\"\",\"childReaped\":true,\"cleanupCalls\":2,\"device\":\"253:4\",\"error\":\"signal: killed\\ncontext canceled\",\"kernelDStateObserved\":true,\"rescueFired\":true,\"scope\":\"pool\",\"seconds\":10.010652015,\"stateAfterKillBeforeResume\":\"D\"}\n    root_command_native_m4_test.go:224: NATIVE_ROOT_CANCEL_RELEASE_NOT_VERIFIED\n--- FAIL: TestNativeRootFrozenIOCancellationOwnedM4 (10.01s)\nFAIL\n",
+  "nativeStderr": "",
+  "error": "native cancellation test passed",
+  "seconds": 15.206
+}

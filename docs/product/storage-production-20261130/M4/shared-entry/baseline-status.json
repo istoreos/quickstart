@@ -1,0 +1,60 @@
+{
+  "state": "off",
+  "association": null,
+  "readState": "fresh",
+  "bootId": "0ef4d6ea-919d-427c-bffc-67e846c38480",
+  "sampledAt": "2026-11-30T15:55:21.861417569Z",
+  "current": {
+    "name": "sda3",
+    "path": "/dev/sda3",
+    "identityReliable": false,
+    "kind": "base",
+    "root": {
+      "upper": "/overlay/upper",
+      "work": "/overlay/work",
+      "lower": "/",
+      "mountPoint": "/overlay",
+      "device": "8:3",
+      "filesystem": "ext4"
+    },
+    "filesystemId": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+    "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+    "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "lvUuid": "",
+    "vgUuid": "",
+    "capacity": {
+      "blockBytes": "2147483648",
+      "filesystemBytes": "2147483648",
+      "usedBytes": "192372736",
+      "availableBytes": "1827028992",
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk+ext4-superblock",
+      "sampledAt": "2026-11-30T15:55:21.861417569Z"
+    }
+  },
+  "candidates": [
+    {
+      "resourceId": "lv:1Cdxaq-otNg-GPDy-kMbp-pfEo-av2S-ZvTvk3",
+      "volumeId": "419e0beb65c70cd1f323772d",
+      "name": "vol_419e0beb65c70cd1f323772d",
+      "bytes": "4294967296",
+      "poolId": "ed3af2340cc54e4afc35af05",
+      "reason": ""
+    },
+    {
+      "resourceId": "lv:mTRNxQ-diZn-9j7h-ZtZ6-RUUp-hIQA-WZcTFq",
+      "volumeId": "2f99d9a7050f7b9ee1e1eadd",
+      "name": "vol_2f99d9a7050f7b9ee1e1eadd",
+      "bytes": "67108864",
+      "poolId": "ed3af2340cc54e4afc35af05",
+      "reason": ""
+    }
+  ],
+  "reason": "",
+  "enableReason": "",
+  "resumeReason": "SANDBOX_BOOT_PROTOCOL_UNAVAILABLE: 当前固件尚未核实 LV 沙箱启动与重启对账能力",
+  "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+  "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+}

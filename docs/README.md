@@ -6,6 +6,8 @@
 - [代码结构](architecture.md)：前后端入口、配置与系统集成边界。
 - [架构决策](adr/)：单一设备管理入口和网络事务边界。
 - [设备分类](device-brand-registry.md)与[图标来源](device-scene-icons.md)：识别规则和资源维护。
+- [产品资料索引](product/README.md)：设计、契约与阶段记录的阅读边界。
+- [文档维护](maintenance.md)：测试产物保留规则与 Git 占用说明。
 
 `contracts/` 中的 JSON 是测试共用样例；`product/ui-design/` 保留仍被工具调用的预览与检查脚本。
 

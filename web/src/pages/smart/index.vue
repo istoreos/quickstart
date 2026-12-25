@@ -12,9 +12,12 @@
                 {{ $gettext("电路的运行情况进行监控、记录并与厂商所设定的预设安全值进行比较，若监控情况将要或已超出预设安全值的安全范围，") }}
             </p>
             <p>
-                {{ $gettext("就可以通过主机的监控硬件或软件自动向用户作出警告并进行轻微的自动修复，以提前保障硬盘数据的安全。") }}
+                {{ $gettext("就可以通过主机的监控硬件或软件向用户发出预警；检测不能修复文件内容，也不能替代备份。") }}
             </p>
         </div>
+        <section><label>查看维护设备 <select v-model="selectedMaintenance"><option v-for="disk in storageDisks" :key="disk.id" :value="disk.id">{{ disk.name }} · {{ disk.currentPath }}</option></select></label><StorageMaintenance v-if="maintenanceResource" :key="maintenanceResource.id" :resource="maintenanceResource" :can-manage="!!storageQuery.state.snapshot?.capabilities.some(c=>c.feature==='authorization'&&c.state==='ready')" :tools-ready="!!storageQuery.state.snapshot?.capabilities.some(c=>c.feature==='smart'&&c.state==='ready')" /></section>
+        <p v-if="!canConfigure">配置操作不可用：需要管理权限及 SMART 温度监测服务。设备历史仍可在上方查看。</p>
+        <fieldset :disabled="!canConfigure" :inert="!canConfigure" :style="{opacity:canConfigure?1:.5}" style="border:0;padding:0;min-width:0">
         <ul class="tabs">
             <router-link :to="item.to" custom v-slot="{ route, href, navigate, isActive, isExactActive }"
                 v-for="item in menus" :key="item.to">
@@ -32,10 +35,19 @@
                 </template>
             </Suspense>
         </router-view>
+        </fieldset>
     </div>
 </template>
 <script setup lang="ts">
-import { reactive, ref } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
+import {useRoute} from 'vue-router'
+import {useStorageQuery} from '../../storage/useStorageQuery'
+import StorageMaintenance from '../../storage/StorageMaintenance.vue'
+const storageQuery=useStorageQuery(), maintenanceRoute=useRoute(), selectedMaintenance=ref('')
+const storageDisks=computed(()=>storageQuery.state.snapshot?.resources.filter(r=>r.kind==='disk')||[])
+const canConfigure=computed(()=>!!storageQuery.state.snapshot?.capabilities.some(c=>c.feature==='authorization'&&c.state==='ready')&&!!storageQuery.state.snapshot?.capabilities.some(c=>c.feature==='smart-monitor'&&c.state==='ready'))
+const maintenanceResource=computed(()=>storageDisks.value.find(r=>r.id===selectedMaintenance.value))
+watch(storageDisks,disks=>{if(!selectedMaintenance.value)selectedMaintenance.value=disks.find(r=>r.currentPath===maintenanceRoute.query.device)?.id||disks[0]?.id||''},{immediate:true})
 import { useGettext,formatNumber } from '/@/plugins/i18n'
 const { $gettext,$ngettext } = useGettext()
 
@@ -60,8 +72,8 @@ const config = reactive<PropsSmartConfig>({
     global: {
         enable: false,
         powermode: "never",
-        tmpDiff: 0,
-        tmpMax: 0
+        tmpDiff: 5,
+        tmpMax: 50
     },
     devices: [],
     tasks: []
@@ -70,7 +82,9 @@ const setConfig = (data: ResponseSmartConfig) => {
     const { global, devices, tasks } = data
     if (global) {
         config.global.enable = global.enable || false
-        config.global.powermode = global.powermode || "never"
+        config.global.powermode = global.powermode || "standby"
+        config.global.tmpDiff = global.tmpDiff ?? 5
+        config.global.tmpMax = global.tmpMax ?? 50
     }
     config.devices = devices || []
     config.tasks = tasks || []
@@ -78,13 +92,10 @@ const setConfig = (data: ResponseSmartConfig) => {
 const getData = async () => {
     try {
         const res = await request.Smart.Config.GET()
-        if (res.data) {
-            const { result } = res.data
-            if (result) {
-                setConfig(result)
-            }
-        }
+        if (!res.data || res.data.error || !res.data.result?.global) throw new Error(res.data?.error || "SMART配置响应为空")
+        setConfig(res.data.result)
     } catch (error) {
+        Toast.Error(`${error}`)
     } finally {
         ok.value = true
     }
@@ -94,8 +105,8 @@ const saveData = async (data: RequestSmartConfig) => {
     const load = Toast.Loading($gettext("保存中..."))
     try {
         const res = await request.Smart.Config.POST(data)
+        if (!res.data || !res.data.result?.global || (res.data.success!==undefined && res.data.success!==0)) throw new Error(res.data?.error || "SMART保存未确认成功")
         if (res.data) {
-            console.log(res.data);
             const { success, error, result } = res.data
             if (error) {
                 throw error
@@ -110,6 +121,7 @@ const saveData = async (data: RequestSmartConfig) => {
         }
     } catch (error) {
         Toast.Error(`${error}`)
+        throw error
     } finally {
         load.Close()
     }

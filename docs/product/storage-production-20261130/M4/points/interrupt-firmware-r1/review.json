@@ -1,0 +1,47 @@
+{
+  "status": "rejected-before-vm-start-partial-proof-incomplete",
+  "checks": [
+    "closed source hash and owner fence",
+    "same unchanged production copy guard and six non-mount dependencies",
+    "test-only wrapper embedded in audited mount_root",
+    "all seven immutable package bytes verified",
+    "console character node retained",
+    "GPT boot base and outside-ROM bytes unchanged",
+    "original source hash unchanged"
+  ],
+  "firmwareId": "1aa8a9da830b336400b5e1e4ece55e48b9f5b93343f3654cca42aff50503b674",
+  "manifest": {
+    "files": {
+      "/lib/preinit/80_lvm2": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240",
+      "/sbin/dmsetup": "6d727a658c2efa7f4e45fd94faed70f326d19e63d1178df1b3a0c7708a47b2fd",
+      "/sbin/lvm": "328d05e41d77c91cab41ffb52cd20642174b09d39eb24a025c375d40a54b3d67",
+      "/usr/bin/lsblk": "7bb631e26617c2686b8a47e9d776b0e900414ff1e58c4dd9b89f7b06cf91343b",
+      "/usr/libexec/quickstart-storage-guard": "526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa",
+      "/usr/sbin/mount_root": "546f4d7fff4c9c982fa2336b2d6ea4eaa90e16804f2e9d1d37e3d450f3f56a2e",
+      "/usr/sbin/thin_check": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e"
+    },
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1",
+    "version": 2
+  },
+  "compose": {
+    "kind": "owned-offline-firmware-artifact",
+    "bytes": 2554331136,
+    "sourceSHA256": "485eedb3e9dd47b29a4cccc9b323856028ebe3e041d352c1badf81c6911992c7",
+    "basePayloadSHA256": "cef43ad78b9aba773803ebbbabe257957837bbc9c2039fb8659cec843bc625e5",
+    "romSHA256": "1594d51ce8bb9138d8aea7ad913929cefbd31017e8bc9394c966a61482b4e76f",
+    "bootPayloadSHA256": {
+      "1": "ca5cb46a1038227087b8f177855dffddccc0e68d3c6057b9186528ff0682f499",
+      "128": "94f8ab68a0cb31eed95d1a3b75428de3f3ba6437ebb4bd78dbcd7a38ffb8bac0"
+    },
+    "outsideROMUnchanged": true,
+    "sourcePreserved": true,
+    "coldBootVerified": false
+  },
+  "fixtureSHA256": "da35549ba754e685285ebdaf689e873cc88d6005f3815287374bc97745c46b6a",
+  "romBytes": 267583488,
+  "coldBootVerified": false,
+  "rootInterruptionVerified": false,
+  "artifactByteStatus": "passed-offline-interruption-test-artifact-only",
+  "reason": "Completed physical sectors alone omit buffered block pages; RAM upper bound required"
+}

@@ -1,0 +1,157 @@
+{
+  "scope": "minimal GET only; no candidate bundles or storage writes",
+  "responses": [
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/apps/lighthost/network-diagnostic",
+        "queryKeys": []
+      },
+      "status": 200,
+      "location": null,
+      "redirectedFrom": null,
+      "contentType": "text/html"
+    }
+  ],
+  "failures": [
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+        "queryKeys": []
+      },
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+        "queryKeys": []
+      },
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+        "queryKeys": []
+      },
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/locations/",
+        "queryKeys": []
+      },
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/locations/",
+        "queryKeys": []
+      },
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": {
+        "origin": "http://192.168.30.7",
+        "path": "/cgi-bin/luci/istore/storage/v1/lighthost/locations/",
+        "queryKeys": []
+      },
+      "error": "net::ERR_FAILED"
+    }
+  ],
+  "console": [
+    "Access to fetch at 'http://192.168.30.7/cgi-bin/luci/istore/storage/v1/lighthost/' from origin 'http://192.168.30.7' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `local`.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://192.168.30.7/cgi-bin/luci/istore/storage/v1/lighthost/' from origin 'http://192.168.30.7' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `local`.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://192.168.30.7/cgi-bin/luci/istore/storage/v1/lighthost/' from origin 'http://192.168.30.7' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `local`.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://192.168.30.7/cgi-bin/luci/istore/storage/v1/lighthost/locations/' from origin 'http://192.168.30.7' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `local`.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://192.168.30.7/cgi-bin/luci/istore/storage/v1/lighthost/locations/' from origin 'http://192.168.30.7' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `local`.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://192.168.30.7/cgi-bin/luci/istore/storage/v1/lighthost/locations/' from origin 'http://192.168.30.7' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `local`.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "networkFailures": [
+    {
+      "errorText": "net::ERR_FAILED",
+      "corsErrorStatus": {
+        "corsError": "InsecurePrivateNetwork",
+        "failedParameter": ""
+      }
+    },
+    {
+      "errorText": "net::ERR_FAILED",
+      "corsErrorStatus": {
+        "corsError": "InsecurePrivateNetwork",
+        "failedParameter": ""
+      }
+    },
+    {
+      "errorText": "net::ERR_FAILED",
+      "corsErrorStatus": {
+        "corsError": "InsecurePrivateNetwork",
+        "failedParameter": ""
+      }
+    },
+    {
+      "errorText": "net::ERR_FAILED",
+      "corsErrorStatus": {
+        "corsError": "InsecurePrivateNetwork",
+        "failedParameter": ""
+      }
+    },
+    {
+      "errorText": "net::ERR_FAILED",
+      "corsErrorStatus": {
+        "corsError": "InsecurePrivateNetwork",
+        "failedParameter": ""
+      }
+    },
+    {
+      "errorText": "net::ERR_FAILED",
+      "corsErrorStatus": {
+        "corsError": "InsecurePrivateNetwork",
+        "failedParameter": ""
+      }
+    }
+  ],
+  "blocked": [],
+  "probes": [
+    {
+      "suffix": "lighthost/",
+      "redirect": "error",
+      "error": "Failed to fetch"
+    },
+    {
+      "suffix": "lighthost/",
+      "redirect": "manual",
+      "error": "Failed to fetch"
+    },
+    {
+      "suffix": "lighthost/",
+      "redirect": "follow",
+      "error": "Failed to fetch"
+    },
+    {
+      "suffix": "lighthost/locations/",
+      "redirect": "error",
+      "error": "Failed to fetch"
+    },
+    {
+      "suffix": "lighthost/locations/",
+      "redirect": "manual",
+      "error": "Failed to fetch"
+    },
+    {
+      "suffix": "lighthost/locations/",
+      "redirect": "follow",
+      "error": "Failed to fetch"
+    }
+  ]
+}

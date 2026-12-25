@@ -1,0 +1,264 @@
+{
+  "capturedAt": "2026-11-24T06:58:37.052Z",
+  "docker": {
+    "canPlan": true,
+    "runtime": {
+      "path": "/mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+      "configDigest": "2802edbedbeba2b1dc4feb4dbc470c2b895106733fff23e1b81cd2c898065732",
+      "running": true,
+      "liveRestore": false,
+      "driver": "overlay2",
+      "bytes": "19685266",
+      "containers": 1,
+      "containerIds": [
+        "edceadf71195e3191fae665ef3f32acec8ed51fb1e14ee359ce73a3c9483ccc7"
+      ]
+    },
+    "handoff": {
+      "version": 1,
+      "phase": "active",
+      "parameters": {
+        "kind": "migrate",
+        "source": {
+          "resourceId": "filesystem:3379796d6d6d6c07fb09a678bf5d953a",
+          "identity": "lv:iXY5bJ-c75Z-7vxV-Ii9x-8pUg-d2xV-lhx6uY",
+          "uuid": "e9be945c-7a07-47d0-a1d5-b05d71f3161d",
+          "ancestry": [
+            "disk:57b5f28927e2fef7b38e7143fa967a79|test-image:a11fd804721f8327f32dbdaa91342f97",
+            "filesystem:3379796d6d6d6c07fb09a678bf5d953a|lv:iXY5bJ-c75Z-7vxV-Ii9x-8pUg-d2xV-lhx6uY",
+            "lv:4QJUmf-3dE7-9uHF-xfkG-VcIn-apg5-6zQBYn|lv:4QJUmf-3dE7-9uHF-xfkG-VcIn-apg5-6zQBYn",
+            "lv:iXY5bJ-c75Z-7vxV-Ii9x-8pUg-d2xV-lhx6uY|lv:iXY5bJ-c75Z-7vxV-Ii9x-8pUg-d2xV-lhx6uY",
+            "partition:205f720c576c90fcd226c6275ecd306e|disk:57b5f28927e2fef7b38e7143fa967a79:a8b2df2f-d846-4cff-bd5c-e3e0c6274248",
+            "vg:uweNrn-3rz7-UZGj-e961-Zbg7-iYm3-emT3Nd|vg:uweNrn-3rz7-UZGj-e961-Zbg7-iYm3-emT3Nd"
+          ],
+          "mountPoint": "/mnt/quickstart-docker-e9be945c-7a07-47d0-a1d5-b05d71f3161d",
+          "mountRoot": "/",
+          "path": "/mnt/quickstart-docker-e9be945c-7a07-47d0-a1d5-b05d71f3161d/docker final O'Brien $literal",
+          "filesystemBytes": "67108864",
+          "inode": "258"
+        },
+        "target": {
+          "resourceId": "filesystem:969767b246ab41a70d24a72841425e1a",
+          "identity": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+          "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+          "ancestry": [
+            "disk:023c36d69b61ce40746d44dc807e0541|test-image:258e593a8523de5c853704ac0c1dadb5",
+            "filesystem:969767b246ab41a70d24a72841425e1a|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "partition:a2331a2bd417768d88a3b794667a44d9|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2"
+          ],
+          "mountPoint": "/mnt/m05-3d0a-purpose-free-4k",
+          "mountRoot": "/",
+          "path": "/mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+          "filesystemBytes": "67108864",
+          "inode": "13"
+        },
+        "runtime": {
+          "path": "/mnt/quickstart-docker-e9be945c-7a07-47d0-a1d5-b05d71f3161d/docker final O'Brien $literal",
+          "configDigest": "aa79737d6cff2649a5013b888ac73574467e2887ec3f136229f775c3cf854bee",
+          "running": true,
+          "liveRestore": false,
+          "driver": "overlay2",
+          "bytes": "19685434",
+          "containers": 1,
+          "containerIds": [
+            "edceadf71195e3191fae665ef3f32acec8ed51fb1e14ee359ce73a3c9483ccc7"
+          ]
+        },
+        "requiredBytes": "38431193",
+        "stateDigest": "7986edb306d1673384fec3193ffbfa7f9d16dcabb3558932e0981e2aa0236fa4"
+      },
+      "updatedAt": "2026-11-22T20:27:35.818672932Z"
+    },
+    "ready": true,
+    "reason": "",
+    "recovery": "新目录已投入使用；原目录保留。两处可能已有不同写入，不提供自动回退。"
+  },
+  "lighthost": {
+    "state": {
+      "ownerKey": "e166be50553a5264ab86b8229fea5425",
+      "ownerStatus": "succeeded",
+      "intent": {
+        "ownerKey": "e166be50553a5264ab86b8229fea5425",
+        "kind": "create-pool",
+        "management": {
+          "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+          "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+          "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+          "ancestry": [
+            "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+            "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+          ],
+          "mountPoint": "/mnt/quickstart-m07-3d0a",
+          "mountRoot": "/",
+          "path": "/mnt/quickstart-m07-3d0a/lighthost",
+          "filesystemBytes": "4292870144",
+          "inode": "131073"
+        },
+        "source": {
+          "resource": {
+            "id": "partition:2e90caf696f2d4de7e7aa295b6183837",
+            "kind": "partition",
+            "name": "loop33p2",
+            "parents": [
+              "disk:896589e32caca3f77eab46b853cfb729"
+            ],
+            "owner": "unknown",
+            "currentPath": "/dev/loop33p2",
+            "identity": {
+              "key": "disk:896589e32caca3f77eab46b853cfb729:7fec1bfb-a041-46eb-ae4e-8c6a9dc9a701",
+              "reliable": true,
+              "uuid": "7fec1bfb-a041-46eb-ae4e-8c6a9dc9a701"
+            },
+            "revision": "8613c5c32ad7e90afa10693406736463",
+            "readState": "fresh",
+            "capacity": {
+              "blockBytes": "2147483648",
+              "filesystemBytes": null,
+              "usedBytes": null,
+              "availableBytes": null,
+              "metadataUsedPercent": null,
+              "dataUsedPercent": null,
+              "vgFreeBytes": null,
+              "source": "lsblk",
+              "sampledAt": "2026-11-22T21:11:44.292088827Z"
+            },
+            "extent": {
+              "startSector": "1050624",
+              "lengthSectors": "4194304",
+              "logicalSectorBytes": "512"
+            },
+            "consumers": [],
+            "operations": [
+              {
+                "name": "prepare",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "format",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "delete",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "mount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "unmount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "grow",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              },
+              {
+                "name": "create-volume",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "此操作尚未接入生产执行服务"
+                  }
+                ]
+              }
+            ],
+            "protected": false,
+            "readOnly": false,
+            "mounts": [],
+            "details": {
+              "blockType": "part",
+              "filesystemUUID": "",
+              "holdersState": "fresh",
+              "kernelLength512": "4194304",
+              "kernelName": "loop33p2",
+              "kernelRangeState": "fresh",
+              "kernelStart512": "1050624",
+              "logicalSectorBytes": "512",
+              "majorMinor": "259:49",
+              "mountState": "fresh",
+              "partitionNumber": "2"
+            }
+          },
+          "fingerprint": "9d9045919a473b80b4d2a83a17d35150be0db4d10bbf88543d273ff73fe30c66",
+          "usageRevision": "0b0394455c769fabe14124f7f96a5bd6"
+        },
+        "poolName": "qs_host_8912884757e627c3",
+        "previousDigest": "0a13d0bdddec0062d699d844ad7a77a1dccf966c4a0a386ea93873b9fee40ad6",
+        "runtimeDigest": "c4edde606b381df1d075b6b35ee80da5a42a713bfad9ab8a36935f37f9f863fc",
+        "returnTo": "/storage?tab=pools"
+      },
+      "updatedAt": "2026-11-22T21:12:07.105053198Z",
+      "version": 1,
+      "phase": "active",
+      "management": {
+        "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+        "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+        "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+        "ancestry": [
+          "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+          "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+          "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+        ],
+        "mountPoint": "/mnt/quickstart-m07-3d0a",
+        "mountRoot": "/",
+        "path": "/mnt/quickstart-m07-3d0a/lighthost",
+        "filesystemBytes": "4292870144",
+        "inode": "131073"
+      },
+      "pool": {
+        "name": "qs_host_8912884757e627c3",
+        "sourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+        "identity": "disk:896589e32caca3f77eab46b853cfb729:7fec1bfb-a041-46eb-ae4e-8c6a9dc9a701",
+        "pvUUID": "ul2Rdc-RaRX-vynT-ake3-HkMl-scKH-E7gTjh",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0",
+        "vgName": "qs_host_8912884757e627c3",
+        "thinUUID": "tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      },
+      "operationId": "01a20517-e9c6-7b81-a3e2-dd6deebc4c4b"
+    },
+    "ready": true,
+    "canPlan": false,
+    "reason": "",
+    "ownerURL": "/apps/lighthost/",
+    "returnTo": "/storage?tab=pools"
+  }
+}

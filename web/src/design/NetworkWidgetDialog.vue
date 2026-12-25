@@ -1,6 +1,6 @@
-<template><ProductionDialog :title="title" @close="$emit('close')"><slot/></ProductionDialog></template>
+<template><ProductionDialog :title="title" :medium="medium" :wide="wide" @close="$emit('close')"><slot/></ProductionDialog></template>
 <script setup lang="ts">
 import ProductionDialog from '../home/NetworkWidgetDialog.vue'
-defineProps<{title:string}>()
+defineProps<{title:string;medium?:boolean;wide?:boolean}>()
 defineEmits<{(event:'close'):void}>()
 </script>

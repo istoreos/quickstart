@@ -1,0 +1,129 @@
+{
+  "status": "stopped-preserve-native-root-preparation",
+  "dmi": "QS-M5-ROOTQUAL-20261203",
+  "bootId": "ae68fb41-103a-403b-9e49-3963f81b8754",
+  "checks": [
+    "no old task history or root association in the new owned VM",
+    "exact new 8GiB blank non-system disk selected",
+    "native empty Docker owns only its known default data directory"
+  ],
+  "tasks": [],
+  "storageApplyCount": 0,
+  "manualDockerConfigWrites": 0,
+  "rebootRequests": 0,
+  "batchDiskBefore": {
+    "id": "disk:b15cd192904e617ba04feb2bb30be966",
+    "kind": "disk",
+    "name": "nvme0n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme0n1",
+    "identity": {
+      "key": "serial:QS-M5-ROOTQUAL-BATCH",
+      "reliable": true,
+      "serial": "QS-M5-ROOTQUAL-BATCH"
+    },
+    "revision": "bdd790974d17c193a4d15384dcf7049e",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "8589934592",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-03T06:37:22.873452315Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: 需要唯一、可信的已有EXT4文件系统UUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: 当前仅开放经过范围验证的GPT增删；MBR布局保留可查看，不自动转换"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "CAPABILITY_UNAVAILABLE",
+            "message": "CAPABILITY_UNAVAILABLE: 缺少thin元数据容量估算工具"
+          }
+        ]
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "ae68fb41-103a-403b-9e49-3963f81b8754",
+      "diskSequence": "9",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme0n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:0",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "sentinelBefore": "39982030976c4a92fd4922316c581fd1d51fd680261ecab2d4a6495ae608582a",
+  "error": "THIN_ESTIMATE_UNAVAILABLE: exec: \"thin_metadata_size\": executable file not found in $PATH"
+}

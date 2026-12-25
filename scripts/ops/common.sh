@@ -88,7 +88,7 @@ load_target_env() {
 }
 
 ensure_local_candidate() {
-    ensure_local_binary
+    if [ "${DEPLOY_WEB_ONLY:-0}" != 1 ]; then ensure_local_binary; fi
     [ -f "$LOCAL_WEB_ZIP" ] || die "local web archive not found: ${LOCAL_WEB_ZIP}"
     [ -x "$LOCAL_REMOTE_INSTALLER" ] || die "remote installer not executable: ${LOCAL_REMOTE_INSTALLER}"
 }

@@ -1,0 +1,13 @@
+{
+  "status": "passed-private-path-rom-shell-timing-regression",
+  "checks": [
+    "old fractional watcher fails delayed writing with actual immutable ROM shell and sleep",
+    "integer watcher kills only partial writing",
+    "possible buffered completion never killed",
+    "other kernel device never killed",
+    "other task rejected before launch"
+  ],
+  "realVMStorageWrites": 0,
+  "allFilesystemPathsSubstitutedToOwnedTestDirectory": true,
+  "preliminaryHarnessIssue": "First private stub under /dev/shm was noexec; no real VM or disk accessed, then moved to dedicated SSD temp directory"
+}

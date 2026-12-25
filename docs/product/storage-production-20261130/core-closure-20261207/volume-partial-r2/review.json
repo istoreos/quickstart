@@ -1,0 +1,130 @@
+{
+  "status": "stopped-preserve-K2-original-volume-and-receipts",
+  "phase": "volume-partial",
+  "round": 2,
+  "bootId": "7ac53dfb-fadd-44f2-812d-a7cd822284e0",
+  "tasks": [
+    {
+      "label": "initialize-real-EXT4-stop-on-occupied-target",
+      "id": "e5d4580c53e33768ab94f6a6c05bb0edf682f378e58d140cb59e9dd1079dc314",
+      "state": "failed",
+      "error": "执行失败；已完成步骤不会自动回滚",
+      "steps": [
+        {
+          "name": "系统卷操作：initialize-system-volume",
+          "state": "failed",
+          "error": "MOUNT_TARGET_NOT_EMPTY: 目标目录已有文件，不能被挂载遮盖"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "not-run",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "original raw LV is ready as a block volume, correctly unformatted as a filesystem",
+    "initialize-real-EXT4-stop-on-occupied-target: exact original task/key/terminal bytes on repeat"
+  ],
+  "newSubmissions": 1,
+  "sameKeyPosts": 1,
+  "systemReboots": 0,
+  "scope": "new owned 128MiB LV only; real filesystem and actual target-occupancy guard",
+  "hostBefore": {
+    "status": "running",
+    "pid": 772081,
+    "thinPool": {
+      "active": 1,
+      "avail": 61746520995,
+      "content": "rootdir,images",
+      "enabled": 1,
+      "shared": 0,
+      "total": 164525768704,
+      "type": "lvmthin",
+      "used": 102779247709
+    },
+    "errors": {
+      "efidisk0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "pflash0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi1": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 3,
+        "failed_zone_append_operations": 0
+      },
+      "scsi2": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi3": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      }
+    }
+  },
+  "watcherSHA256": "363f2838322ce7b19b59f38198e6c097ee2c4dd7f179db2f02933a64a12a8a6e",
+  "phaseStage": "one-real-initialize-apply-with-owned-target-interference",
+  "reuseRawFrom": "volume-partial-r1/raw-readonly.json",
+  "retained": {
+    "id": "f17f0cbb8063731d92a6e7d5",
+    "state": "ready",
+    "reservationBytes": "134217728",
+    "uuid": "6z9NcQ-D8l2-0exU-5v6i-soFF-qo24-bpV9V4",
+    "poolId": "62ba0d9f7879a3a1ed089a08",
+    "name": "vol_f17f0cbb8063731d92a6e7d5",
+    "purpose": "generic",
+    "fsUUID": "998bd954-4bf8-4a15-9bb2-12cc4f74169d",
+    "initialization": "raw",
+    "resourceId": "lv:6z9NcQ-D8l2-0exU-5v6i-soFF-qo24-bpV9V4",
+    "source": "/dev/dm-4",
+    "testMount": "/mnt/qs-core-k2-f17f0cbb8063731d92a6e7d5",
+    "fixtureStage": "/tmp/qs-core-k2-f17f0cbb8063731d92a6e7d5"
+  },
+  "watcherPID": 27519,
+  "watcherResult": {
+    "reads": 156,
+    "scope": "new 128MiB test LV read-only; pinned target directory",
+    "source": "/dev/dm-4",
+    "state": "blocker-created-after-real-EXT4",
+    "target": "/mnt/qs-core-k2-f17f0cbb8063731d92a6e7d5",
+    "uuid": "998bd954-4bf8-4a15-9bb2-12cc4f74169d"
+  },
+  "error": "AssertionError: real target occupancy observed after actual EXT4, not a mocked command failure"
+}

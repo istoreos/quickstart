@@ -1,0 +1,72 @@
+{
+  "status": "response-discarded-query-original-key-only",
+  "checks": [
+    "actual running original root and reset capability",
+    "original source and both points unchanged before review",
+    "signed plan binds original task LV filesystem boot and exact target",
+    "bound base and management runtime qualified",
+    "confirmed A impact and independent final confirmation",
+    "review before final confirmation writes no control or task",
+    "original key has no prior acceptance"
+  ],
+  "applyCount": 1,
+  "beforeBootId": "0638a229-57a1-4a6c-b67e-0791284d978a",
+  "root": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "fdc219ea3ae67ccf9126033ad875ff6c552ffcf6971ce82fcdcc5dde97c1beba",
+    "beforeBootId": "08503133-a840-437e-8802-33ba8e633524",
+    "observedBootId": "0638a229-57a1-4a6c-b67e-0791284d978a",
+    "firmwareId": "c3a7446d199b4b744c0ffd38f5a31a1dae3e1bfb9d65864d0c4f8a1605266d82",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "8bd5ca999c83a48ec84413a3",
+      "source": {
+        "key": "serial:QS-M4-RESET-ROOT",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.8bd5ca999c83a48ec84413a3",
+      "vgName": "qs_8bd5ca999c83a48ec84413a3",
+      "poolName": "apps",
+      "pvUUID": "hc5S6W-Ptjp-gLVJ-hzfl-jeTW-xOJo-0P4leA",
+      "vgUUID": "gTcQJP-fEEw-Kzjm-djPi-CrY6-coEZ-M7vMTA",
+      "poolUUID": "KSeFyC-X3UN-Ak2Q-yhYu-SV89-AlOY-mui0eQ",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "dc0973a6f270c76da0f66915",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "KRCqyf-bWY5-53aF-S52I-ElO0-BIAM-fsZwlp",
+      "poolId": "8bd5ca999c83a48ec84413a3",
+      "name": "vol_dc0973a6f270c76da0f66915",
+      "purpose": "generic",
+      "fsUUID": "88eb1a6f-2af1-443d-81c6-82d9d50d9e07",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-01T17:17:29.789870012Z"
+  },
+  "dataEvidence": "docs/product/storage-production-20261130/M4/maintenance-reset/c2/running-data-r2/review.json",
+  "proofBefore": "05c3c51f1aa00537ef220f967b230c2bd8faef449001bcd2b5441207f90662fe  /overlay/upper/etc/quickstart/sandbox/root.json\n18943039b4f6a34400a2b90acb0f61e4448838f04eea27f595ebeb28aa28a61a  /overlay/upper/etc/quickstart/storage/root-points.json\n2e281cf5c1e5433b19a47aaabf97ba0ccf86bac2a83b4f10879cabb45fd1bc8c  /overlay/upper/etc/quickstart/storage/system-volumes.json\ncab31ffb5188fdb665741d6dbaeddd41198c3a496e1e393f5962a155daf18776  /overlay/upper/etc/quickstart/storage/tasks/fdc219ea3ae67ccf9126033ad875ff6c552ffcf6971ce82fcdcc5dde97c1beba.json\n31acae790f8a5ed3165155b6532c57a8ced1daeb2799f701847ed4900f944a46  /etc/config/fstab\nmaintenance-absent\n",
+  "key": "f4c-native-root-reset-20261201-r2",
+  "expectedTaskId": "35aff70d367d4bec363783be9435de52dcfb8968b06601640af8b1866b0280a4",
+  "resetBinding": {
+    "base": {
+      "version": 1,
+      "firmwareId": "c3a7446d199b4b744c0ffd38f5a31a1dae3e1bfb9d65864d0c4f8a1605266d82",
+      "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "digest": "93243a3c79f14d6304c012b1f56878792e2c07183f9f1aa62b3d27c904694eb9",
+      "objects": 535,
+      "bytes": "99553488"
+    },
+    "runtime": {
+      "protocol": "quickstart-root-runtime-v1",
+      "backendSHA256": "13ef24604d2b3a8dfa534c03f396ec29b6c540abd86b1b4baacc1c265c21af54",
+      "guardSHA256": "6b274b7aeef39161b59ffc1809567520c69e4267684e90eb980299bd129a2f13",
+      "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+      "webSHA256": "72c061bc35052fa2f0d2650c1d48c93b3b44ca3f98b38ac1fef16be4f8cce592"
+    }
+  },
+  "responseDiscarded": true
+}

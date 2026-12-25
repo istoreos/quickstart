@@ -1,0 +1,58 @@
+{
+  "mount": {
+    "target": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-workspace-1/.quickstart-recovery-views/a61edf56ceae486df616b632f6dda577/view",
+    "root": "/",
+    "device": "7:38"
+  },
+  "record": {
+    "version": 1,
+    "id": "a61edf56ceae486df616b632f6dda577",
+    "source": {
+      "owner": "lighthost",
+      "id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+      "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+      "name": "QuickStart M10 single GPT EXT4 VM fixture",
+      "kind": "virtual_machine",
+      "generation": 2,
+      "consistency": "stopped",
+      "coverage": [
+        "单盘 VM 恢复点中已识别的单个 EXT4 文件系统；执行时再次核对"
+      ],
+      "exclusions": [
+        "EFI/BIOS/swap、非 EXT4、加密、来宾 LVM/RAID、多磁盘、多数据文件系统、外部挂载和根卷外配置"
+      ]
+    },
+    "point": {
+      "id": "01a207cc-9f6c-76a8-babe-c84357c88336",
+      "sourceId": "01a207c7-9f60-7b12-8949-49ba7829090d",
+      "owner": "lighthost",
+      "name": "QuickStart M10 single GPT EXT4 snapshot",
+      "state": "available",
+      "consistency": "stopped",
+      "scope": "legacy_root_config",
+      "createdAt": "2026-11-23T09:46:20.396276207Z"
+    },
+    "state": "ready",
+    "bootId": "071581dc-91a7-43c7-bf1e-7c84cd5532ed",
+    "expiresAt": "2026-11-23T10:15:01.798232558Z",
+    "image": "qs-view-a61edf56ceae486df616b632f6dda577",
+    "temporaryInstance": "qv-a61edf56ceae486df616b632f6dda577",
+    "mountId": 58,
+    "mountDevice": "7:38",
+    "guest": {
+      "layout": {
+        "table": "gpt",
+        "offset": "16777216",
+        "length": "268435456",
+        "uuid": "4e8936fc-378f-4e02-9bb4-e9a3414915b7",
+        "filesystem": "ext4"
+      },
+      "device": "66351",
+      "inode": "90"
+    }
+  },
+  "scope": "actual ready loop-backed EXT4 mount, immutable copy identity checked; no source write performed",
+  "sentinelSHA256": "0fe376326a0158c7010c10bb89970eb5e78f4818d78bf1d80472b6e6c9b5b7b6",
+  "status": "passed",
+  "writeRejected": true
+}

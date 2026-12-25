@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "phase": "missing",
+  "checks": [
+    "explicit owned COW guest and kernel boot",
+    "current state is backed by actual boot and filesystem",
+    "same original LV/VG/filesystem association retained",
+    "current outcome persisted independently of historical task",
+    "historical succeeded task bytes and response remain unchanged",
+    "public status retains the owning task and reserved volume",
+    "global control belongs to the actual base upper",
+    "root NVMe actually absent rather than a simulated API error"
+  ],
+  "sandbox": {
+    "state": "failed",
+    "association": {
+      "name": "vol_e46b46405cae59e91dcc8aae",
+      "bytes": "4294967296",
+      "resourceId": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "volumeId": "e46b46405cae59e91dcc8aae",
+      "taskId": "537781d591d6d3ad997025fa33394de99ca73c0766e152843feb7fcbd9b9efaf",
+      "taskState": "succeeded",
+      "phase": "boot-failed",
+      "reason": "历史开启任务已成功；当前启动未启用原沙箱，原卷与文件保留"
+    },
+    "readState": "fresh",
+    "bootId": "fd7d2501-699b-4cbc-a291-f09431370aed",
+    "sampledAt": "2026-11-30T14:43:49.021204108Z",
+    "current": {
+      "name": "sda3",
+      "path": "/dev/sda3",
+      "identityReliable": false,
+      "kind": "base",
+      "root": {
+        "upper": "/overlay/upper",
+        "work": "/overlay/work",
+        "lower": "/",
+        "mountPoint": "/overlay",
+        "device": "8:3",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+      "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+      "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "lvUuid": "",
+      "vgUuid": "",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": "2147483648",
+        "usedBytes": "314093568",
+        "availableBytes": "1705308160",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-30T14:43:49.021204108Z"
+      }
+    },
+    "candidates": [],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+    "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+  },
+  "historicalTaskSHA256": "5756b77ba4a28ddc7a4670448cf0d8dc4aebef98e7d91699cd4b5b2fe2050a31",
+  "controlDirectoryIdentities": [
+    "22:96",
+    "2051:271"
+  ],
+  "rootContents": "not directly readable while source is absent; omitted COW image hash checked separately"
+}

@@ -1,0 +1,308 @@
+{
+  "imageID": "361d18f6439990ad6bb2692e7fb245ff",
+  "disk": {
+    "id": "disk:76c79d17210556f55379a8db3e894eaa",
+    "identity": {
+      "key": "file-image:361d18f6439990ad6bb2692e7fb245ff",
+      "reliable": true
+    },
+    "currentPath": "/dev/loop41",
+    "partitionTable": "gpt",
+    "readState": "fresh",
+    "protected": false
+  },
+  "partitions": [
+    {
+      "id": "partition:3f7cd88b2fd259f022065aa954b46a2f",
+      "identity": {
+        "key": "disk:76c79d17210556f55379a8db3e894eaa:a8c9aec3-0ea8-4856-8b23-fd12ed73b729",
+        "reliable": true,
+        "uuid": "a8c9aec3-0ea8-4856-8b23-fd12ed73b729"
+      },
+      "currentPath": "/dev/loop41p1",
+      "filesystem": "ext4",
+      "capacity": {
+        "blockBytes": "33554432",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-11-30T02:42:45.45350488Z"
+      },
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "ea0348c3-4f74-4c4b-9e7c-0dd20ec19d92",
+        "holdersState": "fresh",
+        "kernelLength512": "65536",
+        "kernelName": "loop41p1",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "8192",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:56",
+        "mountRecords": "266 29 259:56 / /mnt/qs-a-gpt-361d18f64399-manual rw,noatime shared:88 - ext4 /proc/self/fd/10 rw",
+        "mountState": "fresh",
+        "partitionName": "照片 与下载 \"A\"",
+        "partitionNumber": "1"
+      },
+      "readState": "fresh"
+    },
+    {
+      "id": "partition:113e58ba0dff7cba11e1a83bc505bb5f",
+      "identity": {
+        "key": "disk:76c79d17210556f55379a8db3e894eaa:e210db36-7ffa-4952-84f3-e308deb83a4a",
+        "reliable": true,
+        "uuid": "e210db36-7ffa-4952-84f3-e308deb83a4a"
+      },
+      "currentPath": "/dev/loop41p2",
+      "filesystem": "ext4",
+      "capacity": {
+        "blockBytes": "16777216",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-11-30T02:42:45.45350488Z"
+      },
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "3af8d140-495f-4388-88bb-76efbfbe5408",
+        "holdersState": "fresh",
+        "kernelLength512": "32768",
+        "kernelName": "loop41p2",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "73728",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:57",
+        "mountRecords": "",
+        "mountState": "fresh",
+        "partitionName": "归档资料",
+        "partitionNumber": "2"
+      },
+      "readState": "fresh"
+    }
+  ],
+  "filesystems": [
+    {
+      "id": "filesystem:a98dc76610b5f3e4637753b7bd4b8dbe",
+      "identity": {
+        "key": "disk:76c79d17210556f55379a8db3e894eaa:a8c9aec3-0ea8-4856-8b23-fd12ed73b729",
+        "reliable": true,
+        "uuid": "ea0348c3-4f74-4c4b-9e7c-0dd20ec19d92"
+      },
+      "parents": [
+        "partition:3f7cd88b2fd259f022065aa954b46a2f"
+      ],
+      "mounts": [
+        "/mnt/qs-a-gpt-361d18f64399-manual"
+      ],
+      "filesystem": "ext4",
+      "readState": "fresh"
+    },
+    {
+      "id": "filesystem:a6c86f97c6d3097a9fae47094701e7a6",
+      "identity": {
+        "key": "disk:76c79d17210556f55379a8db3e894eaa:e210db36-7ffa-4952-84f3-e308deb83a4a",
+        "reliable": true,
+        "uuid": "3af8d140-495f-4388-88bb-76efbfbe5408"
+      },
+      "parents": [
+        "partition:113e58ba0dff7cba11e1a83bc505bb5f"
+      ],
+      "mounts": [],
+      "filesystem": "ext4",
+      "readState": "fresh"
+    }
+  ],
+  "retainedFile": {
+    "uuid": "ea0348c3-4f74-4c4b-9e7c-0dd20ec19d92",
+    "sha256": "92c3b756bc77cd0d0822eab66b0644b21945957740025fd79a7f0b27416b3248",
+    "mount": "/mnt/qs-a-gpt-361d18f64399-manual",
+    "unmountFstabSHA256": "7adf881642cc4a07bf8096c0cb8f5e4f2b65b4dbb1f66150ef6d9a888292f0e6"
+  },
+  "tasks": [
+    {
+      "id": "38b904c1a94c8588cf693b3569efe98faa9c6c276677d315cfd5b5684d391299",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 5,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部文件系统准备",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop41p1 · 格式化已确认文件区为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop41p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop41p2 · 格式化已确认文件区为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop41p2 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "2e6cb5f0d7be9e9484790362f968205c4e99e0bbe05f1cb3facfcd6cc43f1855",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "4518b3c5b5bb28f53295e910e7a5dbe3f435552a2aa325dbca7889f19a80bdd8",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 卸载文件系统（保留开机配置）",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 核实实际卸载结果",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "42976ab99af0b0870c468760f1107fd4b615b78abeb55a6ece1883e82dec9af9",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop41p1 · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ]
+}

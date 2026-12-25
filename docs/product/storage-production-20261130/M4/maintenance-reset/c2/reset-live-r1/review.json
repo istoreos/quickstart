@@ -1,0 +1,48 @@
+{
+  "status": "stopped-preserve-original-task-root-and-points",
+  "checks": [
+    "actual running original root and reset capability",
+    "original source and both points unchanged before review"
+  ],
+  "applyCount": 0,
+  "beforeBootId": "39b2993f-f822-42e6-b5b0-c9f1afd3a84e",
+  "root": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "87819eabfee113a2f17dfd0b53723ebc845de53911bbc08d7025d576dc47022f",
+    "beforeBootId": "8687757a-1865-45b4-acef-9ca9bf649757",
+    "observedBootId": "39b2993f-f822-42e6-b5b0-c9f1afd3a84e",
+    "firmwareId": "b896820238844a0d4cfe0d92a07c93536d31306d73e9e7ef1d2a9ca1089c8a7a",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "8e3c8ed0669f101820ccfc6d",
+      "source": {
+        "key": "serial:QS-M4-RESET-ROOT",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.8e3c8ed0669f101820ccfc6d",
+      "vgName": "qs_8e3c8ed0669f101820ccfc6d",
+      "poolName": "apps",
+      "pvUUID": "C1qwiC-K4cD-Xp1g-IgjG-M2NR-LYYl-BxSIXi",
+      "vgUUID": "4Zsgg6-Kdbb-cOMp-bVYX-Qh7y-yrLV-BozE4i",
+      "poolUUID": "lZB9Ns-i0rR-fDyB-chGy-lZBf-gpx7-rn6bhe",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "87d355cef468494625e96035",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "HbQvgv-3y9R-DQ7x-LXga-WYze-1beV-u1m6m6",
+      "poolId": "8e3c8ed0669f101820ccfc6d",
+      "name": "vol_87d355cef468494625e96035",
+      "purpose": "generic",
+      "fsUUID": "83cfa600-0f66-4796-aaff-e063109592a3",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-01T16:54:35.73240696Z"
+  },
+  "dataEvidence": "docs/product/storage-production-20261130/M4/maintenance-reset/c2/running-data-r1/review.json",
+  "proofBefore": "35507c850f84425c44fd6c3dcda4c964685e4a4156717dc34c2d1973f4880ede  /overlay/upper/etc/quickstart/sandbox/root.json\n55d52f9ddc610dd160873704f7624e09978492f5a75498c37deb1367228c73b9  /overlay/upper/etc/quickstart/storage/root-points.json\nd8929e85f92ce409fd390e6a93d28761cdabca12fb6d22e10202bec08717beb9  /overlay/upper/etc/quickstart/storage/system-volumes.json\n4349ddd78d2f6f3ae575d3d2b4d5188b7471fdd6b81f7050da6c97cd482fea31  /overlay/upper/etc/quickstart/storage/tasks/87819eabfee113a2f17dfd0b53723ebc845de53911bbc08d7025d576dc47022f.json\n524db4182726cac862e33a78cc27f49aef1f2567fe1a29359d8b7107368f19ec  /etc/config/fstab\nmaintenance-absent\n",
+  "error": "ROOT_RESET_BASE_RUNTIME_DIRECTORY_UNTRUSTED"
+}

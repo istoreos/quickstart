@@ -1,0 +1,16 @@
+{
+  "status": "captured-native-signal-and-mount-evidence-only",
+  "frames": 10,
+  "signalLines": [
+    "           watch-14440   [001] d....    73.051294: signal_generate: sig=10 errno=0 code=0 comm=dockerd pid=8661 grp=1 res=0",
+    " start-stop-daem-14962   [000] d....    79.101751: signal_generate: sig=15 errno=0 code=0 comm=dockerd pid=8661 grp=1 res=0",
+    "            runc-14964   [000] d....    79.106807: signal_generate: sig=15 errno=0 code=0 comm=qs-fixture pid=10187 grp=1 res=0",
+    "      qs-fixture-10237   [000] dN...    79.107515: signal_generate: sig=9 errno=0 code=128 comm=qs-fixture pid=10237 grp=1 res=1",
+    "         dockerd-9841    [000] d....    79.133991: signal_generate: sig=15 errno=0 code=0 comm=containerd pid=9715 grp=1 res=0"
+  ],
+  "globalTracerUnchanged": true,
+  "testInstanceRemoved": true,
+  "businessUnmountRequests": 0,
+  "businessServiceStarts": 0,
+  "traceComplete": true
+}

@@ -1,0 +1,140 @@
+{
+  "status": "passed-readonly-completion-of-native-EXT4-cycle",
+  "bootId": "f3429b87-f81b-4f98-92fa-38b52981b6de",
+  "target": "/dev/sdb",
+  "uuid": "e11d1614-8475-4674-9f21-9174c2085d5d",
+  "newStorageApplyRequests": 0,
+  "newReboots": 0,
+  "checks": [
+    "busy-unmount: same original task/key/state; signed operation contains no format/layout action",
+    "normal-unmount: same original task/key/state; signed operation contains no format/layout action",
+    "retained-remount: same original task/key/state; signed operation contains no format/layout action",
+    "same mounted EXT4 UUID, filesystem size and exact owned sentinel retained",
+    "all original block layouts/UUIDs/mount targets and unrelated UCI/network/Docker configuration retained"
+  ],
+  "originalTasks": [
+    {
+      "label": "busy-unmount",
+      "id": "6f62c7506bf9a0df1eb1f864617e84874dbf242911f4b762be1849e3700e7a87",
+      "state": "failed",
+      "error": "执行失败；已完成步骤不会自动回滚",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 卸载文件系统（保留开机配置）",
+          "state": "failed",
+          "error": "device or resource busy"
+        },
+        {
+          "name": "sdb · 核实实际卸载结果",
+          "state": "not-run",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "not-run",
+          "error": ""
+        },
+        {
+          "name": "卸载实际文件系统",
+          "state": "failed",
+          "error": "device or resource busy"
+        }
+      ]
+    },
+    {
+      "label": "normal-unmount",
+      "id": "794a03d65eca0a018ea12202e69d21700ae603bc1c0ec736031d62f9c4f501ac",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 卸载文件系统（保留开机配置）",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 核实实际卸载结果",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "卸载实际文件系统",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "label": "retained-remount",
+      "id": "87abebdd52e3d1c5ae19d9bae1a1c9582f25e7c8946ea6aef424a3442603b058",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 核实EXT4类型与预期UUID",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 挂载并验证真实文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "sdb · 按UUID保存并核对开机挂载",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "initialStorageSubmissions": 3,
+  "sameKeyRepeatPosts": 3,
+  "successfulUnmounts": 1,
+  "successfulRemounts": 1,
+  "expectedBusyFailures": 1,
+  "formats": 0,
+  "partitionWrites": 0,
+  "fixtureRetained": true,
+  "correctedAssertion": "first 4KiB includes mutable EXT4 superblock; original failed assertion is preserved, never used as a reason to format or replay",
+  "fstabAfterSHA256": "cef9bf2742af72f974ba67f59bef81c30431b8663caf2026fba55441ef4b014e",
+  "unverified": [
+    "GPT/LVM/RAID writes still require real configured disk identity",
+    "Docker/Incus/root startup remain separate gates"
+  ]
+}

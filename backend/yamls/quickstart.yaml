@@ -24,6 +24,9 @@ tags:
   - name: "lanctrl"
     description: "局域网设备管理"
 
+  - name: storage
+    description: "硬盘与存储 v1 领域接口"
+
 paths:
   /cgi-bin/luci/istore/network/statistics/:
     get:
@@ -1015,102 +1018,197 @@ paths:
   /cgi-bin/luci/istore/raid/create/:
     post:
       tags:
-        - "raid"
-      summary: "创建raid"
+      - raid
+      summary: 创建raid
       produces:
-        - "application/json"
-      parameters: 
-        - in: "body"
-          name: "body"
-          description: ""
-          required: true
-          schema:
-            $ref: "nas.yaml#/definitions/RaidCreateRequest"
+      - application/json
+      parameters:
+      - in: body
+        name: body
+        description: ''
+        required: true
+        schema:
+          $ref: nas.yaml#/definitions/RaidCreateRequest
+      - name: Idempotency-Key
+        in: header
+        required: false
+        type: string
+        description: Optional durable original key; query original task after unknown acceptance, do not replay with
+          a new key.
+      - name: X-Storage-Confirmation
+        in: header
+        required: false
+        type: string
+        description: Optional storage/v1/raid/prepare ticket; exact request body and target scope remain bound.
+      - name: Authorization
+        in: header
+        required: false
+        type: string
+        description: Optional QuickStart-Storage key.ticket CGI transport metadata. This is not authentication; the
+          root cookie remains required.
       responses:
         200:
-          description: "OK"
+          description: OK
           schema:
-            $ref: "nas.yaml#/definitions/NasDiskPartitionFormatResponse"
+            $ref: nas.yaml#/definitions/NasDiskPartitionFormatResponse
+      security:
+      - RootSession: []
 
   /cgi-bin/luci/istore/raid/delete/:
     post:
       tags:
-        - "raid"
-      summary: "删除raid"
+      - raid
+      summary: 删除raid
       produces:
-        - "application/json"
-      parameters: 
-        - in: "body"
-          name: "body"
-          description: ""
-          required: true
-          schema:
-            $ref: "nas.yaml#/definitions/RaidDeleteRequest"
+      - application/json
+      parameters:
+      - in: body
+        name: body
+        description: ''
+        required: true
+        schema:
+          $ref: nas.yaml#/definitions/RaidDeleteRequest
+      - name: Idempotency-Key
+        in: header
+        required: false
+        type: string
+        description: Optional durable original key; query original task after unknown acceptance, do not replay with
+          a new key.
+      - name: X-Storage-Confirmation
+        in: header
+        required: false
+        type: string
+        description: Optional storage/v1/raid/prepare ticket; exact request body and target scope remain bound.
+      - name: Authorization
+        in: header
+        required: false
+        type: string
+        description: Optional QuickStart-Storage key.ticket CGI transport metadata. This is not authentication; the
+          root cookie remains required.
       responses:
         200:
-          description: "OK"
+          description: OK
           schema:
-            $ref: "common.yaml#/definitions/SDKNormalResponse" 
+            $ref: common.yaml#/definitions/SDKNormalResponse
+      security:
+      - RootSession: []
 
   /cgi-bin/luci/istore/raid/add/:
     post:
       tags:
-        - "raid"
-      summary: "扩充raid成员，新加入盘，并且直接投入使用"
+      - raid
+      summary: 扩充raid成员，新加入盘，并且直接投入使用
       produces:
-        - "application/json"
-      parameters: 
-        - in: "body"
-          name: "body"
-          description: ""
-          required: true
-          schema:
-            $ref: "nas.yaml#/definitions/RaidAddRequest"
+      - application/json
+      parameters:
+      - in: body
+        name: body
+        description: ''
+        required: true
+        schema:
+          $ref: nas.yaml#/definitions/RaidAddRequest
+      - name: Idempotency-Key
+        in: header
+        required: false
+        type: string
+        description: Optional durable original key; query original task after unknown acceptance, do not replay with
+          a new key.
+      - name: X-Storage-Confirmation
+        in: header
+        required: false
+        type: string
+        description: Optional storage/v1/raid/prepare ticket; exact request body and target scope remain bound.
+      - name: Authorization
+        in: header
+        required: false
+        type: string
+        description: Optional QuickStart-Storage key.ticket CGI transport metadata. This is not authentication; the
+          root cookie remains required.
       responses:
         200:
-          description: "OK"
+          description: OK
           schema:
-            $ref: "common.yaml#/definitions/SDKNormalResponse" 
+            $ref: common.yaml#/definitions/SDKNormalResponse
+      security:
+      - RootSession: []
 
   /cgi-bin/luci/istore/raid/remove/:
     post:
       tags:
-        - "raid"
-      summary: "删除raid成员"
+      - raid
+      summary: 删除raid成员
       produces:
-        - "application/json"
-      parameters: 
-        - in: "body"
-          name: "body"
-          description: ""
-          required: true
-          schema:
-            $ref: "nas.yaml#/definitions/RaidRemoveRequest"
+      - application/json
+      parameters:
+      - in: body
+        name: body
+        description: ''
+        required: true
+        schema:
+          $ref: nas.yaml#/definitions/RaidRemoveRequest
+      - name: Idempotency-Key
+        in: header
+        required: false
+        type: string
+        description: Optional durable original key; query original task after unknown acceptance, do not replay with
+          a new key.
+      - name: X-Storage-Confirmation
+        in: header
+        required: false
+        type: string
+        description: Optional storage/v1/raid/prepare ticket; exact request body and target scope remain bound.
+      - name: Authorization
+        in: header
+        required: false
+        type: string
+        description: Optional QuickStart-Storage key.ticket CGI transport metadata. This is not authentication; the
+          root cookie remains required.
       responses:
         200:
-          description: "OK"
+          description: OK
           schema:
-            $ref: "common.yaml#/definitions/SDKNormalResponse" 
+            $ref: common.yaml#/definitions/SDKNormalResponse
+      security:
+      - RootSession: []
 
   /cgi-bin/luci/istore/raid/recover/:
     post:
       tags:
-        - "raid"
-      summary: "恢复raid成员，如果raid的成员盘满足最低数量，新增的盘则为预备盘"
+      - raid
+      summary: 恢复raid成员，如果raid的成员盘满足最低数量，新增的盘则为预备盘
       produces:
-        - "application/json"
-      parameters: 
-        - in: "body"
-          name: "body"
-          description: ""
-          required: true
-          schema:
-            $ref: "nas.yaml#/definitions/RaidRecoverRequest"
+      - application/json
+      parameters:
+      - in: body
+        name: body
+        description: ''
+        required: true
+        schema:
+          $ref: nas.yaml#/definitions/RaidRecoverRequest
+      - name: Idempotency-Key
+        in: header
+        required: false
+        type: string
+        description: Optional durable original key; query original task after unknown acceptance, do not replay with
+          a new key.
+      - name: X-Storage-Confirmation
+        in: header
+        required: false
+        type: string
+        description: Optional storage/v1/raid/prepare ticket; exact request body and target scope remain bound.
+      - name: Authorization
+        in: header
+        required: false
+        type: string
+        description: Optional QuickStart-Storage key.ticket CGI transport metadata. This is not authentication; the
+          root cookie remains required.
       responses:
         200:
-          description: "OK"
+          description: OK
           schema:
-            $ref: "common.yaml#/definitions/SDKNormalResponse" 
+            $ref: common.yaml#/definitions/SDKNormalResponse
+      security:
+      - RootSession: []
 
   /cgi-bin/luci/istore/raid/detail/:
     post:
@@ -2165,3 +2263,164 @@ paths:
           description: "成功或者失败"
           schema:
             $ref: "system.yaml#/definitions/SystemModuleSettingsResponse"
+
+  # Storage v1 contracts; original NAS/RAID paths above remain unchanged.
+  /cgi-bin/luci/istore/storage/v1/inventory/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1inventory~1"
+  /cgi-bin/luci/istore/storage/v1/tasks/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1tasks~1"
+  /cgi-bin/luci/istore/storage/v1/task/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1task~1"
+  /cgi-bin/luci/istore/storage/v1/task-by-key/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1task-by-key~1"
+  /cgi-bin/luci/istore/storage/v1/task/reconcile/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1task~1reconcile~1"
+  /cgi-bin/luci/istore/storage/v1/submission/cancel/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1submission~1cancel~1"
+  /cgi-bin/luci/istore/storage/v1/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/editor/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1editor~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/editor/inspect/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1editor~1inspect~1"
+  /cgi-bin/luci/istore/storage/v1/editor/mount-point/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1editor~1mount-point~1"
+  /cgi-bin/luci/istore/storage/v1/lvm/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1lvm~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/purpose/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1purpose~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/plans/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1plans~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/layout/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1layout~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/docker/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1docker~1"
+  /cgi-bin/luci/istore/storage/v1/docker/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1docker~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/docker/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1docker~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/lighthost/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1lighthost~1"
+  /cgi-bin/luci/istore/storage/v1/lighthost/locations/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1lighthost~1locations~1"
+  /cgi-bin/luci/istore/storage/v1/lighthost/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1lighthost~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/lighthost/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1lighthost~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/loops/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1loops~1"
+  /cgi-bin/luci/istore/storage/v1/loops/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1loops~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/loops/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1loops~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/sandbox/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1sandbox~1"
+  /cgi-bin/luci/istore/storage/v1/sandbox/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1sandbox~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/sandbox/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1sandbox~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/recovery/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1recovery~1"
+  /cgi-bin/luci/istore/storage/v1/recovery/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1recovery~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/recovery/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1recovery~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1sandbox~1maintenance~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/sandbox/maintenance/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1sandbox~1maintenance~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/sandbox/points/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1sandbox~1points~1"
+  /cgi-bin/luci/istore/storage/v1/sandbox/points/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1sandbox~1points~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/sandbox/points/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1sandbox~1points~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/backups/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1backups~1"
+  /cgi-bin/luci/istore/storage/v1/backups/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1backups~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/backups/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1backups~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/backups/restore/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1backups~1restore~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/backups/restore/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1backups~1restore~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/backups/cancel/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1backups~1cancel~1"
+  /cgi-bin/luci/istore/storage/v1/raid/selected/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1raid~1selected~1"
+  /cgi-bin/luci/istore/storage/v1/raid/replacement/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1raid~1replacement~1"
+  /cgi-bin/luci/istore/storage/v1/raid/selected/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1raid~1selected~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/raid/selected/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1raid~1selected~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/raid/prepare/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1raid~1prepare~1"
+  /cgi-bin/luci/istore/storage/v1/maintenance/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1maintenance~1"
+  /cgi-bin/luci/istore/storage/v1/maintenance/acknowledge/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1maintenance~1acknowledge~1"
+  /cgi-bin/luci/istore/storage/v1/maintenance/refresh/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1maintenance~1refresh~1"
+  /cgi-bin/luci/istore/storage/v1/maintenance/plans/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1maintenance~1plans~1"
+  /cgi-bin/luci/istore/storage/v1/maintenance/apply/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1maintenance~1apply~1"
+  /cgi-bin/luci/istore/storage/v1/maintenance/schedules/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1maintenance~1schedules~1"
+  /cgi-bin/luci/istore/storage/v1/attention/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1attention~1"
+  /cgi-bin/luci/istore/storage/v1/diagnostics/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1diagnostics~1"
+  /cgi-bin/luci/istore/storage/v1/attention/read/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1attention~1read~1"
+  /cgi-bin/luci/istore/storage/v1/attention/alias/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1attention~1alias~1"
+  /cgi-bin/luci/istore/storage/v1/attention/channel/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1attention~1channel~1"
+  /cgi-bin/luci/istore/storage/v1/attention/test/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1attention~1test~1"
+  /cgi-bin/luci/istore/storage/v1/attention/retry/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1attention~1retry~1"
+
+  /cgi-bin/luci/istore/storage/v1/raid/discovery/:
+    $ref: "storage.yaml#/paths/~1cgi-bin~1luci~1istore~1storage~1v1~1raid~1discovery~1"
+
+  /cgi-bin/luci/istore/raid/autofix/:
+    post:
+      tags:
+      - nas
+      summary: Discover, persist and reassemble RAID using the existing legacy task
+      security:
+      - RootSession: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        type: string
+        description: Optional durable original key; query original task after unknown acceptance, do not replay with
+          a new key.
+      - name: X-Storage-Confirmation
+        in: header
+        required: false
+        type: string
+        description: Optional storage/v1/raid/prepare ticket; exact request body and target scope remain bound.
+      - name: Authorization
+        in: header
+        required: false
+        type: string
+        description: Optional QuickStart-Storage key.ticket CGI transport metadata. This is not authentication; the
+          root cookie remains required.
+      responses:
+        '200':
+          description: Original response protocol retained; idempotent storage task owns acceptance and completion
+          schema:
+            $ref: common.yaml#/definitions/SDKNormalResponse
+
+securityDefinitions:
+  RootSession:
+    type: apiKey
+    in: header
+    name: Cookie
+    description: Existing LuCI root session cookie validated by the paired gateway.

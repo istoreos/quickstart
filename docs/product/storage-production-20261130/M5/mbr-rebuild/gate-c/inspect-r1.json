@@ -1,0 +1,33 @@
+{
+  "status": "passed-real-readonly-512-and-4096-MBR-preparation",
+  "storageApplyCount": 0,
+  "layoutWriteCount": 0,
+  "checks": [
+    "batch real raw MBR and pinned FS probes grant only two explicitly confirmed ordinary unmounts",
+    "ui real raw MBR and pinned FS probes grant only two explicitly confirmed ordinary unmounts"
+  ],
+  "scopes": [
+    {
+      "label": "batch",
+      "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+      "sector": "512",
+      "baseline": "0048e4c96aa09163fc69fd457163b2820e95cf8a35439df3590f711a0cdc77a3",
+      "unmountOperations": 2,
+      "filesystemTypes": [
+        "vfat",
+        "ext4"
+      ]
+    },
+    {
+      "label": "ui",
+      "diskId": "disk:82b6a8b6908e04b449659ea6eaef7bbe",
+      "sector": "4096",
+      "baseline": "687ca854f5c3719016ef120f9833ed13cf6fa8cb3f87daf465f6a9146a968418",
+      "unmountOperations": 2,
+      "filesystemTypes": [
+        "ext4",
+        "ext4"
+      ]
+    }
+  ]
+}

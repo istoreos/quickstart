@@ -1,0 +1,40 @@
+{
+  "status": "failed",
+  "action": "commit",
+  "state": "running",
+  "checks": [
+    "actual dedicated original root and expected state retained before read-only browser"
+  ],
+  "screens": [],
+  "errors": [],
+  "storagePosts": [
+    "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/"
+  ],
+  "gaps": [],
+  "scrolls": [],
+  "nativeRefusals": [],
+  "deniedWrites": [
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/",
+      "reason": "The input did not match the regular expression /^ROOT_COMMIT_TREE_UNVERIFIED/. Input:\n\n'STORAGE_BUSY: 另一项存储操作仍在执行'\n"
+    }
+  ],
+  "scope": "built-production-assets and fresh candidate content scan/source attribution on retained real guest; GETs use installed SDK API; no installation or apply",
+  "completedCommit": false,
+  "bootId": "53723363-a564-46a8-a9aa-4112d1e35dd2",
+  "candidate": {
+    "scope": "candidate-native-readonly-no-install",
+    "bootId": "53723363-a564-46a8-a9aa-4112d1e35dd2",
+    "web": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/e3-commit-source-production-r1-20261204/web/luci-static/quickstart/index.js",
+    "indexSHA256": "6e1932919aff898ee6f2de82a8a8b22079b9972fdd64c502df1a21383adc77f7",
+    "nativeBinary": "/tmp/qs-e3-commit-source-candidate/readonly-content.test",
+    "nativeSHA256": "693f01e649fdfce0786323c09dff1159f0cb8bdbc8729bd97da9d3f5fec2a08a",
+    "nativeOverlay": "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/e3-commit-source-production-r1-20261204/overlay.json",
+    "storageApplyCount": 0,
+    "installedServiceOrGuardCount": 0,
+    "qualification": "candidate content scan and Docker source attribution only; installed runtime identity is not bypassed"
+  },
+  "proofBefore": "53723363-a564-46a8-a9aa-4112d1e35dd2\nf315b6122a6d65ed3cc22b53b9a7d34f85cdafdd35a598976b1f49b4d5386d21  /overlay/upper/etc/quickstart/sandbox/root.json\n82662c90f7896afca12591967509793c1179034465f6ccf9a283d9a3f5c8cbd0  /overlay/upper/etc/quickstart/storage/root-points.json\n6ab8947c904433f220d649aa1f13c20d43dc0324e8c1725a079730f825f4f386  /etc/quickstart/storage/system-volumes.json\n3cb4fa58f8bf58ce4a1f5e39a258f1aae142fbdef1674202eb449c39bd90ac5f  /etc/quickstart/storage/docker.json\neceddbc191a2debe4629ade338a6e0da44a92f3a3fba7668e2e922de558dd22d  /etc/config/dockerd\n45cb0ee0460a7db7d17f458f97b4e3628c750745e21d3d532850e45ed0f661a6  /etc/config/fstab\n45cb0ee0460a7db7d17f458f97b4e3628c750745e21d3d532850e45ed0f661a6  /overlay/upper/etc/config/fstab\n21fe16eeb9070f760c3d4b6edc8493f8b49270645b50085045eb70adca09defb  /etc/quickstart/storage/root-base-generation.json\n26cc5f6e0db33eeef5fc0db275ddc021699efa07208b0bf2a84c2f00dad13bbb  /root/qs-native-root-anchor\n92dc152814a5060f3db8e81a0de5ba1ef3de79b530683e099bab055e046191f1  /mnt/volume-9ad5d41e622ee95031e781ae/docker/qs-rootqual-postpoint\ncc885e0e302cb3967396ae3d57624a9f567d20601e5d60f47e83e33b1be8ab76  /etc/quickstart/storage/tasks/15f7f332025d3d915f631efffe37913ad8fff5052559c62996e7bf0291c116c1.json\n142df077bc7760d6d3973c9d66d31bf25adb058392f17424e464a259debd77c5  /etc/quickstart/storage/tasks/42fa0a0df18f11e105e65f622da00e402b09a121ca90744094a97e5b0da66335.json\n2302fd06935002bbaa6cb310740fa081e21b088bddfa0eb57a5192e32ba0d28f  /etc/quickstart/storage/tasks/6d7de3b878c96cf19f582ed1f30c765c2dad0649eb7600550c46cdb0f4ee582a.json\ncc81edb35ee864e6c7ca4e6b2682558ef567bec57dd791f26f56bb3fb318f292  /etc/quickstart/storage/tasks/931181f803ac9d99dd37496f7976637e4f8c7db6368571cc0b1c287387473640.json\n6bb1a7accda882c81f5eab3d3ac1a61c75d035f99f5315688b77a8d83b54cd10  /etc/quickstart/storage/tasks/b3a80d4044a5f4a33b7c28802c2318745b75eb7b9edb1f1b58a24a698d6b6de0.json\nfcc09b62222aa904440a35accb7b0560531117d524b02ad6c9fdd9072c60e0c7  /etc/quickstart/storage/tasks/bceec8f90813c5ae305c9822db89942f8d6ce80e588eb5c0b4bdd44c3c891164.json\n205fb30f596fca739395f6b0bfbd975586b54fab3b5b1d3df008fbe3274ac064  /etc/quickstart/storage/tasks/c36ebff59286267de8004ad70aeeb089b38bac3543792bd558b3e246026e8dad.json\nf6af7c70914642165725d6454d303e97b7cdd6933562d65df0f2304e4f19baa7  /etc/quickstart/storage/tasks/e85e23951c390ae799c0674d386a311e2a8c5e2f950ceb9e4e79c018bc1495d1.json\n4a5bf29a7b7833db1df4b187116d839469727360dc900fcf468023d458d4e76e  /etc/quickstart/storage/tasks/f4e1ee2ddcc29e391d5b28feb19b98986a04678454b1120ab0bfa551c14f012b.json\n485b4a0672d16aca8863e54bc357a29670b7cfa746f693a3ac62d80a12546008  /overlay/upper/etc/quickstart/storage/root-maintenance.json\n",
+  "failure": "locator.waitFor: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-storage-detail]').locator('[data-sandbox-maintenance]').locator('[data-commit-source-blocked]') to be visible\u001b[22m\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-maintenance-ui-review.cjs:58:815"
+}

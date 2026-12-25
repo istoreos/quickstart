@@ -1,0 +1,87 @@
+{
+  "status": "preserved-R2-compiled-packages-only-SDK-gate-failed",
+  "buildId": "quickstart-storage-x64-ipk-20261203-r2",
+  "failure": "collector searched feed packages only; native block-mount target output was omitted",
+  "installCount": 0,
+  "runtimeAcceptance": false,
+  "files": [
+    {
+      "path": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-consumer-20261203/sdk-r2-compiled-only/quickstart_0.18.1-test20261203-r1_x86_64.ipk",
+      "source": "/builders/projects/quickstart-storage-builder-3d0a/state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/bin/packages/x86_64/nas/quickstart_0.18.1-test20261203-r1_x86_64.ipk",
+      "sha256": "53f9101869bbaedd878a4ee8085e90cec62c455f8bafe4f92775beeca5f50206",
+      "metadata": {
+        "Package": "quickstart",
+        "Version": "0.18.1-test20261203-r1",
+        "Depends": "libc, shadow-utils, shadow-useradd, mount-utils, block-mount, lsblk, e2fsprogs, parted, smartmontools, smartd, smartmontools-drivedb, mdadm, ip-full, ubus, uci, bash",
+        "Source": "feeds/nas/network/services/quickstart",
+        "SourceName": "quickstart",
+        "Section": "net",
+        "SourceDateEpoch": "1795783188",
+        "URL": "https://easepi.linkease.com/",
+        "Architecture": "x86_64",
+        "Installed-Size": "26910720",
+        "Description": " Quickstart is a dashboard & user guide"
+      }
+    },
+    {
+      "path": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-consumer-20261203/sdk-r2-compiled-only/luci-app-quickstart_0.18.1-test20261203-r1_all.ipk",
+      "source": "/builders/projects/quickstart-storage-builder-3d0a/state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/bin/packages/x86_64/nas_luci/luci-app-quickstart_0.18.1-test20261203-r1_all.ipk",
+      "sha256": "de90677a78bb43ed0cb90345ef39cf4f25a847cfa96ebe7b2eda0e6411c97f71",
+      "metadata": {
+        "Package": "luci-app-quickstart",
+        "Version": "0.18.1-test20261203-r1",
+        "Depends": "libc, quickstart, luci-app-store, luci-lua-runtime",
+        "Source": "feeds/nas_luci/luci/luci-app-quickstart",
+        "SourceName": "luci-app-quickstart",
+        "Section": "luci",
+        "SourceDateEpoch": "1795786006",
+        "URL": "https://github.com/openwrt/luci",
+        "Maintainer": "OpenWrt LuCI community",
+        "Architecture": "all",
+        "Installed-Size": "2979840",
+        "Description": " LuCI support for quickstart "
+      }
+    },
+    {
+      "path": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-consumer-20261203/sdk-r2-compiled-only/block-mount_2024.07.14~408c2cc4-r2_x86_64.ipk",
+      "source": "/builders/projects/quickstart-storage-builder-3d0a/state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/bin/targets/x86/64/packages/block-mount_2024.07.14~408c2cc4-r2_x86_64.ipk",
+      "sha256": "c1607990794699142054ee6347fbb4e1bbc647d3647fdf741d322d54ee091f7f",
+      "metadata": {
+        "Package": "block-mount",
+        "Version": "2024.07.14~408c2cc4-r2",
+        "Depends": "libc, ubox, libubox20240329, libuci20250120, libblobmsg-json20240329, libjson-c5",
+        "Source": "feeds/base/package/system/fstools",
+        "SourceName": "fstools",
+        "License": "GPL-2.0",
+        "Section": "base",
+        "SourceDateEpoch": "1720982721",
+        "Maintainer": "John Crispin <john@phrozen.org>",
+        "Architecture": "x86_64",
+        "Installed-Size": "81920",
+        "Description": " Block device mounting and checking"
+      }
+    },
+    {
+      "path": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-consumer-20261203/sdk-r2-compiled-only/dockerd_27.3.1-r4_x86_64.ipk",
+      "source": "/builders/projects/quickstart-storage-builder-3d0a/state/sdk/ipk/openwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64/bin/packages/x86_64/packages/dockerd_27.3.1-r4_x86_64.ipk",
+      "sha256": "92416ba6573fe83a91e3d57e0c06bafed8071195d63e0338aa908cc6075daa79",
+      "metadata": {
+        "Package": "dockerd",
+        "Version": "27.3.1-r4",
+        "Depends": "libc, ca-certificates, containerd, iptables, iptables-mod-extra, ip6tables, kmod-ipt-nat6, libseccomp, kmod-ipt-nat, kmod-ipt-physdev, kmod-nf-ipvs, kmod-veth, tini, uci-firewall",
+        "Source": "feeds/packages/utils/dockerd",
+        "SourceName": "dockerd",
+        "License": "Apache-2.0",
+        "LicenseFiles": "LICENSE",
+        "Section": "utils",
+        "Require-User": "docker:docker",
+        "SourceDateEpoch": "1795986223",
+        "URL": "https://www.docker.com/",
+        "Maintainer": "Gerard Ryan <G.M0N3Y.2503@gmail.com>",
+        "Architecture": "x86_64",
+        "Installed-Size": "65454080",
+        "Description": " The Docker CE Engine."
+      }
+    }
+  ]
+}

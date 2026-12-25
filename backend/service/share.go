@@ -30,7 +30,7 @@ func ShareUserCreate(ctx context.Context, r *http.Request) (*models.SDKNormalRes
 }
 
 func ShareUserCreateTyped(ctx context.Context, req models.ShareUserCreateRequest) (*models.SDKNormalResponse, error) {
-	if err := newShareUserService().Create(ctx, shareuser.CreateInput{UserName: req.UserName, Password: req.Password}); err != nil {
+	if err := newShareUserService().Create(ctx, shareuser.CreateInput{UserName: req.UserName, Password: req.Password, Comment: req.Comment}); err != nil {
 		return nil, err
 	}
 
@@ -49,7 +49,7 @@ func ShareUserUpdate(ctx context.Context, r *http.Request) (*models.SDKNormalRes
 }
 
 func ShareUserUpdateTyped(ctx context.Context, req models.ShareUserCreateRequest) (*models.SDKNormalResponse, error) {
-	if err := newShareUserService().Update(ctx, shareuser.UpdateInput{UserName: req.UserName, Password: req.Password}); err != nil {
+	if err := newShareUserService().Update(ctx, shareuser.UpdateInput{UserName: req.UserName, Password: req.Password, Comment: req.Comment}); err != nil {
 		return nil, err
 	}
 
@@ -124,11 +124,12 @@ func ShareServiceUpdate(ctx context.Context, r *http.Request) (*models.SDKNormal
 
 func ShareServiceUpdateTyped(ctx context.Context, req models.ShareServiceCreateRequest) (*models.SDKNormalResponse, error) {
 	if err := newShareService().Update(ctx, shareservice.UpdateInput{
-		Name:   req.Name,
-		Path:   req.Path,
-		Samba:  req.Samba,
-		Webdav: req.Webdav,
-		Users:  req.Users,
+		OriginalName: req.OriginalName,
+		Name:         req.Name,
+		Path:         req.Path,
+		Samba:        req.Samba,
+		Webdav:       req.Webdav,
+		Users:        req.Users,
 	}); err != nil {
 		return nil, err
 	}
@@ -215,4 +216,20 @@ func ShareSambaConfigUpdateTyped(ctx context.Context, req models.ShareProtocolSa
 	success := models.ResponseSuccess(int64(0))
 	resp := models.SDKNormalResponse{Success: &success}
 	return &resp, nil
+}
+
+func ShareRuntime(ctx context.Context) (*models.ShareRuntimeResponse, error) {
+	config, err := newShareProtocol().Runtime(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return &models.ShareRuntimeResponse{Result: config}, nil
+}
+
+func ShareRuntimeUpdateTyped(ctx context.Context, req models.ShareRuntimeConfig) (*models.SDKNormalResponse, error) {
+	if err := newShareProtocol().UpdateRuntime(ctx, req); err != nil {
+		return nil, err
+	}
+	success := models.ResponseSuccess(int64(0))
+	return &models.SDKNormalResponse{Success: &success}, nil
 }

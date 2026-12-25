@@ -22,6 +22,7 @@ var (
 	manufStats         ManufRuntimeStats
 	initMutex          sync.RWMutex
 	initDone           = make(chan struct{})
+	initManufOnce      sync.Once
 )
 
 type ManufRuntimeStats struct {
@@ -31,12 +32,15 @@ type ManufRuntimeStats struct {
 	HeapAllocDelta uint64
 }
 
-func init() {
-	go func() {
+func ensureManufData() {
+	initManufOnce.Do(func() {
 		initializeManufData()
 		close(initDone)
-	}()
+	})
 }
+
+// WarmManufData preserves asynchronous loading for the serving process.
+func WarmManufData() { go ensureManufData() }
 
 // initializeManufData 初始化制造商数据
 func initializeManufData() {
@@ -124,6 +128,7 @@ func finalizeManufIndex() {
 }
 
 func GomanufDiagnostics() ManufRuntimeStats {
+	ensureManufData()
 	<-initDone
 	return manufStats
 }
@@ -161,6 +166,7 @@ func maskMACPrefix(value uint64, prefixBits int) uint64 {
 // 会在首次调用时等待初始化完成
 func GomanufSearch(mac string) string {
 	// 确保初始化完成
+	ensureManufData()
 	<-initDone
 
 	hardwareAddr, err := net.ParseMAC(strings.TrimSpace(mac))

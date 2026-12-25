@@ -1,0 +1,93 @@
+{
+  "status": "passed-native-SDK-reset-and-independent-consumer-only",
+  "phase": "observe-reset",
+  "checks": [
+    "actual new kernel boot belongs to the exact same guest and disks",
+    "original signed reset task succeeds on original LV filesystem and new boot",
+    "immutable owner verifies complete reset without replay",
+    "same original root owner LV FS UUID and firmware remain active",
+    "production status agrees with actual managed root",
+    "complete original EXT4 is actual overlay upper and work",
+    "only upper system changes are cleared and base anchor hardlinks remain",
+    "original upper work directory identities and attributes remain",
+    "all LV identities thin IDs origins and sizes remain",
+    "fstab bindings point history registry base generation and Docker config remain",
+    "all previous successful task bytes remain unchanged",
+    "independent post-point file retains bytes owner and permissions",
+    "native boot starts same independent container image and target",
+    "independent container content hardlinks symlink and xattr remain",
+    "all installed SDK backend guard Web gateway and native Docker bytes remain"
+  ],
+  "bootId": "af46213a-e9a6-4a79-8906-9538894b7ce8",
+  "rootAssociation": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "bceec8f90813c5ae305c9822db89942f8d6ce80e588eb5c0b4bdd44c3c891164",
+    "beforeBootId": "ebcdc09a-c6ac-4c55-9266-65d7855ceca3",
+    "observedBootId": "af46213a-e9a6-4a79-8906-9538894b7ce8",
+    "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+    "baseUuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+    "pool": {
+      "id": "4c5889feb938bd1bfeb1dfba",
+      "source": {
+        "key": "serial:QS-M5-ROOTMAINT-BATC",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.4c5889feb938bd1bfeb1dfba",
+      "vgName": "qs_4c5889feb938bd1bfeb1dfba",
+      "poolName": "apps",
+      "pvUUID": "yhDiEC-g2PF-0cEl-0lGR-i0U8-Mme4-o4b9hW",
+      "vgUUID": "EgcdAx-uc3x-QScE-iRFf-j3Qr-oiRr-DlUIZD",
+      "poolUUID": "jcM9wK-QAsm-mlz7-yXT3-fbAc-Rmm5-E1iQJF",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "95fad541d3ae3fb710f64295",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "03mNmP-kb8Z-FTjn-5WcH-YreP-Wk01-BScawz",
+      "poolId": "4c5889feb938bd1bfeb1dfba",
+      "name": "vol_95fad541d3ae3fb710f64295",
+      "purpose": "generic",
+      "fsUUID": "84b1afb3-c9e4-4440-8a16-9dad882986ba",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-04T05:40:03.682196641Z"
+  },
+  "applyCount": 0,
+  "manualRebootRequests": 0,
+  "manualServiceStarts": 0,
+  "beforeBootId": "997bb695-8443-4b9a-9b51-3be1c4eb8ec6",
+  "taskID": "f4e1ee2ddcc29e391d5b28feb19b98986a04678454b1120ab0bfa551c14f012b",
+  "taskState": "succeeded",
+  "response": {
+    "action": "reset",
+    "bootId": "af46213a-e9a6-4a79-8906-9538894b7ce8",
+    "rootTaskId": "bceec8f90813c5ae305c9822db89942f8d6ce80e588eb5c0b4bdd44c3c891164",
+    "resourceId": "lv:03mNmP-kb8Z-FTjn-5WcH-YreP-Wk01-BScawz",
+    "fsUuid": "84b1afb3-c9e4-4440-8a16-9dad882986ba",
+    "state": "running"
+  },
+  "steps": [
+    {
+      "name": "核对原根并保存独立维护任务",
+      "state": "succeeded"
+    },
+    {
+      "name": "核实下一启动选择并等待新启动结果",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "保存独立维护意图，保留原沙箱归属",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "保存下一启动选择；不改原卷或恢复点",
+      "state": "succeeded"
+    }
+  ],
+  "resourcesAfter": "MemAvailable:     680556 kB\noom_kill 0\n"
+}

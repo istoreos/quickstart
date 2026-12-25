@@ -1,0 +1,44 @@
+{
+  "status": "passed-offline-virgin-RAID-fixture-growth-and-native-cold-boot",
+  "SDKQualified": false,
+  "storageApplyCount": 0,
+  "normalPoweroffRequests": 1,
+  "oldPID": 10417,
+  "beforeBootId": "3ef70004-9cb8-4707-980f-5a86e9cf4057",
+  "checks": [
+    "exact original manual R3 boot before fixture-only shutdown",
+    "root sandbox and maintenance never started",
+    "raida remains virgin and unused",
+    "raidb remains virgin and unused",
+    "normal poweroff closes all original image descriptors and ports",
+    "only virgin RAID members grow to 1GiB through new children of retained frozen images",
+    "same guest starts one new kernel without root association",
+    "all original config registry generation and task bytes unchanged",
+    "same four original tasks remain succeeded without replay",
+    "native owner cold starts original independent Docker path",
+    "raida reads actual new capacity with no signatures",
+    "raidb reads actual new capacity with no signatures",
+    "original migration source and target sentinels retain exact content"
+  ],
+  "taskStates": {
+    "8f43bbb7fd515a88ce689ca2ac97d6e057ce5f8b2ef90d11d1b30c1951b71a5b": "succeeded",
+    "273b79f88d6600c26af1f12e3e6e49b8788d4cb704765de6f4af8679b8badb3e": "succeeded",
+    "ea4acd902be048424bd5b26a9e27ac9d720a00637f444c238952540733657719": "succeeded",
+    "ee2cd7f08b60ff2c19d4dd69f8921677ea8d8929afca940911968f11b8d03a6c": "succeeded"
+  },
+  "controlBefore": "67ffb52fa88d5e87f0a4d50362cb84e4cf5d32be30f1adfe7be69d284128536a  /etc/config/fstab\n2c6767bd5b89aa383fbd6ee0598d5ca5f4c8b646492bd2d2acc483fb92cacfd7  /etc/config/dockerd\nd608b5ff970386d4c36d6ceff47e248929d550a5bc6da4a927aaca0934d7602c  /etc/quickstart/storage/system-volumes.json\n202f7ab55e80f1339f855e94c03ac4c609767542563ea494a4d31a11162a5e52  /etc/quickstart/storage/docker.json\ne2e0b490c277d08adda26afe13ec7a57492be57227438537e7916d2f714ed64d  /etc/quickstart/storage/root-base-generation.json\n95ab0af29d79a71517eaf50230f067b71c40659fb1da9cd9722c66942ef04d21  /etc/quickstart/storage/tasks/273b79f88d6600c26af1f12e3e6e49b8788d4cb704765de6f4af8679b8badb3e.json\n211651d9336313d8d9203e237b800f7a16163b9d77fff0aac6e201036c19096b  /etc/quickstart/storage/tasks/8f43bbb7fd515a88ce689ca2ac97d6e057ce5f8b2ef90d11d1b30c1951b71a5b.json\n30d09575e5e48cd94325af3f38d7d2114275f7a223b63e37ba4be19db88dfc93  /etc/quickstart/storage/tasks/ea4acd902be048424bd5b26a9e27ac9d720a00637f444c238952540733657719.json\n44476780b01dc158980d131da7a567f36ec5c939c5046182031b9377ba366656  /etc/quickstart/storage/tasks/ee2cd7f08b60ff2c19d4dd69f8921677ea8d8929afca940911968f11b8d03a6c.json\n",
+  "retainedBlankSources": [
+    {
+      "path": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-manual-20261205/vm-r3/raida-before-legacy-minimum.qcow2",
+      "sha256": "c199c9b64a0a6b5d90dac10b340b1f1e835f6478dc0df18efd0d1b89ed67875a",
+      "originalBytes": "536870912"
+    },
+    {
+      "path": "/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/bin/storage-manual-20261205/vm-r3/raidb-before-legacy-minimum.qcow2",
+      "sha256": "c199c9b64a0a6b5d90dac10b340b1f1e835f6478dc0df18efd0d1b89ed67875a",
+      "originalBytes": "536870912"
+    }
+  ],
+  "newPID": 18849,
+  "bootId": "76e7337e-1018-4796-8a7d-a33bee124841"
+}

@@ -1,0 +1,54 @@
+{
+  "status": "F1-three-rounds-stopped-extra-build-authorization-required",
+  "runtimeSource": "7ccbc7c1",
+  "runtimeVersion": "0.18.1-test20261204a",
+  "runtimeArchiveSHA256": "4ea8117f117c5b3b21eea367a01ba038fff73bcfd317864cdb470040b0158452",
+  "rounds": [
+    {
+      "round": 1,
+      "result": "controlled-stop-before-compilation",
+      "cause": "missing fixed pin fetched complete ancestry",
+      "builder": "8e610697dd54",
+      "exit": 137
+    },
+    {
+      "round": 2,
+      "result": "failed-before-compilation",
+      "cause": "canonical nas_luci TLS connection timeout",
+      "builder": "1c0125c08c00",
+      "exit": 128
+    },
+    {
+      "round": 3,
+      "result": "controlled-stop-before-compilation",
+      "cause": "missing packages.index triggered SDK replacement and full clone of seeded base repository",
+      "builder": "1c0125c08c00",
+      "exit": 137
+    }
+  ],
+  "readyFix": {
+    "commit": "3a166e624d48586be5447356b7cba82349123c00",
+    "localBuilderTestsPassed": 31,
+    "redLoop": "cached-index-red.log: one exact cache-index failure; always and never cases already passed",
+    "effect": "Generate local feed indexes before auto/fast cache admission; retain canonical origin/pin checks, always refresh and offline refusal",
+    "deployed": false,
+    "nextBuildStarted": false
+  },
+  "resourcesAndSafety": {
+    "businessApplies": 0,
+    "newVMCount": 0,
+    "existingVMReboots": 0,
+    "outerDeployment": 0,
+    "controlledStopsWereOOM": false,
+    "jobs": 2,
+    "sharedCacheDeletion": false
+  },
+  "remaining": [
+    "one explicit extra formal SDK build with the committed index-cache fix",
+    "fetch status and checksum validation, SDK and six feed locks, exact four IPK payloads",
+    "F2 new immutable native artifact and dedicated VM actual blocked-state gate",
+    "F3 separate native system-only commit and normal boot",
+    "LightHost/Incus paired owner samples",
+    "full A and outer deployment"
+  ]
+}

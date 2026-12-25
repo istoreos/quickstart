@@ -1,0 +1,85 @@
+{
+  "status": "stopped-preserve-original-volume-and-tasks",
+  "phase": "lvm-reboot",
+  "round": 3,
+  "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+  "tasks": [],
+  "checks": [
+    "new anonymous boot identity; original PV/VG/pool ownership reproved without registry rewrite",
+    "native startup automatically activates and mounts same EXT4 UUID/file/hardlink",
+    "old signed grow plan rejected before task/write; no replay of completed tasks",
+    "fstab bytes unchanged across ordinary startup"
+  ],
+  "newSubmissions": 0,
+  "sameKeyPosts": 0,
+  "systemReboots": 0,
+  "continuationOf": "lvm-reboot-r2/review.json",
+  "hostBefore": {
+    "status": "running",
+    "pid": 772081,
+    "thinPool": {
+      "active": 1,
+      "avail": 61960404494,
+      "content": "images,rootdir",
+      "enabled": 1,
+      "shared": 0,
+      "total": 164525768704,
+      "type": "lvmthin",
+      "used": 102565364210
+    },
+    "errors": {
+      "efidisk0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "pflash0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi0": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi1": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 3,
+        "failed_zone_append_operations": 0
+      },
+      "scsi2": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      },
+      "scsi3": {
+        "failed_flush_operations": 0,
+        "failed_rd_operations": 0,
+        "failed_unmap_operations": 0,
+        "failed_wr_operations": 0,
+        "failed_zone_append_operations": 0
+      }
+    }
+  },
+  "newBootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+  "retainedVolume": {
+    "id": "0f1a73856435fc9f85f4e779",
+    "uuid": "DJudvq-JR2A-yHXE-8R2P-gM1v-SPFI-CtHrXT",
+    "filesystemUUID": "14b924c0-83e8-46b0-a043-2eddd8ff7617",
+    "fileSHA256": "0e7f0d3e459d88dd07a30158280a113cb718fd672feab8877cc61b8917167f76",
+    "inode": "13:2"
+  },
+  "stalePlanRejection": "INVALID_CONFIRMATION: 确认内容已改变",
+  "error": "NameError: name 'operation' is not defined"
+}

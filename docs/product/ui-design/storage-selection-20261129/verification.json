@@ -1,0 +1,54 @@
+{
+  "status": "passed-design-only",
+  "optimization_rounds_used": 1,
+  "final_target_matrix": "round-2",
+  "evidence": {
+    "round-1": {
+      "status": "passed-design-only",
+      "checks": 332,
+      "screens": 32,
+      "errors": [],
+      "network": []
+    },
+    "round-2": {
+      "status": "passed-design-only",
+      "checks": 440,
+      "screens": 36,
+      "errors": [],
+      "network": []
+    },
+    "home-regression": {
+      "status": "passed-design-only",
+      "checks": 164,
+      "screens": 20,
+      "errors": [],
+      "network": []
+    },
+    "existing-mount-regression": {
+      "status": "passed-design-only",
+      "checks": 64,
+      "screens": 8,
+      "errors": [],
+      "network": []
+    },
+    "advanced-regression": {
+      "status": "passed-design-only",
+      "checks": 160,
+      "screens": 16,
+      "errors": [],
+      "network": []
+    }
+  },
+  "source_sha256": {
+    "web/src/design/StorageWorkbenchPrototype.vue": "6bea47940ff4adac96da2091a074c650d7fc4cf0ac02e02e10c721c834e1f89a",
+    "web/src/design/StorageDiskMapPrototype.vue": "3ee25dce3f97fb4d2042d34917f727568b5ddb9bb17a2a5d50856a24ba422fbf",
+    "web/src/design/StorageDiskFlowPrototype.vue": "4e6557b391e8e180c002a784b1c529a8c03112f4ab16a1460c158a6f1f8cd28f"
+  },
+  "note": "Home and advanced regression ran before the final map-only inset border change; final targeted matrix and existing EXT4 regression ran after it. Initial automated checks passed; manual review required a stronger selected-part border.",
+  "protected_home_blob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "typecheck": "passed",
+  "design_build": "passed",
+  "diff_check": "passed",
+  "production_modified": false,
+  "vm_deployment": false
+}

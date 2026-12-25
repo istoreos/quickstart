@@ -15,6 +15,8 @@ type shareProtocolFacade interface {
 	UpdateWebdav(ctx context.Context, input models.ShareProtocolWebdavConfig) error
 	SambaConfig(ctx context.Context) (*models.ShareProtocolSambaConfig, error)
 	UpdateSamba(ctx context.Context, input models.ShareProtocolSambaConfig) error
+	Runtime(ctx context.Context) (*models.ShareRuntimeConfig, error)
+	UpdateRuntime(ctx context.Context, input models.ShareRuntimeConfig) error
 }
 
 var newShareProtocol = func() shareProtocolFacade {
@@ -22,6 +24,50 @@ var newShareProtocol = func() shareProtocolFacade {
 }
 
 type defaultShareProtocolStore struct{}
+
+func (store defaultShareProtocolStore) ReadRuntime(ctx context.Context) (shareprotocol.RuntimeRecord, error) {
+	if err := uci.LoadConfig("unishare", true); err != nil {
+		return shareprotocol.RuntimeRecord{}, err
+	}
+	record := shareprotocol.RuntimeRecord{}
+	if value, ok := uci.GetLast("unishare", "@global[0]", "enabled"); ok {
+		record.Enabled = value == "1"
+	}
+	if sections, ok := uci.GetSections("unishare", "share"); ok {
+		for _, section := range sections {
+			values, _ := uci.Get("unishare", section, "proto")
+			for _, value := range values {
+				record.Samba = record.Samba || value == "samba"
+				record.Webdav = record.Webdav || value == "webdav"
+			}
+		}
+	}
+	return record, nil
+}
+
+func (store defaultShareProtocolStore) UpdateRuntime(ctx context.Context, input models.ShareRuntimeConfig) error {
+	enabled := 0
+	if input.Enabled {
+		enabled = 1
+	}
+	commands := []string{fmt.Sprintf("set unishare.@global[0].enabled=%d", enabled)}
+	if sections, ok := uci.GetSections("unishare", "share"); ok {
+		for _, section := range sections {
+			commands = append(commands,
+				fmt.Sprintf("del_list unishare.%v.proto=samba", section),
+				fmt.Sprintf("del_list unishare.%v.proto=webdav", section),
+			)
+			if input.Samba {
+				commands = append(commands, fmt.Sprintf("add_list unishare.%v.proto=samba", section))
+			}
+			if input.Webdav {
+				commands = append(commands, fmt.Sprintf("add_list unishare.%v.proto=webdav", section))
+			}
+		}
+	}
+	commands = append(commands, "commit unishare")
+	return utils.UCIBatchRun(ctx, commands, "/etc/init.d/unishare reload", 0)
+}
 
 func (store defaultShareProtocolStore) ReadWebdav(ctx context.Context) (shareprotocol.WebdavRecord, error) {
 	if err := uci.LoadConfig("unishare", true); err != nil {

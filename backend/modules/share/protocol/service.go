@@ -20,6 +20,17 @@ type SambaRecord struct {
 	AllowLegacyProtocols string
 }
 
+type RuntimeRecord struct {
+	Enabled bool
+	Samba   bool
+	Webdav  bool
+}
+
+type RuntimeStore interface {
+	ReadRuntime(ctx context.Context) (RuntimeRecord, error)
+	UpdateRuntime(ctx context.Context, input models.ShareRuntimeConfig) error
+}
+
 type Store interface {
 	ReadWebdav(ctx context.Context) (WebdavRecord, error)
 	UpdateWebdav(ctx context.Context, input models.ShareProtocolWebdavConfig) error
@@ -82,4 +93,24 @@ func (svc *Service) UpdateSamba(ctx context.Context, input models.ShareProtocolS
 		return errors.New("invalid description")
 	}
 	return svc.store.UpdateSamba(ctx, input)
+}
+
+func (svc *Service) Runtime(ctx context.Context) (*models.ShareRuntimeConfig, error) {
+	store, ok := svc.store.(RuntimeStore)
+	if !ok {
+		return nil, errors.New("share runtime controls are unavailable")
+	}
+	record, err := store.ReadRuntime(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return &models.ShareRuntimeConfig{Enabled: record.Enabled, Samba: record.Samba, Webdav: record.Webdav}, nil
+}
+
+func (svc *Service) UpdateRuntime(ctx context.Context, input models.ShareRuntimeConfig) error {
+	store, ok := svc.store.(RuntimeStore)
+	if !ok {
+		return errors.New("share runtime controls are unavailable")
+	}
+	return store.UpdateRuntime(ctx, input)
 }

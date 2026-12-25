@@ -1,0 +1,63 @@
+{
+  "status": "readonly-diagnosed-named-known-vfat-residual-before-format",
+  "bootId": "06db6eb3-21cc-449b-894a-505a898ddda1",
+  "taskId": "1c49ff107abc03a4f87e8ea40de956570718345270c37fb2df81c88ef768adf1",
+  "state": "failed",
+  "steps": [
+    {
+      "name": "应用已确认的整份硬盘调整方案",
+      "state": "failed",
+      "error": "FOREIGN_SIGNATURE: 存在未获准清空的结构：vfat"
+    },
+    {
+      "name": "读取执行后实际状态",
+      "state": "not-run"
+    },
+    {
+      "commandsSucceeded": 2,
+      "name": "原子保存UUID开机挂载",
+      "state": "succeeded"
+    },
+    {
+      "name": "完成全部分区变更并核对实际范围",
+      "state": "failed",
+      "error": "FOREIGN_SIGNATURE: 存在未获准清空的结构：vfat"
+    },
+    {
+      "commandsSucceeded": 3,
+      "name": "应用已确认MBR清空及GPT重建",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "应用已确认分区表变更",
+      "state": "succeeded"
+    }
+  ],
+  "partitions": [
+    {
+      "id": "partition:77a75fe072c2620b5b929991c33d87f6",
+      "path": "/dev/nvme0n1p1",
+      "extent": {
+        "startSector": "8192",
+        "lengthSectors": "5578752",
+        "logicalSectorBytes": "512"
+      },
+      "filesystem": "vfat",
+      "name": "quickstart",
+      "mounts": []
+    }
+  ],
+  "filesystems": [
+    {
+      "id": "filesystem:9157aba1d9a0fd559cf29fb01357588b",
+      "type": "vfat",
+      "uuid": "5E81-E140",
+      "mounts": []
+    }
+  ],
+  "oldVFATUUID": "5E81-E140",
+  "storageApplyCount": 0,
+  "formatCount": 0,
+  "rebootCount": 0
+}

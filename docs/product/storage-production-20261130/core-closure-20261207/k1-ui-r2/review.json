@@ -1,0 +1,31 @@
+{
+  "status": "failed",
+  "scope": "installed Web b8bf88d3 and real K1 128MiB/UUID/autoMount=false facts, no fixtures or asset interception",
+  "checks": [
+    "1440-light actual current directory and disabled boot setting are distinct",
+    "1440-light ordinary EXT4 does not offer LVM root recovery actions",
+    "1440-light mounted-disabled-boot no horizontal overflow",
+    "1440-light unmount targets original partition and explicitly retains files/UUID/config",
+    "1440-light native unmount preview stays before final confirmation",
+    "1440-light cancelled native plan returns to original mounted target",
+    "1440-light layered cancel restores disk focus and releases page scroll",
+    "1440-light homepage simple dialog agrees with actual mounted directory and disabled boot policy",
+    "1440-light home-disabled-boot no horizontal overflow"
+  ],
+  "screens": [
+    "1440-light-mounted-disabled-boot.png",
+    "1440-light-home-disabled-boot.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "previews": [
+    {
+      "tag": "1440-light",
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/"
+    }
+  ],
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "failure": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-home-disk-dialog]').getByRole('button', { name: '返回', exact: true })\u001b[22m\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-core-mount-policy-ui.cjs:29:542",
+  "failureBody": "iStoreOS\n首页\n网络向导\n系统\niStore\n服务\n网络存储\n网络\niStoreOS官网\n网络流量\n下载\n上传\n下载速度\n1.4 KB/s\n上传速度\n1.1 KB/s\n测速\n网络连接\n网络向导\n⋮\n网络连接正常\n0小时 20分16秒\nIPv4（wan）\n••••••••••\n静态网络\nIPv6\n暂无地址\nDNS\n192.168.30.1\n手动配置\n网络接口\n接口配置\n⋮\neth0\nwan / wan6\n已连接\n速率待确认\neth1\nlan\n未连接\n速率待确认\n设备列表\n查看全部\n⋮\n0\n在线\n1 台 · 本次开机发现\n↻\niStoreOS\n192.168.100.1\n离线\n仅显示本机观察到的设备\n地址与路线权限\n应用工具\n查看全部\n⋮\n内网配置\n终端\n固件更新\nDNS配置\n软件源配置\n开启沙箱\n日志查看\n系统维护\n磁盘信息\n文件管理\n⋮\n系统根目录\nsda【2.38 GiB】\n使用率：24%\n已使用：606.6 MiB\n已挂载磁盘\nsdb【16 GiB】(QEMU HARDDISK)\n使用率：0%\n已使用：0.2 MiB\nsdc【16 GiB】(QEMU HARDDISK)\n已有存储布局\n4 块硬盘\n展开其余 1 块 ⌄\n存储服务\n存储配置\n⋮\n易有云\n未配置\nSAMBA\n未启用\nWEBDAV\n未启用\n当前状态:\n未配置\n下载易有云客户端，随时随地相册备份、远程访问\nDocker\n数据迁移\n⋮\n运行状态\n运行中\n根目录\n/overlay/upper/opt/docker\n下载服务\n下载管理\n⋮\nAria2\n未安装\nqBittorrent\n未安装\nTransmission\n未安装\n\n尚未安装此服务，可在下载管理中配置。\n\n使用易有云APP，随时随地远程下载\n远程域名\n域名配置\nDDNSTO\n已配置\nIPv4\n未运行\nIPv6\n未运行\n访问地址\n控制台\nhttps://istore--87.kooldns.cn:443\n\n智能内网穿透服务\n\n系统信息\n信息概览\n⋮\n0%\nCPU使用率\n0℃\nCPU温度\n16%\n内存使用率\n设备型号\nQEMU Standard PC (Q35 + ICH9, 2009)\n固件版本\niStoreOS 24.10.8 2026101823\n内核 6.6.144\n系统时间\n2026-12-07 08:31:08\n已启动\n0小时20分26秒\nPowered by LuCI istoreos-24.10 branch (26.225.08225~b28d7f1) / ArgonTheme v2.2.12.4-r20260813 / iStoreOS 24.10.8 2026101823\nQUICKSTART\n分区信息 - sdb【16 GiB】\n×\n\nQEMU HARDDISK\n\n分区 / 挂载点\n分区容量\n未分区\n4 MiB\n格式化并挂载\n对齐后空间不足16 MiB，或可用范围尚未核实。\nsdb1\n128 MiB\n/mnt/vio3-1\n文件系统：EXT4\n可读写状态：读写\n\n开机自动挂载：未启用 · /mnt/vio3-1\n\n已使用：0.2 MiB / 128 MiB\n可用：94.8 MiB\n\n未分区\n15.87 GiB\n格式化并挂载\n前往磁盘管理 ›\n关闭"
+}

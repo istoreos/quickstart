@@ -1,0 +1,53 @@
+{
+  "sources": [
+    {
+      "owner": "system",
+      "id": "dc76f29dd2ebcd2a4ee57c66",
+      "resourceId": "lv:lnrpN0-N15X-4W11-UToU-WQvJ-uYhu-WV1ouS",
+      "name": "系统沙箱",
+      "kind": "root_overlay",
+      "generation": 1,
+      "consistency": "filesystem",
+      "coverage": [
+        "当前系统沙箱根可写层"
+      ],
+      "exclusions": [
+        "基础区与外部启动控制",
+        "独立挂载的数据和应用卷",
+        "跨卷数据库一致性"
+      ],
+      "blockedActions": {
+        "cleanup": "ROOT_CLEANUP_NOT_PENDING: 当前没有已核实的待清理恢复点",
+        "clone": "ROOT_RECOVERY_CLONE_UNSUPPORTED"
+      }
+    }
+  ],
+  "points": [
+    {
+      "id": "9d7882a941ea8a196fa4d3c5ac80fe83",
+      "sourceId": "dc76f29dd2ebcd2a4ee57c66",
+      "owner": "system",
+      "name": "Q3 根恢复点 A",
+      "state": "unknown",
+      "consistency": "filesystem",
+      "scope": "root_overlay",
+      "createdAt": "2026-12-05T00:49:21.856914949Z",
+      "reason": "ROOT_RECOVERY_RUNTIME_UNVERIFIED: 此点的管理组件恢复能力尚未核实；保留原点，仅可核对或删除"
+    },
+    {
+      "id": "eb3d5b17dd027b3425d3c6c0db0805ba",
+      "sourceId": "dc76f29dd2ebcd2a4ee57c66",
+      "owner": "system",
+      "name": "Q3 根恢复点 B",
+      "state": "unknown",
+      "consistency": "filesystem",
+      "scope": "root_overlay",
+      "createdAt": "2026-12-05T00:49:43.960779561Z",
+      "reason": "ROOT_RECOVERY_RUNTIME_UNVERIFIED: 此点的管理组件恢复能力尚未核实；保留原点，仅可核对或删除"
+    }
+  ],
+  "partial": false,
+  "retention": "手动保留，按所属模块限制；不会自动删除旧恢复点。快照仍依赖原存储，不能代替独立备份。",
+  "readState": "fresh",
+  "sampledAt": "2026-12-05T00:50:58.972382612Z"
+}

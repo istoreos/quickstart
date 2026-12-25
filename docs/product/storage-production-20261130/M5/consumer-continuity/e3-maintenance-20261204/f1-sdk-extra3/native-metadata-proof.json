@@ -1,0 +1,48 @@
+{
+  "status": "passed-real-SDK-metadata-conditional-host-graph-only",
+  "baselineEnabled": [
+    [
+      "package/feeds/packages/protobuf-c/compile"
+    ],
+    [
+      "package/feeds/packages/protobuf/host/compile"
+    ]
+  ],
+  "baselineDisabled": [
+    [],
+    [
+      "package/feeds/packages/protobuf/host/compile"
+    ]
+  ],
+  "candidateEnabled": [
+    [
+      "package/feeds/packages/protobuf-c/compile",
+      "package/feeds/packages/protobuf-c/host/compile"
+    ],
+    [
+      "package/feeds/packages/protobuf/host/compile"
+    ]
+  ],
+  "candidateDisabled": [
+    [],
+    [
+      "package/feeds/packages/protobuf/host/compile"
+    ]
+  ],
+  "candidatePatchSHA256": "11141d2a753213313eea00cf8d9d019a66f296152929ad3428b58432983524ab",
+  "SDKInputSHA256": {
+    "scripts/package-metadata.pl": "ffa8d04ca34fd706e415131b1c99c423b3ff39b6907cb65b4fadf7378ff49646",
+    "scripts/metadata.pm": "c611dd3d523bc6d75296b936da9486507fb3112991ad23af930c074f134ef118",
+    "include/package-dumpinfo.mk": "95b29a2cad271de754c6f4192477a90a97813ceb890fd4acd7cc5417fd34bda0",
+    "rules.mk": "c2896b62b120f0cc0c19b122506360d73c95588bca0beb4c064feb8f606bbee8",
+    "tmp/info/.packageinfo-feeds_packages_unbound": "c0cc7c130e98fed36a14116d54d20e73d91ebbbe14c56c98b505cabe95b062fb",
+    "tmp/info/.packageinfo-feeds_packages_protobuf-c": "a4a9a025f485b509e9dbd056346ac828799e9f9970e5cd1eb806299656eefbe1",
+    "tmp/info/.packageinfo-feeds_packages_protobuf": "304c64f3eab6d15e23ad245f7352aa9acba81d49fe13dd84b205a2331d230634"
+  },
+  "checks": 4,
+  "SDKInputsUnchanged": true,
+  "packageCompilations": 0,
+  "newSDKBuilds": 0,
+  "actualConfigureAfterFixVerified": false,
+  "fourPackagesQualified": false
+}

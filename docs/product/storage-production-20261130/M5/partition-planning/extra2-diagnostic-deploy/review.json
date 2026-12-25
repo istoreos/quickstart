@@ -1,0 +1,922 @@
+{
+  "status": "passed-owned-gpt-cold-boot-and-paired-deployment",
+  "commit": "c36a21ed",
+  "storageApplyCount": 0,
+  "formalPlatformPackageVerified": false,
+  "checks": [
+    "new DMI boot and two exact dedicated NVMe serials",
+    "base root only without existing managed root activation",
+    "only fixed root-owned install parents in new blank VM",
+    "install parents trustworthy after bounded fixture preparation",
+    "existing paired installer and actual HTTP socket health",
+    "installed backend guard and Web bytes match committed candidate",
+    "fstab Docker registry and initial generation unchanged",
+    "new COW retains all 128 original partition and filesystem UUIDs",
+    "fresh blank dedicated ui source via real LuCI API",
+    "native UI logical sector size matches explicit VM configuration"
+  ],
+  "bootId": "1589ba74-ac10-4626-b892-a9570f4694f8",
+  "installParentModesBefore": [
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory"
+  ],
+  "installParentModesAfter": [
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory",
+    "0:755:directory"
+  ],
+  "copiedLegacyBootMountedPartitions": 128,
+  "frozenSourceConfigurationProof": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "copiedLegacyBootConfigurationProof": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "batchDisk": {
+    "id": "disk:de73a1bcba588ae95e5036de15e14135",
+    "kind": "disk",
+    "name": "nvme0n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme0n1",
+    "identity": {
+      "key": "serial:QS-M5-GPT-BATCH",
+      "reliable": true,
+      "serial": "QS-M5-GPT-BATCH"
+    },
+    "revision": "c3174536c5f27289ebb1e19373c05437",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "8589934592",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-02T14:08:29.254007278Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "WHOLE_DISK_LAYOUT_REQUIRED: \u91cd\u65b0\u89c4\u5212\u6574\u76d8\u9700\u660e\u786e\u6574\u76d8\u6e05\u7a7a\u4e0e\u5206\u533a\u8868\u5f71\u54cd"
+          }
+        ]
+      },
+      {
+        "name": "prepare",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "MOUNTED",
+            "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+          }
+        ]
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "RANGE_UNKNOWN: \u5b9e\u9645\u6247\u533a\u8303\u56f4\u5c1a\u672a\u6838\u5b9e"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "RANGE_UNKNOWN: \u5b9e\u9645\u6247\u533a\u8303\u56f4\u5c1a\u672a\u6838\u5b9e"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "LVM_UNAVAILABLE",
+            "message": "LVM_LAYOUT_REQUIRED: \u73b0\u6709\u7ed3\u6784\u4e0d\u80fd\u76f4\u63a5\u63a5\u7ba1\uff1b\u8bf7\u901a\u8fc7\u7528\u9014\u5e03\u5c40\u660e\u786e\u4fdd\u7559\u4e0e\u6e05\u7a7a\u8303\u56f4"
+          }
+        ]
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "MOUNTED",
+            "message": "MOUNTED: \u76ee\u6807\u6216\u5b50\u8d44\u6e90\u4ecd\u6302\u8f7d"
+          }
+        ]
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "partitionTable": "gpt",
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "1589ba74-ac10-4626-b892-a9570f4694f8",
+      "diskSequence": "9",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme0n1",
+      "logicalSectorBytes": "512",
+      "majorMinor": "259:0",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "512"
+    }
+  },
+  "uiDisk": {
+    "id": "disk:82b6a8b6908e04b449659ea6eaef7bbe",
+    "kind": "disk",
+    "name": "nvme1n1",
+    "parents": [],
+    "owner": "unknown",
+    "currentPath": "/dev/nvme1n1",
+    "identity": {
+      "key": "serial:QS-M5-GPT-UI",
+      "reliable": true,
+      "serial": "QS-M5-GPT-UI"
+    },
+    "revision": "1daffc069d620e7a27b85e6182e5e494",
+    "readState": "fresh",
+    "capacity": {
+      "blockBytes": "2147483648",
+      "filesystemBytes": null,
+      "usedBytes": null,
+      "availableBytes": null,
+      "metadataUsedPercent": null,
+      "dataUsedPercent": null,
+      "vgFreeBytes": null,
+      "source": "lsblk",
+      "sampledAt": "2026-12-02T14:08:29.254007278Z"
+    },
+    "extent": null,
+    "consumers": [],
+    "operations": [
+      {
+        "name": "mount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "unmount",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "EXT4_IDENTITY_REQUIRED: \u9700\u8981\u552f\u4e00\u3001\u53ef\u4fe1\u7684\u5df2\u6709EXT4\u6587\u4ef6\u7cfb\u7edfUUID"
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "create-range",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "OPERATION_UNAVAILABLE",
+            "message": "PARTITION_TABLE_UNSUPPORTED: \u5f53\u524d\u4ec5\u5f00\u653e\u7ecf\u8fc7\u8303\u56f4\u9a8c\u8bc1\u7684GPT\u589e\u5220\uff1bMBR\u5e03\u5c40\u4fdd\u7559\u53ef\u67e5\u770b\uff0c\u4e0d\u81ea\u52a8\u8f6c\u6362"
+          }
+        ]
+      },
+      {
+        "name": "create-system-pool",
+        "allowed": true,
+        "reasons": []
+      },
+      {
+        "name": "prepare-purpose-layout",
+        "allowed": true,
+        "reasons": []
+      }
+    ],
+    "protected": false,
+    "readOnly": false,
+    "model": "QEMU NVMe Ctrl",
+    "transport": "nvme",
+    "mounts": [],
+    "details": {
+      "blockType": "disk",
+      "bootID": "1589ba74-ac10-4626-b892-a9570f4694f8",
+      "diskSequence": "10",
+      "filesystemUUID": "",
+      "holdersState": "fresh",
+      "kernelName": "nvme1n1",
+      "logicalSectorBytes": "4096",
+      "majorMinor": "259:129",
+      "mountRecords": "",
+      "mountState": "fresh",
+      "physicalSectorBytes": "4096"
+    }
+  },
+  "installedHashes": [
+    [
+      "/dev/nvme0n1p1",
+      "87914ed0-a7a2-47c8-9295-2825a4de6fd6",
+      "b6ec38ea-8b9f-4b82-9919-ab09021b3c4d"
+    ],
+    [
+      "/dev/nvme0n1p10",
+      "a0197ed3-c652-4a8a-b41c-6653f1a8a463",
+      "acf6c5ad-99d1-4b88-9b7e-a2828cb0d9bc"
+    ],
+    [
+      "/dev/nvme0n1p100",
+      "cd5ee079-d75e-40d5-bef9-9c98da5ee479",
+      "489e4f9c-e8b9-496a-924a-e6cfc42b9640"
+    ],
+    [
+      "/dev/nvme0n1p101",
+      "5731a720-dfa2-481a-9538-403ec6a307d2",
+      "3a1c906f-c304-4871-8106-477e21829412"
+    ],
+    [
+      "/dev/nvme0n1p102",
+      "04e35219-bf57-4e8c-9cd6-b47b05aca4a7",
+      "499bf8a4-d0cf-406c-a15b-0272ff9f762f"
+    ],
+    [
+      "/dev/nvme0n1p103",
+      "9f77f44b-fe19-4e40-bc26-b49b903a12c4",
+      "c35273cd-0bfa-41cd-8d98-d695df3f1748"
+    ],
+    [
+      "/dev/nvme0n1p104",
+      "04aa7771-9867-4e8f-9e29-0d5deea759fc",
+      "722437b7-0f07-46d9-8c24-bc68ed20b6b3"
+    ],
+    [
+      "/dev/nvme0n1p105",
+      "c1cc196c-eb80-4850-8d53-f7bb66fba662",
+      "1db143b6-b7f2-4d54-90b2-2f84bb01514f"
+    ],
+    [
+      "/dev/nvme0n1p106",
+      "cff6ec3d-70a6-4a5d-a697-006a36a3679b",
+      "e5813fdb-06bc-40d5-adf6-c0ffa3fd6d21"
+    ],
+    [
+      "/dev/nvme0n1p107",
+      "12eb9af9-3469-4cfc-9385-dcb9be859ef8",
+      "02969f4f-9242-4794-b485-4bfacadd31fc"
+    ],
+    [
+      "/dev/nvme0n1p108",
+      "961dd6d6-fe03-45ec-b80c-1735ac447a84",
+      "b00da618-2824-43f9-9477-976377edb142"
+    ],
+    [
+      "/dev/nvme0n1p109",
+      "216d9005-8b34-4b08-8f43-7f17d2d660b5",
+      "46c97ae8-2620-4ad5-8e6d-480053998b2a"
+    ],
+    [
+      "/dev/nvme0n1p11",
+      "3be8607c-0dba-418e-93b2-d1b52bd144c2",
+      "cc465a0c-1c49-432d-8ec7-8ecf48a1eda7"
+    ],
+    [
+      "/dev/nvme0n1p110",
+      "6689d934-e02a-4438-9404-bd7e8c554f0b",
+      "0a901e52-c2c7-4b08-ae87-d63f48d3ef62"
+    ],
+    [
+      "/dev/nvme0n1p111",
+      "b4e419a1-d0ff-406f-ad68-429ffddcea80",
+      "5fa71048-d704-4f19-999e-377091b9f740"
+    ],
+    [
+      "/dev/nvme0n1p112",
+      "a51560bf-4f23-467a-9339-a9f6fbdc82fb",
+      "b6a205e6-fa40-414a-ab27-a42c39ee37ce"
+    ],
+    [
+      "/dev/nvme0n1p113",
+      "ef479064-4e8a-432c-8006-2eca15f59845",
+      "e226e5e2-50d4-4296-8137-f5e532c29a24"
+    ],
+    [
+      "/dev/nvme0n1p114",
+      "1577e1c0-5caf-463c-b0fb-c0371b32318f",
+      "2c3e42cf-a324-4502-b669-de4486992ccb"
+    ],
+    [
+      "/dev/nvme0n1p115",
+      "cb71b04d-90b3-4f45-8dc0-5cc95aaa7e36",
+      "b4f5362c-76d2-47dd-9c9d-6ae41cfc097e"
+    ],
+    [
+      "/dev/nvme0n1p116",
+      "5f18a19d-03e2-4212-bebe-c46e6c024bd0",
+      "299f413f-2615-4014-93a2-3084deb448e7"
+    ],
+    [
+      "/dev/nvme0n1p117",
+      "0908fd26-da55-40de-a01e-213a81c8cdd3",
+      "c33e0c0d-d776-4174-b685-0a9f38a0c071"
+    ],
+    [
+      "/dev/nvme0n1p118",
+      "46beed91-3849-4759-aef7-85f273f1cad7",
+      "a26661ee-9299-4154-afdb-2ff2975e3aee"
+    ],
+    [
+      "/dev/nvme0n1p119",
+      "7c4d45b8-04a9-466c-9352-84e6410bd2ad",
+      "2c0a1c3b-2b1c-4e6b-bac9-6fdbb143252b"
+    ],
+    [
+      "/dev/nvme0n1p12",
+      "97b89b65-37d3-466c-a583-10cf42f1dedb",
+      "9b5c1800-9959-4640-99f0-a4b98f4a7406"
+    ],
+    [
+      "/dev/nvme0n1p120",
+      "2faa60ad-7bcb-4df5-b896-7272818e1b5f",
+      "5a311578-6a20-4586-b77a-c21adf9c277c"
+    ],
+    [
+      "/dev/nvme0n1p121",
+      "ca921523-3a11-4e37-a50f-71fed5155c5b",
+      "d45c0124-9ab7-41d0-819f-2239905f07d1"
+    ],
+    [
+      "/dev/nvme0n1p122",
+      "20cb1b2d-d18d-4f79-9a77-270e86f56d83",
+      "ea75e45c-8afc-42b1-942a-35b237ffb657"
+    ],
+    [
+      "/dev/nvme0n1p123",
+      "8cd4652d-6bf1-4705-99d9-d55e75e0a364",
+      "20b1bcea-bddb-4c8e-9ddc-70c2a48f829d"
+    ],
+    [
+      "/dev/nvme0n1p124",
+      "98ceed0d-1636-41d3-8527-ca985d8120fd",
+      "5ac31e7b-36f3-4bda-8afd-6da8ee42779b"
+    ],
+    [
+      "/dev/nvme0n1p125",
+      "96de1633-a2a1-46aa-b68b-aad045f8ddbf",
+      "c2ddff8b-0eaf-4677-bdbb-c726707d055c"
+    ],
+    [
+      "/dev/nvme0n1p126",
+      "669eddd3-f60b-4c7e-89de-15022745d4ef",
+      "9cb2bf9e-7b12-488f-8cf5-9a9eeaa63f60"
+    ],
+    [
+      "/dev/nvme0n1p127",
+      "84d3f1df-767b-497c-99eb-f5af217c8c20",
+      "c2e78b61-fa00-497d-b817-f3446cb9a8e8"
+    ],
+    [
+      "/dev/nvme0n1p128",
+      "5896a19a-fdbe-4ebb-b4a9-d63531c0c2fb",
+      "206ab474-fff1-4e7e-87ad-68e966420216"
+    ],
+    [
+      "/dev/nvme0n1p13",
+      "6fdee895-1e20-4d30-bfad-5415ab17cd96",
+      "e5616033-5da1-49e6-a7ac-c298c61194d6"
+    ],
+    [
+      "/dev/nvme0n1p14",
+      "22605d57-8de6-4395-9ed6-d6920455d50a",
+      "ef7acfd4-0d50-4d1e-880c-79177bbbac94"
+    ],
+    [
+      "/dev/nvme0n1p15",
+      "4104564f-073f-4efb-8ac2-7abdf47d151c",
+      "48322748-326f-44ec-af23-320a282e4643"
+    ],
+    [
+      "/dev/nvme0n1p16",
+      "3e34882c-ef8a-409d-b35e-2c943abf6edc",
+      "62439109-3cf0-4ece-83f4-9c464390d73b"
+    ],
+    [
+      "/dev/nvme0n1p17",
+      "8efd78a2-80d3-4bf8-8cff-4da67e443027",
+      "f238ae1d-a184-4598-8ffb-09488600f677"
+    ],
+    [
+      "/dev/nvme0n1p18",
+      "30f94019-6e94-4736-b038-0f914df1cd20",
+      "c74bc91b-9c14-437f-86a4-a110d264de86"
+    ],
+    [
+      "/dev/nvme0n1p19",
+      "e3beeb5e-c604-46bb-be59-5c9e997faa8a",
+      "4aa76f96-4cf6-401c-92a2-ca34436ed9b0"
+    ],
+    [
+      "/dev/nvme0n1p2",
+      "5bdc0c54-8234-460e-952b-18b55f33f2c3",
+      "06e7a14f-0850-4d57-9e20-fc90903a8b31"
+    ],
+    [
+      "/dev/nvme0n1p20",
+      "ca5fcd63-9b2e-48ac-83f3-9da9c8cff478",
+      "ddd8730c-81b4-43c0-bc67-f72a1d86e5d8"
+    ],
+    [
+      "/dev/nvme0n1p21",
+      "04e626af-acc4-4c7f-a594-8931bcc1e23a",
+      "972a1700-cb0c-454f-93af-e97f9e352878"
+    ],
+    [
+      "/dev/nvme0n1p22",
+      "7df325c4-dfef-44b4-a04e-b5cdde04cefb",
+      "4d358fbf-c999-4297-a698-836c30d49eb8"
+    ],
+    [
+      "/dev/nvme0n1p23",
+      "bb76a82e-21ee-49e3-8a32-637d1e7b7e05",
+      "cae408f8-e76f-45ad-ab3f-62600d6df388"
+    ],
+    [
+      "/dev/nvme0n1p24",
+      "8f1a5bcb-c87a-4343-814f-e157bf2045db",
+      "7485b23b-d3b4-4f2d-b1d3-e1843e148c8f"
+    ],
+    [
+      "/dev/nvme0n1p25",
+      "ff2be69b-50d5-4c17-8cb8-988a075ef856",
+      "3a3f3f84-67b6-46e7-861f-9d7e1b55a6f9"
+    ],
+    [
+      "/dev/nvme0n1p26",
+      "5f097c39-d61e-42df-96de-b84ff392f81b",
+      "c7786dda-5f38-477d-8a1b-d7639a5759a0"
+    ],
+    [
+      "/dev/nvme0n1p27",
+      "a6f51d15-541b-4541-8bd7-3fcefd50abc0",
+      "76034520-b91f-4cc1-9c72-80a23f5e7070"
+    ],
+    [
+      "/dev/nvme0n1p28",
+      "0356371c-5592-4f93-8a27-2f52d519901b",
+      "eb40a4bc-e936-4206-b465-3a63fd5b926e"
+    ],
+    [
+      "/dev/nvme0n1p29",
+      "545bbdf3-d5bd-4f10-a231-c1b751664a9f",
+      "fd97742e-f096-49a5-b9bd-1b7306127d82"
+    ],
+    [
+      "/dev/nvme0n1p3",
+      "812a797e-5e68-4eb3-82d2-b1358f848af2",
+      "bb5ba871-b619-4502-8d24-5ea5b2fe2fef"
+    ],
+    [
+      "/dev/nvme0n1p30",
+      "473e50fa-ad5f-486a-b40c-913616b1b854",
+      "4a3ac22a-8776-4d1d-a99d-0d7fd1806cc8"
+    ],
+    [
+      "/dev/nvme0n1p31",
+      "e5993508-f525-4636-b0a7-eb58a87ab54e",
+      "dcff56db-ab17-4ca2-81d9-b5d66943d75c"
+    ],
+    [
+      "/dev/nvme0n1p32",
+      "2904328e-b839-4f9e-9237-2d6e416db5e5",
+      "417befa4-af44-41b9-9c33-426306b1fd38"
+    ],
+    [
+      "/dev/nvme0n1p33",
+      "991b2fa1-46d6-4b10-9d39-f1e74fbc5c05",
+      "a0fe3450-343d-4c8d-9d59-3c604b17b0bc"
+    ],
+    [
+      "/dev/nvme0n1p34",
+      "55dba1fb-49fb-4264-bda1-624539353156",
+      "4496dd70-eb4d-48ac-96f7-0fd2a28eeef7"
+    ],
+    [
+      "/dev/nvme0n1p35",
+      "a9ca4157-9945-41ec-aa7d-72d28263e445",
+      "7ec2f905-2f18-418b-b52e-fd13acd0cc1c"
+    ],
+    [
+      "/dev/nvme0n1p36",
+      "6f610cc3-b44d-4f78-a25f-a46a7d0929f8",
+      "75cc3428-6a05-4ad6-bfc2-cc55970b798d"
+    ],
+    [
+      "/dev/nvme0n1p37",
+      "e5e3da85-685f-4bce-bcbf-eb2770f8c45b",
+      "e81b5c9d-008b-4a20-8924-7c89c7074617"
+    ],
+    [
+      "/dev/nvme0n1p38",
+      "644f9544-70d7-4901-9c37-3810df9b8111",
+      "8058bc6f-817d-4f94-886e-9ccc3b5b30a8"
+    ],
+    [
+      "/dev/nvme0n1p39",
+      "baa9bf82-2ab6-4067-95e9-ffc5264fea13",
+      "4a7057ef-8a61-4514-b0e5-92af8a930e86"
+    ],
+    [
+      "/dev/nvme0n1p4",
+      "b40257c8-5716-4a2f-b0a8-ae5f7a22b9b7",
+      "63c43fcd-4518-478a-b34f-5859d384c4b1"
+    ],
+    [
+      "/dev/nvme0n1p40",
+      "a74362a4-3fa6-4874-9ee7-5e213b690bc0",
+      "889f3515-2479-4a51-9e4a-3a7fd557dbe1"
+    ],
+    [
+      "/dev/nvme0n1p41",
+      "279641e2-5fa6-4233-ae8e-0640c568a714",
+      "4bf7fb9a-cb87-4b39-aff0-6c5b742df0c9"
+    ],
+    [
+      "/dev/nvme0n1p42",
+      "abfbe229-fe5c-4471-8540-bd833426ddab",
+      "151742aa-9621-4e6c-bca6-bf2efd836d8f"
+    ],
+    [
+      "/dev/nvme0n1p43",
+      "b80fc937-d749-477f-98d0-18e19f9553d9",
+      "4819420d-b11d-4dc2-a6ae-dd0484d969f9"
+    ],
+    [
+      "/dev/nvme0n1p44",
+      "7fc843e0-0307-4c07-824b-5e5098d2c030",
+      "28d02d21-a51b-4b11-a833-b9043d3cb304"
+    ],
+    [
+      "/dev/nvme0n1p45",
+      "0ee3125e-e26b-4390-b6e6-a6d428dfc00d",
+      "a3815c50-38a6-44a3-9a1c-20431508f345"
+    ],
+    [
+      "/dev/nvme0n1p46",
+      "1c61f3f0-4ec2-401e-9793-fb47edbf8587",
+      "c4abdc88-b1ea-4db4-acb0-6ad858258132"
+    ],
+    [
+      "/dev/nvme0n1p47",
+      "9435ff76-211e-4ede-81af-625cb4a06478",
+      "96da2561-d2e9-44dd-9d4f-0f210962793a"
+    ],
+    [
+      "/dev/nvme0n1p48",
+      "4461695c-a1e6-493d-a12a-fb3fa674174b",
+      "b4d3a66b-4017-4397-af94-cb1895b2c5c3"
+    ],
+    [
+      "/dev/nvme0n1p49",
+      "7357173c-7b43-491c-9db2-baca854a7edc",
+      "7f013fac-76b1-47ff-b4c1-594d367387d9"
+    ],
+    [
+      "/dev/nvme0n1p5",
+      "9934386e-15b3-47dc-a890-4f9fac748b22",
+      "6ea07414-db72-4aae-8936-aee2fd6c32c6"
+    ],
+    [
+      "/dev/nvme0n1p50",
+      "9abf5ea6-7727-4eaa-9fc3-0e6248570560",
+      "7f8dd2d3-2024-4e0c-b964-2f193825ad5b"
+    ],
+    [
+      "/dev/nvme0n1p51",
+      "55d163db-a845-4773-a535-354fe28f243a",
+      "ad5e8907-2eb9-433d-9f08-715bc7b9da50"
+    ],
+    [
+      "/dev/nvme0n1p52",
+      "8a53bed5-ac10-45aa-b036-b729e451b867",
+      "8fc3f804-a063-49b2-aa1e-d78fd3ef338d"
+    ],
+    [
+      "/dev/nvme0n1p53",
+      "33658b85-eae4-4910-893d-98648efe7501",
+      "49d33021-b05a-4412-8f74-8e8cbc7acaba"
+    ],
+    [
+      "/dev/nvme0n1p54",
+      "64d11650-a525-4676-b0aa-5b0a4c79da41",
+      "3cde5744-8d22-427e-85b0-0a0789956388"
+    ],
+    [
+      "/dev/nvme0n1p55",
+      "e09e681b-1645-4d47-80c3-98273b8285c1",
+      "5280452a-e254-4811-ac76-8522aee17ff6"
+    ],
+    [
+      "/dev/nvme0n1p56",
+      "882fac8c-fa94-4d6a-b30c-7e9228faa72f",
+      "2e1fd46f-9532-472c-a8a3-c0586d623428"
+    ],
+    [
+      "/dev/nvme0n1p57",
+      "4c7566a2-f7a3-4ee0-8840-57695c204742",
+      "f213e88a-95fc-44a2-b39d-d61ba6e0d879"
+    ],
+    [
+      "/dev/nvme0n1p58",
+      "2ce7fb3a-510b-4251-8955-096db7e39ece",
+      "4b45f974-2c5e-44fd-93d8-caf3eea362ff"
+    ],
+    [
+      "/dev/nvme0n1p59",
+      "612de18b-8e22-4418-b07c-863be6af049c",
+      "760074be-b828-46a6-8011-ce399a5e2625"
+    ],
+    [
+      "/dev/nvme0n1p6",
+      "8bf6dd4f-15a6-4db4-8b19-e590cec562b4",
+      "f3befc48-f8ec-4e57-a529-4a26ef7a1c53"
+    ],
+    [
+      "/dev/nvme0n1p60",
+      "8b3e6551-3758-4d15-a1bd-ad1a8016da80",
+      "0dc70b65-80b0-409d-bf7c-09b034fcf18c"
+    ],
+    [
+      "/dev/nvme0n1p61",
+      "2b670bd7-406f-49d1-8676-60f6a2996706",
+      "032cc028-785a-45f6-84ed-1d1fbb0fe03b"
+    ],
+    [
+      "/dev/nvme0n1p62",
+      "c267fd68-5598-48a5-9eec-29e1befcebf8",
+      "074450e2-61ab-40f6-895a-937833658e96"
+    ],
+    [
+      "/dev/nvme0n1p63",
+      "be143cac-8840-4091-9622-f27816fa38e6",
+      "89d24600-3587-4c5c-b3bb-23bc1237963d"
+    ],
+    [
+      "/dev/nvme0n1p64",
+      "abb6ec66-fa6d-4f9d-886d-5e32317206b7",
+      "1b07ab83-a9a5-4a31-ab22-d633b5f1cc02"
+    ],
+    [
+      "/dev/nvme0n1p65",
+      "980ce54e-21f9-4d25-8eb4-b8801561806e",
+      "d33d0bfd-938e-42ca-a070-1ee97f57111d"
+    ],
+    [
+      "/dev/nvme0n1p66",
+      "e68e39cc-7753-47e3-bcc6-ae385a1a3224",
+      "fb30b68b-17d8-4515-8598-9e8121b5c492"
+    ],
+    [
+      "/dev/nvme0n1p67",
+      "143eedc1-ad51-4d09-8f4d-256563f95522",
+      "61c52be2-5dfe-4a4e-975d-cabbd43e4a94"
+    ],
+    [
+      "/dev/nvme0n1p68",
+      "54fff42c-e14a-4f95-a65c-a8d56b0aaa9f",
+      "5c070132-2280-43fe-b95f-fba50cf18135"
+    ],
+    [
+      "/dev/nvme0n1p69",
+      "eb6ee150-adac-4824-863f-0708db22954a",
+      "dba830d4-60d8-4140-916e-0957db8a589c"
+    ],
+    [
+      "/dev/nvme0n1p7",
+      "bd9af127-6ebf-47d5-9747-17db18690e9f",
+      "a820b72b-41ca-442a-a0b7-4090656d0b03"
+    ],
+    [
+      "/dev/nvme0n1p70",
+      "a7a73111-9c2e-4944-8bda-e6e5a6df489f",
+      "5bc0ebc7-cc98-4b9b-a608-3ed37b75a43b"
+    ],
+    [
+      "/dev/nvme0n1p71",
+      "889ceb8c-9a74-4e79-bde0-c252508d25ee",
+      "1cbc70f6-4c2a-483d-9bb1-b185a3d2277a"
+    ],
+    [
+      "/dev/nvme0n1p72",
+      "bd2cd86a-856c-4c8f-bce7-39b027fe75c3",
+      "67aa9ece-7aa1-4742-a91a-d2db205ace21"
+    ],
+    [
+      "/dev/nvme0n1p73",
+      "3ac33a5c-b79b-4cbb-9cdc-5abd99da142f",
+      "c6d8424e-3a66-4bed-a2c4-53ed8446cdc6"
+    ],
+    [
+      "/dev/nvme0n1p74",
+      "c193d201-13e3-43e4-89ee-28d8b94f8de2",
+      "eb1a5648-7c8d-463e-95bc-59f8e16bcacf"
+    ],
+    [
+      "/dev/nvme0n1p75",
+      "de8d913c-2373-4b75-898f-a557a29415e1",
+      "de9ad01c-2ac9-40cc-a5fe-0a19ed5e4941"
+    ],
+    [
+      "/dev/nvme0n1p76",
+      "9fae1812-fbd6-4222-a012-c75ba1f35b68",
+      "2b7d023a-2698-4c52-a582-5009cd8ce263"
+    ],
+    [
+      "/dev/nvme0n1p77",
+      "bde47e77-f040-4d78-bcfa-709cfe6d39d6",
+      "802300f9-c43e-4aa6-b2ce-97139b1ba487"
+    ],
+    [
+      "/dev/nvme0n1p78",
+      "9a8b9f21-ae93-488b-a729-5e4c5b95c7dd",
+      "f16505bc-6a87-49b1-9efa-275ad66198f5"
+    ],
+    [
+      "/dev/nvme0n1p79",
+      "090bc396-77a0-406b-8399-4a03e2ec98e5",
+      "b54c872e-893a-4f9a-aad5-8eee1e6f6562"
+    ],
+    [
+      "/dev/nvme0n1p8",
+      "b2d739b3-141f-4dfe-8671-9d3c82d66855",
+      "f75852b4-832f-4b14-a653-8b9dfcb3b271"
+    ],
+    [
+      "/dev/nvme0n1p80",
+      "0b5af31b-0373-42ed-a514-670f3e4905c6",
+      "4b4d4fdf-7fe5-41be-963a-b594ccbd6fa7"
+    ],
+    [
+      "/dev/nvme0n1p81",
+      "ed695aec-85c4-4f00-9d62-772f66dbe5bc",
+      "bf90ed87-6213-4f02-98a9-fe93283acd59"
+    ],
+    [
+      "/dev/nvme0n1p82",
+      "6699e4a3-b2f4-4a98-9dca-3a4a8cedd667",
+      "65d0c26c-0988-47cf-a7d4-15f71b96b4c6"
+    ],
+    [
+      "/dev/nvme0n1p83",
+      "3b5401e3-4284-494f-96e3-e4934744ac42",
+      "43d8841f-29eb-4a2c-aa69-9d54a3251647"
+    ],
+    [
+      "/dev/nvme0n1p84",
+      "97a67ef7-98af-42de-b883-2366fc1a4656",
+      "e6f559f1-a985-4bdd-8fee-1e216073e713"
+    ],
+    [
+      "/dev/nvme0n1p85",
+      "4da6f95e-9b44-4f65-a2c6-7e79424a0be7",
+      "9cd35410-0fc7-437e-8f05-0a2be1c9fdd4"
+    ],
+    [
+      "/dev/nvme0n1p86",
+      "f2a58974-9dd5-467f-9d1e-e4e111274ae7",
+      "45b68eb2-c8ff-4fa5-9b42-84e25026c21d"
+    ],
+    [
+      "/dev/nvme0n1p87",
+      "ebb8e19b-eee4-4c4e-83c4-29fc13f601b9",
+      "322f0218-7463-47d4-a9a9-9a2b076067aa"
+    ],
+    [
+      "/dev/nvme0n1p88",
+      "8c477041-df0d-46ba-ab82-6b1ffda03e56",
+      "94dac124-d665-4597-a473-90036719b16f"
+    ],
+    [
+      "/dev/nvme0n1p89",
+      "cb2f0bf0-eb06-4978-b647-9905b5c8052f",
+      "d8cda71f-08ca-41d1-803d-6d46f7ba6bc3"
+    ],
+    [
+      "/dev/nvme0n1p9",
+      "ddb554b1-6a86-4bd4-b13b-a8fc02cc3cdc",
+      "4c7b2514-65c7-4f81-9614-d3d8282b5a4b"
+    ],
+    [
+      "/dev/nvme0n1p90",
+      "adb03c5e-77ad-4a68-8f46-51328bd60862",
+      "47f7d267-c5a5-479b-8e79-ac43e406fb79"
+    ],
+    [
+      "/dev/nvme0n1p91",
+      "aa393b50-3cbc-43ed-b107-8a1cb8800a41",
+      "232f2caf-0db1-4e23-89cd-4f8f6d7601a5"
+    ],
+    [
+      "/dev/nvme0n1p92",
+      "6769a04e-025a-4e10-b17a-ed4f9cc5aeac",
+      "5696a7ed-6358-41e3-bc43-fb694d8e009b"
+    ],
+    [
+      "/dev/nvme0n1p93",
+      "73e0a425-8824-41c7-b4ae-57abcda2cb7b",
+      "2e0ebbd4-5320-4fb7-bacd-907952247079"
+    ],
+    [
+      "/dev/nvme0n1p94",
+      "49ad7b7b-7707-483c-8a00-91cb5bec8d41",
+      "8c50d551-4b5b-4e87-b3ad-6ea08fb62c59"
+    ],
+    [
+      "/dev/nvme0n1p95",
+      "f62e3921-fee1-4f7d-83bb-098076703bc1",
+      "b7f63e4a-e632-4809-b1b7-951d7441e832"
+    ],
+    [
+      "/dev/nvme0n1p96",
+      "b1b71bc8-2745-4766-b592-b6d00eed9342",
+      "36952777-c519-44c2-81e9-56c4f87d32ee"
+    ],
+    [
+      "/dev/nvme0n1p97",
+      "bf419a15-507c-4b3c-9fe9-135ca0991fa8",
+      "1ca4965e-49d1-4cd8-8545-16791a2a26f5"
+    ],
+    [
+      "/dev/nvme0n1p98",
+      "d10354e8-4bda-471b-b355-2564f5740373",
+      "0720612a-752d-4b9e-95cf-d35df1d5b346"
+    ],
+    [
+      "/dev/nvme0n1p99",
+      "5847f2bf-e691-4e12-9178-1c4800ba9d23",
+      "7546516c-700a-4096-a044-0885b78c0928"
+    ]
+  ],
+  "configurationProof": "b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "sshPort": 26672,
+  "webPort": 26680
+}

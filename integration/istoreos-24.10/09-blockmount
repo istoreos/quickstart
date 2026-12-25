@@ -1,0 +1,7 @@
+# quickstart-hotplug-port-v4: firmware-owned port mount policy.
+[ "$ACTION" = add ] || return 0
+[ "`uci -q get fstab.@global[0].port_mount`" = "1" ] || return 0
+case "$DEVNAME" in
+    dm-*|loop*) /usr/libexec/block-hotplug-policy port ;;
+    *) /usr/libexec/blockmount.sh ;;
+esac

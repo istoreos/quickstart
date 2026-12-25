@@ -1,0 +1,40 @@
+{
+  "checks": [
+    "1440-light:blank disk offers initialization",
+    "1440-light:blank disk reaches in-memory partition plan",
+    "1440-light:no horizontal overflow",
+    "1440-light:draft exit requires explicit discard",
+    "1440-light:discard returns to disk list without apply",
+    "390-dark:blank disk offers initialization",
+    "390-dark:blank disk reaches in-memory partition plan",
+    "390-dark:no horizontal overflow",
+    "390-dark:draft exit requires explicit discard",
+    "390-dark:discard returns to disk list without apply"
+  ],
+  "blocked": [],
+  "errors": [],
+  "cases": [
+    {
+      "tag": "1440-light",
+      "stage": "editor",
+      "text": "硬盘分区调整\nSDA · 16 GiB\n×\nQEMU HARDDISK\n稳定身份已核实\n当前布局 原有分区保留，展开查看\n安排分区\n\n所选连续范围 16 GiB · 原有未分配空间\n\n普通分区\n按用途规划\n新建分区数量\n−\n1\n＋\n调整后预览 尚未应用\n新分区 1（预计）\n15.99 GiB\n已选中\n⋮\n\n对齐及小空间保留 6 MiB，不并入新分区。\n\n移除草稿后自动向前排列，容量不变，剩余空间留在末尾。保留分区和系统区不移动。\n\n新分区 1（预计） · 普通文件\n15.99 GiB\n移除\n\n普通文件 · EXT4\n\n容量 15.99 GiB\n一半\n使用全部\n\n本次 15.99 GiB · 此范围剩余 0 MiB\n\n高级设置\n\n创建并格式化为 EXT4，保持未挂载；完成后可快速挂载。\n\n待应用 1 项修改\n返回硬盘列表\n撤销上一步\n核对方案"
+    },
+    {
+      "tag": "1440-light",
+      "disk": "/dev/sda",
+      "range": "range:0c8465a5d1c102697fba86edee7bfea9",
+      "bytes": "17171480576"
+    },
+    {
+      "tag": "390-dark",
+      "stage": "editor",
+      "text": "硬盘分区调整\nSDA · 16 GiB\n×\nQEMU HARDDISK\n稳定身份已核实\n当前布局 原有分区保留，展开查看\n安排分区\n\n所选连续范围 16 GiB · 原有未分配空间\n\n普通分区\n按用途规划\n新建分区数量\n−\n1\n＋\n调整后预览 尚未应用\n新分区 1（预计）\n15.99 GiB\n已选中\n⋮\n\n对齐及小空间保留 6 MiB，不并入新分区。\n\n移除草稿后自动向前排列，容量不变，剩余空间留在末尾。保留分区和系统区不移动。\n\n新分区 1（预计） · 普通文件\n15.99 GiB\n移除\n\n普通文件 · EXT4\n\n容量 15.99 GiB\n一半\n使用全部\n\n本次 15.99 GiB · 此范围剩余 0 MiB\n\n高级设置\n\n创建并格式化为 EXT4，保持未挂载；完成后可快速挂载。\n\n待应用 1 项修改\n返回硬盘列表\n撤销上一步\n核对方案"
+    },
+    {
+      "tag": "390-dark",
+      "disk": "/dev/sda",
+      "range": "range:0c8465a5d1c102697fba86edee7bfea9",
+      "bytes": "17171480576"
+    }
+  ]
+}

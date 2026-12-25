@@ -1,0 +1,35 @@
+// PROPOSED INTERACTION ONLY. No production requests or durable task acceptance.
+const {chromium}=require('/config/playwright-runner/node_modules/playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const dir=process.env.OUTPUT_DIR||__dirname+'/round-1';fs.mkdirSync(dir,{recursive:true});
+(async()=>{
+ const report={scope:'design-only-pending-human-confirmation',checks:[],screens:[],errors:[],network:[],failures:[]};
+ const b=await chromium.launch({executablePath:'/config/.cache/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox']});
+ try{for(const width of [1440,390])for(const theme of ['light','dark'])for(const surface of ['home','storage']){
+  const tag=[surface,width,theme].join('-'),c=await b.newContext({viewport:{width,height:width===390?780:900},isMobile:width===390,hasTouch:width===390,locale:'zh-CN'});
+  await c.addInitScript(t=>localStorage.setItem('quickstart.theme.preference',t),theme);
+  await c.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname!=='127.0.0.1'||u.port!=='5180'||u.pathname.startsWith('/cgi-bin/')){report.network.push(u.origin+u.pathname);return route.abort()}return route.continue()});
+  const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>report.errors.push(tag+' '+e.message));
+  const body=()=>p.locator('[data-sandbox-prototype]'),dialog=()=>p.getByRole('dialog').filter({has:body()}),foot=()=>dialog().locator('footer').last();
+  const check=(n,v)=>{assert.ok(v,n);report.checks.push(tag+' '+n)},click=async n=>foot().getByRole('button',{name:n,exact:true}).click();
+  const go=async phase=>{const scene='sandbox-restore-'+phase;await p.goto('http://127.0.0.1:5180'+(surface==='home'?'/?sandbox-demo=1&presentation=1&pool-scene=':'/storage?tab=pools&review=pools&business=sandbox&presentation=1&pool-scene=')+scene,{waitUntil:'networkidle'});await body().waitFor();await p.evaluate(()=>document.fonts.ready)};
+  const shot=async n=>{const file=tag+'-'+n+'.png';await p.screenshot({path:dir+'/'+file,animations:'disabled'});report.screens.push(file);check(n+' single dialog',await p.getByRole('dialog').count()===1);check(n+' no horizontal overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));check(n+' visible footer',await foot().evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight+1));check(n+' no title overlap',await dialog().evaluate(d=>{const h=d.querySelector('.network-dialog-header,.sc-drawer>header')||d.querySelector('header'),b=d.querySelector('.ssb-modal-body,.sc-body');return !h||!b||h.getBoundingClientRect().bottom<=b.getBoundingClientRect().top+1}))};
+  try{for(const phase of ['unknown','interrupted','cleanup']){
+    await go(phase);const text=await body().innerText();check(phase+' no unsafe enable or restore primary',await foot().getByRole('button',{name:'查询原恢复任务',exact:true}).isEnabled()&&await foot().getByRole('button',{name:/继续开启|重新开启|并重启/}).count()===0);
+    check(phase+' original source and selected volume visible',text.includes('我的沙箱')&&text.includes('安装软件前'));
+    const rows=body().locator('.ssb-point');check(phase+' first five point rows',await rows.count()===5);check(phase+' writes disabled',await rows.locator('button:enabled').count()===0);
+    await rows.first().evaluate(e=>e.dataset.stableProbe='same');await click('查询原恢复任务');check(phase+' query preserves row DOM',await rows.first().getAttribute('data-stable-probe')==='same');
+    await body().getByText('原任务与核对记录',{exact:true}).click();check(phase+' original task only and zero cleanup writes',(await body().innerText()).includes('DEMO-RESTORE-88')&&(await body().innerText()).includes('查询次数：1 · 清理次数：0'));
+    await body().getByRole('button',{name:'显示更多',exact:true}).click();check(phase+' all sibling records remain',await rows.count()===7);
+    const scroller=body().locator('xpath=ancestor::*[contains(@class,"sc-body") or contains(@class,"ssb-modal-body")][1]');await scroller.hover();await p.mouse.wheel(0,500);await p.waitForTimeout(120);check(phase+' native body scroll',await scroller.evaluate(e=>e.scrollTop>0));await scroller.evaluate(e=>e.scrollTop=0);await shot(phase);
+    if(phase==='unknown'){check('unknown is not claimed failed',text.includes('受理结果未知不代表失败')&&!text.includes('基础系统运行'));await p.reload({waitUntil:'networkidle'});await body().getByText('原任务与核对记录',{exact:true}).click();check('reload fixture retains same original binding',(await body().innerText()).includes('DEMO-RESTORE-88')&&await foot().getByRole('button',{name:'查询原恢复任务',exact:true}).isEnabled())}
+    if(phase==='interrupted')check('interrupted preserves source without booting partial root',text.includes('基础系统启动')&&text.includes('不自动回滚')&&text.includes('暂不能启用此卷'));
+    if(phase==='cleanup'){
+      check('restore success separate from cleanup failure',text.includes('系统已恢复并核实')&&text.includes('所选恢复点清理未完成'));
+      await body().getByRole('button',{name:'清理所选恢复点',exact:true}).click();check('cleanup confirmation has no restore/reboot action',(await body().innerText()).includes('不会再次恢复或重启')&&await foot().getByRole('button',{name:'确认清理',exact:true}).isEnabled());await shot('cleanup-confirm');await click('返回');check('cleanup back restores focus',await body().getByRole('button',{name:'清理所选恢复点',exact:true}).evaluate(e=>document.activeElement===e));await body().getByText('原任务与核对记录',{exact:true}).click();check('back makes zero cleanup writes',(await body().innerText()).includes('清理次数：0'));
+      await body().getByRole('button',{name:'清理所选恢复点',exact:true}).click();await click('确认清理');await body().getByText('所选恢复点已清理，历史保留。没有再次恢复或重启，其他恢复点保持原状。',{exact:true}).waitFor();check('selected consumed history preserved',(await rows.first().innerText()).includes('已用于恢复 · 历史保留'));check('other points still usable',await rows.nth(1).getByRole('button',{name:'恢复',exact:true}).isEnabled());check('cleanup completes without repeated primary',await foot().getByRole('button',{name:'创建恢复点',exact:true}).isEnabled()&&await body().getByRole('button',{name:'清理所选恢复点',exact:true}).count()===0);await shot('cleanup-done');
+    }
+    await click('返回');check(phase+' close unlocks document',await body().count()===0&&await p.evaluate(()=>document.body.style.overflow!=='hidden'));
+  }}catch(e){report.failures.push({tag,error:e.message});await p.screenshot({path:dir+'/'+tag+'-failure.png'}).catch(()=>{});fs.writeFileSync(dir+'/'+tag+'-failure.txt',await p.locator('body').innerText().catch(()=>''))}finally{await c.close()}
+ }}finally{await b.close();report.status=report.failures.length||report.errors.length||report.network.length?'failed':'passed-design-only';fs.writeFileSync(dir+'/review.json',JSON.stringify(report,null,2));console.log(JSON.stringify({status:report.status,checks:report.checks.length,screens:report.screens.length,failures:report.failures,errors:report.errors,network:report.network}));if(report.status==='failed')process.exitCode=1}
+})().catch(e=>{console.error(e);process.exitCode=1});

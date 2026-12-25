@@ -1,0 +1,8 @@
+{
+  "redCommand": "go -C backend test ./service -run ^TestSmartHotplugVirtualEventsDoNotAcquireStorageWriter$ -count=1",
+  "redResult": "FAIL: dm-29 virtual event would run a full SMART reload under the global writer lease",
+  "liveBefore": "flock -n /etc/quickstart/storage/tasks/writer.lock true: exit 1; holder quickstart blockChange, DEVNAME=dm-29 ACTION=add SUBSYSTEM=block",
+  "liveAfter": "same probe exit 0, production external raw API lifecycle passed",
+  "fix": "skip only dm/loop block events before acquiring the SMART storage lease; physical/manual paths retained",
+  "debugInstrumentationAdded": false
+}

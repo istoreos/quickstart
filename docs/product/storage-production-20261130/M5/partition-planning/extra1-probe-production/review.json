@@ -1,0 +1,29 @@
+{
+  "status": "stopped-preserve-owned-probe-and-original-task",
+  "checks": [
+    "existing mounted probe neighbor remains outside explicit replacement range",
+    "reviewed two operations retain two neighbors and bind original UUID"
+  ],
+  "layoutApplyCount": 1,
+  "rebootRequests": 0,
+  "key": "m5-extra1-probe-replace-3",
+  "taskId": "911b4930dd9e341704aaf1e819073fe7cd423391d0e80ab89d82a92f25015aca",
+  "plannedFSUUID": "b689ce11-0f5e-4d6f-8e0d-e32bfda6a781",
+  "task": {
+    "id": "911b4930dd9e341704aaf1e819073fe7cd423391d0e80ab89d82a92f25015aca",
+    "state": "failed",
+    "error": "执行失败；已完成步骤不会自动回滚",
+    "steps": [
+      {
+        "name": "应用已确认的整份硬盘调整方案",
+        "state": "failed",
+        "error": "KERNEL_RANGE_UNKNOWN: 内核分区起止位置尚未核实"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "not-run"
+      }
+    ]
+  },
+  "error": "original production replacement task succeeds without early-hook scope change"
+}

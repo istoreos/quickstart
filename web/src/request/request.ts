@@ -16,6 +16,12 @@ const Request = <T>(url: string, data: RequestInit) => {
   if (!["GET", "HEAD", "OPTIONS"].includes((data.method || "GET").toUpperCase())) {
     const headers = new Headers(data.headers);
     if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+    // uhttpd CGI exports Authorization, but drops custom HTTP headers. Carry
+    // only RAID request metadata; authentication still uses the root cookie.
+    const key = headers.get("Idempotency-Key"), ticket = headers.get("X-Storage-Confirmation");
+    if (url.startsWith("/raid/") && /^[a-f0-9]{32}$/.test(key || "") && /^[a-f0-9]{64}$/.test(ticket || "") && !headers.has("Authorization")) {
+      headers.set("Authorization", `QuickStart-Storage ${key}.${ticket}`);
+    }
     data = { ...data, headers };
   }
   if (url.indexOf("//") == -1) url = `${baseURL}${url}`;
@@ -51,6 +57,11 @@ export const DdnstoDraft = {
   save(draft: string, expectedDraft: string) { return Request<null>("/quickstart/set/", { method: "POST", body: JSON.stringify({key: "ddnsto_draft", type: "option", values: [draft], expectedDraft}) }); },
 };
 export const Network = {
+  InterfaceStatus: {
+    GET() {
+      return Request<NetworkInterfaceStatusResult>("/network/interface/status/", { method: "GET" });
+    },
+  },
   Statistics: {
     //网速统计
     GET() {
@@ -355,6 +366,27 @@ export const Nas = {
   },
 };
 export const Share = {
+	QuickSetup: {
+		POST(data: ShareQuickSetupRequest) {
+			return Request<null>("/share/quick-setup/", {
+				method: "POST",
+				headers: { "Content-Type": "application/json;charset=utf-8" },
+				body: JSON.stringify(data),
+			});
+		},
+	},
+	Runtime: {
+		GET() {
+			return Request<ShareRuntimeResponse>("/share/runtime/", { method: "GET" });
+		},
+		POST(data: ShareRuntimeConfig) {
+			return Request<null>("/share/runtime/", {
+				method: "POST",
+				headers: { "Content-Type": "application/json;charset=utf-8" },
+				body: JSON.stringify(data),
+			});
+		},
+	},
   User: {
     List: {
       GET() {
@@ -377,6 +409,17 @@ export const Share = {
     Update: {
       POST(data: ShareUserCreateRequest) {
         return Request<null>("/share/user/update/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json;charset=utf-8",
+          },
+          body: JSON.stringify(data),
+        });
+      },
+    },
+    Delete: {
+      POST(data: ShareUserDeleteRequest) {
+        return Request<null>("/share/user/delete/", {
           method: "POST",
           headers: {
             "Content-Type": "application/json;charset=utf-8",
@@ -408,6 +451,17 @@ export const Share = {
     Update: {
       POST(data: ShareServiceCreateRequest) {
         return Request<null>("/share/service/update/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json;charset=utf-8",
+          },
+          body: JSON.stringify(data),
+        });
+      },
+    },
+    Delete: {
+      POST(data: ShareServicDeleteRequest) {
+        return Request<null>("/share/service/delete/", {
           method: "POST",
           headers: {
             "Content-Type": "application/json;charset=utf-8",
@@ -757,11 +811,12 @@ export const Raid = {
   //raid相关接口
   Create: {
     //创建raid
-    POST(data: { level: string; devicePaths: string[] }) {
+    POST(data: { level: string; devicePaths: string[] }, headers?: Record<string, string>) {
       return Request<null>("/raid/create/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json;charset=utf-8",
+          ...headers,
         },
         body: JSON.stringify(data),
       });
@@ -769,11 +824,12 @@ export const Raid = {
   },
   Delete: {
     //删除raid
-    POST(data: { path: string; mountPath?: string; members: string[] }) {
+    POST(data: { path: string; mountPath?: string; members: string[] }, headers?: Record<string, string>) {
       return Request<null>("/raid/delete/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json;charset=utf-8",
+          ...headers,
         },
         body: JSON.stringify(data),
       });
@@ -781,11 +837,12 @@ export const Raid = {
   },
   Add: {
     //扩充raid成员，新加入盘，并且直接投入使用
-    POST(data: { path: string; memberPath: string }) {
+    POST(data: { path: string; memberPath: string; checkRaidPartition?: boolean }, headers?: Record<string, string>) {
       return Request<null>("/raid/add/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json;charset=utf-8",
+          ...headers,
         },
         body: JSON.stringify(data),
       });
@@ -793,11 +850,12 @@ export const Raid = {
   },
   Remove: {
     //删除raid成员
-    POST(data: { path: string; memberPath: string }) {
+    POST(data: { path: string; memberPath: string; checkRaidPartition?: boolean }, headers?: Record<string, string>) {
       return Request<null>("/raid/remove/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json;charset=utf-8",
+          ...headers,
         },
         body: JSON.stringify(data),
       });
@@ -805,11 +863,12 @@ export const Raid = {
   },
   Recover: {
     //恢复raid成员，如果raid的成员盘满足最低数量，新增的盘则为预备盘
-    POST(data: { path: string; memberPath: string }) {
+    POST(data: { path: string; memberPath: string; checkRaidPartition?: boolean }, headers?: Record<string, string>) {
       return Request<null>("/raid/recover/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json;charset=utf-8",
+          ...headers,
         },
         body: JSON.stringify(data),
       });
@@ -845,9 +904,10 @@ export const Raid = {
   },
   Autofix: {
     //扫描恢复raid
-    POST() {
+    POST(headers?: Record<string, string>) {
       return Request<unknown>("/raid/autofix/", {
         method: "POST",
+        headers,
       });
     },
   },

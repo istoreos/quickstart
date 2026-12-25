@@ -1,0 +1,19 @@
+15 25 8:2 / /rom ro,relatime - squashfs /dev/root ro,errors=continue
+16 25 0:16 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw
+17 25 0:17 / /sys rw,nosuid,nodev,noexec,relatime - sysfs sysfs rw
+18 17 0:18 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup2 rw,nsdelegate
+21 25 0:21 / /tmp rw,nosuid,nodev,noatime - tmpfs tmpfs rw
+22 25 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw
+25 1 0:22 / / rw,noatime - overlay overlayfs:/overlay rw,lowerdir=/,upperdir=/overlay/upper,workdir=/overlay/work,redirect_dir=nofollow,uuid=on,xino=off
+26 25 0:25 / /mnt rw,relatime shared:1 - tmpfs tmpfs rw,size=4096k
+27 25 8:1 / /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+28 27 8:1 /boot /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+20 25 0:20 / /dev rw,nosuid,noexec,noatime - tmpfs tmpfs rw,size=512k,mode=755
+29 20 0:26 / /dev/pts rw,nosuid,noexec,noatime - devpts devpts rw,mode=600,ptmxmode=000
+19 17 0:5 / /sys/kernel/debug rw,nosuid,nodev,noexec,noatime - debugfs debugfs rw
+30 17 0:19 / /sys/fs/bpf rw,nosuid,nodev,noexec,noatime - bpf bpffs rw,mode=700
+32 21 0:31 / /tmp/lib/lxcfs rw,nosuid,nodev,relatime - fuse.lxcfs lxcfs rw,user_id=0,group_id=0,allow_other
+34 16 0:36 / /proc/fs/nfsd rw,relatime - nfsd nfsd rw
+35 22 8:3 /upper/opt/docker /overlay/upper/opt/docker rw,relatime shared:2 - ext4 /dev/sda3 rw
+36 21 0:21 /run/netns /tmp/run/netns rw,nosuid,nodev,noatime shared:3 - tmpfs tmpfs rw
+37 36 0:4 net:[4026532317] /tmp/run/netns/dhns rw shared:4 - nsfs nsfs rw

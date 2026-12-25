@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "boot": "c314b144-f2e3-4fcf-ac96-df266564d191",
+  "productionPlanAcceptance": false,
+  "checks": [
+    "native owner create completed once",
+    "one durable root point with original owner binding",
+    "freeze released and filesystem consistency confirmed",
+    "root scope excludes independent data",
+    "actual root, boot and filesystem UUID unchanged",
+    "original root sentinel and mode preserved",
+    "signed production task history unchanged",
+    "point control remains on physical base",
+    "public recovery actions remain closed pending later gates"
+  ],
+  "phases": [
+    {
+      "seconds": 18.909,
+      "records": [
+        [
+          "59c05fc474a7dd734110e44caade4adc",
+          "preparing",
+          "held",
+          ""
+        ]
+      ]
+    },
+    {
+      "seconds": 35.099,
+      "records": [
+        [
+          "59c05fc474a7dd734110e44caade4adc",
+          "available",
+          "released",
+          "lMpjjn-KmSm-4AE0-LviE-icOX-OWB8-yKE8BX"
+        ]
+      ]
+    }
+  ],
+  "artifacts": {
+    "guard": "cf300e66dd52d745f24af34f10d01aac8ee2c16be486a2caa3d58f85304ea11f",
+    "lab": "45f328ca222d6e65bac4568d02ff9a8d78b65b17a90f94101b1beb8aa16d41b1"
+  },
+  "workerPid": 26668,
+  "journal": {
+    "version": 1,
+    "records": [
+      {
+        "point": {
+          "id": "59c05fc474a7dd734110e44caade4adc",
+          "sourceId": "419e0beb65c70cd1f323772d",
+          "owner": "system",
+          "name": "F1b 根快照",
+          "state": "available",
+          "consistency": "filesystem",
+          "scope": "root_overlay",
+          "createdAt": "2026-12-01T00:16:46.914418239Z"
+        },
+        "pool": {
+          "id": "ed3af2340cc54e4afc35af05",
+          "source": {
+            "key": "serial:QS-M4E-ROOT-20261130",
+            "bytes": "8589934592",
+            "sector": "512"
+          },
+          "tag": "quickstart.ed3af2340cc54e4afc35af05",
+          "vgName": "qs_ed3af2340cc54e4afc35af05",
+          "poolName": "apps",
+          "pvUUID": "y0xPi0-W0kp-rocH-z6R1-BLQn-DLD0-tjTjq2",
+          "vgUUID": "3jcQW4-eN10-YgaM-hy5H-ekGg-lg0g-cKorzX",
+          "poolUUID": "uqAfK5-Ry5C-UpY3-9JZa-QTqc-Kv9P-TpyJro",
+          "state": "ready"
+        },
+        "volume": {
+          "id": "419e0beb65c70cd1f323772d",
+          "state": "ready",
+          "reservationBytes": "4294967296",
+          "uuid": "1Cdxaq-otNg-GPDy-kMbp-pfEo-av2S-ZvTvk3",
+          "poolId": "ed3af2340cc54e4afc35af05",
+          "name": "vol_419e0beb65c70cd1f323772d",
+          "purpose": "generic",
+          "fsUUID": "6ae799ce-0133-4061-8f20-a7b9433762e4",
+          "initialization": "raw"
+        },
+        "snapshotUuid": "lMpjjn-KmSm-4AE0-LviE-icOX-OWB8-yKE8BX",
+        "taskKey": "qs-m4f-root-point-create-r1",
+        "freezeState": "released",
+        "freezeMethod": "lvm",
+        "freezeBootId": "c314b144-f2e3-4fcf-ac96-df266564d191",
+        "freezeMount": "/ext_overlay",
+        "freezeDevice": "253:4",
+        "freezeInode": "2",
+        "root": {
+          "taskId": "880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be",
+          "base": {
+            "version": 1,
+            "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+            "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+            "digest": "ec1c059d662a7083a69a02701d01f57d7559ae4bee008f31241452ba2e3aacba",
+            "objects": 739,
+            "bytes": "201186705"
+          }
+        }
+      }
+    ]
+  },
+  "outcome": {
+    "acceptedPointId": "59c05fc474a7dd734110e44caade4adc",
+    "kind": "root-point-native-owner-probe",
+    "productionPlanAcceptance": false,
+    "result": {
+      "point": {
+        "id": "59c05fc474a7dd734110e44caade4adc",
+        "sourceId": "419e0beb65c70cd1f323772d",
+        "owner": "system",
+        "name": "F1b 根快照",
+        "state": "available",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T00:16:46.914418239Z"
+      }
+    },
+    "status": "passed"
+  },
+  "seconds": 36.896
+}

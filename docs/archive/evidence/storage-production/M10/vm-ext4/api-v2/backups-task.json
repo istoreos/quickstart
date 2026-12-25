@@ -1,0 +1,4230 @@
+{
+  "id": "c7ddfa4d36e4e1f6ca66aea1bd18741102cc27ab7c0e72edb63af9dafb9e080a",
+  "digest": "ecf43f50cac571c013a489f81a6c2727af64dae3e414b624a6993273280e49bf",
+  "plan": {
+    "request": {
+      "action": "backup-create",
+      "targets": [
+        {
+          "id": "partition:2e90caf696f2d4de7e7aa295b6183837",
+          "mode": "maintain"
+        },
+        {
+          "id": "filesystem:ec641dd30ba5448497df299573b94534",
+          "mode": "use"
+        },
+        {
+          "id": "filesystem:969767b246ab41a70d24a72841425e1a",
+          "mode": "use"
+        }
+      ],
+      "capabilities": null,
+      "parameters": {
+        "source": {
+          "owner": "lighthost",
+          "id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+          "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+          "name": "QuickStart M10 single GPT EXT4 VM fixture",
+          "kind": "virtual_machine",
+          "generation": 2,
+          "consistency": "stopped",
+          "coverage": [
+            "单盘 VM 恢复点中已识别的单个 EXT4 文件系统；执行时再次核对"
+          ],
+          "exclusions": [
+            "EFI/BIOS/swap、非 EXT4、加密、来宾 LVM/RAID、多磁盘、多数据文件系统、外部挂载和根卷外配置"
+          ]
+        },
+        "point": {
+          "id": "01a207cc-9f6c-76a8-babe-c84357c88336",
+          "sourceId": "01a207c7-9f60-7b12-8949-49ba7829090d",
+          "owner": "lighthost",
+          "name": "QuickStart M10 single GPT EXT4 snapshot",
+          "state": "available",
+          "consistency": "stopped",
+          "scope": "legacy_root_config",
+          "createdAt": "2026-11-23T09:46:20.396276207Z"
+        },
+        "workspace": {
+          "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+          "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+          "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+          "ancestry": [
+            "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+            "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+          ],
+          "mountPoint": "/mnt/quickstart-m07-3d0a",
+          "mountRoot": "/",
+          "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-workspace-1",
+          "filesystemBytes": "4292870144",
+          "inode": "39"
+        },
+        "repository": {
+          "resourceId": "filesystem:969767b246ab41a70d24a72841425e1a",
+          "identity": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+          "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+          "ancestry": [
+            "disk:023c36d69b61ce40746d44dc807e0541|test-image:258e593a8523de5c853704ac0c1dadb5",
+            "filesystem:969767b246ab41a70d24a72841425e1a|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "partition:a2331a2bd417768d88a3b794667a44d9|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2"
+          ],
+          "mountPoint": "/mnt/m05-3d0a-purpose-free-4k",
+          "mountRoot": "/",
+          "path": "/mnt/m05-3d0a-purpose-free-4k/m10-3d0a-api-repo-vm-v2",
+          "filesystemBytes": "67108864",
+          "inode": "138"
+        },
+        "roots": [
+          "data"
+        ],
+        "initialize": true,
+        "guestPolicy": "single-disk-ext4-v1"
+      }
+    },
+    "check": {
+      "fingerprint": "38d2cc88d86648ba606ddc1e69909e7e3be34a997a9b744276a5aac5e5cc4462",
+      "lockKeys": [
+        "disk:023c36d69b61ce40746d44dc807e0541",
+        "disk:896589e32caca3f77eab46b853cfb729",
+        "disk:e1239f9147791e9c4e00c9e5aa90dd35",
+        "filesystem:969767b246ab41a70d24a72841425e1a",
+        "filesystem:ec641dd30ba5448497df299573b94534",
+        "partition:2e90caf696f2d4de7e7aa295b6183837",
+        "partition:a2331a2bd417768d88a3b794667a44d9",
+        "partition:c318eead79e70fc3afce4d25054769be"
+      ],
+      "resources": [
+        {
+          "id": "partition:2e90caf696f2d4de7e7aa295b6183837",
+          "kind": "partition",
+          "name": "loop37p2",
+          "parents": [
+            "disk:896589e32caca3f77eab46b853cfb729"
+          ],
+          "owner": "incus",
+          "currentPath": "/dev/loop37p2",
+          "identity": {
+            "key": "disk:896589e32caca3f77eab46b853cfb729:7fec1bfb-a041-46eb-ae4e-8c6a9dc9a701",
+            "reliable": true,
+            "uuid": "7fec1bfb-a041-46eb-ae4e-8c6a9dc9a701"
+          },
+          "revision": "2e7f61e0e5f28806a115f27fd50b70da",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "2147483648",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk",
+            "sampledAt": "2026-11-23T10:01:02.086117073Z"
+          },
+          "extent": {
+            "startSector": "1050624",
+            "lengthSectors": "4194304",
+            "logicalSectorBytes": "512"
+          },
+          "consumers": [
+            {
+              "id": "signature",
+              "purpose": "已有 LVM2_member 结构，未获准接管"
+            },
+            {
+              "id": "holder:dm-3",
+              "purpose": "块设备被 dm-3 使用"
+            },
+            {
+              "id": "holder:dm-4",
+              "purpose": "块设备被 dm-4 使用"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "LVM2_member",
+          "mounts": [],
+          "details": {
+            "blockType": "part",
+            "filesystemUUID": "ul2Rdc-RaRX-vynT-ake3-HkMl-scKH-E7gTjh",
+            "holdersState": "fresh",
+            "kernelLength512": "4194304",
+            "kernelName": "loop37p2",
+            "kernelRangeState": "fresh",
+            "kernelStart512": "1050624",
+            "logicalSectorBytes": "512",
+            "majorMinor": "259:49",
+            "mountState": "fresh",
+            "partitionNumber": "2",
+            "pvUUID": "ul2Rdc-RaRX-vynT-ake3-HkMl-scKH-E7gTjh",
+            "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+          }
+        },
+        {
+          "id": "filesystem:ec641dd30ba5448497df299573b94534",
+          "kind": "filesystem",
+          "name": "ext4",
+          "parents": [
+            "partition:c318eead79e70fc3afce4d25054769be"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/loop36p1",
+          "identity": {
+            "key": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "reliable": true,
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175"
+          },
+          "revision": "bbf19d3d695d9a106e80af142ed91ba2",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "4292870144",
+            "filesystemBytes": "4292870144",
+            "usedBytes": "423542784",
+            "availableBytes": "3486617600",
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk+ext4-superblock",
+            "sampledAt": "2026-11-23T10:01:02.086117073Z"
+          },
+          "extent": null,
+          "consumers": [
+            {
+              "id": "mount:/mnt/quickstart-m07-3d0a",
+              "purpose": "挂载于 /mnt/quickstart-m07-3d0a"
+            },
+            {
+              "id": "app:lighthost:/mnt/quickstart-m07-3d0a/lighthost",
+              "purpose": "lighthost 使用 /mnt/quickstart-m07-3d0a/lighthost",
+              "destination": "/mnt/quickstart-m07-3d0a/lighthost"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [
+            "/mnt/quickstart-m07-3d0a"
+          ],
+          "details": {
+            "automaticMount": "true",
+            "configuredMount": "/mnt/quickstart-m07-3d0a",
+            "ext4GeometrySampledAt": "2026-11-23T10:01:02.086117073Z",
+            "ext4GeometrySource": "ext4-superblock",
+            "ext4GeometryState": "fresh",
+            "ext4OfflineResizeReady": "false",
+            "ext4SuperblockState": "1",
+            "kernelName": "loop36p1",
+            "majorMinor": "259:47",
+            "mountState": "fresh"
+          }
+        },
+        {
+          "id": "filesystem:969767b246ab41a70d24a72841425e1a",
+          "kind": "filesystem",
+          "name": "ext4",
+          "parents": [
+            "partition:a2331a2bd417768d88a3b794667a44d9"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/loop34p3",
+          "identity": {
+            "key": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "reliable": true,
+            "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b"
+          },
+          "revision": "78d16c125f51c14b9906a72b48dd37f1",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "67108864",
+            "filesystemBytes": "67108864",
+            "usedBytes": "26497024",
+            "availableBytes": "27484160",
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk+ext4-superblock",
+            "sampledAt": "2026-11-23T10:01:02.086117073Z"
+          },
+          "extent": null,
+          "consumers": [
+            {
+              "id": "mount:/mnt/m05-3d0a-purpose-free-4k",
+              "purpose": "挂载于 /mnt/m05-3d0a-purpose-free-4k"
+            },
+            {
+              "id": "app:dockerd:/mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+              "purpose": "dockerd 使用 /mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+              "destination": "/mnt/m05-3d0a-purpose-free-4k/docker ui handoff"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [
+            "/mnt/m05-3d0a-purpose-free-4k"
+          ],
+          "details": {
+            "automaticMount": "true",
+            "configuredMount": "/mnt/m05-3d0a-purpose-free-4k",
+            "ext4GeometrySampledAt": "2026-11-23T10:01:02.086117073Z",
+            "ext4GeometrySource": "ext4-superblock",
+            "ext4GeometryState": "fresh",
+            "ext4OfflineResizeReady": "false",
+            "ext4SuperblockState": "1",
+            "kernelName": "loop34p3",
+            "majorMinor": "259:43",
+            "mountState": "fresh"
+          }
+        }
+      ]
+    },
+    "expiresAt": "2026-11-23T10:06:02.826960765Z",
+    "signature": "08c3bd22e2a17cbb7c86195e2699a2b70184eef590f2615d5c47717ff4e85a5e"
+  },
+  "state": "failed",
+  "createdAt": "2026-11-23T10:01:05.2466386Z",
+  "updatedAt": "2026-11-23T10:01:37.318075189Z",
+  "steps": [
+    {
+      "name": "建立只读租约、备份目录并检查仓库",
+      "state": "failed",
+      "error": "no such file or directory"
+    },
+    {
+      "name": "建立已登记的稳定只读源视图",
+      "state": "failed",
+      "error": "no such file or directory"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "将所属模块 VM 导出副本只读转换为私有原始磁盘",
+      "state": "succeeded"
+    },
+    {
+      "name": "映射已识别的单盘 EXT4 副本并禁止日志回放",
+      "state": "failed",
+      "error": "no such file or directory"
+    }
+  ],
+  "error": "执行失败；已完成步骤不会自动回滚",
+  "observedResources": [
+    {
+      "id": "partition:a2331a2bd417768d88a3b794667a44d9",
+      "kind": "partition",
+      "name": "loop34p3",
+      "parents": [
+        "disk:023c36d69b61ce40746d44dc807e0541"
+      ],
+      "owner": "unknown",
+      "currentPath": "/dev/loop34p3",
+      "identity": {
+        "key": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+        "reliable": true,
+        "uuid": "b023a2e3-e155-4e76-85a6-8e3561851ed2"
+      },
+      "revision": "396f8b7880af13599c5373c4a5bbf33a",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": {
+        "startSector": "16384",
+        "lengthSectors": "16384",
+        "logicalSectorBytes": "4096"
+      },
+      "consumers": [
+        {
+          "id": "mount:/mnt/m05-3d0a-purpose-free-4k",
+          "purpose": "挂载于 /mnt/m05-3d0a-purpose-free-4k"
+        },
+        {
+          "id": "app:dockerd:/mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+          "purpose": "dockerd 使用 /mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+          "destination": "/mnt/m05-3d0a-purpose-free-4k/docker ui handoff"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/m05-3d0a-purpose-free-4k"
+      ],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+        "holdersState": "fresh",
+        "kernelLength512": "131072",
+        "kernelName": "loop34p3",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "131072",
+        "logicalSectorBytes": "4096",
+        "majorMinor": "259:43",
+        "mountState": "fresh",
+        "partitionNumber": "3"
+      }
+    },
+    {
+      "id": "filesystem:969767b246ab41a70d24a72841425e1a",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "partition:a2331a2bd417768d88a3b794667a44d9"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/loop34p3",
+      "identity": {
+        "key": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+        "reliable": true,
+        "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b"
+      },
+      "revision": "78d16c125f51c14b9906a72b48dd37f1",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "67108864",
+        "filesystemBytes": "67108864",
+        "usedBytes": "26497024",
+        "availableBytes": "27484160",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/m05-3d0a-purpose-free-4k",
+          "purpose": "挂载于 /mnt/m05-3d0a-purpose-free-4k"
+        },
+        {
+          "id": "app:dockerd:/mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+          "purpose": "dockerd 使用 /mnt/m05-3d0a-purpose-free-4k/docker ui handoff",
+          "destination": "/mnt/m05-3d0a-purpose-free-4k/docker ui handoff"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/m05-3d0a-purpose-free-4k"
+      ],
+      "details": {
+        "automaticMount": "true",
+        "configuredMount": "/mnt/m05-3d0a-purpose-free-4k",
+        "ext4GeometrySampledAt": "2026-11-23T10:01:36.463797887Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "false",
+        "ext4SuperblockState": "1",
+        "kernelName": "loop34p3",
+        "majorMinor": "259:43",
+        "mountState": "fresh"
+      }
+    },
+    {
+      "id": "partition:c318eead79e70fc3afce4d25054769be",
+      "kind": "partition",
+      "name": "loop36p1",
+      "parents": [
+        "disk:e1239f9147791e9c4e00c9e5aa90dd35"
+      ],
+      "owner": "unknown",
+      "currentPath": "/dev/loop36p1",
+      "identity": {
+        "key": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+        "reliable": true,
+        "uuid": "b743b70d-213f-4c31-88be-15e6d00b07fc"
+      },
+      "revision": "58cc800817289034b8286499f7d3dc2f",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "4292870144",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": {
+        "startSector": "2048",
+        "lengthSectors": "8384512",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [
+        {
+          "id": "mount:/mnt/quickstart-m07-3d0a",
+          "purpose": "挂载于 /mnt/quickstart-m07-3d0a"
+        },
+        {
+          "id": "app:lighthost:/mnt/quickstart-m07-3d0a/lighthost",
+          "purpose": "lighthost 使用 /mnt/quickstart-m07-3d0a/lighthost",
+          "destination": "/mnt/quickstart-m07-3d0a/lighthost"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/quickstart-m07-3d0a"
+      ],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "937f5bb8-9827-4809-ba8f-17a605c73175",
+        "holdersState": "fresh",
+        "kernelLength512": "8384512",
+        "kernelName": "loop36p1",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "2048",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:47",
+        "mountState": "fresh",
+        "partitionNumber": "1"
+      }
+    },
+    {
+      "id": "filesystem:ec641dd30ba5448497df299573b94534",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "partition:c318eead79e70fc3afce4d25054769be"
+      ],
+      "owner": "system",
+      "currentPath": "/dev/loop36p1",
+      "identity": {
+        "key": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+        "reliable": true,
+        "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175"
+      },
+      "revision": "bbf19d3d695d9a106e80af142ed91ba2",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "4292870144",
+        "filesystemBytes": "4292870144",
+        "usedBytes": "423546880",
+        "availableBytes": "3486613504",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/quickstart-m07-3d0a",
+          "purpose": "挂载于 /mnt/quickstart-m07-3d0a"
+        },
+        {
+          "id": "app:lighthost:/mnt/quickstart-m07-3d0a/lighthost",
+          "purpose": "lighthost 使用 /mnt/quickstart-m07-3d0a/lighthost",
+          "destination": "/mnt/quickstart-m07-3d0a/lighthost"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/quickstart-m07-3d0a"
+      ],
+      "details": {
+        "automaticMount": "true",
+        "configuredMount": "/mnt/quickstart-m07-3d0a",
+        "ext4GeometrySampledAt": "2026-11-23T10:01:36.463797887Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "false",
+        "ext4SuperblockState": "1",
+        "kernelName": "loop36p1",
+        "majorMinor": "259:47",
+        "mountState": "fresh"
+      }
+    },
+    {
+      "id": "partition:2e90caf696f2d4de7e7aa295b6183837",
+      "kind": "partition",
+      "name": "loop37p2",
+      "parents": [
+        "disk:896589e32caca3f77eab46b853cfb729"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/loop37p2",
+      "identity": {
+        "key": "disk:896589e32caca3f77eab46b853cfb729:7fec1bfb-a041-46eb-ae4e-8c6a9dc9a701",
+        "reliable": true,
+        "uuid": "7fec1bfb-a041-46eb-ae4e-8c6a9dc9a701"
+      },
+      "revision": "2e7f61e0e5f28806a115f27fd50b70da",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": {
+        "startSector": "1050624",
+        "lengthSectors": "4194304",
+        "logicalSectorBytes": "512"
+      },
+      "consumers": [
+        {
+          "id": "signature",
+          "purpose": "已有 LVM2_member 结构，未获准接管"
+        },
+        {
+          "id": "holder:dm-3",
+          "purpose": "块设备被 dm-3 使用"
+        },
+        {
+          "id": "holder:dm-4",
+          "purpose": "块设备被 dm-4 使用"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "LVM2_member",
+      "mounts": [],
+      "details": {
+        "blockType": "part",
+        "filesystemUUID": "ul2Rdc-RaRX-vynT-ake3-HkMl-scKH-E7gTjh",
+        "holdersState": "fresh",
+        "kernelLength512": "4194304",
+        "kernelName": "loop37p2",
+        "kernelRangeState": "fresh",
+        "kernelStart512": "1050624",
+        "logicalSectorBytes": "512",
+        "majorMinor": "259:49",
+        "mountState": "fresh",
+        "partitionNumber": "2",
+        "pvUUID": "ul2Rdc-RaRX-vynT-ake3-HkMl-scKH-E7gTjh",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:oGIDbS-5AOj-18JZ-RhQ2-1Tv5-rcRI-j6ut4M",
+      "kind": "lv",
+      "name": "[IncusThinPool_tmeta]",
+      "parents": [
+        "vg:OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/dm-3",
+      "identity": {
+        "key": "lv:oGIDbS-5AOj-18JZ-RhQ2-1Tv5-rcRI-j6ut4M",
+        "reliable": true,
+        "uuid": "oGIDbS-5AOj-18JZ-RhQ2-1Tv5-rcRI-j6ut4M"
+      },
+      "revision": "928a080add9e4bb2f02e386862bfe780",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "4194304",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "holder:dm-5",
+          "purpose": "块设备被 dm-5 使用"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "blockType": "lvm",
+        "chunk_size": "0",
+        "discards": "",
+        "dmName": "qs_host_8912884757e627c3-IncusThinPool_tmeta",
+        "dmUUID": "LVM-OJ8QoQE10kbSE7023XZOWniszNhWBVj0oGIDbS5AOj18JZRhQ21Tv5rcRIj6ut4M-tmeta",
+        "filesystemUUID": "",
+        "holdersState": "fresh",
+        "kernelName": "dm-3",
+        "logicalSectorBytes": "512",
+        "lv_attr": "ewi-XX----",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "private,thin,pool,metadata",
+        "lv_tags": "",
+        "majorMinor": "253:3",
+        "mountState": "fresh",
+        "origin": "",
+        "physicalSectorBytes": "512",
+        "pool_lv": "",
+        "seg_monitor": "",
+        "segtype": "linear",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte",
+      "kind": "thin-pool",
+      "name": "IncusThinPool",
+      "parents": [
+        "vg:OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/dm-5",
+      "identity": {
+        "key": "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte",
+        "reliable": true,
+        "uuid": "tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      },
+      "revision": "26c503aa88d47fdc6cb9a9ab4afc48d1",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "2134900736",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": 17.67578125,
+        "dataUsedPercent": 12.782416502946955,
+        "vgFreeBytes": null,
+        "source": "lvs+dmsetup",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "holder:dm-41",
+          "purpose": "块设备被 dm-41 使用"
+        },
+        {
+          "id": "holder:dm-42",
+          "purpose": "块设备被 dm-42 使用"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "blockType": "lvm",
+        "chunk_size": "65536",
+        "discards": "passdown",
+        "dmName": "qs_host_8912884757e627c3-IncusThinPool-tpool",
+        "dmUUID": "LVM-OJ8QoQE10kbSE7023XZOWniszNhWBVj0tM7OQOVexW2HTdcIoR4WT24FNCaB3fte-tpool",
+        "filesystemUUID": "",
+        "holdersState": "fresh",
+        "kernelName": "dm-5",
+        "logicalSectorBytes": "512",
+        "lv_attr": "twi-XXtz--",
+        "lv_health_status": "",
+        "lv_metadata_size": "4194304",
+        "lv_role": "private",
+        "lv_tags": "",
+        "majorMinor": "253:5",
+        "mountState": "fresh",
+        "origin": "",
+        "physicalSectorBytes": "512",
+        "poolViewPath": "/dev/mapper/qs_host_8912884757e627c3-IncusThinPool",
+        "pool_lv": "",
+        "seg_monitor": "",
+        "segtype": "thin-pool",
+        "thinDataTotalBlocks": "32576",
+        "thinDataUsedBlocks": "4164",
+        "thinDiscard": "discard_passdown",
+        "thinFullPolicy": "queue_if_no_space",
+        "thinKernelSectors512": "4169728",
+        "thinMetadataLowWatermark": "256",
+        "thinMetadataTotalBlocks": "1024",
+        "thinMetadataUsedBlocks": "181",
+        "thinMode": "rw",
+        "thinNeedsCheck": "-",
+        "thinStatusSampledAt": "2026-11-23T10:01:36.463797887Z",
+        "thinStatusSource": "dmsetup-status--noflush",
+        "thinStatusState": "fresh",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:1MgnAB-km9h-6ir0-fSZU-dvos-rwRK-Fu0V00",
+      "kind": "lv",
+      "name": "containers_lh--01a20529bd297ff0a52e2ee036c1812b",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/dm-41",
+      "identity": {
+        "key": "lv:1MgnAB-km9h-6ir0-fSZU-dvos-rwRK-Fu0V00",
+        "reliable": true,
+        "uuid": "1MgnAB-km9h-6ir0-fSZU-dvos-rwRK-Fu0V00"
+      },
+      "revision": "7389436069f39bcac8a0814b65a2b85d",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a20529bd297ff0a52e2ee036c1812b",
+          "purpose": "挂载于 /mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a20529bd297ff0a52e2ee036c1812b"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a20529bd297ff0a52e2ee036c1812b"
+      ],
+      "details": {
+        "blockType": "lvm",
+        "chunk_size": "0",
+        "discards": "passdown",
+        "dmName": "qs_host_8912884757e627c3-containers_lh----01a20529bd297ff0a52e2ee036c1812b",
+        "dmUUID": "LVM-OJ8QoQE10kbSE7023XZOWniszNhWBVj01MgnABkm9h6ir0fSZUdvosrwRKFu0V00",
+        "filesystemUUID": "5fad0445-afa4-4c29-93dd-6d816ccbba75",
+        "holdersState": "fresh",
+        "kernelName": "dm-41",
+        "logicalSectorBytes": "512",
+        "lv_attr": "Vwi-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public",
+        "lv_tags": "",
+        "majorMinor": "253:41",
+        "mountState": "fresh",
+        "origin": "",
+        "physicalSectorBytes": "512",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "filesystem:c84c5637d8cd6069a0c9b801c0caeb40",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "lv:1MgnAB-km9h-6ir0-fSZU-dvos-rwRK-Fu0V00"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/dm-41",
+      "identity": {
+        "key": "lv:1MgnAB-km9h-6ir0-fSZU-dvos-rwRK-Fu0V00",
+        "reliable": false,
+        "uuid": "5fad0445-afa4-4c29-93dd-6d816ccbba75",
+        "reasonCode": "DUPLICATE_UUID"
+      },
+      "revision": "1282279c5851c3c7a0e3f0ed5a16df7d",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": "1073741824",
+        "usedBytes": "4509696",
+        "availableBytes": "945729536",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a20529bd297ff0a52e2ee036c1812b",
+          "purpose": "挂载于 /mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a20529bd297ff0a52e2ee036c1812b"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a20529bd297ff0a52e2ee036c1812b"
+      ],
+      "details": {
+        "ext4GeometrySampledAt": "2026-11-23T10:01:36.463797887Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "false",
+        "ext4SuperblockState": "1",
+        "kernelName": "dm-41",
+        "majorMinor": "253:41",
+        "mountState": "fresh"
+      }
+    },
+    {
+      "id": "lv:ecUaGv-qiBQ-eSDY-JJ4G-c12F-eoHw-NKYsAE",
+      "kind": "lv",
+      "name": "containers_lh--01a2074526c176a382821c9274c1776a",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/dm-42",
+      "identity": {
+        "key": "lv:ecUaGv-qiBQ-eSDY-JJ4G-c12F-eoHw-NKYsAE",
+        "reliable": true,
+        "uuid": "ecUaGv-qiBQ-eSDY-JJ4G-c12F-eoHw-NKYsAE"
+      },
+      "revision": "3018f46fa177d88b93d517ecf6f9cd5d",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a2074526c176a382821c9274c1776a",
+          "purpose": "挂载于 /mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a2074526c176a382821c9274c1776a"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a2074526c176a382821c9274c1776a"
+      ],
+      "details": {
+        "blockType": "lvm",
+        "chunk_size": "0",
+        "discards": "passdown",
+        "dmName": "qs_host_8912884757e627c3-containers_lh----01a2074526c176a382821c9274c1776a",
+        "dmUUID": "LVM-OJ8QoQE10kbSE7023XZOWniszNhWBVj0ecUaGvqiBQeSDYJJ4Gc12FeoHwNKYsAE",
+        "filesystemUUID": "5fad0445-afa4-4c29-93dd-6d816ccbba75",
+        "holdersState": "fresh",
+        "kernelName": "dm-42",
+        "logicalSectorBytes": "512",
+        "lv_attr": "Vwi-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public",
+        "lv_tags": "",
+        "majorMinor": "253:42",
+        "mountState": "fresh",
+        "origin": "",
+        "physicalSectorBytes": "512",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "filesystem:5f2f23445dab9634c0887c9aad03fd1c",
+      "kind": "filesystem",
+      "name": "ext4",
+      "parents": [
+        "lv:ecUaGv-qiBQ-eSDY-JJ4G-c12F-eoHw-NKYsAE"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/dm-42",
+      "identity": {
+        "key": "lv:ecUaGv-qiBQ-eSDY-JJ4G-c12F-eoHw-NKYsAE",
+        "reliable": false,
+        "uuid": "5fad0445-afa4-4c29-93dd-6d816ccbba75",
+        "reasonCode": "DUPLICATE_UUID"
+      },
+      "revision": "5afecffd171ec7cc6b1ad15a78db285c",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": "1073741824",
+        "usedBytes": "4489216",
+        "availableBytes": "945750016",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "mount:/mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a2074526c176a382821c9274c1776a",
+          "purpose": "挂载于 /mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a2074526c176a382821c9274c1776a"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "filesystem": "ext4",
+      "mounts": [
+        "/mnt/quickstart-m07-3d0a/lighthost/state/storage-pools/qs_host_8912884757e627c3/containers/lh-01a2074526c176a382821c9274c1776a"
+      ],
+      "details": {
+        "ext4GeometrySampledAt": "2026-11-23T10:01:36.463797887Z",
+        "ext4GeometrySource": "ext4-superblock",
+        "ext4GeometryState": "fresh",
+        "ext4OfflineResizeReady": "false",
+        "ext4SuperblockState": "1",
+        "kernelName": "dm-42",
+        "majorMinor": "253:42",
+        "mountState": "fresh"
+      }
+    },
+    {
+      "id": "lv:djKrFD-gbnk-ygFn-02dX-R0Yb-qRgK-gg1L2e",
+      "kind": "lv",
+      "name": "[IncusThinPool_tdata]",
+      "parents": [
+        "vg:OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/dm-4",
+      "identity": {
+        "key": "lv:djKrFD-gbnk-ygFn-02dX-R0Yb-qRgK-gg1L2e",
+        "reliable": true,
+        "uuid": "djKrFD-gbnk-ygFn-02dX-R0Yb-qRgK-gg1L2e"
+      },
+      "revision": "b7b309f3b2dafac4ee46e453fe8e9c7e",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "2134900736",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [
+        {
+          "id": "holder:dm-5",
+          "purpose": "块设备被 dm-5 使用"
+        }
+      ],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "blockType": "lvm",
+        "chunk_size": "0",
+        "discards": "",
+        "dmName": "qs_host_8912884757e627c3-IncusThinPool_tdata",
+        "dmUUID": "LVM-OJ8QoQE10kbSE7023XZOWniszNhWBVj0djKrFDgbnkygFn02dXR0YbqRgKgg1L2e-tdata",
+        "filesystemUUID": "",
+        "holdersState": "fresh",
+        "kernelName": "dm-4",
+        "logicalSectorBytes": "512",
+        "lv_attr": "Twi-XX----",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "private,thin,pool,data",
+        "lv_tags": "",
+        "majorMinor": "253:4",
+        "mountState": "fresh",
+        "origin": "",
+        "physicalSectorBytes": "512",
+        "pool_lv": "",
+        "seg_monitor": "",
+        "segtype": "linear",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "vg:OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0",
+      "kind": "vg",
+      "name": "qs_host_8912884757e627c3",
+      "parents": [
+        "partition:2e90caf696f2d4de7e7aa295b6183837"
+      ],
+      "owner": "incus",
+      "currentPath": "",
+      "identity": {
+        "key": "vg:OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0",
+        "reliable": true,
+        "uuid": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      },
+      "revision": "7793b588b7e91a112f95687dde130e06",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "2143289344",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": "0",
+        "source": "vgs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "pvCount": "1",
+        "vgExtentBytes": "4194304",
+        "vgTags": "incus_pool"
+      }
+    },
+    {
+      "id": "lv:25GWKZ-SsnU-FrkG-wDaP-BXUB-Cpyi-VH3aOT",
+      "kind": "lv",
+      "name": "containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a2060ea2937e909c0ae72458d9ace2",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a2060ea2937e909c0ae72458d9ace2",
+      "identity": {
+        "key": "lv:25GWKZ-SsnU-FrkG-wDaP-BXUB-Cpyi-VH3aOT",
+        "reliable": true,
+        "uuid": "25GWKZ-SsnU-FrkG-wDaP-BXUB-Cpyi-VH3aOT"
+      },
+      "revision": "2a900652db4791146a881b9c0e793e80",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vri-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public",
+        "lv_tags": "",
+        "origin": "",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:3M4Iz7-z82K-pvoE-LDEE-XuHa-6waU-GqoUlA",
+      "kind": "lv",
+      "name": "containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a2071568e476dcb44350949382092c",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a2071568e476dcb44350949382092c",
+      "identity": {
+        "key": "lv:3M4Iz7-z82K-pvoE-LDEE-XuHa-6waU-GqoUlA",
+        "reliable": true,
+        "uuid": "3M4Iz7-z82K-pvoE-LDEE-XuHa-6waU-GqoUlA"
+      },
+      "revision": "1cf523bdbeaa347ae9ddba7fa18367d5",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vri-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public",
+        "lv_tags": "",
+        "origin": "",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:bz2W5W-mt5j-HfFR-FDlw-iero-pflJ-u5SEdy",
+      "kind": "lv",
+      "name": "containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a2071c593278b7b5610031057c33a5",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a2071c593278b7b5610031057c33a5",
+      "identity": {
+        "key": "lv:bz2W5W-mt5j-HfFR-FDlw-iero-pflJ-u5SEdy",
+        "reliable": true,
+        "uuid": "bz2W5W-mt5j-HfFR-FDlw-iero-pflJ-u5SEdy"
+      },
+      "revision": "ed0cabd7cdb613e0df929632b08639bf",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vri-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public",
+        "lv_tags": "",
+        "origin": "",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:mhJjhU-qVYv-NFf2-vDFu-gNVs-84uv-LQUxCo",
+      "kind": "lv",
+      "name": "containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a2071dda5475859072a8ffd6ac4d00",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a2071dda5475859072a8ffd6ac4d00",
+      "identity": {
+        "key": "lv:mhJjhU-qVYv-NFf2-vDFu-gNVs-84uv-LQUxCo",
+        "reliable": true,
+        "uuid": "mhJjhU-qVYv-NFf2-vDFu-gNVs-84uv-LQUxCo"
+      },
+      "revision": "de56eb5752bf96b24ce40c97730f55d6",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vri-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public",
+        "lv_tags": "",
+        "origin": "",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:fVJH4x-KRXw-Za2Q-Nxh7-cQPx-JX8c-Xrolql",
+      "kind": "lv",
+      "name": "containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a20721286570318e9b513a3275d693",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a20721286570318e9b513a3275d693",
+      "identity": {
+        "key": "lv:fVJH4x-KRXw-Za2Q-Nxh7-cQPx-JX8c-Xrolql",
+        "reliable": true,
+        "uuid": "fVJH4x-KRXw-Za2Q-Nxh7-cQPx-JX8c-Xrolql"
+      },
+      "revision": "91666d4e3fb32d5ae4d820822399d271",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vri-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public",
+        "lv_tags": "",
+        "origin": "",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:xXQ0Na-dUCF-0sFP-5qgv-sfps-DJxc-RUvWZo",
+      "kind": "lv",
+      "name": "containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a2073133b17900bc3a2f724c8c9abb",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/containers_lh--01a20529bd297ff0a52e2ee036c1812b-lhsp--01a2073133b17900bc3a2f724c8c9abb",
+      "identity": {
+        "key": "lv:xXQ0Na-dUCF-0sFP-5qgv-sfps-DJxc-RUvWZo",
+        "reliable": true,
+        "uuid": "xXQ0Na-dUCF-0sFP-5qgv-sfps-DJxc-RUvWZo"
+      },
+      "revision": "fd65c13db98ca4fc6bf41b1e8865d9e1",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vri-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public",
+        "lv_tags": "",
+        "origin": "",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:12ji3v-cR6K-rw2U-s6wB-yvan-RLAd-tNgTWT",
+      "kind": "lv",
+      "name": "images_9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/images_9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+      "identity": {
+        "key": "lv:12ji3v-cR6K-rw2U-s6wB-yvan-RLAd-tNgTWT",
+        "reliable": true,
+        "uuid": "12ji3v-cR6K-rw2U-s6wB-yvan-RLAd-tNgTWT"
+      },
+      "revision": "757c9b71574c40bd09e40e0c10eb61ec",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "524288000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vwi-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public,origin,thinorigin",
+        "lv_tags": "",
+        "origin": "",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:TsSDfY-h6XL-wc73-Qu0P-Rnog-hkpZ-5ihZ1I",
+      "kind": "lv",
+      "name": "images_9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31.block",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/images_9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31.block",
+      "identity": {
+        "key": "lv:TsSDfY-h6XL-wc73-Qu0P-Rnog-hkpZ-5ihZ1I",
+        "reliable": true,
+        "uuid": "TsSDfY-h6XL-wc73-Qu0P-Rnog-hkpZ-5ihZ1I"
+      },
+      "revision": "f4f86d2872a0c6e95e28d33264699547",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vwi-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public,origin,thinorigin",
+        "lv_tags": "",
+        "origin": "",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:R5B9ua-CXm1-HwKG-vh8s-emwr-mYzS-OA0iTE",
+      "kind": "lv",
+      "name": "images_fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/images_fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+      "identity": {
+        "key": "lv:R5B9ua-CXm1-HwKG-vh8s-emwr-mYzS-OA0iTE",
+        "reliable": true,
+        "uuid": "R5B9ua-CXm1-HwKG-vh8s-emwr-mYzS-OA0iTE"
+      },
+      "revision": "690f3d041d3f70ae0c3db0a77a74e1ec",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vwi-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public",
+        "lv_tags": "",
+        "origin": "",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:MG7ftS-F5Tx-lQTH-ThBB-u2fT-uw3b-AJUdLY",
+      "kind": "lv",
+      "name": "[lvol0_pmspare]",
+      "parents": [
+        "vg:OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      ],
+      "owner": "incus",
+      "currentPath": "",
+      "identity": {
+        "key": "lv:MG7ftS-F5Tx-lQTH-ThBB-u2fT-uw3b-AJUdLY",
+        "reliable": true,
+        "uuid": "MG7ftS-F5Tx-lQTH-ThBB-u2fT-uw3b-AJUdLY"
+      },
+      "revision": "bc164281bd2da0a19e2ad410d283d3a5",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "4194304",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "",
+        "lv_attr": "ewi-XX----",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "private,pool,spare",
+        "lv_tags": "",
+        "origin": "",
+        "pool_lv": "",
+        "seg_monitor": "",
+        "segtype": "linear",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:7DUudM-CdBi-EePe-QZq5-4nqQ-vMel-jhfq1Q",
+      "kind": "lv",
+      "name": "virtual-machines_lh--01a207c79f607b12894949ba7829090d",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/virtual-machines_lh--01a207c79f607b12894949ba7829090d",
+      "identity": {
+        "key": "lv:7DUudM-CdBi-EePe-QZq5-4nqQ-vMel-jhfq1Q",
+        "reliable": true,
+        "uuid": "7DUudM-CdBi-EePe-QZq5-4nqQ-vMel-jhfq1Q"
+      },
+      "revision": "587c51b21323be89a494fd804d17ad49",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "524288000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vwi-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public,origin,thinorigin,snapshot,thinsnapshot",
+        "lv_tags": "",
+        "origin": "images_9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:loZw5u-a0Pm-3rtX-640p-mRbz-2Og9-V66Q0x",
+      "kind": "lv",
+      "name": "virtual-machines_lh--01a207c79f607b12894949ba7829090d-lhsp--01a207cc9f6c76a8babec84357c88336",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/virtual-machines_lh--01a207c79f607b12894949ba7829090d-lhsp--01a207cc9f6c76a8babec84357c88336",
+      "identity": {
+        "key": "lv:loZw5u-a0Pm-3rtX-640p-mRbz-2Og9-V66Q0x",
+        "reliable": true,
+        "uuid": "loZw5u-a0Pm-3rtX-640p-mRbz-2Og9-V66Q0x"
+      },
+      "revision": "c9cfadc33dd755a9f4c99ff7afa4ff1e",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "524288000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vri-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public,origin,thinorigin,snapshot,thinsnapshot",
+        "lv_tags": "",
+        "origin": "virtual-machines_lh--01a207c79f607b12894949ba7829090d",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:u0hBLe-XJqF-QFg3-VAaq-fZKJ-wYeJ-f0GL9T",
+      "kind": "lv",
+      "name": "virtual-machines_lh--01a207c79f607b12894949ba7829090d-lhsp--01a207cc9f6c76a8babec84357c88336.block",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/virtual-machines_lh--01a207c79f607b12894949ba7829090d-lhsp--01a207cc9f6c76a8babec84357c88336.block",
+      "identity": {
+        "key": "lv:u0hBLe-XJqF-QFg3-VAaq-fZKJ-wYeJ-f0GL9T",
+        "reliable": true,
+        "uuid": "u0hBLe-XJqF-QFg3-VAaq-fZKJ-wYeJ-f0GL9T"
+      },
+      "revision": "5c99c90fd338ec6cafaa5d8c89446882",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vri-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public,origin,thinorigin,snapshot,thinsnapshot",
+        "lv_tags": "",
+        "origin": "virtual-machines_lh--01a207c79f607b12894949ba7829090d.block",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:a8SQCb-umiw-PX4a-WGyt-9K3m-urHg-mEHAsr",
+      "kind": "lv",
+      "name": "virtual-machines_lh--01a207c79f607b12894949ba7829090d.block",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/virtual-machines_lh--01a207c79f607b12894949ba7829090d.block",
+      "identity": {
+        "key": "lv:a8SQCb-umiw-PX4a-WGyt-9K3m-urHg-mEHAsr",
+        "reliable": true,
+        "uuid": "a8SQCb-umiw-PX4a-WGyt-9K3m-urHg-mEHAsr"
+      },
+      "revision": "715ee5b90b9218486f6335582ed95e05",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vwi-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public,origin,thinorigin,snapshot,thinsnapshot",
+        "lv_tags": "",
+        "origin": "images_9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31.block",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:n5OqYy-mZZx-q17Y-l7jz-tLfB-xgb4-fMokCh",
+      "kind": "lv",
+      "name": "virtual-machines_qv--3d0a--probe",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/virtual-machines_qv--3d0a--probe",
+      "identity": {
+        "key": "lv:n5OqYy-mZZx-q17Y-l7jz-tLfB-xgb4-fMokCh",
+        "reliable": true,
+        "uuid": "n5OqYy-mZZx-q17Y-l7jz-tLfB-xgb4-fMokCh"
+      },
+      "revision": "dc9ec31e47e1bd8fb9185dbe7fbcc701",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "524288000",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vwi-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public,snapshot,thinsnapshot",
+        "lv_tags": "",
+        "origin": "virtual-machines_lh--01a207c79f607b12894949ba7829090d-lhsp--01a207cc9f6c76a8babec84357c88336",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    },
+    {
+      "id": "lv:slku1G-rWhe-to3b-1X2j-drBV-2q3a-JarhiN",
+      "kind": "lv",
+      "name": "virtual-machines_qv--3d0a--probe.block",
+      "parents": [
+        "lv:tM7OQO-VexW-2HTd-cIoR-4WT2-4FNC-aB3fte"
+      ],
+      "owner": "incus",
+      "currentPath": "/dev/qs_host_8912884757e627c3/virtual-machines_qv--3d0a--probe.block",
+      "identity": {
+        "key": "lv:slku1G-rWhe-to3b-1X2j-drBV-2q3a-JarhiN",
+        "reliable": true,
+        "uuid": "slku1G-rWhe-to3b-1X2j-drBV-2q3a-JarhiN"
+      },
+      "revision": "2a2c8f944042b11f5a1f2ba7d9430479",
+      "readState": "fresh",
+      "capacity": {
+        "blockBytes": "1073741824",
+        "filesystemBytes": null,
+        "usedBytes": null,
+        "availableBytes": null,
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lvs",
+        "sampledAt": "2026-11-23T10:01:36.463797887Z"
+      },
+      "extent": null,
+      "consumers": [],
+      "operations": [
+        {
+          "name": "prepare",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "mount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "unmount",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "grow",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        },
+        {
+          "name": "create-volume",
+          "allowed": false,
+          "reasons": [
+            {
+              "code": "BACKEND_NOT_CONNECTED",
+              "message": "此操作尚未接入生产执行服务"
+            }
+          ]
+        }
+      ],
+      "protected": false,
+      "readOnly": false,
+      "mounts": [],
+      "details": {
+        "chunk_size": "0",
+        "discards": "passdown",
+        "lv_attr": "Vwi-XXtz-k",
+        "lv_health_status": "",
+        "lv_metadata_size": "",
+        "lv_role": "public,snapshot,thinsnapshot",
+        "lv_tags": "",
+        "origin": "virtual-machines_lh--01a207c79f607b12894949ba7829090d-lhsp--01a207cc9f6c76a8babec84357c88336.block",
+        "pool_lv": "IncusThinPool",
+        "seg_monitor": "",
+        "segtype": "thin",
+        "vgUUID": "OJ8QoQ-E10k-bSE7-023X-ZOWn-iszN-hWBVj0"
+      }
+    }
+  ],
+  "observedReadState": "fresh",
+  "observedTopology": "3a302867bd6c98cdbc504c2293d6ec01",
+  "response": {
+    "id": "c7ddfa4d36e4e1f6ca66aea1bd18741102cc27ab7c0e72edb63af9dafb9e080a",
+    "parameters": {
+      "source": {
+        "owner": "lighthost",
+        "id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+        "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+        "name": "QuickStart M10 single GPT EXT4 VM fixture",
+        "kind": "virtual_machine",
+        "generation": 2,
+        "consistency": "stopped",
+        "coverage": [
+          "单盘 VM 恢复点中已识别的单个 EXT4 文件系统；执行时再次核对"
+        ],
+        "exclusions": [
+          "EFI/BIOS/swap、非 EXT4、加密、来宾 LVM/RAID、多磁盘、多数据文件系统、外部挂载和根卷外配置"
+        ]
+      },
+      "point": {
+        "id": "01a207cc-9f6c-76a8-babe-c84357c88336",
+        "sourceId": "01a207c7-9f60-7b12-8949-49ba7829090d",
+        "owner": "lighthost",
+        "name": "QuickStart M10 single GPT EXT4 snapshot",
+        "state": "available",
+        "consistency": "stopped",
+        "scope": "legacy_root_config",
+        "createdAt": "2026-11-23T09:46:20.396276207Z"
+      },
+      "workspace": {
+        "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+        "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+        "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+        "ancestry": [
+          "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+          "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+          "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+        ],
+        "mountPoint": "/mnt/quickstart-m07-3d0a",
+        "mountRoot": "/",
+        "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-workspace-1",
+        "filesystemBytes": "4292870144",
+        "inode": "39"
+      },
+      "repository": {
+        "resourceId": "filesystem:969767b246ab41a70d24a72841425e1a",
+        "identity": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+        "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+        "ancestry": [
+          "disk:023c36d69b61ce40746d44dc807e0541|test-image:258e593a8523de5c853704ac0c1dadb5",
+          "filesystem:969767b246ab41a70d24a72841425e1a|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+          "partition:a2331a2bd417768d88a3b794667a44d9|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2"
+        ],
+        "mountPoint": "/mnt/m05-3d0a-purpose-free-4k",
+        "mountRoot": "/",
+        "path": "/mnt/m05-3d0a-purpose-free-4k/m10-3d0a-api-repo-vm-v2",
+        "filesystemBytes": "67108864",
+        "inode": "138"
+      },
+      "roots": [
+        "data"
+      ],
+      "initialize": true,
+      "guestPolicy": "single-disk-ext4-v1"
+    },
+    "state": "failed",
+    "result": {
+      "repositoryId": "",
+      "revisionId": "",
+      "roots": null,
+      "repositoryVerified": false
+    },
+    "createdAt": "2026-11-23T10:01:17.647225058Z",
+    "updatedAt": "2026-11-23T10:01:34.68954577Z",
+    "error": "no such file or directory"
+  }
+}

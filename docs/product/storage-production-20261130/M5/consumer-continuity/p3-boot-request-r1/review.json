@@ -1,0 +1,198 @@
+{
+  "status": "one-boot-request-acceptance-unknown-never-repeat",
+  "phase": "request",
+  "checks": [
+    "pre-boot installed SDK bytes and root association remain exact",
+    "pre-boot original Docker handoff is active and ready",
+    "same migrated container is actually running with native restart policy",
+    "pre-boot retained source file attributes match",
+    "pre-boot retained target file attributes match",
+    "native Docker security remains enabled"
+  ],
+  "storageApplyCount": 0,
+  "rebootRequests": 1,
+  "manualDockerStarts": 0,
+  "rootRuntimeQualified": false,
+  "bootBefore": "d695ac55-8e3a-4ea0-8ddf-267c70ce1ad2",
+  "containerBefore": {
+    "id": "79517dcc0d1321002eda848b92df456cc914d5fb906a65501e92d719604b3799",
+    "image": "sha256:32167d3cac946a533fc07a6be533055aeb7b61751ec856bf74e2207e5b037082",
+    "startedAt": "2026-12-03T02:48:24.617266359Z",
+    "pid": 27649
+  },
+  "securityBefore": [
+    "name=seccomp,profile=builtin",
+    "name=cgroupns"
+  ],
+  "controlBefore": "4f22bc7f0359d47b8765f78b06f676bd276ddea7fad2a11c8971c4fa87194f22  /etc/config/fstab\n15a7a92552a4908424745f9461e7b66c4e4a2dfaa609f961a9335eada83c780e  /etc/config/dockerd\nb85442b6dc81c1b42537df3a03f1ac1190e3d89084644c857b1e05f867d7463c  /etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /etc/quickstart/storage/root-base-generation.json\nedc1509d391f1eb83c8fbd7c3c75267fdc208bf3fab3c2528ee7b107160d7caa  /etc/quickstart/storage/docker.json\nd72d31bc39d47347158fb5dd7b9fbc98971b277bbd0f0dbb37070e30edca04f2  /etc/quickstart/storage/m5-consumer-fixture-r4/docker.before.json",
+  "taskHashesBefore": "c60c599107ba55010c103f32d32f81a14c16a2edb51472238c40f30d4b58e77b  /etc/quickstart/storage/tasks/394768bb9294f90639a2335e2e5469888f4b4c68188b982a5b570783c8d11204.json\ndb57fea02e32a3eee9be2c756db2500fe4ccc70b99d41deeb303eb383097f89d  /etc/quickstart/storage/tasks/463af98642e25f0621cef9c28c4d69e20197696fb4ca904d45591a6d9b0bc0cc.json\nbf6d8e9872e717c0529a8fdb273400b227a36db4bda3889b26cc5445c68e8104  /etc/quickstart/storage/tasks/50d93f40d83ee7b0c88434c44d20f2a7a8a7ee0a5cdcc1cfa650d1bccc2b390d.json\nad369dd1657650839ecc62d180015cdb6e8d8e474e2396b5fc7d782e15c97ade  /etc/quickstart/storage/tasks/7f350d1687da64d47093df4eb253d21a788d15f61e04fe09f989152545a333b1.json\ndf0370f0f751e4b8651a1103e45dc0f6005d965b7df0a2cd3b42c38e5f03fc85  /etc/quickstart/storage/tasks/c9ed9a7b4e95a765598b38411de7b1dd31d051f3007db462eaa3db1e187b44f5.json\nf0d9cd7e438bebad77d0cc30b463102052586ecad38d19b07df33f3337304530  /etc/quickstart/storage/tasks/d37693ce1a16a1553b224c2564643ecdda59305c37ed4a9b8797de6df1640675.json\n56c4fc4fde23faffc4e1ba7d1cf8b3eb7f8d41fd3eb8aab22f809530692fd79b  /etc/quickstart/storage/tasks/f3a2d9eea2bf0aa3d594de693f6caabfab38f5449cf0f51e7021ab90f4464ae8.json\nbd44615aa7229083905ae1152abf7cb8dbcd3862ca32ab0c8fc00ffce2ed89ef  /etc/quickstart/storage/tasks/f53ab2901f083b875a21c8caebbc79f2b1c50bd3edc2a83cf6e615a4082317c5.json\nd27016fcb1dc6929bfb04465def7bf8a249eff50ea449d1cd0e23bf68c77bb7d  /etc/quickstart/storage/tasks/ff59e3bfd458ddbdf46a7bddcf4fb54f82bc12e916509c91da0eedeccc44883a.json",
+  "taskIDs": [
+    "394768bb9294f90639a2335e2e5469888f4b4c68188b982a5b570783c8d11204",
+    "463af98642e25f0621cef9c28c4d69e20197696fb4ca904d45591a6d9b0bc0cc",
+    "50d93f40d83ee7b0c88434c44d20f2a7a8a7ee0a5cdcc1cfa650d1bccc2b390d",
+    "7f350d1687da64d47093df4eb253d21a788d15f61e04fe09f989152545a333b1",
+    "c9ed9a7b4e95a765598b38411de7b1dd31d051f3007db462eaa3db1e187b44f5",
+    "d37693ce1a16a1553b224c2564643ecdda59305c37ed4a9b8797de6df1640675",
+    "f3a2d9eea2bf0aa3d594de693f6caabfab38f5449cf0f51e7021ab90f4464ae8",
+    "f53ab2901f083b875a21c8caebbc79f2b1c50bd3edc2a83cf6e615a4082317c5",
+    "ff59e3bfd458ddbdf46a7bddcf4fb54f82bc12e916509c91da0eedeccc44883a"
+  ],
+  "registryBefore": {
+    "version": 1,
+    "pools": [
+      {
+        "id": "e4d890138f651e00cbb57aa1",
+        "source": {
+          "key": "test-image:7a4d6e364a76eb54cf8c674ad4b00858",
+          "bytes": "1073741824",
+          "sector": "512"
+        },
+        "tag": "quickstart.e4d890138f651e00cbb57aa1",
+        "vgName": "qs_e4d890138f651e00cbb57aa1",
+        "poolName": "apps",
+        "pvUUID": "N81xKy-8usm-PKMa-JOnE-gayq-DfX1-4QFyD8",
+        "vgUUID": "wDcUFc-iUBV-Q67S-XfhD-qfxZ-4P3U-WTeasn",
+        "poolUUID": "2Vz1Mj-mP12-ChLH-1UZV-UwKQ-IJke-FTbtaF",
+        "state": "ready"
+      },
+      {
+        "id": "4b6b42baae2a12b5a8153329",
+        "source": {
+          "key": "serial:QS-M5-CONSUMER-BATCH",
+          "bytes": "8589934592",
+          "sector": "512"
+        },
+        "tag": "quickstart.4b6b42baae2a12b5a8153329",
+        "vgName": "qs_4b6b42baae2a12b5a8153329",
+        "poolName": "apps",
+        "pvUUID": "g2nD8I-fn0a-nrv7-o8Qj-xFnA-xEFZ-G7vA1E",
+        "vgUUID": "dDXeFm-6xfP-OmIt-IpEG-20sB-xvMr-bJmdRl",
+        "poolUUID": "Qkqogg-r6vi-Tp1o-8CxZ-1gBw-0YnJ-OQhqHY",
+        "state": "ready"
+      }
+    ],
+    "volumes": [
+      {
+        "id": "a3bdbf0003a4b06db834f15d",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "1BulNd-1Y18-yYxJ-zKCU-wP16-NQAM-TCg0uh",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_a3bdbf0003a4b06db834f15d",
+        "purpose": "generic",
+        "fsUUID": "2152b4e1-1d77-450b-8d9c-caf57dca2f71",
+        "initialization": "format"
+      },
+      {
+        "id": "63b3a58fb0f3573d3b8cd62d",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "GKdyxY-4fDS-1Ui0-Ky0v-IhLo-jJdR-ArUaSy",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_63b3a58fb0f3573d3b8cd62d",
+        "purpose": "generic",
+        "fsUUID": "9d7783cf-8aaf-4b16-9fd8-0d93a930ff5d",
+        "initialization": "format"
+      },
+      {
+        "id": "7c81f9b1f7975a241827019a",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "jXK4pU-ZU9x-zDzH-6Fg6-EW16-8eQf-xWNpXc",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_7c81f9b1f7975a241827019a",
+        "purpose": "generic",
+        "fsUUID": "bfb33ca1-b37c-4f29-8284-0cdfb8fe05ec",
+        "initialization": "mount",
+        "mountPoint": "/mnt/m2-generic-4e272682d10fe112-manual"
+      },
+      {
+        "id": "bb4fac85a0196c6b2e2f943c",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "JFL9jm-0Dq4-0MC5-fbi1-0IQk-ZSyJ-VNSMIs",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_bb4fac85a0196c6b2e2f943c",
+        "purpose": "generic",
+        "fsUUID": "b123e071-32fb-4a37-a8f7-52fc9592731e",
+        "initialization": "mount",
+        "mountPoint": "/mnt/volume-bb4fac85a0196c6b2e2f943c",
+        "autoMount": true
+      },
+      {
+        "id": "07b9189ed1abf9128c0fb390",
+        "state": "ready",
+        "reservationBytes": "536870912",
+        "uuid": "pbdXFY-t2DK-RlXk-sX06-XJwk-EeEF-7M7iZ7",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_07b9189ed1abf9128c0fb390",
+        "purpose": "generic",
+        "fsUUID": "f1d085ff-21fc-4ff5-b695-3883315d9edc",
+        "initialization": "mount",
+        "mountPoint": "/mnt/volume-07b9189ed1abf9128c0fb390",
+        "autoMount": true
+      },
+      {
+        "id": "98028a8f8bd04f873a656862",
+        "state": "ready",
+        "reservationBytes": "1073741824",
+        "uuid": "Dml5oZ-4ew9-2Slf-ihiu-7S5i-9uzH-cDFr8A",
+        "poolId": "4b6b42baae2a12b5a8153329",
+        "name": "vol_98028a8f8bd04f873a656862",
+        "purpose": "generic",
+        "fsUUID": "e5b5672a-f4fe-4afb-b52e-b28165e56827",
+        "initialization": "mount",
+        "mountPoint": "/mnt/volume-98028a8f8bd04f873a656862",
+        "autoMount": true
+      },
+      {
+        "id": "40489775c3dee9a58c05993d",
+        "state": "ready",
+        "reservationBytes": "20971520",
+        "uuid": "d1i0qD-gWel-gRWg-EgVJ-UEfr-sjJz-UrMXMJ",
+        "poolId": "4b6b42baae2a12b5a8153329",
+        "name": "vol_40489775c3dee9a58c05993d",
+        "purpose": "generic",
+        "fsUUID": "286d4f52-1441-440f-b29f-39262b6ebe54",
+        "initialization": "mount",
+        "mountPoint": "/mnt/m2-ui-next-d119700e"
+      },
+      {
+        "id": "b630875e1d3a9c944e27d27c",
+        "state": "ready",
+        "reservationBytes": "20971520",
+        "uuid": "C7OTWo-0e2e-Bu9o-rNNM-2cNL-lJKG-483CJR",
+        "poolId": "4b6b42baae2a12b5a8153329",
+        "name": "vol_b630875e1d3a9c944e27d27c",
+        "purpose": "generic",
+        "fsUUID": "70b2e629-1215-4c62-9d6e-80756384a37a",
+        "initialization": "mount",
+        "mountPoint": "/mnt/m2-ui-next-b2412a94"
+      },
+      {
+        "id": "7485b71ac44e63b9b18bcb4f",
+        "state": "ready",
+        "reservationBytes": "20971520",
+        "uuid": "mKu1GY-tBWF-qNlg-ObY2-twRB-Eakw-ozvOoF",
+        "poolId": "4b6b42baae2a12b5a8153329",
+        "name": "vol_7485b71ac44e63b9b18bcb4f",
+        "purpose": "generic",
+        "fsUUID": "d13db7f5-57f2-42e5-8ec0-9942ada4aa9c",
+        "initialization": "mount",
+        "mountPoint": "/mnt/m2-ui-58471711"
+      },
+      {
+        "id": "1fea482f9c977be8dcb8926c",
+        "state": "ready",
+        "reservationBytes": "20971520",
+        "uuid": "pkNszl-f8Y9-5v5W-ROgD-syfk-h5J8-uAQSHc",
+        "poolId": "4b6b42baae2a12b5a8153329",
+        "name": "vol_1fea482f9c977be8dcb8926c",
+        "purpose": "generic",
+        "fsUUID": "cbb15b5e-95a0-4f76-bead-6ac980d22268",
+        "initialization": "raw"
+      }
+    ]
+  },
+  "requestReturned": true
+}

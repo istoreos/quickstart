@@ -1,0 +1,98 @@
+{
+  "status": "passed-native-valid-preflight-matrix-only",
+  "bootId": "f3429b87-f81b-4f98-92fa-38b52981b6de",
+  "storageApplyCount": 0,
+  "notificationSendCount": 0,
+  "rebootRequests": 0,
+  "cases": [
+    {
+      "name": "backend-generated-mount-directory",
+      "endpoint": "editor/mount-point/",
+      "success": 0,
+      "error": "",
+      "coverage": "successful-read-only-preflight",
+      "mountPoint": "/mnt/vio5-0"
+    },
+    {
+      "name": "retain-existing-EXT4-mount-preview-only",
+      "endpoint": "plans/",
+      "success": -1000,
+      "error": "OPERATION_UNSUPPORTED",
+      "coverage": "valid-request-business-refusal"
+    },
+    {
+      "name": "system-root-edit-refused",
+      "endpoint": "editor/inspect/",
+      "success": -1000,
+      "error": "SYSTEM_SCOPE_REQUIRED: 系统盘只允许明确的独立普通范围",
+      "coverage": "valid-request-business-refusal"
+    },
+    {
+      "name": "untrusted-empty-disk-layout-refused",
+      "endpoint": "editor/inspect/",
+      "success": -1000,
+      "error": "IDENTITY_UNRELIABLE: 不能确认稳定身份",
+      "coverage": "valid-request-business-refusal"
+    },
+    {
+      "name": "untrusted-empty-disk-pool-refused",
+      "endpoint": "lvm/plans/",
+      "success": -1000,
+      "error": "LVM_SOURCE_UNSUPPORTED: 请先规划一个合格的独立物理范围",
+      "coverage": "valid-request-business-refusal"
+    },
+    {
+      "name": "new-test-image-preview-only",
+      "endpoint": "loops/plans/",
+      "success": -1000,
+      "error": "IDENTITY_UNRELIABLE: 不能确认稳定身份",
+      "coverage": "valid-request-business-refusal"
+    },
+    {
+      "name": "Docker-runtime-trust-refused",
+      "endpoint": "docker/plans/",
+      "success": -1000,
+      "error": "APP_PATH_UNTRUSTED: config (uid=0 mode=40775)",
+      "coverage": "valid-request-business-refusal"
+    },
+    {
+      "name": "LightHost-owner-installation-refused",
+      "endpoint": "lighthost/plans/",
+      "success": -1000,
+      "error": "APP_PATH_UNTRUSTED: config (uid=0 mode=40775)",
+      "coverage": "valid-request-business-refusal"
+    },
+    {
+      "name": "ordinary-root-never-overwritten",
+      "endpoint": "sandbox/plans/",
+      "success": -1000,
+      "error": "SANDBOX_ROOT_FILESYSTEM_UNKNOWN",
+      "coverage": "valid-request-business-refusal"
+    },
+    {
+      "name": "ordinary-EXT4-not-a-recovery-point",
+      "endpoint": "sandbox/points/plans/",
+      "success": -1000,
+      "error": "ROOT_RECOVERY_ACTIVE_BOOT_REQUIRED",
+      "coverage": "valid-request-business-refusal"
+    },
+    {
+      "name": "root-maintenance-without-association-refused",
+      "endpoint": "sandbox/maintenance/plans/",
+      "success": -1000,
+      "error": "SANDBOX_MAINTENANCE_ROOT_MISSING",
+      "coverage": "valid-request-business-refusal"
+    }
+  ],
+  "checks": [
+    "all request and response shapes validated against storage.yaml",
+    "valid JSON reached original domain preflight; no apply, unmount, format, reboot or notification",
+    "all original task/configuration bytes, block UUIDs, mount table and boot unchanged"
+  ],
+  "protectedProof": "0f90f754611c8f01e2771f1ca3a7f6e4ba7283a6c2313b26e34adb52d70d749f  /etc/config/fstab\n4fc539a554c463e13f1193b25a0c2eee1e1d282cc930ee7524c42fa182d03d21  /etc/config/dockerd\nf4656d112062269d0f058acf6808677d3710464882d3a251ec7862afaf3ab70e  /etc/config/network\n645ef481477d427720b14ac3151bbb98a95e50ab0c1f61cf5fb28f9474f14030  /etc/config/dhcp\ne664198095306c53c261b2647a8f7985724483e0e87873794a4af88130c0265b  /etc/config/firewall\n34ccbdb523a8a5b18f2498246bc3a924097af5a9f075bcfda08ba1d76b3b0d36  /etc/quickstart/storage/tasks/2b4244cd831893dc3052fdb0187870bf209b87aa18de8d167389e5c9b8da18ad.json\n",
+  "unverified": [
+    "no destructive positive storage workflow on this reset outer VM",
+    "no trusted dedicated destructive source; existing disks lack stable identity",
+    "root boot protocol and LightHost runtime unavailable; Docker config directory is untrusted"
+  ]
+}

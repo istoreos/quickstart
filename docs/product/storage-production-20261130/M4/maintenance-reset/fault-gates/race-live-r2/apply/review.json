@@ -1,0 +1,77 @@
+{
+  "status": "response-discarded-query-original-key-only",
+  "checks": [
+    "actual running original root and reset capability",
+    "original source and both points unchanged before review",
+    "signed plan binds original task LV filesystem boot and exact target",
+    "signed mount configuration equals both verified views",
+    "bound base and management runtime qualified",
+    "confirmed A impact and independent final confirmation",
+    "review before final confirmation writes no control or task",
+    "original key has no prior acceptance"
+  ],
+  "applyCount": 1,
+  "beforeBootId": "fa5cd68f-d61e-4520-8fde-c0a60e45deb7",
+  "root": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "6ffbee45127e8f7bbbc2a1f0a290519b83c22924df97f0c68b4aa74584546497",
+    "beforeBootId": "c6ace568-3e7e-42aa-925f-9a8bac6f6411",
+    "observedBootId": "fa5cd68f-d61e-4520-8fde-c0a60e45deb7",
+    "firmwareId": "7d4712972fe5a6cceb28adb623867de3f0b4bf964f31c4a28f7345c8bd56339d",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "1f7a9513109c778efd1e2a2f",
+      "source": {
+        "key": "serial:QS-M4-CONFIG-ROOT",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.1f7a9513109c778efd1e2a2f",
+      "vgName": "qs_1f7a9513109c778efd1e2a2f",
+      "poolName": "apps",
+      "pvUUID": "UBHU3o-uBpT-SaSF-8fPr-cb8p-Cjed-Ah4aSk",
+      "vgUUID": "XGKshL-9m8V-6sui-ty7H-WfCO-sccz-vNHO3h",
+      "poolUUID": "zLYUtD-mS8j-1jOj-lwEd-j8JP-go8I-pXMWig",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "96a91c519380b19a378140e8",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "9lzdyS-OT8c-Eh2D-f1W8-syUR-KcGB-DTtmXZ",
+      "poolId": "1f7a9513109c778efd1e2a2f",
+      "name": "vol_96a91c519380b19a378140e8",
+      "purpose": "generic",
+      "fsUUID": "db1099a0-9db1-40a0-8397-c53c527b0ea9",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-02T00:12:09.287422203Z"
+  },
+  "dataEvidence": "docs/product/storage-production-20261130/M4/maintenance-reset/fault-gates/race-running-r1/review.json",
+  "proofBefore": "c8b46efa41c5b5eb0680d0a931dd0f6b39fa4320f25d9ec8bf6519278b53e98e  /overlay/upper/etc/quickstart/sandbox/root.json\n781769d35e014714d2af2b063094063bb07e2d686a3a84df7dc19f85ea913bfb  /overlay/upper/etc/quickstart/storage/root-points.json\n8af3ef3c5ed57104da57fdcf50cd434a8eaf5f4a99fe2cb99d4e0e30218a086e  /overlay/upper/etc/quickstart/storage/system-volumes.json\n0003881de4096a45c8a6f19ee6d574254a62e74d5a41bf324944525e88fe6bbd  /overlay/upper/etc/quickstart/storage/tasks/6ffbee45127e8f7bbbc2a1f0a290519b83c22924df97f0c68b4aa74584546497.json\n858bef2ad9ca7a9f7eecc0a6df62d0d9e7b4773afc30214f39f9207abc842511  /etc/config/fstab\nmaintenance-absent\n",
+  "key": "f4c-config-root-reset-20261201-r3",
+  "expectedTaskId": "1d7ada531d3ef8b1902ec0af0f98a67b149e7cbe07093d9d91de4e561f166165",
+  "resetBinding": {
+    "base": {
+      "version": 1,
+      "firmwareId": "7d4712972fe5a6cceb28adb623867de3f0b4bf964f31c4a28f7345c8bd56339d",
+      "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "digest": "744bd6f0e1b8b6af492d696729ee33821050014592a3432a3668be3f8e93f118",
+      "objects": 537,
+      "bytes": "99615958"
+    },
+    "runtime": {
+      "protocol": "quickstart-root-runtime-v1",
+      "backendSHA256": "6abfee19cf07413f6fda949af28bfd4795e5a835fc31f1b6930e7d5a268bab38",
+      "guardSHA256": "6dada79a704b7527650aa9cf73c9a674832c40b03f27419e3cf848067dbabd23",
+      "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+      "webSHA256": "72c061bc35052fa2f0d2650c1d48c93b3b44ca3f98b38ac1fef16be4f8cce592"
+    },
+    "mountConfig": {
+      "version": 1,
+      "sha256": "858bef2ad9ca7a9f7eecc0a6df62d0d9e7b4773afc30214f39f9207abc842511"
+    }
+  },
+  "responseDiscarded": true
+}

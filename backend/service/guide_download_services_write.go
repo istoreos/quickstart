@@ -33,7 +33,7 @@ var validateGuideDownloadServicePath = func(path string) error {
 }
 
 var createGuideDownloadServiceDir = func(ctx context.Context, path string) error {
-	return utils.BatchRun(ctx, downloadservices.BuildEnsureDownloadDirCommands(path), 0)
+	return utils.StorageRun(ctx, downloadservices.BuildEnsureDownloadDirCommands(path), 0)
 }
 
 var accessGuideDownloadServicePath = func(path string) bool {
@@ -41,7 +41,7 @@ var accessGuideDownloadServicePath = func(path string) bool {
 }
 
 var applyGuideDownloadServiceCommands = func(ctx context.Context, cmds []string) error {
-	return utils.BatchRun(ctx, cmds, 0)
+	return utils.StorageRun(ctx, cmds, 0)
 }
 
 var fetchGuideDownloadServiceAria2Trackers = func(ctx context.Context) (string, error) {

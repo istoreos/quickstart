@@ -1,0 +1,84 @@
+{
+  "status": "passed-production-phone-cleanup-unknown-acceptance-no-restore-or-reboot",
+  "checks": [
+    "exact verified root, failed original history and retained point before one cleanup",
+    "lost actual cleanup response retains exact parent proof and original key only",
+    "reload finds original cleanup key and settles only actual used history without replay",
+    "only exact selected snapshot removed; all other histories UUID origins and immutable runtime proof retained",
+    "same actual boot, failed original history, files, independent data and immutable ROM unchanged"
+  ],
+  "screens": [
+    "phone-dark-cleanup-confirm.png",
+    "phone-dark-cleanup-unknown.png",
+    "phone-dark-cleanup-done.png"
+  ],
+  "errors": [],
+  "storagePosts": [
+    "/cgi-bin/luci/istore/storage/v1/sandbox/points/plans/",
+    "/cgi-bin/luci/istore/storage/v1/sandbox/points/apply/"
+  ],
+  "cleanupApplyPosts": 1,
+  "restoreApplyPosts": 0,
+  "rebootRequests": 0,
+  "restoreTaskId": "9b9b9a5c7317d01001c8b3374ee092835dfeb3a66829470b7853c9001c6ae0d9",
+  "pointId": "d960ea410d6ee0c291d149a5b5cc0430",
+  "proofBefore": "352f4ed3-d962-4c88-82dc-b13812590891\n4bfa7577552f89c896847a85c4b3e411d18d071950f9f63f0a2859481b3feffa  /overlay/upper/etc/quickstart/sandbox/root.json\nf721cd4b9eae6b79c7df173aa273d8f48296e97628549558f08d404f56ef28a6  /overlay/upper/etc/quickstart/storage/tasks/9b9b9a5c7317d01001c8b3374ee092835dfeb3a66829470b7853c9001c6ae0d9.json\n2cbeb66ef36ef5206b3a5e50a165d99cd2d6d2a6fd6347c76092a6a09de018e7  /overlay/upper/etc/quickstart/storage/tasks/07c92eed51ab20875e36f0237b748f112cd43bb05c987117bba5bb6a3e3f6f58.json\n54df9987026c2b059e6eec255baa5740db23447d5360f5a485a5cfb1b2d3a240  /root/qs-f3-v2-anchor\n1487c8dcfd5c60ecbe31e6d0de1f6479f635be75520ab68df1eba75b0883e21a  /root/qs-f3-v2-version\n210d66080b5ee58c5165d5e2d51665db318efe66160072f0976317aa692c72cd  /mnt/f3-v2-independent/f3-independent\n2266f2915d9b2522ecdbfc6fcc54bebecf687665ae7a716cac7689803a2a48e7  /rom/usr/share/quickstart/root-sandbox.json\n526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa  /rom/usr/libexec/quickstart-storage-guard\n",
+  "originalKey": "a120ca88c36afc08056ea78c56b4d651",
+  "cleanupTaskId": "619924c7d017f8292c011e37dd5f3253d988eb4d731de1b23a28586aff00b1d3",
+  "cleanupResult": {
+    "cleanupState": "done",
+    "pointId": "d960ea410d6ee0c291d149a5b5cc0430",
+    "restoreTaskId": "9b9b9a5c7317d01001c8b3374ee092835dfeb3a66829470b7853c9001c6ae0d9"
+  },
+  "steps": [
+    {
+      "name": "仅清理已用于恢复的点，不再复制或重启",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "删除已登记的根只读恢复点并核实解除",
+      "state": "succeeded"
+    }
+  ],
+  "nativeMetadata": {
+    "report": [
+      {
+        "lv": [
+          {
+            "lv_name": "apps",
+            "lv_uuid": "DsLKc5-38KQ-20is-0LJo-D332-mX22-ctCVQe",
+            "origin_uuid": "",
+            "thin_id": ""
+          },
+          {
+            "lv_name": "qs_point_37e04b7f7ef9993f701465313a02b39f",
+            "lv_uuid": "a286sv-NXQb-01A1-0TxG-mQ3M-XSKw-wKganN",
+            "origin_uuid": "syuK1e-E38R-fQkE-FldB-7P34-5vYv-p5A9O2",
+            "thin_id": "5"
+          },
+          {
+            "lv_name": "qs_point_6d3f46e827a8f0fa800b7f80c833178d",
+            "lv_uuid": "R3AO8g-yZxB-gOFc-dD7u-MDur-J2G6-CsB2fa",
+            "origin_uuid": "syuK1e-E38R-fQkE-FldB-7P34-5vYv-p5A9O2",
+            "thin_id": "4"
+          },
+          {
+            "lv_name": "vol_282785785093cc573c3469f4",
+            "lv_uuid": "gLnJcw-kzr5-4Zl9-eaoz-sq1r-f5ML-HB1YZK",
+            "origin_uuid": "",
+            "thin_id": "2"
+          },
+          {
+            "lv_name": "vol_b1b2ca72c71cca2933d47ed4",
+            "lv_uuid": "syuK1e-E38R-fQkE-FldB-7P34-5vYv-p5A9O2",
+            "origin_uuid": "",
+            "thin_id": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "proofAfter": "352f4ed3-d962-4c88-82dc-b13812590891\n4bfa7577552f89c896847a85c4b3e411d18d071950f9f63f0a2859481b3feffa  /overlay/upper/etc/quickstart/sandbox/root.json\nf721cd4b9eae6b79c7df173aa273d8f48296e97628549558f08d404f56ef28a6  /overlay/upper/etc/quickstart/storage/tasks/9b9b9a5c7317d01001c8b3374ee092835dfeb3a66829470b7853c9001c6ae0d9.json\n2cbeb66ef36ef5206b3a5e50a165d99cd2d6d2a6fd6347c76092a6a09de018e7  /overlay/upper/etc/quickstart/storage/tasks/07c92eed51ab20875e36f0237b748f112cd43bb05c987117bba5bb6a3e3f6f58.json\n54df9987026c2b059e6eec255baa5740db23447d5360f5a485a5cfb1b2d3a240  /root/qs-f3-v2-anchor\n1487c8dcfd5c60ecbe31e6d0de1f6479f635be75520ab68df1eba75b0883e21a  /root/qs-f3-v2-version\n210d66080b5ee58c5165d5e2d51665db318efe66160072f0976317aa692c72cd  /mnt/f3-v2-independent/f3-independent\n2266f2915d9b2522ecdbfc6fcc54bebecf687665ae7a716cac7689803a2a48e7  /rom/usr/share/quickstart/root-sandbox.json\n526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa  /rom/usr/libexec/quickstart-storage-guard\n",
+  "bootId": "352f4ed3-d962-4c88-82dc-b13812590891"
+}

@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-29",
+  "host": "192.168.30.7",
+  "scope": "Read-only queries and copies; no storage writes, sandbox actions, reboot or service changes.",
+  "scripts": {
+    "/usr/sbin/sandbox": {
+      "local": "vm-usr-sbin-sandbox.txt",
+      "sha256": "9496f547a89d1c036b8f41c4837c5dcead0e6d07113b20555f34818dbad3e628"
+    },
+    "/rom/usr/sbin/mount_root": {
+      "local": "vm-rom-usr-sbin-mount_root.txt",
+      "sha256": "e0035736317e79d4f5f884eb6e997973eb939c25d5ed1ee26ac0a98fb3fd2ccb"
+    },
+    "/rom/lib/preinit/80_lvm2": {
+      "local": "vm-rom-lib-preinit-80_lvm2.txt",
+      "sha256": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240"
+    },
+    "/rom/lib/preinit/80_mount_root": {
+      "local": "vm-rom-lib-preinit-80_mount_root.txt",
+      "sha256": "da58cd08d9de0f9fd51fa2591314a1f32d9f8fadd6e7047a2dc716a87f3857cf"
+    },
+    "/rom/lib/functions/istoreos-boot.sh": {
+      "local": "vm-rom-lib-functions-istoreos-boot.sh.txt",
+      "sha256": "3de8151315f584885377863f1aad69c06043a21bf5c4a3d1e0761a031745446c"
+    },
+    "/rom/etc/modules-boot.d/31-dm-thin": {
+      "local": "vm-rom-etc-modules-boot.d-31-dm-thin.txt",
+      "sha256": "8b8a6b0d55e5c247bd7785bfa8e30dcd5a1578eb8c59571286bcbb440120f5ca"
+    }
+  },
+  "observations": {
+    "release": {
+      "command": "cat /etc/openwrt_release; uname -r",
+      "exitCode": 0,
+      "stdout": "DISTRIB_ID='iStoreOS'\nDISTRIB_RELEASE='24.10.8'\nDISTRIB_REVISION='2026101823'\nDISTRIB_TARGET='x86/64'\nDISTRIB_ARCH='x86_64'\nDISTRIB_DESCRIPTION='iStoreOS 24.10.8 2026101823'\nDISTRIB_TAINTS='busybox'\n6.6.144\n",
+      "stderr": ""
+    },
+    "rootMounts": {
+      "command": "awk '$5==\"/\" || $5==\"/rom\" || $5==\"/overlay\" || $5==\"/ext_overlay\" {print}' /proc/self/mountinfo",
+      "exitCode": 0,
+      "stdout": "15 28 8:2 / /rom ro,relatime - squashfs /dev/root ro,errors=continue\n23 28 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw\n25 28 8:33 / /ext_overlay rw,relatime - ext4 /dev/sdc1 rw\n28 1 0:23 / / rw,noatime - overlay overlayfs:/overlay rw,lowerdir=/overlay/upper:/,upperdir=/ext_overlay/upper,workdir=/ext_overlay/work,xino=off\n",
+      "stderr": ""
+    },
+    "filesystemUsage": {
+      "command": "df -h /rom /overlay /ext_overlay",
+      "exitCode": 0,
+      "stdout": "Filesystem                Size      Used Available Use% Mounted on\n/dev/root               254.0M    254.0M         0 100% /rom\n/dev/sda3                 1.9G     44.0M      1.8G   2% /overlay\n/dev/sdc1                15.6G      4.6G     10.2G  31% /ext_overlay\n",
+      "stderr": ""
+    },
+    "earlyBootFiles": {
+      "command": "ls -l /rom/etc/rc.d/S15lvm2 /rom/sbin/lvm /rom/lib/modules/6.6.144/dm-thin-pool.ko",
+      "exitCode": 0,
+      "stdout": "lrwxrwxrwx    1 root     root            14 Oct 15 22:35 /rom/etc/rc.d/S15lvm2 -> ../init.d/lvm2\n-rw-r--r--    1 root     root        153320 Oct 15 22:35 /rom/lib/modules/6.6.144/dm-thin-pool.ko\n-rwxr-xr-x    1 root     root       2167211 Oct 15 22:35 /rom/sbin/lvm\n",
+      "stderr": ""
+    },
+    "pvOrigins": {
+      "command": "pvs --reportformat json -o pv_name,vg_name,pv_uuid,pv_attr,pv_size",
+      "exitCode": 0,
+      "stdout": "  {\n      \"report\": [\n          {\n              \"pv\": [\n                  {\"pv_name\":\"/dev/loop27\", \"vg_name\":\"qs_m05_3d0a_native\", \"pv_uuid\":\"POm1Qt-xH72-LpAa-r0iL-r2j9-xjQ7-nJckmV\", \"pv_attr\":\"a--\", \"pv_size\":\"1020.00m\"},\n                  {\"pv_name\":\"/dev/loop28\", \"vg_name\":\"qs_fa5588982c5bf04b6cad19fd\", \"pv_uuid\":\"pWK3nX-GFKp-w5v2-Ph1C-0MfB-g4zM-LAESTR\", \"pv_attr\":\"a--\", \"pv_size\":\"1020.00m\"},\n                  {\"pv_name\":\"/dev/loop29p2\", \"vg_name\":\"qs_89a4c5b0deb6606e700fb54c_apps\", \"pv_uuid\":\"xvynmM-JKJ5-Dydc-joMd-srde-2Yu4-hsRIrb\", \"pv_attr\":\"a--\", \"pv_size\":\"956.00m\"},\n                  {\"pv_name\":\"/dev/loop30p4\", \"vg_name\":\"qs_e240b3d2d410a308f062d99f_apps\", \"pv_uuid\":\"Gbf71t-3SXO-yvDs-TAAW-ab7J-GxYr-hksQtw\", \"pv_attr\":\"a--\", \"pv_size\":\"828.00m\"},\n                  {\"pv_name\":\"/dev/loop31p2\", \"vg_name\":\"qs_35c00f77f4832220a89fd2f6_apps\", \"pv_uuid\":\"1duayA-7fej-saeQ-veC0-G7rY-XovP-yHaAft\", \"pv_attr\":\"a--\", \"pv_size\":\"956.00m\"},\n                  {\"pv_name\":\"/dev/loop33\", \"vg_name\":\"qs_a582c71d72faed350e0801ea\", \"pv_uuid\":\"gmXCy8-D6gQ-H92K-9AUG-pInb-TTLw-TsZWTz\", \"pv_attr\":\"a--\", \"pv_size\":\"252.00m\"},\n                  {\"pv_name\":\"/dev/loop34p4\", \"vg_name\":\"qs_9a43cbc1f3789cd89651620b_apps\", \"pv_uuid\":\"xmXylu-3g2d-GxYe-JjPr-XG8u-g8dh-9ZyqZN\", \"pv_attr\":\"a--\", \"pv_size\":\"828.00m\"},\n                  {\"pv_name\":\"/dev/loop35p2\", \"vg_name\":\"qs_2811d7d14d087c47a40372e4_apps\", \"pv_uuid\":\"KduV3I-S1Kk-kjJE-ryd3-FgGI-0umV-ImHEpw\", \"pv_attr\":\"a--\", \"pv_size\":\"956.00m\"},\n                  {\"pv_name\":\"/dev/loop37p2\", \"vg_name\":\"qs_host_8912884757e627c3\", \"pv_uuid\":\"ul2Rdc-RaRX-vynT-ake3-HkMl-scKH-E7gTjh\", \"pv_attr\":\"a--\", \"pv_size\":\"<2.00g\"},\n                  {\"pv_name\":\"/dev/loop37p3\", \"vg_name\":\"qs_2176675934c964f6a1bc7589_apps\", \"pv_uuid\":\"oRYC15-Fcc9-ZeUS-c7dL-Tkuu-4IkG-A3LHmP\", \"pv_attr\":\"a--\", \"pv_size\":\"<1.50g\"}\n              ]\n          }\n      ]\n  }\n",
+      "stderr": ""
+    },
+    "versions": {
+      "command": "opkg list-installed | grep -e '^fstools ' -e '^block-mount ' -e '^lvm2 ' -e '^kmod-dm-thin '",
+      "exitCode": 0,
+      "stdout": "block-mount - 2024.07.14~408c2cc4-r1\nfstools - 2024.07.14~408c2cc4-r1\nkmod-dm-thin - 6.6.144-r1\nlvm2 - 2.03.25-r2\n",
+      "stderr": ""
+    },
+    "sandboxStatus": {
+      "command": "/usr/sbin/sandbox status",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "freezeTool": {
+      "command": "command -v fsfreeze",
+      "exitCode": 127,
+      "stdout": "",
+      "stderr": ""
+    },
+    "sandboxMarkers": {
+      "command": "for flag in /ext_overlay/.reset /ext_overlay/.commit; do if test -e \"$flag\"; then echo \"present:$flag\"; else echo \"absent:$flag\"; fi; done",
+      "exitCode": 0,
+      "stdout": "absent:/ext_overlay/.reset\nabsent:/ext_overlay/.commit\n",
+      "stderr": ""
+    }
+  }
+}

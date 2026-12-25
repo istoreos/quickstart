@@ -1,0 +1,33 @@
+{
+  "status": "passed-local-ops-and-existing-domain-tests",
+  "pythonTests": 29,
+  "commands": [
+    {
+      "command": "python3 scripts/ops/storage-consumer-package.test.py",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 scripts/ops/storage-native-root.test.py",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 scripts/ops/storage-e1-console.test.py",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 scripts/ops/storage-consumer-boot.test.py",
+      "exitCode": 0
+    }
+  ],
+  "backendTargetedPackages": [
+    "sandboxboot",
+    "sandboxapp",
+    "dockerapp"
+  ],
+  "backendTargetedResult": "go test -p 2 exit0 through SSD wrapper; 0.977s/5.928s/2.144s",
+  "backendSourceChanges": 0,
+  "productionWebSourceChanges": 0,
+  "fullStorageRaidRace": "not repeated; unchanged production sources, prior baseline retained",
+  "syntaxChecks": "py_compile and node --check exit0",
+  "prototype": "independent branch 3c241bcc; 912 checks and 80 images are DESIGN ONLY"
+}

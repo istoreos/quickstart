@@ -1,0 +1,65 @@
+{
+  "status": "passed-H06-native-homepage-create-and-cancel",
+  "scope": "native deployed Web 5f895151; same sdb free extent; four plan/cancel lanes then one 128MiB creation",
+  "checks": [
+    "1440-light fixed free range has no target selector or existing-file reformat intent",
+    "1440-light native review binds 128MiB, backend actual directory and disabled boot policy",
+    "1440-light native-plan-before-write no horizontal overflow",
+    "1440-light return preserves exact size and boot setting",
+    "1440-light cancel returns focus to same free range with no task admitted",
+    "1440-dark fixed free range has no target selector or existing-file reformat intent",
+    "1440-dark native review binds 128MiB, backend actual directory and disabled boot policy",
+    "1440-dark native-plan-before-write no horizontal overflow",
+    "1440-dark return preserves exact size and boot setting",
+    "1440-dark cancel returns focus to same free range with no task admitted",
+    "390-light fixed free range has no target selector or existing-file reformat intent",
+    "390-light native review binds 128MiB, backend actual directory and disabled boot policy",
+    "390-light native-plan-before-write no horizontal overflow",
+    "390-light return preserves exact size and boot setting",
+    "390-light cancel returns focus to same free range with no task admitted",
+    "390-dark fixed free range has no target selector or existing-file reformat intent",
+    "390-dark native review binds 128MiB, backend actual directory and disabled boot policy",
+    "390-dark native-plan-before-write no horizontal overflow",
+    "390-dark return preserves exact size and boot setting",
+    "390-dark cancel returns focus to same free range with no task admitted",
+    "one actual homepage creation reaches verified partition/EXT4/mount/false-boot result",
+    "same K1 filesystem UUID remains mounted and exactly one new task exists",
+    "actual-create verified-result no horizontal overflow"
+  ],
+  "screens": [
+    "1440-light-native-plan-before-write.png",
+    "1440-dark-native-plan-before-write.png",
+    "390-light-native-plan-before-write.png",
+    "390-dark-native-plan-before-write.png",
+    "actual-create-verified-result.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "nativeApplies": 1,
+  "reboots": 0,
+  "target": {
+    "diskPath": "/dev/sdb",
+    "rangeId": "range:4cab69d5f7fd80a0b9ad0d5b48c0a06d",
+    "startSector": "270336",
+    "lengthSectors": "33284063"
+  },
+  "confirmed": {
+    "path": "/dev/sdb2",
+    "mountPoint": "/mnt/vio3-0",
+    "fsUUID": "2d13b673-0be8-482b-b339-829e8113351a",
+    "bytes": "134217728",
+    "startSector": "270336"
+  },
+  "keySHA256": "abd03eff6fed29abd497009f3ac986a56626230ec2ed2118016ef5fa5e4418d4",
+  "taskId": "9bb3557ef7b8de34d6c0d633b0d2ae215470ad23350cac75d50ae48ed0441aa4",
+  "result": {
+    "taskId": "9bb3557ef7b8de34d6c0d633b0d2ae215470ad23350cac75d50ae48ed0441aa4",
+    "state": "succeeded",
+    "partition": "/dev/sdb2",
+    "filesystemUUID": "2d13b673-0be8-482b-b339-829e8113351a",
+    "mounts": [
+      "/mnt/vio3-0"
+    ],
+    "automaticMount": "false"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "target": "192.168.30.7",
+  "readOnly": true,
+  "checks": [
+    {
+      "module": "docker",
+      "http": 200,
+      "resultReceived": true,
+      "state": "returned"
+    },
+    {
+      "module": "lighthost",
+      "http": 200,
+      "resultReceived": true,
+      "state": "active"
+    },
+    {
+      "module": "loops",
+      "http": 200,
+      "resultReceived": true,
+      "state": "returned"
+    },
+    {
+      "module": "raid/discovery",
+      "http": 200,
+      "resultReceived": true,
+      "state": "returned"
+    }
+  ]
+}

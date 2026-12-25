@@ -1,0 +1,20 @@
+{
+  "status": "passed; X07 resolved by user option 1",
+  "designCommit": "7653aace8ab26e3839365444485e38b78f5d39b3",
+  "frontendTests": {
+    "passed": 95,
+    "failed": 0
+  },
+  "typecheck": "passed",
+  "backendRegression": {
+    "command": "go test ./modules/storage/... ./modules/raid/...",
+    "status": "passed",
+    "backendSourceChanged": false
+  },
+  "installerRegression": "modern/legacy success, rollback, CSS mismatch rejection, web-only backend boundary passed",
+  "optimizationCount": 3,
+  "sameDataBrowser": "review.json",
+  "historicalInventoryStates": "states/review.json",
+  "productionBuild": "final release fc79e1b passed; 40 files verified on VM; UI09/release-candidate.json",
+  "pendingProductDecision": null
+}

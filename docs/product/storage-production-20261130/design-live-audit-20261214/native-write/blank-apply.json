@@ -1,0 +1,86 @@
+{
+  "mode": "apply",
+  "status": "passed-native-blank-create",
+  "blocked": [],
+  "errors": [],
+  "checks": [
+    "real blank GPT disk automatically reaches an editable partition draft",
+    "review requires acknowledgement and is scoped to sda",
+    "actual partition and EXT4 filesystem exist on sda"
+  ],
+  "applies": [
+    {
+      "kinds": [
+        "create"
+      ],
+      "paths": [
+        "/dev/sda1"
+      ],
+      "originalKinds": [
+        "disk",
+        "unallocated-range"
+      ],
+      "accepted": "1bc7ceceac05050f0d138cf104a33f745b58566113a5dd95d64480c2bcf1e9f0",
+      "responseSuccess": 0
+    }
+  ],
+  "bootId": "0e03965d-1dca-4af9-a5f5-1e1228fbcefd",
+  "before": "{\n   \"blockdevices\": [\n      {\n         \"name\": \"sda\",\n         \"path\": \"/dev/sda\",\n         \"type\": \"disk\",\n         \"size\": 17179869184,\n         \"fstype\": null,\n         \"uuid\": null,\n         \"mountpoint\": null\n      }\n   ]\n}\n",
+  "reviewText": "核对完整调整方案\n\nSDA · 16 GiB · QEMU HARDDISK ·\n\n保留\n\n无原分区保留；下面列出全部修改。\n\n将执行\n新建 /dev/sda1 · 15.99 GiB · 普通文件存储 · 覆盖已确认的旧 EXT4 签名 · EXT4 · 日志开启，未挂载\n\n本次先完成全部分区变更，再完成文件系统准备；新建普通文件保持未挂载，不保存启用的开机挂载配置。原未分配范围的新建不会删除邻分区。\n\n所选未分配范围检测到旧 EXT4 文件系统签名；确认后会覆盖该旧文件系统。请先确认其中没有需要保留的数据。执行失败不承诺自动回滚。\n\n输入 sda 确认硬盘\n我已备份所需文件，确认上述删除、格式化或旧签名覆盖范围。\n返回修改\n确认覆盖并应用 1 项修改",
+  "task": {
+    "id": "1bc7ceceac05050f0d138cf104a33f745b58566113a5dd95d64480c2bcf1e9f0",
+    "state": "succeeded",
+    "error": "",
+    "steps": [
+      {
+        "name": "应用已确认的整份硬盘调整方案",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "完成全部分区变更并核对实际范围",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "应用已确认分区表变更",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "完成全部文件系统准备",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 2,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "EXT4格式化",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "交接所选应用与主机用途",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "核对文件系统与所选挂载结果",
+        "state": "succeeded"
+      }
+    ]
+  },
+  "after": "{\n   \"blockdevices\": [\n      {\n         \"name\": \"sda\",\n         \"path\": \"/dev/sda\",\n         \"type\": \"disk\",\n         \"size\": 17179869184,\n         \"fstype\": null,\n         \"uuid\": null,\n         \"mountpoint\": null,\n         \"children\": [\n            {\n               \"name\": \"sda1\",\n               \"path\": \"/dev/sda1\",\n               \"type\": \"part\",\n               \"size\": 17171480576,\n               \"fstype\": \"ext4\",\n               \"uuid\": \"b5ee08d7-6965-4615-bb80-d86122e51285\",\n               \"mountpoint\": null\n            }\n         ]\n      }\n   ]\n}\n"
+}

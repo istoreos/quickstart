@@ -1,0 +1,151 @@
+{
+  "status": "passed-MBR-result-ordinary-preserve-file-mount-cycle",
+  "phase": "mount",
+  "checks": [
+    "ordinary unmount keeps exact configured UUID target and options",
+    "ordinary remount preserves file SHA hardlink inode mode owner and UUID",
+    "only explicitly chosen result mounted; other NoMount results stay unmounted",
+    "original MBR preparation and rebuild task bytes unchanged",
+    "Docker registry and base generation unchanged"
+  ],
+  "acceptances": [
+    {
+      "key": "m5-mbr-c27272-mount-existing-ext4-0",
+      "id": "cf033b069cff68ade4db055901fe927155d46fd66161bb52a1be654a94d4ef72",
+      "kind": "mount-existing-ext4",
+      "state": "succeeded"
+    },
+    {
+      "key": "m5-mbr-c27272-unmount-1",
+      "id": "d6abac969195832a1d2d1679299692af0f8eb45d3d2fbe6352ef40a680759cc4",
+      "kind": "unmount",
+      "state": "succeeded"
+    },
+    {
+      "key": "m5-mbr-c27272-mount-existing-ext4-2",
+      "id": "4f97ed7e6aeb68ed6e269ef80dc04a94c75573e086ca3e495ac2782918fd9d9e",
+      "kind": "mount-existing-ext4",
+      "state": "succeeded"
+    }
+  ],
+  "layoutApplyCount": 0,
+  "formatCount": 0,
+  "rebootRequests": 0,
+  "bootId": "e5f1dc9e-987c-4600-a136-e2c476d3f37a",
+  "filesystems": [
+    {
+      "partId": "partition:1ca6d01d17a8e5a69d17a6c8ff0f0060",
+      "partUUID": "73be0a4e-fb71-4ab3-b8cd-3b27354f4afd",
+      "path": "/dev/nvme0n1p1",
+      "uuid": "f499bfb0-9dc3-4bed-aeea-d73b5d699ac4",
+      "fsId": "filesystem:3f9c9a5239a2f417646f2cd9ed301aa7",
+      "bytes": "2856321024",
+      "extent": {
+        "startSector": "8192",
+        "lengthSectors": "5578752",
+        "logicalSectorBytes": "512"
+      },
+      "name": "MBR \u4e0e\u7167\u7247"
+    },
+    {
+      "partId": "partition:4dee979b52e402782bc2d3c9de152b64",
+      "partUUID": "5f53bff2-0e62-4a1d-a4bd-2a83a049564b",
+      "path": "/dev/nvme0n1p2",
+      "uuid": "da90a883-7f30-40c1-af94-8e372d2ee00c",
+      "fsId": "filesystem:1610f3e0483ca821ddaef57e1afeb970",
+      "bytes": "2864709632",
+      "extent": {
+        "startSector": "5586944",
+        "lengthSectors": "5595136",
+        "logicalSectorBytes": "512"
+      },
+      "name": "quickstart"
+    },
+    {
+      "partId": "partition:69cb540aa9db1845c95268bb8cbe3ec6",
+      "partUUID": "eb92f5f2-eeff-45b2-a34c-ad310b81ec39",
+      "path": "/dev/nvme0n1p3",
+      "uuid": "69cbc7f1-ab55-4575-9c37-f25305891d24",
+      "fsId": "filesystem:cb98bd262ad5bfba671739529900409e",
+      "bytes": "2860515328",
+      "extent": {
+        "startSector": "11182080",
+        "lengthSectors": "5586944",
+        "logicalSectorBytes": "512"
+      },
+      "name": "quickstart"
+    },
+    {
+      "partId": "partition:b031a179b32a4f910a3d3571e815c939",
+      "partUUID": "dd971000-9054-442d-8dae-53bf3c798f82",
+      "path": "/dev/nvme1n1p1",
+      "uuid": "a02d24e0-b4e7-49a3-98cd-dae166d35d41",
+      "fsId": "filesystem:fe450db16bb5201690ca3fbf21447859",
+      "bytes": "2134900736",
+      "extent": {
+        "startSector": "1024",
+        "lengthSectors": "521216",
+        "logicalSectorBytes": "4096"
+      },
+      "name": "4K \u539f\u751f"
+    }
+  ],
+  "target": "/mnt/qs-m5-mbr-retained-c3",
+  "chosen": {
+    "partId": "partition:1ca6d01d17a8e5a69d17a6c8ff0f0060",
+    "partUUID": "73be0a4e-fb71-4ab3-b8cd-3b27354f4afd",
+    "path": "/dev/nvme0n1p1",
+    "uuid": "f499bfb0-9dc3-4bed-aeea-d73b5d699ac4",
+    "fsId": "filesystem:3f9c9a5239a2f417646f2cd9ed301aa7",
+    "bytes": "2856321024",
+    "extent": {
+      "startSector": "8192",
+      "lengthSectors": "5578752",
+      "logicalSectorBytes": "512"
+    },
+    "name": "MBR \u4e0e\u7167\u7247"
+  },
+  "fileSHA256": "ee511a038e20d7610a31766f5254b48cdbd5eaa5581959dc1121153b1b9119c9",
+  "fileStat": "13:2:640:0:0",
+  "linkStat": "13:2:640:0:0",
+  "configurationProof": "1440892bb04d0e4462bd881dfcbf61544ddb227eb11e10c0f1b1374e7a76c9fe  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json",
+  "originalTasks": [
+    {
+      "kind": "unmount",
+      "id": "70e286192f2f5989ce84b3990a13c944f06723ecae1298e7c11a68a4c72fd609",
+      "state": "succeeded",
+      "bytes": 22794,
+      "sha256": "03b2b3df4fec32afe10e07ed385f8e80e72b7434db76adb4465e3c3afe5a654f",
+      "journalRecords": 8,
+      "applyBytes": 14111
+    },
+    {
+      "kind": "layout",
+      "id": "813e026714a315c889e833d3f748b8e198b5f17d30fbdf8a03ac850202a42f79",
+      "state": "succeeded",
+      "bytes": 33306,
+      "sha256": "9cdac7e3dcecdac7b81f174d2ab455fcfd18735030715f328e1237c9fe83af8f",
+      "journalRecords": 17,
+      "applyBytes": 14081
+    },
+    {
+      "kind": "unmount",
+      "id": "44b43a064a6e353627899e38360f23893c67240bbe6c5dc7a2b465a9b8d369de",
+      "state": "succeeded",
+      "bytes": 22899,
+      "sha256": "38caef30476e357787210425993da2cec199f8bd62142d2b337ea6a2e6f8a329",
+      "journalRecords": 8,
+      "applyBytes": 13987
+    },
+    {
+      "kind": "layout",
+      "id": "e7c324d74eec11650fb357ba49f1940f90d4c070ba7f91f86f5bdbc3c5a5b3d9",
+      "state": "succeeded",
+      "bytes": 24244,
+      "sha256": "0c5b27c27ad81b1632f02db3f4dd7b01e5046696172aba6eaef5a3e374206915",
+      "journalRecords": 11,
+      "applyBytes": 13767
+    }
+  ],
+  "originalHistory": "03b2b3df4fec32afe10e07ed385f8e80e72b7434db76adb4465e3c3afe5a654f  /overlay/upper/etc/quickstart/storage/tasks/70e286192f2f5989ce84b3990a13c944f06723ecae1298e7c11a68a4c72fd609.json\n9cdac7e3dcecdac7b81f174d2ab455fcfd18735030715f328e1237c9fe83af8f  /overlay/upper/etc/quickstart/storage/tasks/813e026714a315c889e833d3f748b8e198b5f17d30fbdf8a03ac850202a42f79.json\n38caef30476e357787210425993da2cec199f8bd62142d2b337ea6a2e6f8a329  /overlay/upper/etc/quickstart/storage/tasks/44b43a064a6e353627899e38360f23893c67240bbe6c5dc7a2b465a9b8d369de.json\n0c5b27c27ad81b1632f02db3f4dd7b01e5046696172aba6eaef5a3e374206915  /overlay/upper/etc/quickstart/storage/tasks/e7c324d74eec11650fb357ba49f1940f90d4c070ba7f91f86f5bdbc3c5a5b3d9.json"
+}

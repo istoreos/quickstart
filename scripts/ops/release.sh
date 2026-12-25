@@ -27,7 +27,15 @@ GOARCH=arm GOARM=7 "${SCRIPT_DIR}/build-backend.sh"
     "${BUILD_DIR}/quickstart.amd64" \
     "${BUILD_DIR}/quickstart.arm64" \
     "${BUILD_DIR}/quickstart.armv7"
-npm --prefix "${PROJECT_ROOT}/web" run builds
+web_build_dir="${WEB_BUILD_DIR:-${PROJECT_ROOT}/web/dist}"
+if [ -n "${WEB_BUILD_DIR:-}" ]; then
+    case "$web_build_dir" in /*) ;; *) die "WEB_BUILD_DIR must be absolute" ;; esac
+    # The release consumes luci-static, so a separate Web ZIP is unnecessary.
+    # Keep the existing Vite config/target while allowing SSD build output.
+    (cd "${PROJECT_ROOT}/web" && npm exec -- vite build --outDir "$web_build_dir")
+else
+    npm --prefix "${PROJECT_ROOT}/web" run builds
+fi
 
 rm -rf "$release_dir"
 mkdir -p "$release_dir"
@@ -35,7 +43,7 @@ cp "${BUILD_DIR}/quickstart.arm64" "${release_dir}/quickstart.aarch64"
 cp "${BUILD_DIR}/quickstart.amd64" "${release_dir}/quickstart.x86_64"
 cp "${BUILD_DIR}/quickstart.armv7" "${release_dir}/quickstart.arm"
 mkdir -p "${release_dir}/web"
-cp -a "${PROJECT_ROOT}/web/dist/luci-static" "${release_dir}/web/luci-static"
+cp -a "${web_build_dir}/luci-static" "${release_dir}/web/luci-static"
 
 binary_amd64_sha="$(sha256sum "${release_dir}/quickstart.x86_64" | awk '{print $1}')"
 binary_arm64_sha="$(sha256sum "${release_dir}/quickstart.aarch64" | awk '{print $1}')"
@@ -64,11 +72,14 @@ printf '%s\n' \
 
 tar --sort=name --mtime="@${source_date_epoch}" --owner=0 --group=0 --numeric-owner \
     -C "$BUILD_DIR" -cf - "$release_name" | gzip -n >"$release_tarball"
-if command -v shasum >/dev/null 2>&1; then
-    shasum -a 256 "$release_tarball" | tee "$release_sha256"
-else
-    sha256sum "$release_tarball" | tee "$release_sha256"
-fi
+(
+    cd "$BUILD_DIR"
+    if command -v shasum >/dev/null 2>&1; then
+        shasum -a 256 "${release_name}.tar.gz"
+    else
+        sha256sum "${release_name}.tar.gz"
+    fi
+) | tee "$release_sha256"
 
 log "release tarball: ${release_tarball}"
 log "release sha256: ${release_sha256}"

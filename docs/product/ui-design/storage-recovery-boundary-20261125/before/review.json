@@ -1,0 +1,81 @@
+{
+  "writes": [],
+  "errors": [],
+  "resource": {
+    "id": "partition:b210dcd29198f232948016b23b335882",
+    "kind": "partition",
+    "protected": true,
+    "owner": "system"
+  },
+  "filesystems": [
+    {
+      "id": "filesystem:788b9f3e5cc606c0a741b5cd9414ae31",
+      "kind": "filesystem",
+      "filesystem": "ext4",
+      "protected": true
+    }
+  ],
+  "recoverySources": [
+    {
+      "id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+      "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+      "owner": "lighthost",
+      "kind": "virtual_machine"
+    },
+    {
+      "id": "01a207c3-02fc-723c-91b9-68bcfa3dae07",
+      "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+      "owner": "lighthost",
+      "kind": "virtual_machine",
+      "reason": "RECOVERY_ENVIRONMENT_STATE_UNKNOWN: 主机运行状态未核实"
+    },
+    {
+      "id": "01a20745-26c1-76a3-8282-1c9274c1776a",
+      "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+      "owner": "lighthost",
+      "kind": "system_container"
+    },
+    {
+      "id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+      "owner": "lighthost",
+      "kind": "system_container"
+    },
+    {
+      "id": "860347ed6449bf3c23440c1f",
+      "resourceId": "lv:z9Fdan-XO1C-6DvY-LlIf-28N3-HgUl-VbhU2Q",
+      "owner": "system",
+      "kind": "system_ext4"
+    },
+    {
+      "id": "af98c582c5b5792799bd5cb0",
+      "resourceId": "lv:gDf5vE-WxDf-rlRk-CyO2-qJfk-sVYF-1SFeQz",
+      "owner": "system",
+      "kind": "system_ext4",
+      "reason": "RECOVERY_EXT4_PROOF_CHANGED"
+    },
+    {
+      "id": "d7037ea5b1ceb223ed51932b",
+      "resourceId": "lv:iXY5bJ-c75Z-7vxV-Ii9x-8pUg-d2xV-lhx6uY",
+      "owner": "system",
+      "kind": "system_ext4"
+    },
+    {
+      "id": "d5f19c24f579402cbd9343de",
+      "resourceId": "lv:1u7ZVb-ZBvR-vjf4-AzOs-FqQH-e6jr-torT73",
+      "owner": "system",
+      "kind": "system_ext4"
+    },
+    {
+      "id": "c1d2c883530ce96b400eecba",
+      "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+      "owner": "system",
+      "kind": "system_ext4"
+    }
+  ],
+  "recoveryEntry": 1,
+  "createPointButtons": 0,
+  "text": "系统分区 · SDB1\n×\n‹ 返回概况\n恢复点与备份\n恢复点与备份\n读取中…\n了解恢复点、文件备份与保留范围\n\n目录备份记录（0）\n独立恢复记录（0）\n返回",
+  "status": "failed",
+  "failure": "standalone protected EXT4 must not advertise recovery-point management\n\n1 !== 0\n"
+}

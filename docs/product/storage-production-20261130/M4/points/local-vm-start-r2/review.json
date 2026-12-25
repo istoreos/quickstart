@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "scope": "first start R1 PID observation permission fix; no restart/replay",
+  "host": {
+    "pid": 5333,
+    "executable": "/usr/bin/qemu-system-x86_64",
+    "exactOwnedDisksOpened": [
+      "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-restore-local-20261201/base.qcow2",
+      "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-restore-local-20261201/merge-probe.raw",
+      "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m4-restore-local-20261201/nvme.qcow2"
+    ],
+    "rawBytes": 268435456
+  },
+  "guestDMI": "QS-M4-RESTORE-20261201",
+  "bootId": "55d915ce-7827-4d6e-ab0b-9630c20b3f8b",
+  "rootOwner": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "880d2524f9146038c9ce1c10ad78cb0384ddfe16dcd3e1bba2ce7a42a55b73be",
+    "beforeBootId": "d3f777d1-fb80-439f-98eb-95b708f68989",
+    "observedBootId": "55d915ce-7827-4d6e-ab0b-9630c20b3f8b",
+    "firmwareId": "e5944552ca32861f63fb07d6f64835ee0996fa8750e5d900fc3e6bc63cc9cdd0",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "ed3af2340cc54e4afc35af05",
+      "source": {
+        "key": "serial:QS-M4E-ROOT-20261130",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.ed3af2340cc54e4afc35af05",
+      "vgName": "qs_ed3af2340cc54e4afc35af05",
+      "poolName": "apps",
+      "pvUUID": "y0xPi0-W0kp-rocH-z6R1-BLQn-DLD0-tjTjq2",
+      "vgUUID": "3jcQW4-eN10-YgaM-hy5H-ekGg-lg0g-cKorzX",
+      "poolUUID": "uqAfK5-Ry5C-UpY3-9JZa-QTqc-Kv9P-TpyJro",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "419e0beb65c70cd1f323772d",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "1Cdxaq-otNg-GPDy-kMbp-pfEo-av2S-ZvTvk3",
+      "poolId": "ed3af2340cc54e4afc35af05",
+      "name": "vol_419e0beb65c70cd1f323772d",
+      "purpose": "generic",
+      "fsUUID": "6ae799ce-0133-4061-8f20-a7b9433762e4",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-01T05:00:58.432591436Z"
+  },
+  "preservedRootFile": "ec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved",
+  "sourceWrites": 0,
+  "rebootRequests": 0
+}

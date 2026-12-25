@@ -1,0 +1,877 @@
+{
+  "status": "ordinary-reboot-requested-after-real-neighbor-retention",
+  "phase": "prepare-reboot",
+  "checks": [
+    "actual mounted first partition stays outside explicit last-partition scope",
+    "real replacement review preserves all 127 other partitions and bound old filesystem",
+    "native 128-partition signed scope fits existing request limit",
+    "mounted neighbor file hardlink inode UUID and configuration preserved",
+    "original batch and browser task records not rewritten by later layout"
+  ],
+  "acceptances": [
+    {
+      "key": "m5-gpt-retained-mount-20261202-r1",
+      "taskId": "95d1f294862ffa34b55668a987e8de3426f4d64c308b09ea415048ad554a8a3d",
+      "label": "preserve-file mount",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme0n1p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme0n1p1 · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "nvme0n1p1 · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ],
+      "error": null
+    },
+    {
+      "key": "m5-gpt-neighbor-replace-20261202-r1",
+      "taskId": "dc6239e3df73a4abdc8fa950e2e3f0f26c27521df80721b86853144e8df32270",
+      "label": "replace unmounted last partition only",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 3,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部文件系统准备",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "rebootRequests": 1,
+  "replacementApplyBytes": 155205,
+  "beforeBootId": "d33b5142-f063-4ec4-914e-4ef443bc7ada",
+  "partitions": [
+    {
+      "number": 1,
+      "partUUID": "9ac6e00f-e92a-48b1-9ddf-dd90b4571edd",
+      "fsUUID": "6ab4c874-922d-403b-bc62-10ecda5abc05"
+    },
+    {
+      "number": 2,
+      "partUUID": "dbde668a-7a4b-497d-a6f8-101ddc34978e",
+      "fsUUID": "272ff462-bdb4-4750-9555-5820337b4986"
+    },
+    {
+      "number": 3,
+      "partUUID": "8d38df99-480f-4276-82b6-feddbeb14aa7",
+      "fsUUID": "bdd283ba-0cc6-4e59-97ac-bb67bdea50cd"
+    },
+    {
+      "number": 4,
+      "partUUID": "c869915e-f90e-4f59-8693-51684297b396",
+      "fsUUID": "59ca057f-e013-4deb-b55e-e59b7879fad1"
+    },
+    {
+      "number": 5,
+      "partUUID": "99b0a7b3-ad55-4c56-98a4-492bc7a2a86c",
+      "fsUUID": "5df1a02a-67df-4f5f-883c-00531f8d7d0c"
+    },
+    {
+      "number": 6,
+      "partUUID": "342c2d5e-41d0-40b4-bae5-6f830a64e49c",
+      "fsUUID": "a21bd469-b88f-4133-b9f6-6c3a4f2d5944"
+    },
+    {
+      "number": 7,
+      "partUUID": "850d1719-320e-4d1e-b661-73a30ce6d933",
+      "fsUUID": "07c5fe92-4dd7-4952-b422-4706bd72e6f2"
+    },
+    {
+      "number": 8,
+      "partUUID": "5bf7e464-a9cc-44e6-b69e-e6cc7f7c96a5",
+      "fsUUID": "7eb02baa-4904-4e56-b90a-32a71865cb92"
+    },
+    {
+      "number": 9,
+      "partUUID": "81e57c6b-e8b2-46cc-8b26-67cc42fcad0d",
+      "fsUUID": "3fe8c4b5-0827-4a44-a1b8-b0aa8949d675"
+    },
+    {
+      "number": 10,
+      "partUUID": "45384043-44d1-4fd1-8c9d-3e7f1e4c194f",
+      "fsUUID": "1282e593-1635-44b4-86b6-ae66892bb2bf"
+    },
+    {
+      "number": 11,
+      "partUUID": "e15630f7-eb3d-4c14-842d-efc47ed58b57",
+      "fsUUID": "00374eb9-202e-4eb8-a7d8-e48ad89a5db3"
+    },
+    {
+      "number": 12,
+      "partUUID": "d0f1cfbe-3e89-4c48-b3f6-fc43dc535359",
+      "fsUUID": "9e8e6980-b938-4d18-8c2d-9fe107f386d3"
+    },
+    {
+      "number": 13,
+      "partUUID": "abd4dc04-b3fe-4e0a-9dbb-89abb4185d95",
+      "fsUUID": "b4634ddb-dfa4-4c54-b734-8c5b336fad8f"
+    },
+    {
+      "number": 14,
+      "partUUID": "b28073a6-01a9-4665-86e0-b514f46c1cce",
+      "fsUUID": "022c13f1-c7ef-4193-b258-dcb07d0b6cec"
+    },
+    {
+      "number": 15,
+      "partUUID": "754ab05a-df11-46e9-9d06-be0464932605",
+      "fsUUID": "665960f4-884c-4711-aaed-d123ef4ca8bc"
+    },
+    {
+      "number": 16,
+      "partUUID": "f21e3beb-80ae-4c7d-aa21-664c4cac4052",
+      "fsUUID": "4e75b015-1e43-495a-89b5-c9947dd9d390"
+    },
+    {
+      "number": 17,
+      "partUUID": "6837b005-f2d6-4cdf-ad00-0a9d20b2224b",
+      "fsUUID": "e5ba4a5b-caa9-45ff-a083-7bdb2993dd4f"
+    },
+    {
+      "number": 18,
+      "partUUID": "eb180361-7f44-4f5e-96b2-4268ae732332",
+      "fsUUID": "91f13aea-a9a4-46a6-bc48-31e5d684dbfb"
+    },
+    {
+      "number": 19,
+      "partUUID": "1df43113-bd6e-42ca-833b-e70a7552edb7",
+      "fsUUID": "d90efd89-94a8-43a6-a3b1-261fb1616433"
+    },
+    {
+      "number": 20,
+      "partUUID": "fc4e7332-de5f-422f-8224-54566d971fab",
+      "fsUUID": "639fa124-5969-4350-9eba-c48b6f301404"
+    },
+    {
+      "number": 21,
+      "partUUID": "b80527b2-fee1-4662-8d24-1a23770bd072",
+      "fsUUID": "f9ff4a1a-0c75-451f-af5f-aeff4129d2bc"
+    },
+    {
+      "number": 22,
+      "partUUID": "e743aca5-7ee1-4884-ab9e-7e4505eed5df",
+      "fsUUID": "bd20f5d5-49e1-4b9d-a331-5d0e9b61ef2a"
+    },
+    {
+      "number": 23,
+      "partUUID": "fe813ead-2607-4554-b2a2-2a804d85aa86",
+      "fsUUID": "bdef7f6c-078f-4720-8a15-7e7b0d5eb00c"
+    },
+    {
+      "number": 24,
+      "partUUID": "68dbe431-5aae-4b6b-b6f9-d50bd75968a7",
+      "fsUUID": "08bb50e0-b24e-4276-a4a0-08b1bebd0c01"
+    },
+    {
+      "number": 25,
+      "partUUID": "1e169b6b-3d1a-4ebb-9b99-c926082e41d1",
+      "fsUUID": "edc146a7-6945-4919-95da-555ff67831e3"
+    },
+    {
+      "number": 26,
+      "partUUID": "b84645e4-5924-4280-abea-a2c1cf8491be",
+      "fsUUID": "2d66b497-5843-444a-9ede-7c466b734bc5"
+    },
+    {
+      "number": 27,
+      "partUUID": "34674b35-40d8-498f-b0f0-c3e15249cdfa",
+      "fsUUID": "989c5c2a-e48c-49d0-b5f5-0c265523bcf1"
+    },
+    {
+      "number": 28,
+      "partUUID": "7f870b2f-d7e3-4058-8f08-a11ccbac1253",
+      "fsUUID": "48dda451-ade2-4fd7-9ced-cda08a5a584b"
+    },
+    {
+      "number": 29,
+      "partUUID": "68d5eb58-f5fe-4ba1-9d06-c4ce576aba98",
+      "fsUUID": "6dd5fdc1-8ed5-436f-8cbd-1fba944a8fff"
+    },
+    {
+      "number": 30,
+      "partUUID": "58559f5f-ad9a-4981-aea6-112113e24f91",
+      "fsUUID": "b183737e-b221-4907-99b1-6994c345979c"
+    },
+    {
+      "number": 31,
+      "partUUID": "d45f6311-e552-48a6-a33b-4608927c8bcd",
+      "fsUUID": "35012c13-7a3d-43c2-a00c-a12d48eca684"
+    },
+    {
+      "number": 32,
+      "partUUID": "922077a5-bcfa-44e6-81f9-4fbfc8732740",
+      "fsUUID": "28bf9512-1088-448e-9d59-465246e9fd82"
+    },
+    {
+      "number": 33,
+      "partUUID": "3817f2e2-eff7-42cb-b31c-6b3009689f55",
+      "fsUUID": "ca2b40ae-58f2-48b5-91ae-aa24f36d1205"
+    },
+    {
+      "number": 34,
+      "partUUID": "66241394-0f2c-41e1-8276-d7f74eaae9f6",
+      "fsUUID": "c8908771-ba45-4e85-8f82-78903c50bb99"
+    },
+    {
+      "number": 35,
+      "partUUID": "34634abd-cb4d-461b-a0e9-0d6d6b58c184",
+      "fsUUID": "b4d8717d-4d50-44be-8143-685043d7282b"
+    },
+    {
+      "number": 36,
+      "partUUID": "6329f896-54e5-4c97-8622-c9e0ec293f62",
+      "fsUUID": "67ebc396-3688-46b1-a63e-42bb6a101933"
+    },
+    {
+      "number": 37,
+      "partUUID": "afb398c1-3f5c-4ac8-91ce-1481b67c1822",
+      "fsUUID": "0ed98be8-1105-43f8-a539-65b92dd7558a"
+    },
+    {
+      "number": 38,
+      "partUUID": "266d7d23-4644-4d36-b823-f2c4926a91c7",
+      "fsUUID": "2dd01ff7-b929-4a56-b7db-4ce92dbae23e"
+    },
+    {
+      "number": 39,
+      "partUUID": "aa7f7fdf-2dd3-414b-83b7-5e4a677b8a10",
+      "fsUUID": "8b430f44-dfb4-4c26-970e-432583ffe0bb"
+    },
+    {
+      "number": 40,
+      "partUUID": "234325cb-806a-4527-9889-e9c4836deb91",
+      "fsUUID": "65eb8016-1306-4619-b14b-51a90a9dd536"
+    },
+    {
+      "number": 41,
+      "partUUID": "dd7952d8-cf75-431a-b841-6645940219d0",
+      "fsUUID": "b8a937b0-50dc-4860-976e-b07eedc3b8bb"
+    },
+    {
+      "number": 42,
+      "partUUID": "d1d7b0d5-0948-427f-9f38-55ae08589ec9",
+      "fsUUID": "3337797f-21e1-4330-918f-a14542d1e369"
+    },
+    {
+      "number": 43,
+      "partUUID": "b8bddfbb-fdca-4e68-9005-4cf945da31d9",
+      "fsUUID": "87739d0f-02ac-45e4-a872-ae17277ef9e0"
+    },
+    {
+      "number": 44,
+      "partUUID": "a7f1d281-609f-4c95-91e7-8d5842c1316a",
+      "fsUUID": "7736c17a-c02e-40d0-9c14-914374f1015d"
+    },
+    {
+      "number": 45,
+      "partUUID": "8712424d-fdfc-4497-a39b-94f89ddb7ed1",
+      "fsUUID": "d42060bf-ab76-4c84-8616-d490e2b8c814"
+    },
+    {
+      "number": 46,
+      "partUUID": "3803e17b-8eb1-4d6d-b655-25a14428ba04",
+      "fsUUID": "7e009733-5ead-4792-9bd0-2ebc6378a767"
+    },
+    {
+      "number": 47,
+      "partUUID": "3593abbf-3182-4a01-9afe-3a43d5d7b769",
+      "fsUUID": "340f790c-377a-449e-8be8-4588f0ed4e6e"
+    },
+    {
+      "number": 48,
+      "partUUID": "ff6f81a3-178f-4c35-81b9-7d53a8c05389",
+      "fsUUID": "79ee3bfb-d2f6-480c-9af4-bca985c7da70"
+    },
+    {
+      "number": 49,
+      "partUUID": "8a216d5e-3c39-4715-93ba-879d345f1e02",
+      "fsUUID": "4b5ce7e6-35be-4256-9818-ff440c7e5482"
+    },
+    {
+      "number": 50,
+      "partUUID": "3e64347d-d872-4b78-ae67-89676ba3c93f",
+      "fsUUID": "60da7d71-ff4e-4833-8cba-caac2ae9bc97"
+    },
+    {
+      "number": 51,
+      "partUUID": "e74fc4b6-e517-4a8d-b44f-6624e3d46df2",
+      "fsUUID": "0c0c8e73-8fe0-4d84-9483-5746e2ad61cf"
+    },
+    {
+      "number": 52,
+      "partUUID": "880d5a00-36d8-415e-ad14-0a270ce1a30b",
+      "fsUUID": "ec34d1c8-e239-4662-8a98-ad25adf1b5fc"
+    },
+    {
+      "number": 53,
+      "partUUID": "4f80022e-11cc-4c21-84c6-bedcf59f993b",
+      "fsUUID": "1c51e709-b0ec-4cc5-bd94-321aa4fb4ede"
+    },
+    {
+      "number": 54,
+      "partUUID": "a3b75d10-cbb2-4949-888f-d1ebc886af64",
+      "fsUUID": "9949685c-d545-42e5-b5ef-4ef08cb366e4"
+    },
+    {
+      "number": 55,
+      "partUUID": "d023cac1-50f5-4628-801d-db5882fb969d",
+      "fsUUID": "4868cae6-a4d8-4533-9766-f6a16e5ba22d"
+    },
+    {
+      "number": 56,
+      "partUUID": "c335c647-7100-4ac5-b7a8-eb7907becf29",
+      "fsUUID": "2cc9fc34-38bd-4e6c-885a-9dfcde96833f"
+    },
+    {
+      "number": 57,
+      "partUUID": "ded67e8f-a297-43b8-bdce-c61f283e6b94",
+      "fsUUID": "9e0ae49d-79e6-40c0-a658-bbe602c54639"
+    },
+    {
+      "number": 58,
+      "partUUID": "e02e2565-21c5-4c12-a7cd-bc84ca57d00e",
+      "fsUUID": "ef6fc841-3266-4ede-bffa-2c4a09e9d35d"
+    },
+    {
+      "number": 59,
+      "partUUID": "0344767f-97e2-46d4-9c51-a7e2de863e3f",
+      "fsUUID": "34891010-9834-4189-8746-28dafaf572f8"
+    },
+    {
+      "number": 60,
+      "partUUID": "4cda1562-0ff7-425d-8076-281d4173bfc7",
+      "fsUUID": "d9be09ec-3757-4b80-8ae4-6bc1461f307d"
+    },
+    {
+      "number": 61,
+      "partUUID": "44c314f6-534a-4a75-ad5d-f230e1fd39fa",
+      "fsUUID": "0b58e8fd-22c5-4ffb-aa5d-8326dd71fcc8"
+    },
+    {
+      "number": 62,
+      "partUUID": "47840138-4125-4672-9f85-7f86b015b897",
+      "fsUUID": "c46c89c1-580a-402f-8459-6864b1873cfd"
+    },
+    {
+      "number": 63,
+      "partUUID": "4705816a-f681-4c1b-b874-2992347084e0",
+      "fsUUID": "9f57e2b6-c6af-41c7-9711-29b36ddb35bc"
+    },
+    {
+      "number": 64,
+      "partUUID": "de5a1e45-682d-4873-868d-b55e717d3172",
+      "fsUUID": "76bb7fa0-36fe-4d15-a1b0-843e3de4f378"
+    },
+    {
+      "number": 65,
+      "partUUID": "8c7b5468-5607-46e3-9e8f-ac4c4a530b81",
+      "fsUUID": "33e6d5cb-494d-4e4e-b86e-190b24573418"
+    },
+    {
+      "number": 66,
+      "partUUID": "6f2815ac-cb2e-4bad-82a1-c617f50a8573",
+      "fsUUID": "7eaae77e-849e-4747-ad97-2d676acc1ad4"
+    },
+    {
+      "number": 67,
+      "partUUID": "26d4bacb-2883-4925-8800-af387d30e757",
+      "fsUUID": "86789070-3c90-4b54-b3fa-285a6bf54012"
+    },
+    {
+      "number": 68,
+      "partUUID": "6451b77b-a5b9-4853-9474-0460cfd5f2e3",
+      "fsUUID": "855c4ac1-242a-4328-92ba-2d6c969b27d8"
+    },
+    {
+      "number": 69,
+      "partUUID": "77c75ba8-17c2-4678-abdf-799796cfc917",
+      "fsUUID": "cab5cb0c-8e54-4637-8f1c-238a22822b3e"
+    },
+    {
+      "number": 70,
+      "partUUID": "566ba9bc-1ac3-42db-b2ac-1dfcf5332cf1",
+      "fsUUID": "6ec4dbc9-1007-4a08-a7f4-a1dceb1e4e57"
+    },
+    {
+      "number": 71,
+      "partUUID": "0d64143a-89ad-4828-8ad1-c05645f15099",
+      "fsUUID": "ffd6ab87-5e89-437e-a60f-5f99957024f5"
+    },
+    {
+      "number": 72,
+      "partUUID": "5401c214-26e2-4115-a911-b0d08cbc7562",
+      "fsUUID": "9a9ff3e9-06a4-4fbe-ab4a-f4ed30488552"
+    },
+    {
+      "number": 73,
+      "partUUID": "9fc46b8d-618e-4a36-9679-cab5e2b81458",
+      "fsUUID": "97773d77-21b6-4dde-bd13-3788fb1af30b"
+    },
+    {
+      "number": 74,
+      "partUUID": "f57854da-cd5e-4eb9-908d-e1d94082e1d1",
+      "fsUUID": "62e45906-4122-4ebd-8205-20af31a5bf38"
+    },
+    {
+      "number": 75,
+      "partUUID": "d7f949a2-7c03-48d1-9234-44e5a5fd749c",
+      "fsUUID": "0f9ec684-be34-4ed1-9525-c0565339115f"
+    },
+    {
+      "number": 76,
+      "partUUID": "7b78dc11-ea54-4d9d-84b9-d592ef9011ff",
+      "fsUUID": "cbff0e4d-3bc4-478f-a54c-bdfdca5b25db"
+    },
+    {
+      "number": 77,
+      "partUUID": "d3f357a8-fc45-4a95-996d-eef69f118c6f",
+      "fsUUID": "eee0d57c-356d-4f1d-aa0d-9b6da31f9af1"
+    },
+    {
+      "number": 78,
+      "partUUID": "4d9ab708-cac1-457c-aa32-26c38fd685ba",
+      "fsUUID": "43b953ff-c82a-4188-b40c-3c4659b7c44f"
+    },
+    {
+      "number": 79,
+      "partUUID": "a68abe10-6427-40ab-905e-50cc76501c6b",
+      "fsUUID": "84ae3ba5-b9bc-4a22-88e4-6dc594526fda"
+    },
+    {
+      "number": 80,
+      "partUUID": "576ef907-7503-413d-b4cc-428f66dd3669",
+      "fsUUID": "5aba5480-235e-457e-9bdd-f5a89844d9b2"
+    },
+    {
+      "number": 81,
+      "partUUID": "a6512423-3f02-4ba1-bfc3-583baf8d3624",
+      "fsUUID": "f31bb8b4-ecaf-4424-831e-d990ea62500a"
+    },
+    {
+      "number": 82,
+      "partUUID": "626b779a-22c8-4c29-8ba4-dad170b5f67b",
+      "fsUUID": "2ad939f4-3528-4e56-83de-326e21606aba"
+    },
+    {
+      "number": 83,
+      "partUUID": "7595ac9e-8ea7-4f2d-a702-5428b819569d",
+      "fsUUID": "2eb4e72f-6139-48d0-a0ad-dab8636456e0"
+    },
+    {
+      "number": 84,
+      "partUUID": "09ad6fab-e7d7-4543-9514-a7638e366608",
+      "fsUUID": "068659ed-22e3-4ebf-9040-0df53b84450b"
+    },
+    {
+      "number": 85,
+      "partUUID": "503df9cb-33ed-4748-b0fc-3c64bdd1782f",
+      "fsUUID": "7912469a-18d4-4096-832a-e356c7155dc1"
+    },
+    {
+      "number": 86,
+      "partUUID": "f07e64ca-f2b0-4747-88f2-d07514bf4c95",
+      "fsUUID": "f381d76c-d8df-4211-a236-2e070ef5f965"
+    },
+    {
+      "number": 87,
+      "partUUID": "394cc968-514e-4cd2-8566-242df653b3e8",
+      "fsUUID": "2f77b8f1-dc6c-4b44-9419-ead67c1296d6"
+    },
+    {
+      "number": 88,
+      "partUUID": "c6e6b3f0-ac5b-435a-8f4e-eb053b2fde51",
+      "fsUUID": "bb3da71a-75d3-4823-80d0-c5b633d794c1"
+    },
+    {
+      "number": 89,
+      "partUUID": "78d053b5-95fb-4197-a961-b13b492d7be9",
+      "fsUUID": "85f5fcf9-ec09-4a9d-a9db-dc2258f17523"
+    },
+    {
+      "number": 90,
+      "partUUID": "2bad4338-e2b2-4d76-927c-e9648be0c23d",
+      "fsUUID": "221ac8b4-ed1b-4433-945e-089b9300de35"
+    },
+    {
+      "number": 91,
+      "partUUID": "a66c0763-0e74-4c93-a33a-96468336e77b",
+      "fsUUID": "5748987f-5a68-464b-8fc5-4788729325ab"
+    },
+    {
+      "number": 92,
+      "partUUID": "bac4a70a-f5de-4bae-be9e-c2442b13ca06",
+      "fsUUID": "4b94872e-8e78-4889-b179-2daa9808bea2"
+    },
+    {
+      "number": 93,
+      "partUUID": "674f8ffc-ffec-48aa-bf1f-186b5d6dfb7d",
+      "fsUUID": "14e4a81c-1a2b-49df-943a-ca6693bfa349"
+    },
+    {
+      "number": 94,
+      "partUUID": "3d331c4d-ee7b-4e46-8565-f124ed9239ee",
+      "fsUUID": "388e171b-e337-41c1-8ad5-abdc8a588368"
+    },
+    {
+      "number": 95,
+      "partUUID": "3e71f45e-b3b6-4494-9166-5a104ab12cbf",
+      "fsUUID": "1fcbefca-f7a5-4222-a768-1b73dc34db5d"
+    },
+    {
+      "number": 96,
+      "partUUID": "a1ddf826-483c-40bf-9628-7041e4311772",
+      "fsUUID": "f4f27a97-a6fe-4709-8025-2a0c4c6ce306"
+    },
+    {
+      "number": 97,
+      "partUUID": "75f434fe-0f67-4401-889b-355004c4386b",
+      "fsUUID": "0edec622-90f5-48b2-bc03-fae559f65c54"
+    },
+    {
+      "number": 98,
+      "partUUID": "310369aa-d487-4f89-8b5c-a07bc22efffc",
+      "fsUUID": "bb844e35-b19e-44a3-a869-14e9a2c9eeed"
+    },
+    {
+      "number": 99,
+      "partUUID": "f1564676-a864-4217-9172-57efcf6f916d",
+      "fsUUID": "b36afa22-dca3-40b3-971a-b373792c21c7"
+    },
+    {
+      "number": 100,
+      "partUUID": "eab0e233-cb30-40fd-a5cc-ce6e7da7fed0",
+      "fsUUID": "c18ef549-ff1b-42b4-a6c2-4ac29d3e23cc"
+    },
+    {
+      "number": 101,
+      "partUUID": "3c69977f-7306-4f67-b104-083b229b4d99",
+      "fsUUID": "a717db56-f23d-4629-a775-0c8c733af533"
+    },
+    {
+      "number": 102,
+      "partUUID": "d52b0d2e-d94b-4882-955d-887b5d3bd245",
+      "fsUUID": "f1210414-f837-482a-964d-06da3201c793"
+    },
+    {
+      "number": 103,
+      "partUUID": "d95a9f69-a3ad-42c2-9027-8d46067b2206",
+      "fsUUID": "cc29344a-d673-459e-a6b4-6783eae5e909"
+    },
+    {
+      "number": 104,
+      "partUUID": "07b9198e-92cd-43e0-94b9-0d33ef35cea8",
+      "fsUUID": "a93aaa79-3210-4c02-9e9c-0aa5b4806ff7"
+    },
+    {
+      "number": 105,
+      "partUUID": "d4d0369d-0ba9-404a-8958-822adcfc99e7",
+      "fsUUID": "09961107-ff75-4758-b646-9a1eb7dac0be"
+    },
+    {
+      "number": 106,
+      "partUUID": "c64d3523-68a9-4804-82c9-7872a2029941",
+      "fsUUID": "7949507d-bc35-4db9-9af7-002c39ce4fe0"
+    },
+    {
+      "number": 107,
+      "partUUID": "fee05fe0-85f1-4fc6-98a1-1281a5f1f0fd",
+      "fsUUID": "8285e97f-9ac7-425a-b722-4cc5e0409ca3"
+    },
+    {
+      "number": 108,
+      "partUUID": "3cf571ce-cb07-4fef-bfa0-1ef8d18d19ce",
+      "fsUUID": "98d9f839-5726-49a6-bfa8-17dbad0e6782"
+    },
+    {
+      "number": 109,
+      "partUUID": "3abd0c61-e995-4608-9733-75b1fb77a5f2",
+      "fsUUID": "25fdf5b5-f3a0-4f36-bf4a-c2fa2577ade1"
+    },
+    {
+      "number": 110,
+      "partUUID": "624aa3f2-3148-4683-be24-719be952415d",
+      "fsUUID": "dd9aa63f-e267-409f-9032-54f23ebc13a0"
+    },
+    {
+      "number": 111,
+      "partUUID": "fef91cd3-f4d4-4ca0-ae91-d228de6f7aa2",
+      "fsUUID": "2aaffdd1-8c84-4215-a9bb-a4ab472c940d"
+    },
+    {
+      "number": 112,
+      "partUUID": "943b98c0-7750-4410-8f68-3b08251d9e35",
+      "fsUUID": "62ee1e20-ceca-47b5-8c92-6842cdab7083"
+    },
+    {
+      "number": 113,
+      "partUUID": "03b66319-e682-48cc-a5c0-992c96a3a86e",
+      "fsUUID": "ed48ded8-a34d-4e73-a77d-2415acb7326d"
+    },
+    {
+      "number": 114,
+      "partUUID": "e1630d66-fe12-4d98-9a18-0ab524969196",
+      "fsUUID": "ad449c6e-7824-4519-9e77-1c23c3424782"
+    },
+    {
+      "number": 115,
+      "partUUID": "945837d1-1b5d-4d0b-8a3d-92bf2d5ca446",
+      "fsUUID": "f231512c-68e5-43af-9547-6393a178ab83"
+    },
+    {
+      "number": 116,
+      "partUUID": "db92fcd2-a1fa-4ac4-94ee-facfcef64732",
+      "fsUUID": "125b7147-be63-46d1-95b9-9fbc848992e3"
+    },
+    {
+      "number": 117,
+      "partUUID": "01027e33-4d97-4cef-a436-9a3103d11f1e",
+      "fsUUID": "993c3f2f-c6c0-4219-8116-d9c9dd5e282d"
+    },
+    {
+      "number": 118,
+      "partUUID": "dbcaa525-e3de-4e7f-a723-51adc6223cdb",
+      "fsUUID": "e646ee30-b3a5-4093-b9a1-b0dfaa04a6ed"
+    },
+    {
+      "number": 119,
+      "partUUID": "a438119c-1e6b-4287-af15-c2de848b2344",
+      "fsUUID": "e367a682-c8be-4963-9e71-0b9917e210c8"
+    },
+    {
+      "number": 120,
+      "partUUID": "fe05b018-1e0f-4208-8492-27083fe9f557",
+      "fsUUID": "a49d7b6b-0a10-4912-815e-8b215a9f3f61"
+    },
+    {
+      "number": 121,
+      "partUUID": "50cf65d1-738d-4444-a1a1-8df49e244479",
+      "fsUUID": "04456294-fcf0-4a19-8493-9e2a4b7ffd84"
+    },
+    {
+      "number": 122,
+      "partUUID": "32dd6a9b-0479-4dde-a97a-aef2c35f4f06",
+      "fsUUID": "0f6409f9-920c-4654-a18e-9152fdadc717"
+    },
+    {
+      "number": 123,
+      "partUUID": "f14ec55e-a573-465d-86ce-f2eecd2919b2",
+      "fsUUID": "d976b224-21a5-41b5-adfa-cd49f55cfa46"
+    },
+    {
+      "number": 124,
+      "partUUID": "3c40ab98-c367-4247-b358-bf03b75a707a",
+      "fsUUID": "4c48453a-61d3-40ec-a1e6-c260ab9554b4"
+    },
+    {
+      "number": 125,
+      "partUUID": "7172cd02-1634-46b1-b4ff-955318cfa02c",
+      "fsUUID": "ed7694fc-da20-4b5a-9946-c47001a14a4c"
+    },
+    {
+      "number": 126,
+      "partUUID": "445eee45-5370-4b2b-963c-30b38a3a2411",
+      "fsUUID": "194756c6-cb79-4521-a447-86feb9796ece"
+    },
+    {
+      "number": 127,
+      "partUUID": "a8df741d-2ac2-4a31-aa89-ac02c5ce61e1",
+      "fsUUID": "59f813f3-a94e-4872-9b1d-cd1a5f2a0570"
+    },
+    {
+      "number": 128,
+      "partUUID": "cfd29f3b-aef6-4825-952c-3015f8c9b715",
+      "fsUUID": "f94ef78f-f911-4d2d-a3e8-0523a1bcbd93"
+    }
+  ],
+  "batchMount": "/mnt/qs-m5-batch-retained",
+  "fileSHA256": "34978d13454f0d92a24fb25c9c0739bbc6039437e862a0fd5686ea5af41aa1b2",
+  "fileStat": "13:2:640:0:0",
+  "originalHistory": "8b60fc3bb91a91997664b157cc7d2f04b074c0fbd5ffeb3d80aed924c838798a  /overlay/upper/etc/quickstart/storage/tasks/2c0fcdaa092761990fc287f0f63c956042efca151f0953241f6df463d6170f37.json\na6f35328f4c4971db45f76be6ee9d71c74519a9cc53f2460ac97da42c752529b  /overlay/upper/etc/quickstart/storage/tasks/91734a3e388415f80dfaee4b06dec13c0a79737f5340699697f34e2c742fde66.json\nf19b71673241faab06f9e26ba98f9ba28286c24ffd0d0290cac3de627cba7637  /overlay/upper/etc/quickstart/storage/tasks/f5f98a28ca4bdaa2751293ac3525521e066feaa650e4b68e6af1e8c0587fb5bf.json\n35daf2e597ced773d85c616205577b4078dd2533369eb2838d68db52ba9e3f76  /overlay/upper/etc/quickstart/storage/tasks/5a08b4c91ed6f2a0631e37e7476d0c0dc6b9f8017be6f13ea8b923e7323ea90a.json\n9e9604e59e32250485aa61a566053902c3005640351ac487f90009502abc29bf  /overlay/upper/etc/quickstart/storage/tasks/7c1a83f23ebd356f313be39b1e0d3de8b439aa5722b70b5bbf61e7f1c0bf8665.json\n6cd23bf303b571d9bdf759735978eff5c3ce49ac551a96e0ce49cc5a79b35f1c  /overlay/upper/etc/quickstart/storage/tasks/205eb254b86dcab5f5f5e5b350630c2352544c568fa7127500dfec8296bf61ee.json\nf8801440d5c4dee466d2470f35d7b9c204eeaeeab3284967f8fe7616c7c487ba  /overlay/upper/etc/quickstart/storage/tasks/b12e3438a65611f5b2fd22e2589df3ba4799e6551f759102029843c6006741f6.json\n70916e8236f83af71d8a1ded6384f8618e220ea174cf9566409bc0065fb77547  /overlay/upper/etc/quickstart/storage/tasks/ce85597443efd74eec2f7add83bac5d5dfd71e3099633dc8aee041953783a2fe.json\nd4692f6f8148fafb9b914583c754402603285722d9f23893be76393b188ee376  /overlay/upper/etc/quickstart/storage/tasks/cf5bbad925237b2aad8b003f2fb13be7717c916258ccd514d02f2f36580002e7.json\na3bf23a090130a1f616a43114c047bcf0794ecf2155ee27cce0197e9123706c7  /overlay/upper/etc/quickstart/storage/tasks/26edb449475f920ed00aa1299f81f9ff642839bc718cccc725c7d0dda7652790.json\n1336b5efab54d4cc372edb656013d3d4e5465e48a6acde372fcb6ef4c0e6d580  /overlay/upper/etc/quickstart/storage/tasks/76156b81bda44b5e39d756c4914f2e4665f9adde09d7a68e277323a643bdcba4.json\nad6a19cd81c9739747be5d4599a2a41e2f47defa9811f1037e5f158252898000  /overlay/upper/etc/quickstart/storage/tasks/cb6c5c224a8710bf71aa660168b13d5c970f0db5680df2cf1ba37ccec141ff32.json\na811f2ad7c33df7707e9f3b338edc100cae7d9f9fec612318330a1e8a25d7e6b  /overlay/upper/etc/quickstart/storage/tasks/87f3693d35c8751d8ac3c0e8d7b11bcd0cd6397f677c3cd75da3117163f2981e.json\nc784d2e28137ed7e6cb84cd2117a8058b694e6de3217c49ef291550548b523a7  /overlay/upper/etc/quickstart/storage/tasks/2c953c422c4c7b3b85ca4df8e2ecde447b090f4c59e583d264423380cc768358.json\n",
+  "fullHistory": "8b60fc3bb91a91997664b157cc7d2f04b074c0fbd5ffeb3d80aed924c838798a  /overlay/upper/etc/quickstart/storage/tasks/2c0fcdaa092761990fc287f0f63c956042efca151f0953241f6df463d6170f37.json\na6f35328f4c4971db45f76be6ee9d71c74519a9cc53f2460ac97da42c752529b  /overlay/upper/etc/quickstart/storage/tasks/91734a3e388415f80dfaee4b06dec13c0a79737f5340699697f34e2c742fde66.json\nf19b71673241faab06f9e26ba98f9ba28286c24ffd0d0290cac3de627cba7637  /overlay/upper/etc/quickstart/storage/tasks/f5f98a28ca4bdaa2751293ac3525521e066feaa650e4b68e6af1e8c0587fb5bf.json\n35daf2e597ced773d85c616205577b4078dd2533369eb2838d68db52ba9e3f76  /overlay/upper/etc/quickstart/storage/tasks/5a08b4c91ed6f2a0631e37e7476d0c0dc6b9f8017be6f13ea8b923e7323ea90a.json\n9e9604e59e32250485aa61a566053902c3005640351ac487f90009502abc29bf  /overlay/upper/etc/quickstart/storage/tasks/7c1a83f23ebd356f313be39b1e0d3de8b439aa5722b70b5bbf61e7f1c0bf8665.json\n6cd23bf303b571d9bdf759735978eff5c3ce49ac551a96e0ce49cc5a79b35f1c  /overlay/upper/etc/quickstart/storage/tasks/205eb254b86dcab5f5f5e5b350630c2352544c568fa7127500dfec8296bf61ee.json\nf8801440d5c4dee466d2470f35d7b9c204eeaeeab3284967f8fe7616c7c487ba  /overlay/upper/etc/quickstart/storage/tasks/b12e3438a65611f5b2fd22e2589df3ba4799e6551f759102029843c6006741f6.json\n70916e8236f83af71d8a1ded6384f8618e220ea174cf9566409bc0065fb77547  /overlay/upper/etc/quickstart/storage/tasks/ce85597443efd74eec2f7add83bac5d5dfd71e3099633dc8aee041953783a2fe.json\nd4692f6f8148fafb9b914583c754402603285722d9f23893be76393b188ee376  /overlay/upper/etc/quickstart/storage/tasks/cf5bbad925237b2aad8b003f2fb13be7717c916258ccd514d02f2f36580002e7.json\na3bf23a090130a1f616a43114c047bcf0794ecf2155ee27cce0197e9123706c7  /overlay/upper/etc/quickstart/storage/tasks/26edb449475f920ed00aa1299f81f9ff642839bc718cccc725c7d0dda7652790.json\n1336b5efab54d4cc372edb656013d3d4e5465e48a6acde372fcb6ef4c0e6d580  /overlay/upper/etc/quickstart/storage/tasks/76156b81bda44b5e39d756c4914f2e4665f9adde09d7a68e277323a643bdcba4.json\nad6a19cd81c9739747be5d4599a2a41e2f47defa9811f1037e5f158252898000  /overlay/upper/etc/quickstart/storage/tasks/cb6c5c224a8710bf71aa660168b13d5c970f0db5680df2cf1ba37ccec141ff32.json\na811f2ad7c33df7707e9f3b338edc100cae7d9f9fec612318330a1e8a25d7e6b  /overlay/upper/etc/quickstart/storage/tasks/87f3693d35c8751d8ac3c0e8d7b11bcd0cd6397f677c3cd75da3117163f2981e.json\nc784d2e28137ed7e6cb84cd2117a8058b694e6de3217c49ef291550548b523a7  /overlay/upper/etc/quickstart/storage/tasks/2c953c422c4c7b3b85ca4df8e2ecde447b090f4c59e583d264423380cc768358.json\n878b6b98aa60008428bc63dfa3d87718d4b484634c9f460795af4260fb7acf40  /overlay/upper/etc/quickstart/storage/tasks/95d1f294862ffa34b55668a987e8de3426f4d64c308b09ea415048ad554a8a3d.json\n93d1ae48d7ec93d6a1c9c13b71faa7ca9227549ff25534320f81a34934865cec  /overlay/upper/etc/quickstart/storage/tasks/dc6239e3df73a4abdc8fa950e2e3f0f26c27521df80721b86853144e8df32270.json\n",
+  "historyTaskIds": [
+    "2c0fcdaa092761990fc287f0f63c956042efca151f0953241f6df463d6170f37",
+    "91734a3e388415f80dfaee4b06dec13c0a79737f5340699697f34e2c742fde66",
+    "f5f98a28ca4bdaa2751293ac3525521e066feaa650e4b68e6af1e8c0587fb5bf",
+    "5a08b4c91ed6f2a0631e37e7476d0c0dc6b9f8017be6f13ea8b923e7323ea90a",
+    "7c1a83f23ebd356f313be39b1e0d3de8b439aa5722b70b5bbf61e7f1c0bf8665",
+    "205eb254b86dcab5f5f5e5b350630c2352544c568fa7127500dfec8296bf61ee",
+    "b12e3438a65611f5b2fd22e2589df3ba4799e6551f759102029843c6006741f6",
+    "ce85597443efd74eec2f7add83bac5d5dfd71e3099633dc8aee041953783a2fe",
+    "cf5bbad925237b2aad8b003f2fb13be7717c916258ccd514d02f2f36580002e7",
+    "26edb449475f920ed00aa1299f81f9ff642839bc718cccc725c7d0dda7652790",
+    "76156b81bda44b5e39d756c4914f2e4665f9adde09d7a68e277323a643bdcba4",
+    "cb6c5c224a8710bf71aa660168b13d5c970f0db5680df2cf1ba37ccec141ff32",
+    "87f3693d35c8751d8ac3c0e8d7b11bcd0cd6397f677c3cd75da3117163f2981e",
+    "2c953c422c4c7b3b85ca4df8e2ecde447b090f4c59e583d264423380cc768358",
+    "95d1f294862ffa34b55668a987e8de3426f4d64c308b09ea415048ad554a8a3d",
+    "dc6239e3df73a4abdc8fa950e2e3f0f26c27521df80721b86853144e8df32270"
+  ],
+  "configurationProof": "e94c77d8fb63f9634fc3fd925957a6b23e7925164453cd15c7784efdbd680cf5  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json\n",
+  "uiFile": {
+    "uuid": "bf0c7403-b7f1-4a11-aa59-7596a39ce17e",
+    "sha256": "4aa7b2f9c7a6cf23fea4d2af12125942296d7d2c526eeabfe12111b2b7a9c7a5",
+    "mount": "/mnt/qs-m5-ui-native-manual",
+    "unmountFstabSHA256": "8ad06fbc27e8d28615ed014a5bdf25c1043b2795f3616cfdeefa0c4626546134"
+  },
+  "uiFilesystems": [
+    {
+      "partID": "partition:67a5700ee1eb9ca8617d3d67a20fca1d",
+      "path": "/dev/nvme1n1p1",
+      "uuid": "bf0c7403-b7f1-4a11-aa59-7596a39ce17e",
+      "name": "照片 与下载 \"A\"",
+      "bytes": "33554432"
+    },
+    {
+      "partID": "partition:8ad4f3a04479ce71adc93ad19110f662",
+      "path": "/dev/nvme1n1p2",
+      "uuid": "cfd1cf9b-8b87-4493-8a3a-d9f50452bc2c",
+      "name": "归档资料",
+      "bytes": "16777216"
+    },
+    {
+      "partID": "partition:296026b9f876ea38d313f6372c920f7a",
+      "path": "/dev/nvme1n1p3",
+      "uuid": "7f2c47aa-0a30-4b65-9b1b-27089a84391a",
+      "name": "quickstart",
+      "bytes": "440401920"
+    },
+    {
+      "partID": "partition:4f29847bdabd88e097c18ce8c51ce108",
+      "path": "/dev/nvme1n1p4",
+      "uuid": "2aa0e7a6-55f3-47f4-901b-9f501a8eeb1e",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:5658d4d94bb86e4b1790aa6efcbe6443",
+      "path": "/dev/nvme1n1p5",
+      "uuid": "e1450fda-79c4-4253-8165-c84bee4d6f9a",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:26266b2b0299f0b36e9fb1a7cb2226a3",
+      "path": "/dev/nvme1n1p6",
+      "uuid": "a9d41635-c53f-4db5-8307-d63b0acbc1fb",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:b87ad7d28a2027639a4163be6e5081c8",
+      "path": "/dev/nvme1n1p7",
+      "uuid": "fc9c2773-6009-4e46-9bd4-47ac2649c9ab",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:68a8dc700eceef41e71a2aebd6e1b210",
+      "path": "/dev/nvme1n1p8",
+      "uuid": "ccd365ba-22c9-4bf2-aad1-f81d5890f6b6",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:1b4a3ea4c665796d205698b07ef2c423",
+      "path": "/dev/nvme1n1p9",
+      "uuid": "ad64d18c-4429-4742-a45b-2850c0b55789",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:ec22b974e3571068a0852c4d1d47442d",
+      "path": "/dev/nvme1n1p10",
+      "uuid": "dbc5912f-3282-41f5-be1a-a924a13a0f83",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:67a644eed8929e04141384991727e2aa",
+      "path": "/dev/nvme1n1p11",
+      "uuid": "6bf615e7-6383-4363-be28-78d4045d1b6d",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:1c78608e2ef0afc9aef506e60d62f6a9",
+      "path": "/dev/nvme1n1p12",
+      "uuid": "c339599a-720d-4be2-b0c3-c9a1acd5d21e",
+      "name": "quickstart",
+      "bytes": "163577856"
+    },
+    {
+      "partID": "partition:abdf5b20f38b155f2dcb8aef94c90b65",
+      "path": "/dev/nvme1n1p13",
+      "uuid": "0f8f1ea7-26c6-484d-bd9c-e7958337229d",
+      "name": "quickstart",
+      "bytes": "176160768"
+    }
+  ]
+}

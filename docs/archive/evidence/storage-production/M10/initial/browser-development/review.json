@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "scope": "production Vue with explicit fixtures; no VM writes",
+  "checks": [
+    "归属、范围、一致性和验证状态分别展示；VM 不把原盘当目录",
+    "逐操作能力直接说明原因；未知点保留并可核对",
+    "手机全宽确认抽屉、焦点与滚动恢复，错误确认不能执行",
+    "坏响应保留旧恢复点；读取失败不会显示空成功",
+    "接收响应丢失后刷新只查询原标识，不重复提交",
+    "只读权限和引擎缺失独立禁用；明暗及三种宽度无溢出"
+  ],
+  "posts": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/recovery/plans/",
+      "body": {
+        "owner": "system",
+        "sourceId": "system-fixture",
+        "action": "create",
+        "name": "手动恢复点"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/recovery/plans/",
+      "body": {
+        "owner": "system",
+        "sourceId": "system-fixture",
+        "action": "create",
+        "name": "手动恢复点"
+      }
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/recovery/apply/",
+      "body": {
+        "plan": {
+          "signature": "fixture-signed-review",
+          "request": {
+            "action": "recovery-create"
+          }
+        },
+        "idempotencyKey": "b3e1378b-0994-4913-9b6f-d9222d13bf39",
+        "confirmation": "确认创建恢复点",
+        "acknowledged": true
+      }
+    }
+  ],
+  "errors": []
+}

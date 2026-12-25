@@ -85,7 +85,8 @@
         <div class="disk_value">
             <div class="disk-item_value">
                 <div class="value-data">
-                    <button @click="onFormat()">{{ $gettext("格式化并挂载") }}</button>
+                    <button v-if="inlineFormatAction" @click="onFormat()">{{ $gettext("格式化并挂载") }}</button>
+                    <span v-else class="disk-summary-state">{{ $gettext("尚未设置") }}</span>
                 </div>
             </div>
         </div>
@@ -133,6 +134,13 @@ const props = defineProps({
     },
     smartWarning: { // 是现实有S.M.A.R.T异常
         type: Boolean as PropType<boolean>
+    },
+    storageActions: {
+        type: Object as PropType<{info:()=>void;format:()=>void;mount:()=>void}>
+    },
+    inlineFormatAction: {
+        type: Boolean,
+        default: true
     }
 })
 
@@ -182,6 +190,7 @@ const diskFormatTips = computed(() => {
 })
 
 const onFormat = () => {
+	if(props.storageActions){props.storageActions.format();return}
     ActionDiskFormat({
         action: "disk",
         disk: props.disk,
@@ -194,6 +203,7 @@ const onFormat = () => {
 }
 
 const onInfo = () => {
+	if(props.storageActions){props.storageActions.info();return}
     ActionDiskPart({
         action: "disk",
         disk: props.disk,
@@ -205,6 +215,7 @@ const onInfo = () => {
     })
 }
 const onMount = () => {
+	if(props.storageActions){props.storageActions.mount();return}
     const _dksk = props.disk
     const _mount = _dksk.childrens || []
     ActionDiskMount({
@@ -342,6 +353,12 @@ li.disk-item {
     margin-left: 10px;
     cursor: pointer;
     margin-bottom: 10px;
+}
+
+.disk-summary-state {
+    display: block;
+    color: var(--item-label_key-span-color, #738095);
+    text-align: right;
 }
 
 .tooltip-trigger {

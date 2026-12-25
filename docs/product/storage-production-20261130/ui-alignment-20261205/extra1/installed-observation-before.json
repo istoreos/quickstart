@@ -1,0 +1,28 @@
+{
+  "serviceCommand": "ubus -S call service list '{\"name\":\"quickstart\"}'",
+  "service": {
+    "quickstart": {
+      "instances": {
+        "instance1": {
+          "running": true,
+          "pid": 9447,
+          "command": [
+            "/usr/sbin/quickstart",
+            "serve",
+            "--http-unix",
+            "/var/run/quickstart/http.sock",
+            "--unix",
+            "/var/run/quickstart/local.sock"
+          ],
+          "term_timeout": 5,
+          "respawn": {
+            "threshold": 3600,
+            "timeout": 5,
+            "retry": 5
+          }
+        }
+      }
+    }
+  },
+  "memory": "MemTotal:        2009332 kB\nMemFree:         1229572 kB\nMemAvailable:    1697660 kB\nBuffers:            2924 kB\nCached:           508384 kB\n0.31 0.34 0.29 1/244 13004\n"
+}

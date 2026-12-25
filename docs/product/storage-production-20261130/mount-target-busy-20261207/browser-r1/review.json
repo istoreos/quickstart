@@ -1,0 +1,15 @@
+{
+  "status": "failed-read-only-review",
+  "scope": "native homepage automatic mount recommendation, preflight and cancel only",
+  "checks": [
+    "1440-light automatic recommendation uses actual next partition sdb3",
+    "1440-light native default full-size preflight passes"
+  ],
+  "screens": [],
+  "errors": [],
+  "blocked": [],
+  "storageApplies": 0,
+  "formats": 0,
+  "unmounts": 0,
+  "failure": "AssertionError [ERR_ASSERTION]: 1440-light same plan uses correct actual path and directory\n    at check (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-mount-naming-ui.cjs:35:41)\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-mount-naming-ui.cjs:59:7"
+}

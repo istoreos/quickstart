@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "cases": {
+    "normal": {
+      "status": "passed",
+      "evidence": "boot-normal/summary.json",
+      "bootAfter": "6038137a-85f4-4f6a-867e-06576406d61e",
+      "ownerStarted": true
+    },
+    "missing-management": {
+      "status": "passed",
+      "evidence": "boot-missing-management/summary.json",
+      "bootAfter": "91722317-876a-4406-8632-8d05c6182cd3",
+      "ownerStarted": false
+    },
+    "missing-host": {
+      "status": "passed",
+      "evidence": "boot-missing-host/summary.json",
+      "bootAfter": "a3b34723-5ea5-42ba-910a-f4f0ff65a972",
+      "ownerStarted": false
+    },
+    "delayed-management": {
+      "status": "passed",
+      "evidence": "boot-delayed-management/continuation-verified.json",
+      "bootAfter": "0786ecdb-5aeb-4ef2-bedd-84c9bf2872d9",
+      "ownerStarted": true
+    },
+    "delayed-host": {
+      "status": "passed",
+      "evidence": "boot-delayed-host/summary.json",
+      "bootAfter": "71c7141c-02d3-4ac9-a384-2ff2e56f25dd",
+      "ownerStarted": true
+    },
+    "wrong-uuid": {
+      "status": "passed",
+      "evidence": "boot-wrong-uuid/summary.json",
+      "bootAfter": "3cee74cb-a5ff-49ab-9233-2cc632c7459b",
+      "ownerStarted": false
+    },
+    "readonly": {
+      "status": "passed",
+      "evidence": "boot-readonly/summary.json",
+      "bootAfter": "c45f0306-d8d0-423f-86aa-e877725f3ab2",
+      "ownerStarted": false
+    },
+    "overlay-empty": {
+      "status": "passed",
+      "evidence": "boot-overlay-empty/summary.json",
+      "bootAfter": "92eb89d5-b1a2-40f0-a39e-6d99e34643b6",
+      "ownerStarted": false
+    }
+  },
+  "scope": "real VM; arrival/bridge/failure fixtures explicitly separated; no physical hardware claim"
+}

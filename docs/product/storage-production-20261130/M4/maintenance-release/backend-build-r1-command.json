@@ -1,0 +1,19 @@
+[
+  "/var/cache/build-cache/run.sh",
+  "--",
+  "env",
+  "-u",
+  "GOROOT",
+  "CGO_ENABLED=0",
+  "GOOS=linux",
+  "GOARCH=amd64",
+  "/config/.local/share/mise/installs/go/1.26.11/bin/go",
+  "build",
+  "-trimpath",
+  "-buildvcs=false",
+  "-ldflags",
+  "-s -w -X main.BuildVersion=314be4d6-release-dirty -X main.Version=0.17.1-rc20261028",
+  "-o",
+  "/var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/bin/m4/release-api-r1/quickstart.amd64",
+  "./cmd/backend"
+]

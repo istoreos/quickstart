@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "sdd-free default one full draft",
+    "sdd-free three drafts",
+    "sdd-free boundary 4MiB step",
+    "sdd-free zero writes",
+    "sdd-free one dialog",
+    "sdd-free undo keeps count",
+    "sda-free default one full draft",
+    "sda-free three drafts"
+  ],
+  "errors": [],
+  "network": [],
+  "status": "failed",
+  "failure": "locator.getAttribute: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-disk-flow]').locator('[data-disk-manager]').getByRole('slider', { name: /调整 .*1 右边界/ }).first()\u001b[22m\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-planning-up-20261128/up02.cjs:2:1429"
+}

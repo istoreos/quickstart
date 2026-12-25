@@ -5,6 +5,7 @@ import {readInstalledApplications} from './installedAppsClient'
 import {configValue,type LauncherConfig} from './configContract'
 import type {useHomeConfig} from './useHomeConfig'
 import {useSystemStore} from '../plugins/store'
+import {readSandboxStatus} from '../storage/sandboxClient'
 
 type Availability='available'|'unknown'|'uninstalled'|'unsupported'|'permission'|'no-entry'
 function createLauncher(config:ReturnType<typeof useHomeConfig>){
@@ -22,11 +23,13 @@ function createLauncher(config:ReturnType<typeof useHomeConfig>){
    if(alive&&controller===current){for(const app of state.apps)if(homeApplicationSession.favorites.includes(app.id))retained.set(app.id,app);for(const id of retained.keys())if(!homeApplicationSession.favorites.includes(id))retained.delete(id);state.apps=apps;state.status='ready'}
   }catch(error){if(alive&&controller===current)state.status=timedOut?'timeout':error instanceof Error&&error.message==='permission'?'permission':'error'}finally{window.clearTimeout(timer)}
  }
- async function readSandbox(){const current=new AbortController(),timer=window.setTimeout(()=>current.abort(),8000);try{const r=await fetch('/cgi-bin/luci/istore/nas/sandbox/',{signal:current.signal,credentials:'same-origin',cache:'no-store'});const e=await r.json();if(alive&&r.ok&&(e.success===undefined||e.success===0)&&!e.error)state.sandbox=e.result?.status||'unknown'}catch{}finally{window.clearTimeout(timer)}}
+ async function readSandbox(){const current=new AbortController(),timer=window.setTimeout(()=>current.abort(),15000);try{await readSandboxStatus(current.signal);if(alive)state.sandbox='storage-api'}catch{try{const r=await fetch('/cgi-bin/luci/istore/nas/sandbox/',{signal:current.signal,credentials:'same-origin',cache:'no-store'}),e=await r.json();if(alive&&r.ok&&(e.success===undefined||e.success===0)&&!e.error)state.sandbox=e.result?.status||'unknown'}catch{}}finally{window.clearTimeout(timer)}}
+
  function resolveEntry(id:string):HomeApplication{return [...systemTools,...state.apps,...linkSession.entries,...retained.values(),...homeApplications].find(a=>a.id===id)||{id,zh:'不可用入口',en:'Unavailable shortcut',detail:id,detailEn:id,glyph:'grid',path:'',kind:'app',tone:'blue'}}
  function entryAvailability(app:HomeApplication):Availability{
   if(app.kind==='link')return linkSession.entries.some(a=>a.id===app.id)?'available':'unknown'
   if(app.kind==='app')return state.status==='ready'?(state.apps.some(a=>a.id===app.id)?app.path||app.entryScript?'available':'no-entry':'uninstalled'):state.status==='permission'?'permission':'unknown'
+  if(app.tool==='sandbox'&&state.sandbox==='storage-api')return 'available'
   const feature=({terminal:'ttyd',firmware:'ota',sandbox:'sandbox'} as Record<string,string>)[app.tool||'']
   if(feature&&!window.quickstart_features?.includes(feature))return 'unsupported'
   if(app.tool==='sandbox')return state.sandbox==='unsupport'?'unsupported':state.sandbox==='unknown'?'unknown':'available'

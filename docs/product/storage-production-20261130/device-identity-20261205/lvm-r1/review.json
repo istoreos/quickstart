@@ -1,0 +1,236 @@
+{
+  "status": "stopped-preserve-native-task-and-disk-state",
+  "phase": "lvm",
+  "round": 1,
+  "bootId": "c32b39b6-bba2-4e52-b2ee-7f2b0f2c5c16",
+  "tasks": [
+    {
+      "label": "create-system-pool",
+      "id": "5b4d00fe59b661860eecba03eb46d8255824b02a7573cee6b925d898b890846b",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "创建系统应用池并逐阶段核实",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "创建专属PV",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "创建系统应用VG",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "创建系统thin-pool",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "设置满池停止分配策略",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存系统池创建归属",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "label": "create-raw-volume",
+      "id": "dae3d2b9285c5f98857ccf689293ae8bab1bfd7b10745c3eaf116b49d56bb3b5",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "系统卷操作：create-system-volume",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "创建未接入的系统应用卷",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "保存存储名称与提醒登记",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "label": "format-existing-raw-volume",
+      "id": "301191ce485e345d8eabcfd4e5799f37cc8cd2ceb6c3237119d69a91fb5f7c13",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "系统卷操作：initialize-system-volume",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "格式化新建卷为EXT4",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "label": "mount-generic-volume",
+      "id": "e7d39e18ea7e3f5b7dfa3acc222a1e25bc7b128d22e179be500373e8d7103c94",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "系统卷操作：mount-system-volume",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "label": "grow-mounted-volume",
+      "id": "b6d153fe85ade0cb18860de53a49e83c46b06f12fb6f241c2d8762a256d8f220",
+      "state": "failed",
+      "error": "执行失败；已完成步骤不会自动回滚",
+      "steps": [
+        {
+          "name": "系统卷操作：grow-system-volume",
+          "state": "failed",
+          "error": "LVM_FILESYSTEM_GROW_FAILED: 块容量与文件系统容量分别查看；不重放lvextend: 单独扩展EXT4文件系统: exit status 1; resize2fs 1.47.0 (5-Feb-2023)\nresize2fs: Resource busy while trying to open /dev/quickstart-lvm-1042924066/volume\nCouldn't find valid filesystem superblock."
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "not-run",
+          "error": ""
+        },
+        {
+          "name": "持久保存卷归属与容量预留",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "在VG锁内扩大已核实UUID的LV",
+          "state": "succeeded",
+          "error": ""
+        },
+        {
+          "name": "单独扩展EXT4文件系统",
+          "state": "failed",
+          "error": "单独扩展EXT4文件系统: exit status 1; resize2fs 1.47.0 (5-Feb-2023)\nresize2fs: Resource busy while trying to open /dev/quickstart-lvm-1042924066/volume\nCouldn't find valid filesystem superblock."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "create-system-pool: exact original task/key/terminal bytes on repeat",
+    "real PV/VG/thin-pool UUID/tag ownership verified on anonymous physical partition",
+    "create-raw-volume: exact original task/key/terminal bytes on repeat",
+    "raw generic LV created without a filesystem",
+    "format-existing-raw-volume: exact original task/key/terminal bytes on repeat",
+    "mount-generic-volume: exact original task/key/terminal bytes on repeat"
+  ],
+  "newSubmissions": 5,
+  "sameKeyPosts": 4,
+  "systemReboots": 0,
+  "pool": {
+    "id": "62ba0d9f7879a3a1ed089a08",
+    "pvUUID": "Jx7xQh-VLY4-yF7E-F6Vk-FgW3-4Uit-ZoJ1bZ",
+    "vgUUID": "50kTx2-4gqL-mJT7-qHg3-XhUC-n1VE-1qkIq4",
+    "poolUUID": "QjZvxq-iuo6-JkUN-2fkF-2fYw-nRfl-ZzJkYD"
+  },
+  "error": "AssertionError: grow-mounted-volume: {\"label\": \"grow-mounted-volume\", \"id\": \"b6d153fe85ade0cb18860de53a49e83c46b06f12fb6f241c2d8762a256d8f220\", \"state\": \"failed\", \"error\": \"执行失败；已完成步骤不会自动回滚\", \"steps\": [{\"name\": \"系统卷操作：grow-system-volume\", \"state\": \"failed\", \"error\": \"LVM_FILESYSTEM_GROW_FAILED: 块容量与文件系统容量分别查看；不重放lvextend: 单独扩展EXT4文件系统: exit status 1; resize2fs 1.47.0 (5-Feb-2023)\\nresize2fs: Resource busy while trying to open /dev/quickstart-lvm-1042924066/volume\\nCouldn't find valid filesystem superblock.\"}, {\"name\": \"读取执行后实际状态\", \"state\": \"not-run\", \"error\": \"\"}, {\"name\": \"持久保存卷归属与容量预留\", \"state\": \"succeeded\", \"error\": \"\"}, {\"name\": \"在VG锁内扩大已核实UUID的LV\", \"state\": \"succeeded\", \"error\": \"\"}, {\"name\": \"单独扩展EXT4文件系统\", \"state\": \"failed\", \"error\": \"单独扩展EXT4文件系统: exit status 1; resize2fs 1.47.0 (5-Feb-2023)\\nresize2fs: Resource busy while trying to open /dev/quickstart-lvm-1042924066/volume\\nCouldn't find valid filesystem superblock.\"}]}"
+}

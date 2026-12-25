@@ -1,0 +1,14 @@
+QS_M4_BOOT_ID=22cfb84a-09da-465b-b035-fe889b1b7736
+QS_M4_ROUTE=10.0.2.2 dev eth0 src 10.0.2.15 uid 0 
+QS_M4_ROUTE=    cache 
+QS_M4_INPUT=	chain input { # handle 1
+QS_M4_INPUT=		type filter hook input priority filter; policy drop;
+QS_M4_INPUT=		iif "lo" accept comment "!fw4: Accept traffic from loopback" # handle 416
+QS_M4_INPUT=		ct state vmap { established : accept, related : accept } comment "!fw4: Handle inbound flows" # handle 418
+QS_M4_INPUT=		tcp flags & (fin | syn | rst | ack) == syn jump syn_flood comment "!fw4: Rate limit TCP syn packets" # handle 419
+QS_M4_INPUT=		udp dport 51819 counter packets 0 bytes 0 accept comment "!fw4: ubus:unetd[instance1] rule 0" # handle 420
+QS_M4_INPUT=		iifname "eth0" jump input_lan comment "!fw4: Handle lan IPv4/IPv6 input traffic" # handle 421
+QS_M4_INPUT=		ip saddr 172.16.0.0/12 jump input_docker comment "!fw4: Handle docker IPv4 input traffic" # handle 423
+QS_M4_INPUT=		jump handle_reject # handle 424
+QS_M4_INPUT=	}
+QS_M4_INPUT=}

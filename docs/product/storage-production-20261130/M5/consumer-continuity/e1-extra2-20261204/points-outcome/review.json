@@ -1,0 +1,351 @@
+{
+  "status": "passed-native-SDK-root-points-restore-and-independent-consumer-only",
+  "checks": [
+    "actual new kernel boot on exact original dedicated guest and disks",
+    "original selected restore task succeeds after verified restoration and cleanup",
+    "actual original LV VG filesystem and root upper verified",
+    "external intent binds same task snapshot and complete byte readback",
+    "original root association updates only current observed boot",
+    "selected point restores original root version and attributes",
+    "original root anchor content owner mode and hardlinks retained",
+    "only selected point used and other available point preserved exactly",
+    "only selected snapshot physically removed all other LV identities retained",
+    "external configuration generation and original enable task bytes retained",
+    "post-point independent file survives root restoration",
+    "same independent container image and data-root start natively after root restore",
+    "original independent container re-verifies bytes hardlinks symlink and xattr",
+    "immutable firmware manifest identity unchanged",
+    "production status agrees with actual original root and new boot",
+    "original SDK root-enable qualification remains same owner"
+  ],
+  "applyCount": 0,
+  "rebootRequests": 0,
+  "manualServiceStarts": 0,
+  "restoreTaskID": "6319a7d37cf61d59e091665965b41f44dc8b78d2fa8d903fc4b08784db5e03e1",
+  "bootId": "ad7e2bc4-6925-41c0-a217-41fd0a663ece",
+  "taskState": "succeeded",
+  "taskError": "",
+  "response": {
+    "pointId": "b77c61a71f5dc6458e86fcebacc75980",
+    "bootId": "ad7e2bc4-6925-41c0-a217-41fd0a663ece",
+    "restoreState": "verified",
+    "cleanupState": "done",
+    "observation": {
+      "bootId": "ad7e2bc4-6925-41c0-a217-41fd0a663ece",
+      "lvUuid": "heszLS-8G9s-xzyw-JL4O-mj5F-8mZZ-JmsAhZ",
+      "vgUuid": "TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU",
+      "fsUuid": "c47e76d0-dc2a-4f5c-af65-36f24ea85311",
+      "root": {
+        "upper": "/ext_overlay/upper",
+        "work": "/ext_overlay/work",
+        "lower": "/overlay/upper:/",
+        "mountPoint": "/ext_overlay",
+        "device": "253:5",
+        "filesystem": "ext4"
+      }
+    }
+  },
+  "steps": [
+    {
+      "name": "核实原根和恢复点，保存外部恢复意图",
+      "state": "succeeded"
+    },
+    {
+      "name": "等待真实重启和不可变入口恢复，尚未确认完成",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "持久保存原任务的离线恢复请求",
+      "state": "succeeded"
+    }
+  ],
+  "intent": {
+    "version": 1,
+    "taskId": "6319a7d37cf61d59e091665965b41f44dc8b78d2fa8d903fc4b08784db5e03e1",
+    "root": {
+      "version": 1,
+      "phase": "active",
+      "taskId": "d9b85ee85521abfc08d49305dc4bb0a283fe1ce52a08317b95ae095844da4e4b",
+      "beforeBootId": "c5e83b2a-195b-4e70-b487-fe233bfd4312",
+      "observedBootId": "d02e3c0d-6fe9-4ee3-9d4d-9638aba3b92f",
+      "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+      "baseUuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+      "pool": {
+        "id": "d196adb11b1cc30f073cc1f2",
+        "source": {
+          "key": "serial:QS-M5-ROOTQUAL-BATCH",
+          "bytes": "8589934592",
+          "sector": "512"
+        },
+        "tag": "quickstart.d196adb11b1cc30f073cc1f2",
+        "vgName": "qs_d196adb11b1cc30f073cc1f2",
+        "poolName": "apps",
+        "pvUUID": "PV0SjV-n1XW-fHzN-jL1y-nXDH-bMFi-BYk5vP",
+        "vgUUID": "TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU",
+        "poolUUID": "ZXoaek-qBoq-hoAu-cZ9o-X5us-EzTW-q8Ta8V",
+        "state": "ready"
+      },
+      "volume": {
+        "id": "041b70205efe93f1818b44ab",
+        "state": "ready",
+        "reservationBytes": "4294967296",
+        "uuid": "heszLS-8G9s-xzyw-JL4O-mj5F-8mZZ-JmsAhZ",
+        "poolId": "d196adb11b1cc30f073cc1f2",
+        "name": "vol_041b70205efe93f1818b44ab",
+        "purpose": "generic",
+        "fsUUID": "c47e76d0-dc2a-4f5c-af65-36f24ea85311",
+        "initialization": "raw"
+      },
+      "updatedAt": "2026-12-04T03:13:09.854626355Z"
+    },
+    "pointId": "b77c61a71f5dc6458e86fcebacc75980",
+    "snapshotUuid": "M40jTx-fiHY-HPQC-QTP1-XAq0-RX7e-5cYsvU",
+    "base": {
+      "version": 1,
+      "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+      "baseUuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+      "digest": "c33232c53faa9c2f1f82caa8ee98045a17cf988feaf6c35631fe76ff7ef87d9f",
+      "objects": 236,
+      "bytes": "725334"
+    },
+    "beforeBootId": "d02e3c0d-6fe9-4ee3-9d4d-9638aba3b92f",
+    "writeBootId": "ad7e2bc4-6925-41c0-a217-41fd0a663ece",
+    "observedBootId": "ad7e2bc4-6925-41c0-a217-41fd0a663ece",
+    "phase": "done",
+    "sourceSHA256": "46826fd25ea4990d752c4df9b07231f273794a921095ab4e8b79fa7c4bd55981",
+    "changedBytes": 655360,
+    "writtenBytes": 655360,
+    "verifiedBytes": 4294967296,
+    "updatedAt": "2026-12-04T03:17:10.014412654Z"
+  },
+  "rootAssociation": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "d9b85ee85521abfc08d49305dc4bb0a283fe1ce52a08317b95ae095844da4e4b",
+    "beforeBootId": "c5e83b2a-195b-4e70-b487-fe233bfd4312",
+    "observedBootId": "ad7e2bc4-6925-41c0-a217-41fd0a663ece",
+    "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+    "baseUuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+    "pool": {
+      "id": "d196adb11b1cc30f073cc1f2",
+      "source": {
+        "key": "serial:QS-M5-ROOTQUAL-BATCH",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.d196adb11b1cc30f073cc1f2",
+      "vgName": "qs_d196adb11b1cc30f073cc1f2",
+      "poolName": "apps",
+      "pvUUID": "PV0SjV-n1XW-fHzN-jL1y-nXDH-bMFi-BYk5vP",
+      "vgUUID": "TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU",
+      "poolUUID": "ZXoaek-qBoq-hoAu-cZ9o-X5us-EzTW-q8Ta8V",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "041b70205efe93f1818b44ab",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "heszLS-8G9s-xzyw-JL4O-mj5F-8mZZ-JmsAhZ",
+      "poolId": "d196adb11b1cc30f073cc1f2",
+      "name": "vol_041b70205efe93f1818b44ab",
+      "purpose": "generic",
+      "fsUUID": "c47e76d0-dc2a-4f5c-af65-36f24ea85311",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-04T03:16:28.166164592Z"
+  },
+  "journalAfter": {
+    "version": 1,
+    "records": [
+      {
+        "point": {
+          "id": "b77c61a71f5dc6458e86fcebacc75980",
+          "sourceId": "041b70205efe93f1818b44ab",
+          "owner": "system",
+          "name": "Q3 根恢复点 A",
+          "state": "used",
+          "consistency": "filesystem",
+          "scope": "root_overlay",
+          "createdAt": "2026-12-04T03:13:30.233622161Z"
+        },
+        "pool": {
+          "id": "d196adb11b1cc30f073cc1f2",
+          "source": {
+            "key": "serial:QS-M5-ROOTQUAL-BATCH",
+            "bytes": "8589934592",
+            "sector": "512"
+          },
+          "tag": "quickstart.d196adb11b1cc30f073cc1f2",
+          "vgName": "qs_d196adb11b1cc30f073cc1f2",
+          "poolName": "apps",
+          "pvUUID": "PV0SjV-n1XW-fHzN-jL1y-nXDH-bMFi-BYk5vP",
+          "vgUUID": "TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU",
+          "poolUUID": "ZXoaek-qBoq-hoAu-cZ9o-X5us-EzTW-q8Ta8V",
+          "state": "ready"
+        },
+        "volume": {
+          "id": "041b70205efe93f1818b44ab",
+          "state": "ready",
+          "reservationBytes": "4294967296",
+          "uuid": "heszLS-8G9s-xzyw-JL4O-mj5F-8mZZ-JmsAhZ",
+          "poolId": "d196adb11b1cc30f073cc1f2",
+          "name": "vol_041b70205efe93f1818b44ab",
+          "purpose": "generic",
+          "fsUUID": "c47e76d0-dc2a-4f5c-af65-36f24ea85311",
+          "initialization": "raw"
+        },
+        "snapshotUuid": "M40jTx-fiHY-HPQC-QTP1-XAq0-RX7e-5cYsvU",
+        "taskKey": "qs-point-2d9497c841bda333a816b1593078775303939154944a5392b9b7a1fb7e2e81a8",
+        "freezeState": "released",
+        "freezeMethod": "lvm",
+        "freezeBootId": "ad7e2bc4-6925-41c0-a217-41fd0a663ece",
+        "freezeMount": "/ext_overlay",
+        "freezeDevice": "253:5",
+        "freezeInode": "2",
+        "root": {
+          "taskId": "d9b85ee85521abfc08d49305dc4bb0a283fe1ce52a08317b95ae095844da4e4b",
+          "base": {
+            "version": 1,
+            "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+            "baseUuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+            "digest": "c33232c53faa9c2f1f82caa8ee98045a17cf988feaf6c35631fe76ff7ef87d9f",
+            "objects": 236,
+            "bytes": "725334"
+          }
+        },
+        "deletion": {
+          "taskId": "6319a7d37cf61d59e091665965b41f44dc8b78d2fa8d903fc4b08784db5e03e1",
+          "state": "done",
+          "restoreTaskId": "6319a7d37cf61d59e091665965b41f44dc8b78d2fa8d903fc4b08784db5e03e1"
+        },
+        "runtime": {
+          "protocol": "quickstart-root-runtime-v1",
+          "backendSHA256": "e5ca474ab62c8fb9e776634297415b469405ca95060970aecf682d27507d5b66",
+          "guardSHA256": "646ca2f2eed21a1cbd220893f6c72ec79f1189646fcb254f2efd53bf5585d863",
+          "serviceSHA256": "7a5f87b87ff8945ddfacb744b6926b433fd6dbca9e76850c7d09a2d8794ca4cf",
+          "webSHA256": "1520d12475b881d7d40c9940ea675fb51106620453d32da66ff33645571ba4ce"
+        },
+        "restoration": {
+          "taskId": "6319a7d37cf61d59e091665965b41f44dc8b78d2fa8d903fc4b08784db5e03e1",
+          "state": "done"
+        }
+      },
+      {
+        "point": {
+          "id": "231097d67651ba5de37a52495f6c1b66",
+          "sourceId": "041b70205efe93f1818b44ab",
+          "owner": "system",
+          "name": "Q3 根恢复点 B",
+          "state": "available",
+          "consistency": "filesystem",
+          "scope": "root_overlay",
+          "createdAt": "2026-12-04T03:13:50.704076131Z"
+        },
+        "pool": {
+          "id": "d196adb11b1cc30f073cc1f2",
+          "source": {
+            "key": "serial:QS-M5-ROOTQUAL-BATCH",
+            "bytes": "8589934592",
+            "sector": "512"
+          },
+          "tag": "quickstart.d196adb11b1cc30f073cc1f2",
+          "vgName": "qs_d196adb11b1cc30f073cc1f2",
+          "poolName": "apps",
+          "pvUUID": "PV0SjV-n1XW-fHzN-jL1y-nXDH-bMFi-BYk5vP",
+          "vgUUID": "TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU",
+          "poolUUID": "ZXoaek-qBoq-hoAu-cZ9o-X5us-EzTW-q8Ta8V",
+          "state": "ready"
+        },
+        "volume": {
+          "id": "041b70205efe93f1818b44ab",
+          "state": "ready",
+          "reservationBytes": "4294967296",
+          "uuid": "heszLS-8G9s-xzyw-JL4O-mj5F-8mZZ-JmsAhZ",
+          "poolId": "d196adb11b1cc30f073cc1f2",
+          "name": "vol_041b70205efe93f1818b44ab",
+          "purpose": "generic",
+          "fsUUID": "c47e76d0-dc2a-4f5c-af65-36f24ea85311",
+          "initialization": "raw"
+        },
+        "snapshotUuid": "RmZgru-LQ4X-54se-eMO6-hTPR-eNGv-ov7GNn",
+        "taskKey": "qs-point-d925f8ba0b621fa5380f466936015ec2321504c3793a3d9dd6660c7abefb0b46",
+        "freezeState": "released",
+        "freezeMethod": "lvm",
+        "freezeBootId": "d02e3c0d-6fe9-4ee3-9d4d-9638aba3b92f",
+        "freezeMount": "/ext_overlay",
+        "freezeDevice": "253:5",
+        "freezeInode": "2",
+        "root": {
+          "taskId": "d9b85ee85521abfc08d49305dc4bb0a283fe1ce52a08317b95ae095844da4e4b",
+          "base": {
+            "version": 1,
+            "firmwareId": "9478f5d301e3e7e24faf477ce40e90ee08bdcb3fc5ad084998315367657f26ff",
+            "baseUuid": "a38dd99f-3dda-4583-ab6f-8e9b7c2feed3",
+            "digest": "c33232c53faa9c2f1f82caa8ee98045a17cf988feaf6c35631fe76ff7ef87d9f",
+            "objects": 236,
+            "bytes": "725334"
+          }
+        },
+        "runtime": {
+          "protocol": "quickstart-root-runtime-v1",
+          "backendSHA256": "e5ca474ab62c8fb9e776634297415b469405ca95060970aecf682d27507d5b66",
+          "guardSHA256": "646ca2f2eed21a1cbd220893f6c72ec79f1189646fcb254f2efd53bf5585d863",
+          "serviceSHA256": "7a5f87b87ff8945ddfacb744b6926b433fd6dbca9e76850c7d09a2d8794ca4cf",
+          "webSHA256": "1520d12475b881d7d40c9940ea675fb51106620453d32da66ff33645571ba4ce"
+        }
+      }
+    ]
+  },
+  "nativeMetadata": {
+    "report": [
+      {
+        "lv": [
+          {
+            "lv_name": "apps",
+            "lv_uuid": "ZXoaek-qBoq-hoAu-cZ9o-X5us-EzTW-q8Ta8V",
+            "origin": "",
+            "origin_uuid": "",
+            "thin_id": "",
+            "lv_size": "8501854208",
+            "lv_attr": "twi-aotz--",
+            "vg_uuid": "TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU"
+          },
+          {
+            "lv_name": "qs_point_231097d67651ba5de37a52495f6c1b66",
+            "lv_uuid": "RmZgru-LQ4X-54se-eMO6-hTPR-eNGv-ov7GNn",
+            "origin": "vol_041b70205efe93f1818b44ab",
+            "origin_uuid": "heszLS-8G9s-xzyw-JL4O-mj5F-8mZZ-JmsAhZ",
+            "thin_id": "4",
+            "lv_size": "4294967296",
+            "lv_attr": "Vri---tz-k",
+            "vg_uuid": "TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU"
+          },
+          {
+            "lv_name": "vol_041b70205efe93f1818b44ab",
+            "lv_uuid": "heszLS-8G9s-xzyw-JL4O-mj5F-8mZZ-JmsAhZ",
+            "origin": "",
+            "origin_uuid": "",
+            "thin_id": "2",
+            "lv_size": "4294967296",
+            "lv_attr": "Vwi-aotz--",
+            "vg_uuid": "TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU"
+          },
+          {
+            "lv_name": "vol_e4f64648c1eef2d3ce47f90a",
+            "lv_uuid": "bUD63F-Woo0-kBmc-H6nC-FD43-YOcB-d3QDpp",
+            "origin": "",
+            "origin_uuid": "",
+            "thin_id": "1",
+            "lv_size": "1073741824",
+            "lv_attr": "Vwi-aotz--",
+            "vg_uuid": "TtYdSg-u7iB-NTzD-aRIl-1VxQ-O202-TXZniU"
+          }
+        ]
+      }
+    ]
+  },
+  "rootRuntimeQualified": true,
+  "rootPointsRestoreQualified": true,
+  "maintenanceQualified": false
+}

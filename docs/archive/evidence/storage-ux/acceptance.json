@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "goal": "storage UX U1–U7",
+  "sourceCommit": "515df69a26d17fce7b4fe92209d4b3fe4d4af70f",
+  "target": "root@192.168.30.7",
+  "rounds": {
+    "maximum": 3,
+    "used": 3,
+    "round1": "focus restoration failed; preserved",
+    "round2": "select accessible label failed; preserved",
+    "round3": "passed; invalid hidden-option locator attempt retained separately, no fourth product optimization"
+  },
+  "taskTree": "docs/product/storage-ux-implementation-20261123.md",
+  "coverage": {
+    "U1": "active/history/settings separated, stale and offline preserved, two-click record access, focus restoration; live + replay unknown/read-role",
+    "U2": "first-screen files/pools, one VG grouping, orphan and ambiguous records retained, native pool count + unit ancestry counterexamples",
+    "U3": "scoped detail/recovery/maintenance/technical panels; EXT4 preservation and staging + final confirmation/transport-loss tests; Incus ownership remains delegated",
+    "U4": "arrays before recovery tools; original RAID six protocol/eligibility/confirmation tests; backend RAID/storage/server baseline unchanged",
+    "U5": "20 recent rows, all history reachable, filters and exact old task direct access, business cancellation separate from raw task state, no replay",
+    "U6": "local display dates/rounded known percentages, capabilities/diagnostics secondary, full-width mobile drawer, no added sidebar or overflow",
+    "U7": "types/Web 78/backend storage+RAID+server/production+design builds; real deployed LuCI; native config/task/hash/MD/app canary checks"
+  },
+  "evidence": {
+    "uxReplay": {
+      "path": "round-3/final-browser/review.json",
+      "sha256": "4f5040cec244bb10be47647cdb96a1aab55f9f7a231b9d39120aac77f93f6ff5",
+      "groups": 7
+    },
+    "raid": {
+      "path": "round-3/raid-ui/review.json",
+      "sha256": "356c18fce88408ca69dcb6c46cf069eaf63eacaef76807ccb0aff40d60ecb36e",
+      "groups": 6
+    },
+    "recovery": {
+      "path": "round-3/recovery-ui/review.json",
+      "sha256": "1c0dd505f833e99d5360ea392675dbb30a44302d05a73573774dac5411f69e40",
+      "groups": 7
+    },
+    "ext4": {
+      "path": "round-3/ext4-ui/review.json",
+      "sha256": "b8142078b1257ffd7444af0e5f33c3a95a75975a61c1f60f484dd1b253c75cd2",
+      "groups": 5
+    },
+    "liveLuCI": {
+      "path": "round-3/live-luci/review.json",
+      "sha256": "e56d2007c37cb07cf9d4c5c39421d77bc441e305d85d9bcc9c7d9248ffebba19",
+      "groups": 7
+    },
+    "screenMeasurements": {
+      "path": "round-3/live-luci/measurements.json",
+      "sha256": "4dfc46fc76703e424a3f3919c532c65f23d512bf38bae669dd9c6522a188ca93",
+      "groups": 0
+    },
+    "deployment": {
+      "path": "round-3/deployment/record.json",
+      "sha256": "168eb161a320d437ac57783c8f240a9493fa25bdb57ce3d4564f67d3ff40e228"
+    }
+  },
+  "tests": {
+    "webPassed": 78,
+    "webFailed": 0,
+    "types": "passed",
+    "backendStorageRaidServer": "passed",
+    "productionBuild": "passed",
+    "designBuild": "passed",
+    "ext4UI": 5,
+    "raidUI": 6,
+    "recoveryUI": 7,
+    "uxReplay": 7,
+    "liveLuCI": 7
+  },
+  "preservation": {
+    "homepageBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+    "upstreamModified": false,
+    "backendBusinessSourceModified": false,
+    "storageWritesForUX": false
+  },
+  "boundaries": [
+    "UI action protocols exercised with explicit mocked writes; native deployment acceptance is read-only",
+    "existing VM EXT4 support/budget, unsupported TODO and ownership rules unchanged",
+    "no physical disk formatting, new RAID business, or M11 full package/upgrade qualification claimed"
+  ]
+}

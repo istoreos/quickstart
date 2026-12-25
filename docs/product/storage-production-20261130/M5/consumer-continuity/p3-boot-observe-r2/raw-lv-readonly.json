@@ -1,0 +1,197 @@
+{
+  "id": "lv:pkNszl-f8Y9-5v5W-ROgD-syfk-h5J8-uAQSHc",
+  "kind": "lv",
+  "name": "vol_1fea482f9c977be8dcb8926c",
+  "parents": [
+    "lv:Qkqogg-r6vi-Tp1o-8CxZ-1gBw-0YnJ-OQhqHY"
+  ],
+  "owner": "system",
+  "currentPath": "/dev/dm-8",
+  "identity": {
+    "key": "lv:pkNszl-f8Y9-5v5W-ROgD-syfk-h5J8-uAQSHc",
+    "reliable": true,
+    "uuid": "pkNszl-f8Y9-5v5W-ROgD-syfk-h5J8-uAQSHc"
+  },
+  "revision": "6ec3151b8eb9034bf6024f0f0ecf8b6f",
+  "readState": "fresh",
+  "capacity": {
+    "blockBytes": "20971520",
+    "filesystemBytes": null,
+    "usedBytes": null,
+    "availableBytes": null,
+    "metadataUsedPercent": null,
+    "dataUsedPercent": null,
+    "vgFreeBytes": null,
+    "source": "lvs",
+    "sampledAt": "2026-12-03T03:02:32.687055217Z"
+  },
+  "extent": null,
+  "consumers": [],
+  "operations": [
+    {
+      "name": "mount",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "OPERATION_UNAVAILABLE",
+          "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+        }
+      ]
+    },
+    {
+      "name": "unmount",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "OPERATION_UNAVAILABLE",
+          "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+        }
+      ]
+    },
+    {
+      "name": "format",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "OPERATION_UNAVAILABLE",
+          "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+        }
+      ]
+    },
+    {
+      "name": "prepare",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "OPERATION_UNAVAILABLE",
+          "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+        }
+      ]
+    },
+    {
+      "name": "create-range",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "OPERATION_UNAVAILABLE",
+          "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "OPERATION_UNAVAILABLE",
+          "message": "LAYOUT_UNSUPPORTED: 此来源不属于已验证的普通独立硬盘布局"
+        }
+      ]
+    },
+    {
+      "name": "delete-system-volume",
+      "allowed": true,
+      "reasons": []
+    },
+    {
+      "name": "finish-system-volume",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "LVM_UNAVAILABLE",
+          "message": "LVM_INITIALIZATION_INTENT_REQUIRED"
+        }
+      ]
+    },
+    {
+      "name": "grow-system-filesystem",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "LVM_UNAVAILABLE",
+          "message": "LVM_FILESYSTEM_PROOF_REQUIRED: 卷的EXT4类型与UUID尚未核实"
+        }
+      ]
+    },
+    {
+      "name": "initialize-system-volume",
+      "allowed": true,
+      "reasons": []
+    },
+    {
+      "name": "mount-system-volume",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "LVM_UNAVAILABLE",
+          "message": "LVM_FILESYSTEM_PROOF_REQUIRED: 卷的EXT4类型与UUID尚未核实"
+        }
+      ]
+    },
+    {
+      "name": "unmount-system-volume",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "LVM_UNAVAILABLE",
+          "message": "LVM_FILESYSTEM_PROOF_REQUIRED: 卷的EXT4类型与UUID尚未核实"
+        }
+      ]
+    },
+    {
+      "name": "initialize-system-volume-format",
+      "allowed": true,
+      "reasons": []
+    },
+    {
+      "name": "grow-system-volume",
+      "allowed": false,
+      "reasons": [
+        {
+          "code": "LVM_UNAVAILABLE",
+          "message": "LVM_FILESYSTEM_PROOF_REQUIRED: 卷的EXT4类型与UUID尚未核实"
+        }
+      ]
+    }
+  ],
+  "protected": false,
+  "readOnly": false,
+  "mounts": [],
+  "details": {
+    "blockType": "lvm",
+    "chunk_size": "0",
+    "discards": "passdown",
+    "dmName": "qs_4b6b42baae2a12b5a8153329-vol_1fea482f9c977be8dcb8926c",
+    "dmUUID": "LVM-dDXeFm6xfPOmItIpEG20sBxvMrbJmdRlpkNszlf8Y95v5WROgDsyfkh5J8uAQSHc",
+    "filesystemUUID": "",
+    "holdersState": "fresh",
+    "kernelName": "dm-8",
+    "logicalSectorBytes": "512",
+    "lv_attr": "Vwi-XXtz--",
+    "lv_health_status": "",
+    "lv_metadata_size": "",
+    "lv_role": "public",
+    "lv_tags": "quickstart.4b6b42baae2a12b5a8153329,quickstart.volume.1fea482f9c977be8dcb8926c",
+    "majorMinor": "253:8",
+    "mountRecords": "",
+    "mountState": "fresh",
+    "origin": "",
+    "physicalSectorBytes": "512",
+    "pool_lv": "apps",
+    "seg_monitor": "",
+    "segtype": "thin",
+    "systemOwnershipState": "verified",
+    "systemPoolID": "4b6b42baae2a12b5a8153329",
+    "systemVolumeAutoMount": "false",
+    "systemVolumeID": "1fea482f9c977be8dcb8926c",
+    "systemVolumeInitialization": "raw",
+    "systemVolumeMountPoint": "",
+    "systemVolumePurpose": "generic",
+    "systemVolumeReason": "卷已创建，尚未格式化",
+    "systemVolumeRecommendedMount": "/mnt/volume-1fea482f9c977be8dcb8926c",
+    "systemVolumeReservationBytes": "20971520",
+    "systemVolumeSampledAt": "2026-12-03T03:02:32.687055217Z",
+    "systemVolumeState": "unformatted",
+    "vgUUID": "dDXeFm-6xfP-OmIt-IpEG-20sB-xvMr-bJmdRl"
+  }
+}

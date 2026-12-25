@@ -8,6 +8,8 @@ import DevicePreview from './DevicePreview.vue'
 import MultiLanPreview from './MultiLanPreview.vue'
 import DestinationPreview from './DestinationPreview.vue'
 import ExternalCardPreview from './ExternalCardPreview.vue'
+import UnifiedSharingPreview from './UnifiedSharingPreview.vue'
+import CommittedStorageWorkbench from './CommittedStorageWorkbench.vue'
 import { createI18n } from '../plugins/i18n'
 import installComponents from '../plugins/componnets'
 import '../style/root.scss'
@@ -35,7 +37,7 @@ export async function mount() {
   const components = { 'svg-menu':SvgMenu,'svg-system':SvgSystem,'svg-download':SvgDownload,'svg-store':SvgStore,'svg-info':SvgInfo,'svg-disk':SvgDisk,'svg-nav':SvgNav,'progress-item':Progress,'switch-box':SwitchBox,'svg-view-show':SvgShow,'svg-view-hidden':SvgHidden,'article-item':ArticleItem,'editable-select':EditableSelect }
   Object.entries(components).forEach(([name,component])=>app.component(name,component))
   app.use(installComponents).use(createPinia())
-  const router=createRouter({ history:createWebHistory('/'),routes:[{path:'/design/external-card',component:ExternalCardPreview},{path:'/',component:HomePreview},{path:'/devicemanagement',component:DevicePreview},{path:'/design/multi-lan',component:MultiLanPreview},{path:'/design/fastnet',redirect:to=>({path:'/',query:to.query})},{path:'/:pathMatch(.*)*',component:DestinationPreview}] })
+  const router=createRouter({ history:createWebHistory('/'),routes:[{path:'/design/external-card',component:ExternalCardPreview},{path:'/',component:HomePreview},{path:'/storage',component:CommittedStorageWorkbench},{path:'/filesharing',component:UnifiedSharingPreview,props:route=>({live:route.query.live==='1'})},{path:'/storage/sharing',redirect:to=>({path:'/filesharing',query:to.query})},{path:'/devicemanagement',component:DevicePreview},{path:'/design/multi-lan',component:MultiLanPreview},{path:'/design/fastnet',redirect:to=>({path:'/',query:to.query})},{path:'/:pathMatch(.*)*',component:DestinationPreview}] })
   router.beforeEach((to,from)=>{
     const keys=['layout','variant','scenario','authority','theme','lang','tools','palette']
     const query={...to.query};let changed=false

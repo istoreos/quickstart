@@ -1,0 +1,562 @@
+{
+  "plan": {
+    "request": {
+      "action": "backup-create",
+      "targets": [
+        {
+          "id": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+          "mode": "maintain"
+        },
+        {
+          "id": "filesystem:ec641dd30ba5448497df299573b94534",
+          "mode": "use"
+        },
+        {
+          "id": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+          "mode": "use"
+        }
+      ],
+      "capabilities": null,
+      "parameters": {
+        "source": {
+          "owner": "system",
+          "id": "c1d2c883530ce96b400eecba",
+          "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+          "name": "vol_c1d2c883530ce96b400eecba",
+          "kind": "system_ext4",
+          "generation": 1,
+          "consistency": "offline",
+          "coverage": [
+            "所选系统应用卷内的全部 EXT4 数据"
+          ],
+          "exclusions": [
+            "其他卷、外部 bind mount 和跨卷数据库一致性"
+          ],
+          "blockedActions": {
+            "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+          }
+        },
+        "point": {
+          "id": "5141ee41aa0acafb1515f42e95f0c574",
+          "sourceId": "c1d2c883530ce96b400eecba",
+          "owner": "system",
+          "name": "QuickStart M10 3d0a backup sample",
+          "state": "available",
+          "consistency": "offline",
+          "scope": "offline_ext4",
+          "createdAt": "2026-11-23T05:21:01.147311096Z"
+        },
+        "workspace": {
+          "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+          "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+          "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+          "ancestry": [
+            "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+            "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+          ],
+          "mountPoint": "/mnt/quickstart-m07-3d0a",
+          "mountRoot": "/",
+          "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/fault-workspace-1",
+          "filesystemBytes": "4292870144",
+          "inode": "58"
+        },
+        "repository": {
+          "resourceId": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+          "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+          "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+          "ancestry": [
+            "disk:b6078642038479e95c5bb8aa927960d0|test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+            "filesystem:4a02243f7a1e7f972e40b32dfee65a69|test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+          ],
+          "mountPoint": "/mnt/quickstart-m10-3d0a-fault",
+          "mountRoot": "/",
+          "path": "/mnt/quickstart-m10-3d0a-fault/repo-view",
+          "filesystemBytes": "100663296",
+          "inode": "15"
+        },
+        "roots": [
+          "data"
+        ],
+        "initialize": true
+      }
+    },
+    "check": {
+      "fingerprint": "fb90ffe064e3b96544e28dc45c59c53477c600cea44559e42d890f57f3798cb4",
+      "lockKeys": [
+        "disk:023c36d69b61ce40746d44dc807e0541",
+        "disk:b6078642038479e95c5bb8aa927960d0",
+        "disk:e1239f9147791e9c4e00c9e5aa90dd35",
+        "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+        "filesystem:ec641dd30ba5448497df299573b94534",
+        "lv:TPlCCX-dOwK-XCs4-r0ep-PlFH-xeKw-svUB4i",
+        "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+        "partition:ab32506189860e2886f54d3aaa767e62",
+        "partition:c318eead79e70fc3afce4d25054769be",
+        "vg:C8ULof-YNj1-2j4N-sFRb-P6GC-72yU-ZP03D1"
+      ],
+      "resources": [
+        {
+          "id": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+          "kind": "lv",
+          "name": "vol_c1d2c883530ce96b400eecba",
+          "parents": [
+            "lv:TPlCCX-dOwK-XCs4-r0ep-PlFH-xeKw-svUB4i"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/dm-41",
+          "identity": {
+            "key": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "reliable": true,
+            "uuid": "VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq"
+          },
+          "revision": "a2c30436907a98e17d272bee57ba6594",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "134217728",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lvs",
+            "sampledAt": "2026-11-23T08:28:40.856286623Z"
+          },
+          "extent": null,
+          "consumers": [],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [],
+          "details": {
+            "blockType": "lvm",
+            "chunk_size": "0",
+            "discards": "passdown",
+            "dmName": "qs_9a43cbc1f3789cd89651620b_apps-vol_c1d2c883530ce96b400eecba",
+            "dmUUID": "LVM-C8ULofYNj12j4NsFRbP6GC72yUZP03D1VPww9XTOAUdWP331qmzXOg0ltuEeI1uq",
+            "filesystemUUID": "02b23017-1127-49a0-82e9-83453c2e8854",
+            "holdersState": "fresh",
+            "kernelName": "dm-41",
+            "logicalSectorBytes": "4096",
+            "lv_attr": "Vwi-XXtz--",
+            "lv_health_status": "",
+            "lv_metadata_size": "",
+            "lv_role": "public,origin,thinorigin,multithinorigin",
+            "lv_tags": "quickstart.9a43cbc1f3789cd89651620b_apps",
+            "majorMinor": "253:41",
+            "mountState": "fresh",
+            "origin": "",
+            "physicalSectorBytes": "4096",
+            "pool_lv": "apps",
+            "seg_monitor": "",
+            "segtype": "thin",
+            "systemOwnershipState": "verified",
+            "systemPoolID": "9a43cbc1f3789cd89651620b_apps",
+            "systemVolumeID": "c1d2c883530ce96b400eecba",
+            "systemVolumePurpose": "docker",
+            "systemVolumeReason": "卷已创建，尚未由Docker/LightHost接收",
+            "systemVolumeReservationBytes": "134217728",
+            "systemVolumeSampledAt": "2026-11-23T08:28:40.856286623Z",
+            "systemVolumeState": "unattached",
+            "vgUUID": "C8ULof-YNj1-2j4N-sFRb-P6GC-72yU-ZP03D1"
+          }
+        },
+        {
+          "id": "filesystem:ec641dd30ba5448497df299573b94534",
+          "kind": "filesystem",
+          "name": "ext4",
+          "parents": [
+            "partition:c318eead79e70fc3afce4d25054769be"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/loop36p1",
+          "identity": {
+            "key": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "reliable": true,
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175"
+          },
+          "revision": "bbf19d3d695d9a106e80af142ed91ba2",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "4292870144",
+            "filesystemBytes": "4292870144",
+            "usedBytes": "248156160",
+            "availableBytes": "3662004224",
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk+ext4-superblock",
+            "sampledAt": "2026-11-23T08:28:40.856286623Z"
+          },
+          "extent": null,
+          "consumers": [
+            {
+              "id": "mount:/mnt/quickstart-m07-3d0a",
+              "purpose": "挂载于 /mnt/quickstart-m07-3d0a"
+            },
+            {
+              "id": "app:lighthost:/mnt/quickstart-m07-3d0a/lighthost",
+              "purpose": "lighthost 使用 /mnt/quickstart-m07-3d0a/lighthost",
+              "destination": "/mnt/quickstart-m07-3d0a/lighthost"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [
+            "/mnt/quickstart-m07-3d0a"
+          ],
+          "details": {
+            "automaticMount": "true",
+            "configuredMount": "/mnt/quickstart-m07-3d0a",
+            "ext4GeometrySampledAt": "2026-11-23T08:28:40.856286623Z",
+            "ext4GeometrySource": "ext4-superblock",
+            "ext4GeometryState": "fresh",
+            "ext4OfflineResizeReady": "false",
+            "ext4SuperblockState": "1",
+            "kernelName": "loop36p1",
+            "majorMinor": "259:47",
+            "mountState": "fresh"
+          }
+        },
+        {
+          "id": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+          "kind": "filesystem",
+          "name": "ext4",
+          "parents": [
+            "disk:b6078642038479e95c5bb8aa927960d0"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/loop38",
+          "identity": {
+            "key": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+            "reliable": true,
+            "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2"
+          },
+          "revision": "059dda6a644a7ee6509103725c8dbd7c",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "100663296",
+            "filesystemBytes": "100663296",
+            "usedBytes": "17326080",
+            "availableBytes": "70778880",
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk+ext4-superblock",
+            "sampledAt": "2026-11-23T08:28:40.856286623Z"
+          },
+          "extent": null,
+          "consumers": [
+            {
+              "id": "mount:/mnt/quickstart-m10-3d0a-fault",
+              "purpose": "挂载于 /mnt/quickstart-m10-3d0a-fault"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [
+            "/mnt/quickstart-m10-3d0a-fault"
+          ],
+          "details": {
+            "ext4GeometrySampledAt": "2026-11-23T08:28:40.856286623Z",
+            "ext4GeometrySource": "ext4-superblock",
+            "ext4GeometryState": "fresh",
+            "ext4OfflineResizeReady": "false",
+            "ext4SuperblockState": "1",
+            "kernelName": "loop38",
+            "label": "qs-m10-fault",
+            "majorMinor": "7:38",
+            "mountState": "fresh"
+          }
+        }
+      ]
+    },
+    "expiresAt": "2026-11-23T08:33:41.606424226Z",
+    "signature": "48ad0b486a093bdfb37aa7357fa1afd66e6ca33200a2df3831f147a5872d6ec2"
+  },
+  "parameters": {
+    "source": {
+      "owner": "system",
+      "id": "c1d2c883530ce96b400eecba",
+      "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+      "name": "vol_c1d2c883530ce96b400eecba",
+      "kind": "system_ext4",
+      "generation": 1,
+      "consistency": "offline",
+      "coverage": [
+        "所选系统应用卷内的全部 EXT4 数据"
+      ],
+      "exclusions": [
+        "其他卷、外部 bind mount 和跨卷数据库一致性"
+      ],
+      "blockedActions": {
+        "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+      }
+    },
+    "point": {
+      "id": "5141ee41aa0acafb1515f42e95f0c574",
+      "sourceId": "c1d2c883530ce96b400eecba",
+      "owner": "system",
+      "name": "QuickStart M10 3d0a backup sample",
+      "state": "available",
+      "consistency": "offline",
+      "scope": "offline_ext4",
+      "createdAt": "2026-11-23T05:21:01.147311096Z"
+    },
+    "workspace": {
+      "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+      "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+      "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+      "ancestry": [
+        "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+        "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+        "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+      ],
+      "mountPoint": "/mnt/quickstart-m07-3d0a",
+      "mountRoot": "/",
+      "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/fault-workspace-1",
+      "filesystemBytes": "4292870144",
+      "inode": "58"
+    },
+    "repository": {
+      "resourceId": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+      "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+      "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+      "ancestry": [
+        "disk:b6078642038479e95c5bb8aa927960d0|test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+        "filesystem:4a02243f7a1e7f972e40b32dfee65a69|test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+      ],
+      "mountPoint": "/mnt/quickstart-m10-3d0a-fault",
+      "mountRoot": "/",
+      "path": "/mnt/quickstart-m10-3d0a-fault/repo-view",
+      "filesystemBytes": "100663296",
+      "inode": "15"
+    },
+    "roots": [
+      "data"
+    ],
+    "initialize": true
+  },
+  "confirmation": "确认备份所选目录",
+  "impact": "从已存在的恢复点建立临时只读视图，备份所选目录并检查仓库。失败保留原数据和恢复点，临时视图按租约回收。新仓库按此设备当前目录创建，不代表异地或其他硬盘已有副本。",
+  "coverage": "只备份所选目录的文件内容、权限和链接，不含外部挂载、特殊文件、ACL/扩展属性/原UID/GID/时间及根卷外的主机配置。仓库检查与恢复文件校验分别记录；应用运行仍由所属模块验证。"
+}

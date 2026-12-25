@@ -1,0 +1,161 @@
+{
+  "status": "passed-production-phone-commit-real-boot-and-unknown-acceptance",
+  "checks": [
+    "commit: accepted response aborted; durable original receipt, one apply, query only",
+    "commit: tab reload queries original key, actual new boot and original root/data/history verified; no replay",
+    "only confirmed commit maintenance plans and one apply; zero restore/format/enable or other action calls"
+  ],
+  "screens": [
+    "phone-light-commit-confirm.png",
+    "phone-light-commit-unknown-original-receipt.png",
+    "phone-light-commit-actual-new-boot-done.png"
+  ],
+  "errors": [],
+  "actions": [
+    {
+      "action": "commit",
+      "beforeBootId": "04dd65a7-989e-4b5e-95f9-4365ee934304",
+      "root": {
+        "version": 1,
+        "phase": "active",
+        "taskId": "5ee6eedad4df50484f77dd664cb34352cb819b71fea81a2f9faed5fdc074c49b",
+        "beforeBootId": "824c1fe4-92d4-4d8c-924b-866a550d738d",
+        "observedBootId": "04dd65a7-989e-4b5e-95f9-4365ee934304",
+        "firmwareId": "1c86b8a144351d2e5991b9a599815a6004cb224b2166dc68a6795d0e77b90bd9",
+        "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+        "pool": {
+          "id": "d278f3a190774bcdb19e9840",
+          "source": {
+            "key": "serial:QS-M4-COMMIT-ROOT",
+            "bytes": "8589934592",
+            "sector": "512"
+          },
+          "tag": "quickstart.d278f3a190774bcdb19e9840",
+          "vgName": "qs_d278f3a190774bcdb19e9840",
+          "poolName": "apps",
+          "pvUUID": "sTm4qT-5x96-uFZy-oqND-qJ39-osRz-KS3yBP",
+          "vgUUID": "3ZSSXr-imny-ngfA-oUAb-GWMq-WKEL-nNYHhU",
+          "poolUUID": "2NHHhw-9HEu-Yvsu-b4MQ-HY2U-dOSS-GNa2I6",
+          "state": "ready"
+        },
+        "volume": {
+          "id": "03b8a0a3a7d93651f4c71908",
+          "state": "ready",
+          "reservationBytes": "4294967296",
+          "uuid": "IpzDWl-tIBB-RxH8-5940-bKrv-oMEA-KIy0gO",
+          "poolId": "d278f3a190774bcdb19e9840",
+          "name": "vol_03b8a0a3a7d93651f4c71908",
+          "purpose": "generic",
+          "fsUUID": "f07cdf94-28b9-45c0-8914-ad902f4d5ddd",
+          "initialization": "raw"
+        },
+        "updatedAt": "2026-12-02T06:51:31.933649204Z"
+      },
+      "checks": [],
+      "applyCount": 1,
+      "dataEvidence": "docs/product/storage-production-20261130/M4/maintenance-commit/d3-vm3b-running-data-r1/review.json",
+      "nativeMetadataBefore": {
+        "report": [
+          {
+            "lv": [
+              {
+                "lv_name": "apps",
+                "lv_uuid": "2NHHhw-9HEu-Yvsu-b4MQ-HY2U-dOSS-GNa2I6",
+                "origin_uuid": "",
+                "thin_id": "",
+                "lv_size": "8501854208",
+                "lv_attr": "twi-aotz--",
+                "vg_uuid": "3ZSSXr-imny-ngfA-oUAb-GWMq-WKEL-nNYHhU"
+              },
+              {
+                "lv_name": "qs_point_26dbe07e802c9ef93ad3af3a0ed2d73e",
+                "lv_uuid": "gEOFFe-NQro-1h4u-Wop9-zIGW-3fL3-JMQfm5",
+                "origin_uuid": "IpzDWl-tIBB-RxH8-5940-bKrv-oMEA-KIy0gO",
+                "thin_id": "4",
+                "lv_size": "4294967296",
+                "lv_attr": "Vri---tz-k",
+                "vg_uuid": "3ZSSXr-imny-ngfA-oUAb-GWMq-WKEL-nNYHhU"
+              },
+              {
+                "lv_name": "qs_point_82bcb3394c601d97c85a0d07f4fbd38f",
+                "lv_uuid": "gGqYgq-df4G-HgkE-eEkX-7Fce-8Ue1-cg4y4M",
+                "origin_uuid": "IpzDWl-tIBB-RxH8-5940-bKrv-oMEA-KIy0gO",
+                "thin_id": "5",
+                "lv_size": "4294967296",
+                "lv_attr": "Vri---tz-k",
+                "vg_uuid": "3ZSSXr-imny-ngfA-oUAb-GWMq-WKEL-nNYHhU"
+              },
+              {
+                "lv_name": "vol_03b8a0a3a7d93651f4c71908",
+                "lv_uuid": "IpzDWl-tIBB-RxH8-5940-bKrv-oMEA-KIy0gO",
+                "origin_uuid": "",
+                "thin_id": "1",
+                "lv_size": "4294967296",
+                "lv_attr": "Vwi-aotz--",
+                "vg_uuid": "3ZSSXr-imny-ngfA-oUAb-GWMq-WKEL-nNYHhU"
+              },
+              {
+                "lv_name": "vol_052ae479f670773055cb6498",
+                "lv_uuid": "rHtsy5-L3rN-Fd1w-DmB2-7hWl-e774-q4QooM",
+                "origin_uuid": "",
+                "thin_id": "3",
+                "lv_size": "134217728",
+                "lv_attr": "Vwi-aotz--",
+                "vg_uuid": "3ZSSXr-imny-ngfA-oUAb-GWMq-WKEL-nNYHhU"
+              },
+              {
+                "lv_name": "vol_0f939255c30070b920116bf1",
+                "lv_uuid": "OaUEBR-oFVJ-phsf-Q8uZ-4vCX-egVk-9C46eD",
+                "origin_uuid": "",
+                "thin_id": "2",
+                "lv_size": "134217728",
+                "lv_attr": "Vwi-aotz--",
+                "vg_uuid": "3ZSSXr-imny-ngfA-oUAb-GWMq-WKEL-nNYHhU"
+              }
+            ]
+          }
+        ]
+      },
+      "preflightResponses": [
+        {
+          "httpStatus": 200,
+          "success": -1000,
+          "error": "STORAGE_BUSY: 另一项存储操作仍在执行"
+        },
+        {
+          "httpStatus": 200,
+          "success": 0
+        }
+      ],
+      "key": "cfcc622ae3318f584a71670e69db68b4",
+      "expectedTaskId": "f00554c64f84ca888c7690dd69e2be0baa66dad5dd0e7e35ecc48d8b2decdab4",
+      "commitBinding": {
+        "base": {
+          "version": 1,
+          "firmwareId": "1c86b8a144351d2e5991b9a599815a6004cb224b2166dc68a6795d0e77b90bd9",
+          "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+          "digest": "fcb26411ad8f5b2699a3a91d96a98015cb7f4911a58c2724bdd40472223a9e68",
+          "objects": 354,
+          "bytes": "72032467"
+        },
+        "runtime": {
+          "protocol": "quickstart-root-runtime-v1",
+          "backendSHA256": "0f5322b4d7b999e8ace82a55c8b6a380ff47b0b99d8cdc33a5d8191c728cc27b",
+          "guardSHA256": "1c48011552e8bf7795aaf6781d984015bd497fcfa3a55bac784897ab0e09595e",
+          "serviceSHA256": "c24cfd0f706e7d34dfa245d47cbd826b1678cc8ee89c995ec482d6f0b4e00823",
+          "webSHA256": "f85d27ac8d457e6d376806c48e283ad2db55d9621a47536ea3c27bf4910d70cf"
+        },
+        "currentFstabSHA256": "c8256a87e54e6d7e2fbc3c94ca9c3d77b4fc41dfbca441fc561396b9f96ddd95"
+      },
+      "status": "acceptance-unknown-original-key-only",
+      "serverAccepted": true,
+      "bootId": "b7da7333-41c0-43dd-b884-705f837f040b",
+      "state": "succeeded"
+    }
+  ],
+  "storagePosts": [
+    "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/",
+    "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/",
+    "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/apply/"
+  ]
+}

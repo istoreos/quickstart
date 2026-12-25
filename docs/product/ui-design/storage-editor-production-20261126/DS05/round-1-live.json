@@ -1,0 +1,951 @@
+{
+  "status": "failed",
+  "target": "http://192.168.30.7",
+  "checks": [
+    "new dedicated 128 MiB registered image; identity checked; no existing user disk selected",
+    "actual protected system disk cannot enter whole-disk editing; isolated scope/retained GPT covered by backend tests"
+  ],
+  "tasks": [
+    {
+      "id": "85272384e612ca78137956e962ce5768e0c0854e6cd5e40e6618883def77554d",
+      "digest": "91d76eed5a98a73219b6e172a7146f6c44f437b1350fe2b7e58b962c8d7197f2",
+      "plan": {
+        "request": {
+          "action": "loop-image",
+          "targets": [
+            {
+              "id": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+              "mode": "use"
+            }
+          ],
+          "capabilities": null,
+          "parameters": {
+            "action": "create",
+            "image": {
+              "id": "b421c45e3706464d4d0b45ec11980568",
+              "name": "DS05 safe editor VM acceptance",
+              "purpose": "test",
+              "path": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img",
+              "bytes": "134217728",
+              "inode": "0",
+              "parentInode": "0",
+              "carrier": {
+                "resourceId": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+                "identity": "disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+                "uuid": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4",
+                "mountPoint": "/mnt/quickstart-m07-3d0a-files",
+                "mountRoot": "/",
+                "ancestry": [
+                  "disk:896589e32caca3f77eab46b853cfb729|test-image:6250417da686c11ea8df13e32e1919eb",
+                  "filesystem:79b05130b72d9b2eb5efb289f0ca97f8|disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+                  "partition:981f9c22366bea578367e84e3960fc30|disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9"
+                ],
+                "rootInode": "2"
+              },
+              "created": true,
+              "readOnly": false,
+              "autoAttach": true,
+              "phase": "detached"
+            },
+            "previous": "049fabd2c92c120a0dbd470e49987d7b7007b13f47243320d1636066772af4aa",
+            "allocation": "reserved"
+          }
+        },
+        "check": {
+          "fingerprint": "a44d361a769bb8026572a8e9428ea29dd35daa01aaa486f70a789527ad2e52c5",
+          "lockKeys": [
+            "disk:896589e32caca3f77eab46b853cfb729",
+            "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+            "partition:981f9c22366bea578367e84e3960fc30"
+          ],
+          "resources": [
+            {
+              "id": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+              "kind": "filesystem",
+              "name": "ext4",
+              "parents": [
+                "partition:981f9c22366bea578367e84e3960fc30"
+              ],
+              "owner": "system",
+              "currentPath": "/dev/loop37p1",
+              "identity": {
+                "key": "disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+                "reliable": true,
+                "uuid": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4"
+              },
+              "revision": "bbd70c9e2af1dc94104936b485e10bd6",
+              "readState": "fresh",
+              "capacity": {
+                "blockBytes": "536870912",
+                "filesystemBytes": "536870912",
+                "usedBytes": "159744",
+                "availableBytes": "473137152",
+                "metadataUsedPercent": null,
+                "dataUsedPercent": null,
+                "vgFreeBytes": null,
+                "source": "lsblk+ext4-superblock",
+                "sampledAt": "2026-11-26T05:31:17.025145716Z"
+              },
+              "extent": null,
+              "consumers": [
+                {
+                  "id": "mount:/mnt/quickstart-m07-3d0a-files",
+                  "purpose": "挂载于 /mnt/quickstart-m07-3d0a-files"
+                }
+              ],
+              "operations": [
+                {
+                  "name": "prepare",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "format",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "delete",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "mount",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "unmount",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "grow",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                },
+                {
+                  "name": "create-volume",
+                  "allowed": false,
+                  "reasons": [
+                    {
+                      "code": "BACKEND_NOT_CONNECTED",
+                      "message": "此操作尚未接入生产执行服务"
+                    }
+                  ]
+                }
+              ],
+              "protected": false,
+              "readOnly": false,
+              "filesystem": "ext4",
+              "mounts": [
+                "/mnt/quickstart-m07-3d0a-files"
+              ],
+              "details": {
+                "ext4GeometrySampledAt": "2026-11-26T05:31:17.025145716Z",
+                "ext4GeometrySource": "ext4-superblock",
+                "ext4GeometryState": "fresh",
+                "ext4OfflineResizeReady": "false",
+                "ext4SuperblockState": "1",
+                "kernelName": "loop37p1",
+                "majorMinor": "259:48",
+                "mountState": "fresh"
+              }
+            }
+          ]
+        },
+        "expiresAt": "2026-11-26T05:36:17.875396899Z",
+        "signature": "7076d3f467538ed976fc71c3d790cc5a11a76bfe3b20f2175d126bf3dc1b3a0f"
+      },
+      "state": "succeeded",
+      "createdAt": "2026-11-26T05:31:18.832910503Z",
+      "updatedAt": "2026-11-26T05:31:20.803931206Z",
+      "steps": [
+        {
+          "name": "新建镜像并关联",
+          "state": "succeeded"
+        },
+        {
+          "name": "核对镜像与内核最终状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "新建镜像并关联",
+          "state": "succeeded"
+        }
+      ],
+      "observedResources": [
+        {
+          "id": "partition:981f9c22366bea578367e84e3960fc30",
+          "kind": "partition",
+          "name": "loop37p1",
+          "parents": [
+            "disk:896589e32caca3f77eab46b853cfb729"
+          ],
+          "owner": "unknown",
+          "currentPath": "/dev/loop37p1",
+          "identity": {
+            "key": "disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+            "reliable": true,
+            "uuid": "a2d7f6fc-911c-42a2-910e-1405c743edc9"
+          },
+          "revision": "9914fde2803bf1b3219e93cf20fd12a4",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "536870912",
+            "filesystemBytes": null,
+            "usedBytes": null,
+            "availableBytes": null,
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk",
+            "sampledAt": "2026-11-26T05:31:19.869395237Z"
+          },
+          "extent": {
+            "startSector": "2048",
+            "lengthSectors": "1048576",
+            "logicalSectorBytes": "512"
+          },
+          "consumers": [
+            {
+              "id": "mount:/mnt/quickstart-m07-3d0a-files",
+              "purpose": "挂载于 /mnt/quickstart-m07-3d0a-files"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [
+            "/mnt/quickstart-m07-3d0a-files"
+          ],
+          "details": {
+            "blockType": "part",
+            "filesystemUUID": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4",
+            "holdersState": "fresh",
+            "kernelLength512": "1048576",
+            "kernelName": "loop37p1",
+            "kernelRangeState": "fresh",
+            "kernelStart512": "2048",
+            "logicalSectorBytes": "512",
+            "majorMinor": "259:48",
+            "mountState": "fresh",
+            "partitionNumber": "1"
+          }
+        },
+        {
+          "id": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+          "kind": "filesystem",
+          "name": "ext4",
+          "parents": [
+            "partition:981f9c22366bea578367e84e3960fc30"
+          ],
+          "owner": "system",
+          "currentPath": "/dev/loop37p1",
+          "identity": {
+            "key": "disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+            "reliable": true,
+            "uuid": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4"
+          },
+          "revision": "bbd70c9e2af1dc94104936b485e10bd6",
+          "readState": "fresh",
+          "capacity": {
+            "blockBytes": "536870912",
+            "filesystemBytes": "536870912",
+            "usedBytes": "134377472",
+            "availableBytes": "338919424",
+            "metadataUsedPercent": null,
+            "dataUsedPercent": null,
+            "vgFreeBytes": null,
+            "source": "lsblk+ext4-superblock",
+            "sampledAt": "2026-11-26T05:31:19.869395237Z"
+          },
+          "extent": null,
+          "consumers": [
+            {
+              "id": "mount:/mnt/quickstart-m07-3d0a-files",
+              "purpose": "挂载于 /mnt/quickstart-m07-3d0a-files"
+            },
+            {
+              "id": "app:loopdisk:b421c45e3706464d4d0b45ec11980568",
+              "purpose": "文件虚拟磁盘：DS05 safe editor VM acceptance",
+              "destination": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img"
+            }
+          ],
+          "operations": [
+            {
+              "name": "prepare",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "format",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "mount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "unmount",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "grow",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            },
+            {
+              "name": "create-volume",
+              "allowed": false,
+              "reasons": [
+                {
+                  "code": "BACKEND_NOT_CONNECTED",
+                  "message": "此操作尚未接入生产执行服务"
+                }
+              ]
+            }
+          ],
+          "protected": false,
+          "readOnly": false,
+          "filesystem": "ext4",
+          "mounts": [
+            "/mnt/quickstart-m07-3d0a-files"
+          ],
+          "details": {
+            "ext4GeometrySampledAt": "2026-11-26T05:31:19.869395237Z",
+            "ext4GeometrySource": "ext4-superblock",
+            "ext4GeometryState": "fresh",
+            "ext4OfflineResizeReady": "false",
+            "ext4SuperblockState": "1",
+            "kernelName": "loop37p1",
+            "majorMinor": "259:48",
+            "mountState": "fresh"
+          }
+        }
+      ],
+      "observedReadState": "fresh",
+      "observedTopology": "53cba91f3ebea08444785efebe0cb5c2",
+      "response": {
+        "id": "b421c45e3706464d4d0b45ec11980568",
+        "name": "DS05 safe editor VM acceptance",
+        "purpose": "test",
+        "path": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img",
+        "bytes": "134217728",
+        "inode": "14",
+        "parentInode": "13",
+        "carrier": {
+          "resourceId": "filesystem:79b05130b72d9b2eb5efb289f0ca97f8",
+          "identity": "disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+          "uuid": "75e1bfbc-3f88-4ca8-ba60-0a952a711bf4",
+          "mountPoint": "/mnt/quickstart-m07-3d0a-files",
+          "mountRoot": "/",
+          "ancestry": [
+            "disk:896589e32caca3f77eab46b853cfb729|test-image:6250417da686c11ea8df13e32e1919eb",
+            "filesystem:79b05130b72d9b2eb5efb289f0ca97f8|disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9",
+            "partition:981f9c22366bea578367e84e3960fc30|disk:896589e32caca3f77eab46b853cfb729:a2d7f6fc-911c-42a2-910e-1405c743edc9"
+          ],
+          "rootInode": "2"
+        },
+        "created": true,
+        "readOnly": false,
+        "autoAttach": true,
+        "phase": "attached"
+      }
+    }
+  ],
+  "errors": [
+    "RPC call to uci/get failed with ubus code 6: 没有权限\n  at ClassConstructor.handleCallReply (http://192.168.30.7/luci-static/resources/rpc.js?v=26.225.08225~b28d7f1-1795650846:15:3)"
+  ],
+  "requests": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "method": "POST"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "method": "POST"
+    }
+  ],
+  "baselineDisks": [
+    {
+      "id": "disk:da3f3cade88a3236a8fa0b9c997ad56d",
+      "path": "/dev/loop0",
+      "identity": {
+        "key": "test-image:b53a09bf998b7ebd1ba804fe813be7e0",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:4502cab0f335b2d610cdd747f70ad530",
+      "path": "/dev/loop1",
+      "identity": {
+        "key": "test-image:106902959bc592066724bce7e85d1423",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:0b7eabc54d572fae8a8b59b6cd32050e",
+      "path": "/dev/loop2",
+      "identity": {
+        "key": "test-image:e55dd4474acf44bb66e6e2f5095b54d1",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:805fa87ec501249ac1734cd42a080c08",
+      "path": "/dev/loop3",
+      "identity": {
+        "key": "test-image:cf5021bb408cba2269b275a8f13b55be",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:8271d742a6f87627dfa04de10a873c4d",
+      "path": "/dev/loop4",
+      "identity": {
+        "key": "test-image:d411013734d873c2148792648fbd7c58",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:d781d5b74e9b5ccead6f0005cd9466d3",
+      "path": "/dev/loop5",
+      "identity": {
+        "key": "test-image:8e9008dda72f23bdf5c1ff285c1aa8a4",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:632b415bc3aeeadb8fc643f8b27e70c3",
+      "path": "/dev/loop6",
+      "identity": {
+        "key": "test-image:e6a6d0650a142f59d48be409501a3c69",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:49b03adbaeb9fda16485dcfd8913364a",
+      "path": "/dev/loop7",
+      "identity": {
+        "key": "test-image:362c7bf652195999cb49e7d42e0441f5",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:49969311d107973b19d2576d0ce92e6b",
+      "path": "/dev/loop8",
+      "identity": {
+        "key": "test-image:04142b0632388b12feacec076dbac864",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:94b51475fe9caad0e82c8fd6ac1a362b",
+      "path": "/dev/loop9",
+      "identity": {
+        "key": "test-image:86c75e5d1a5812c7bd0c3d916113f80e",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:796d2f265f754f819a4e5dcf71832bde",
+      "path": "/dev/loop10",
+      "identity": {
+        "key": "test-image:df1a5ca3adf3979d0865e8c867f340c2",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:bb7d43cf19714f6d2372bc8781594f8d",
+      "path": "/dev/loop11",
+      "identity": {
+        "key": "test-image:a1bb197785f4e3259cf23383fb0e74df",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:e2f5df53bf75f21526a31ba466ea309b",
+      "path": "/dev/loop12",
+      "identity": {
+        "key": "test-image:685df623420b0b7e9ad8321b74d554ef",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:80ddc12065551824e0042e54172163a1",
+      "path": "/dev/loop13",
+      "identity": {
+        "key": "test-image:8f46cefc3a6e78fe27c460d258e93eea",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:fd0bc6b02f8c044cb96480599ac490f5",
+      "path": "/dev/loop14",
+      "identity": {
+        "key": "test-image:78df79560ae8778f77f566bf98e120b3",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:35c91106480b270ba024ef7a8f1e714c",
+      "path": "/dev/loop15",
+      "identity": {
+        "key": "test-image:0a747defb6b001c788ee04b862a3d95e",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:98d3647a21d62493735a02ccd809eb57",
+      "path": "/dev/loop16",
+      "identity": {
+        "key": "test-image:baccbef442dc3f418cba070ffbefe753",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:2aa9163bdd1725c8cfb063cc8b3957b4",
+      "path": "/dev/loop17",
+      "identity": {
+        "key": "test-image:7a9d98d470f37bed8f779f6bb11b99cb",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:d002949ae838bf86e54084b03b384858",
+      "path": "/dev/loop18",
+      "identity": {
+        "key": "test-image:6de40e1f1f1c657b60b31d4f6dbd1916",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:16469e0a1a33376d9b3b308c1824ebd2",
+      "path": "/dev/loop19",
+      "identity": {
+        "key": "test-image:0b33d0be504dee9b54fcbb93b3ba7360",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:afb7dbbc840a572b0a54e4a3e39a4392",
+      "path": "/dev/loop20",
+      "identity": {
+        "key": "test-image:df5ff748beafb884328f476ec1776c81",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:204f8d67425305d5bf5b503ab4e780dc",
+      "path": "/dev/loop21",
+      "identity": {
+        "key": "test-image:1d96e8e317418de28fa3e2640f97bb42",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:a6b1daa1f6658ca88dccaaf69bcddaf1",
+      "path": "/dev/loop22",
+      "identity": {
+        "key": "test-image:420a2242a315adff66826d379d0b32df",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:a2908bc02200943c2c0f28515a6261f6",
+      "path": "/dev/loop23",
+      "identity": {
+        "key": "test-image:c4a1c80051f75981e00ebb2c35a947dc",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:85705365d70c20f935ad67e0dba52cbd",
+      "path": "/dev/loop24",
+      "identity": {
+        "key": "test-image:5ce5f553e4238cf019be2cd61d17341a",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:a9bf9ca3dea27a54fa43489b8a570c3c",
+      "path": "/dev/loop25",
+      "identity": {
+        "key": "test-image:180909ac1d2518c0306131a7802d9db9",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:bb5b149a35454e2e3161b9decb956722",
+      "path": "/dev/loop26",
+      "identity": {
+        "key": "test-image:60b538fe03bff41d342fe4502d375919",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:149574b0d9eaf8b28bc5fedb82c02812",
+      "path": "/dev/loop27",
+      "identity": {
+        "key": "test-image:32b21350205b36fe060f11eeadbdee11",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:693a0beb37506c3351f57315540b58db",
+      "path": "/dev/loop28",
+      "identity": {
+        "key": "test-image:0d2c618f1127ad5b42e94590c4e53bd3",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:57b5f28927e2fef7b38e7143fa967a79",
+      "path": "/dev/loop29",
+      "identity": {
+        "key": "test-image:a11fd804721f8327f32dbdaa91342f97",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:82074e3dee58947f9d9b4b1475be90db",
+      "path": "/dev/loop30",
+      "identity": {
+        "key": "test-image:2c2702a80dfa03188cbf45fafc6ee51f",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:2ef52e525bdd6d6a5a19bca48de44c4b",
+      "path": "/dev/loop31",
+      "identity": {
+        "key": "test-image:ec9b54073dd79cd7e8d8e40ceef52a6d",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:8f7f831ee9ae124fc34538b4a18b9281",
+      "path": "/dev/loop32",
+      "identity": {
+        "key": "test-image:12dbb780e898e9349664ad0099f4c3ca",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:8d44e32e96fb59046d4b98dada56940d",
+      "path": "/dev/loop33",
+      "identity": {
+        "key": "test-image:e70830c1cf2fea8d356f01088aac6b51",
+        "reliable": true
+      }
+    },
+    {
+      "id": "disk:023c36d69b61ce40746d44dc807e0541",
+      "path": "/dev/loop34",
+      "identity": {
+        "key": "test-image:258e593a8523de5c853704ac0c1dadb5",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:ba632372bba4d3ebe068e737d479d82b",
+      "path": "/dev/loop35",
+      "identity": {
+        "key": "test-image:5ddcca594d9db5063e134268d08a4f47",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:e1239f9147791e9c4e00c9e5aa90dd35",
+      "path": "/dev/loop36",
+      "identity": {
+        "key": "test-image:0a4455078566bb7d91473a296fe01496",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:896589e32caca3f77eab46b853cfb729",
+      "path": "/dev/loop37",
+      "identity": {
+        "key": "test-image:6250417da686c11ea8df13e32e1919eb",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:1b82acbe1cd3a9a7b205665defd23d15",
+      "path": "/dev/loop38",
+      "identity": {
+        "key": "test-image:8aec958ee2d5b258170aab04a2a49539",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:7c818c6042e05223a0e79b38b2a138e8",
+      "path": "/dev/loop39",
+      "identity": {
+        "key": "test-image:c1d7b6d4a7cb88bb6e84f99bfade74ab",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:997200ed37fb7b1e43418df6dd9e6534",
+      "path": "/dev/loop40",
+      "identity": {
+        "key": "test-image:97443c8fe0f0eb29edf4b5d5d24f61c8",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:934497e151dd55bedc63b8aae2195b59",
+      "path": "/dev/loop41",
+      "identity": {
+        "key": "test-image:ae1cbcc78b059adeb4379bde4c2f883f",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:399ac246a4ed9a3709ec23b437b7215d",
+      "path": "/dev/loop42",
+      "identity": {
+        "key": "test-image:797492f6f98d29cc4502b1986c9b202c",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:2007f7fee6b1fb9fae581dfe699aa4ea",
+      "path": "/dev/loop43",
+      "identity": {
+        "key": "test-image:cd66d175e90aa9cd39f6f485c5846fcb",
+        "reliable": true
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:f42810e0bf51a8d433d74b68b8ab84f5",
+      "path": "/dev/sda",
+      "identity": {
+        "key": "/dev/sda",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:1c63315ffab47b0e0a9133af875939a1",
+      "path": "/dev/sdb",
+      "identity": {
+        "key": "/dev/sdb",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      },
+      "partitionTable": "gpt"
+    },
+    {
+      "id": "disk:d40df4259cca31161ae74a49f959aff7",
+      "path": "/dev/sdc",
+      "identity": {
+        "key": "/dev/sdc",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      }
+    },
+    {
+      "id": "disk:04da68cc3a097fc4b302966bb1194211",
+      "path": "/dev/sdd",
+      "identity": {
+        "key": "/dev/sdd",
+        "reliable": false,
+        "reasonCode": "IDENTITY_UNRELIABLE"
+      }
+    }
+  ],
+  "imageID": "b421c45e3706464d4d0b45ec11980568",
+  "imagePath": "/mnt/quickstart-m07-3d0a-files/quickstart-images/b421c45e3706464d4d0b45ec11980568.img",
+  "device": "/dev/loop44",
+  "identity": {
+    "key": "file-image:b421c45e3706464d4d0b45ec11980568",
+    "reliable": true
+  },
+  "dirs": [
+    "/mnt/qs-ds05-b421c45e-one",
+    "/mnt/qs-ds05-b421c45e-two"
+  ],
+  "failure": "locator.fill: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-disk-manager]').locator('.de-form').getByLabel('分区容量', { exact: true })\u001b[22m\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-editor-live.cjs:35:240"
+}

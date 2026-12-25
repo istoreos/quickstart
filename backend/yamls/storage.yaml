@@ -1,0 +1,7080 @@
+# Production source of truth; edit before regenerating transport models.
+swagger: '2.0'
+info:
+  title: QuickStart storage v1
+  version: 1.0.0
+  description: Actual production contract. Root cookie required. Plans inspect/sign; apply accepts resource writes.
+    Preserve EXT4 UUID/files; no automatic rollback. Old-firmware unsupported capabilities refuse. Signed parameters
+    stay opaque JSON.
+schemes:
+- http
+- https
+securityDefinitions:
+  RootSession:
+    type: apiKey
+    in: header
+    name: Cookie
+    description: LuCI root sysauth cookie. Only the paired gateway supplies trusted X-Forwarded-* authority.
+security:
+- RootSession: []
+tags:
+- name: storage
+  description: Disk, EXT4, generic volumes, consumers, sandbox, tasks and maintenance
+paths:
+  /cgi-bin/luci/istore/storage/v1/inventory/:
+    get:
+      operationId: storageInventoryGet
+      tags:
+      - storage
+      summary: inventory
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters:
+      - name: refresh
+        in: query
+        required: false
+        type: string
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageInventoryResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/tasks/:
+    get:
+      operationId: storageTasksGet
+      tags:
+      - storage
+      summary: tasks
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageTasksResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/task/:
+    get:
+      operationId: storageTaskGet
+      tags:
+      - storage
+      summary: task
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters:
+      - name: id
+        in: query
+        required: true
+        type: string
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageTaskResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/task-by-key/:
+    get:
+      operationId: storageTaskByKeyGet
+      tags:
+      - storage
+      summary: task-by-key
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters:
+      - name: key
+        in: query
+        required: true
+        type: string
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageTaskByKeyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/task/reconcile/:
+    post:
+      operationId: storageTaskReconcilePost
+      tags:
+      - storage
+      summary: task/reconcile
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: reconcile
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageReconcileRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageTaskReconcileResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/submission/cancel/:
+    post:
+      operationId: storageSubmissionCancelPost
+      tags:
+      - storage
+      summary: submission/cancel
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: control-write
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageKeyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageSubmissionCancelResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/plans/:
+    post:
+      operationId: storagePlansPost
+      tags:
+      - storage
+      summary: plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageOrdinaryPlanRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StoragePlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/editor/plans/:
+    post:
+      operationId: storageEditorPlansPost
+      tags:
+      - storage
+      summary: editor/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageEditorPlanRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageEditorPlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/editor/inspect/:
+    post:
+      operationId: storageEditorInspectPost
+      tags:
+      - storage
+      summary: editor/inspect
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: inspect
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageExt4EditorScope'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageEditorInspectResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/editor/mount-point/:
+    post:
+      operationId: storageEditorMountPointPost
+      tags:
+      - storage
+      summary: editor/mount-point
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: inspect
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageResourceRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageEditorMountPointResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/lvm/plans/:
+    post:
+      operationId: storageLvmPlansPost
+      tags:
+      - storage
+      summary: lvm/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageLVMPlanRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageLvmPlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/purpose/plans/:
+    post:
+      operationId: storagePurposePlansPost
+      tags:
+      - storage
+      summary: purpose/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StoragePurposeDraft'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StoragePurposePlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/plans/apply/:
+    post:
+      operationId: storagePlansApplyPost
+      tags:
+      - storage
+      summary: plans/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StoragePlansApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/layout/apply/:
+    post:
+      operationId: storageLayoutApplyPost
+      tags:
+      - storage
+      summary: layout/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageLayoutApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/docker/:
+    get:
+      operationId: storageDockerGet
+      tags:
+      - storage
+      summary: docker
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageDockerResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/docker/plans/:
+    post:
+      operationId: storageDockerPlansPost
+      tags:
+      - storage
+      summary: docker/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageDockerappDraft'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageDockerPlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/docker/apply/:
+    post:
+      operationId: storageDockerApplyPost
+      tags:
+      - storage
+      summary: docker/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageDockerApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/lighthost/:
+    get:
+      operationId: storageLighthostGet
+      tags:
+      - storage
+      summary: lighthost
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageLighthostResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/lighthost/locations/:
+    get:
+      operationId: storageLighthostLocationsGet
+      tags:
+      - storage
+      summary: Read qualified mounted EXT4 locations; not a plan or runtime acceptance
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageLighthostLocationsResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/lighthost/plans/:
+    post:
+      operationId: storageLighthostPlansPost
+      tags:
+      - storage
+      summary: lighthost/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageHostappDraft'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageLighthostPlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/lighthost/apply/:
+    post:
+      operationId: storageLighthostApplyPost
+      tags:
+      - storage
+      summary: lighthost/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageLighthostApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/loops/:
+    get:
+      operationId: storageLoopsGet
+      tags:
+      - storage
+      summary: loops
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageLoopsResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/loops/plans/:
+    post:
+      operationId: storageLoopsPlansPost
+      tags:
+      - storage
+      summary: loops/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageLoopdiskDraft'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageLoopsPlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/loops/apply/:
+    post:
+      operationId: storageLoopsApplyPost
+      tags:
+      - storage
+      summary: loops/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageLoopsApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/sandbox/:
+    get:
+      operationId: storageSandboxGet
+      tags:
+      - storage
+      summary: sandbox
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageSandboxResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/sandbox/plans/:
+    post:
+      operationId: storageSandboxPlansPost
+      tags:
+      - storage
+      summary: sandbox/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageSandboxappDraft'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageSandboxPlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/sandbox/apply/:
+    post:
+      operationId: storageSandboxApplyPost
+      tags:
+      - storage
+      summary: sandbox/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageSandboxApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/recovery/:
+    get:
+      operationId: storageRecoveryGet
+      tags:
+      - storage
+      summary: recovery
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageRecoveryResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/recovery/plans/:
+    post:
+      operationId: storageRecoveryPlansPost
+      tags:
+      - storage
+      summary: recovery/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageRecoveryDraft'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageRecoveryPlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/recovery/apply/:
+    post:
+      operationId: storageRecoveryApplyPost
+      tags:
+      - storage
+      summary: recovery/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageRecoveryApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/:
+    post:
+      operationId: storageSandboxMaintenancePlansPost
+      tags:
+      - storage
+      summary: sandbox/maintenance/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageSandboxappMaintenanceDraft'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageSandboxMaintenancePlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/sandbox/maintenance/apply/:
+    post:
+      operationId: storageSandboxMaintenanceApplyPost
+      tags:
+      - storage
+      summary: sandbox/maintenance/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageSandboxMaintenanceApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/sandbox/points/:
+    get:
+      operationId: storageSandboxPointsGet
+      tags:
+      - storage
+      summary: sandbox/points
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageSandboxPointsResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/sandbox/points/plans/:
+    post:
+      operationId: storageSandboxPointsPlansPost
+      tags:
+      - storage
+      summary: sandbox/points/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageRecoveryDraft'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageSandboxPointsPlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/sandbox/points/apply/:
+    post:
+      operationId: storageSandboxPointsApplyPost
+      tags:
+      - storage
+      summary: sandbox/points/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageSandboxPointsApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/backups/:
+    get:
+      operationId: storageBackupsGet
+      tags:
+      - storage
+      summary: backups
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageBackupsResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/backups/plans/:
+    post:
+      operationId: storageBackupsPlansPost
+      tags:
+      - storage
+      summary: backups/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageRecoveryBackupDraft'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageBackupsPlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/backups/apply/:
+    post:
+      operationId: storageBackupsApplyPost
+      tags:
+      - storage
+      summary: backups/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageBackupsApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/backups/restore/plans/:
+    post:
+      operationId: storageBackupsRestorePlansPost
+      tags:
+      - storage
+      summary: backups/restore/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageRecoveryRestoreDraft'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageBackupsRestorePlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/backups/restore/apply/:
+    post:
+      operationId: storageBackupsRestoreApplyPost
+      tags:
+      - storage
+      summary: backups/restore/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageBackupsRestoreApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/backups/cancel/:
+    post:
+      operationId: storageBackupsCancelPost
+      tags:
+      - storage
+      summary: backups/cancel
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: control-write
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageIDRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageBackupsCancelResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/raid/selected/:
+    get:
+      operationId: storageRaidSelectedGet
+      tags:
+      - storage
+      summary: raid/selected
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageRaidSelectedResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/raid/replacement/:
+    get:
+      operationId: storageRaidReplacementGet
+      tags:
+      - storage
+      summary: raid/replacement
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters:
+      - name: array
+        in: query
+        required: true
+        type: string
+      - name: candidate
+        in: query
+        required: true
+        type: string
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageRaidReplacementResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/raid/selected/plans/:
+    post:
+      operationId: storageRaidSelectedPlansPost
+      tags:
+      - storage
+      summary: raid/selected/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageRAIDSelectedRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageRaidSelectedPlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/raid/selected/apply/:
+    post:
+      operationId: storageRaidSelectedApplyPost
+      tags:
+      - storage
+      summary: raid/selected/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageRAIDSelectedApplyRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageRaidSelectedApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/raid/prepare/:
+    post:
+      operationId: storageRaidPreparePost
+      tags:
+      - storage
+      summary: raid/prepare
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageRAIDPrepareRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageRaidPrepareResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/maintenance/:
+    get:
+      operationId: storageMaintenanceGet
+      tags:
+      - storage
+      summary: maintenance
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageMaintenanceResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/maintenance/acknowledge/:
+    post:
+      operationId: storageMaintenanceAcknowledgePost
+      tags:
+      - storage
+      summary: maintenance/acknowledge
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: control-write
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageAcknowledgeRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageMaintenanceAcknowledgeResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/maintenance/refresh/:
+    post:
+      operationId: storageMaintenanceRefreshPost
+      tags:
+      - storage
+      summary: maintenance/refresh
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: probe
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageIDRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageMaintenanceRefreshResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/maintenance/plans/:
+    post:
+      operationId: storageMaintenancePlansPost
+      tags:
+      - storage
+      summary: maintenance/plans
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: plan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageMaintenanceRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageMaintenancePlansResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/maintenance/apply/:
+    post:
+      operationId: storageMaintenanceApplyPost
+      tags:
+      - storage
+      summary: maintenance/apply
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: apply
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageMaintenanceApply'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageMaintenanceApplyResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/maintenance/schedules/:
+    post:
+      operationId: storageMaintenanceSchedulesPost
+      tags:
+      - storage
+      summary: maintenance/schedules
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: control-write
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageMaintenanceSchedule'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageMaintenanceSchedulesResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/attention/:
+    get:
+      operationId: storageAttentionGet
+      tags:
+      - storage
+      summary: attention
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageAttentionResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/diagnostics/:
+    get:
+      operationId: storageDiagnosticsGet
+      tags:
+      - storage
+      summary: diagnostics
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: read
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageDiagnosticsResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/attention/read/:
+    post:
+      operationId: storageAttentionReadPost
+      tags:
+      - storage
+      summary: attention/read
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: control-write
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageIDRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageAttentionReadResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/attention/alias/:
+    post:
+      operationId: storageAttentionAliasPost
+      tags:
+      - storage
+      summary: attention/alias
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: control-write
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageAttentionAlias'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageAttentionAliasResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/attention/channel/:
+    post:
+      operationId: storageAttentionChannelPost
+      tags:
+      - storage
+      summary: attention/channel
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: control-write
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageAttentionChannelUpdate'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageAttentionChannelResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/attention/test/:
+    post:
+      operationId: storageAttentionTestPost
+      tags:
+      - storage
+      summary: attention/test
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: notify
+      parameters: []
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageAttentionTestResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/attention/retry/:
+    post:
+      operationId: storageAttentionRetryPost
+      tags:
+      - storage
+      summary: attention/retry
+      produces:
+      - application/json
+      - text/plain
+      x-storage-effect: notify
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/StorageIDRequest'
+      responses:
+        '200':
+          description: success=0 is success; negative success is a refusal. A task receipt is not completion.
+          schema:
+            $ref: '#/definitions/StorageAttentionRetryResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+      consumes:
+      - application/json
+      security:
+      - RootSession: []
+  /cgi-bin/luci/istore/storage/v1/raid/discovery/:
+    get:
+      operationId: storageRaidDiscoveryGet
+      tags:
+      - storage
+      summary: Read configured/active/member RAID sources without writes
+      produces:
+      - application/json
+      - text/plain
+      security:
+      - RootSession: []
+      x-storage-effect: read
+      responses:
+        '200':
+          description: Source failures stay distinct from empty data
+          schema:
+            $ref: '#/definitions/StorageRAIDDiscoveryResponse'
+        '403':
+          description: Cross-origin refusal. Invalid root sessions use the legacy JSON success=-1001 envelope under
+            HTTP 200.
+          schema:
+            type: string
+        '413':
+          description: Request body exceeds the HTTP boundary limit
+          schema:
+            type: string
+        '415':
+          description: Mutations require application/json
+          schema:
+            type: string
+definitions:
+  StorageJSON:
+    type: object
+    description: Action-specific signed JSON. Preserve member order; transport does not reinterpret it.
+    x-go-type:
+      type: RawMessage
+      import:
+        package: encoding/json
+        alias: json
+    x-nullable: true
+  StorageResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      scope:
+        type: string
+      result: {}
+    required:
+    - success
+  StorageIDRequest:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+  StorageKeyRequest:
+    type: object
+    properties:
+      key:
+        type: string
+        x-nullable: false
+  StorageResourceRequest:
+    type: object
+    properties:
+      resourceId:
+        type: string
+        x-nullable: false
+  StorageRAIDSelectedRequest:
+    type: object
+    properties:
+      uuid:
+        type: string
+        x-nullable: false
+  StorageMaintenanceRequest:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      action:
+        type: string
+        x-nullable: false
+  StorageAcknowledgeRequest:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      identity:
+        type: string
+        x-nullable: false
+  StorageReconcileRequest:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      acknowledge:
+        type: boolean
+        x-nullable: false
+  StorageExecutionPlan:
+    type: object
+    properties:
+      request:
+        $ref: '#/definitions/StorageWriteguardRequest'
+      check:
+        $ref: '#/definitions/StorageWriteguardCheck'
+      expiresAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      signature:
+        type: string
+        x-nullable: false
+    required:
+    - request
+    - check
+    - expiresAt
+    - signature
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/execution.Plan
+  StorageWriteguardRequest:
+    type: object
+    properties:
+      filesystemReplacement:
+        $ref: '#/definitions/StorageWriteguardFilesystemReplacement'
+        x-nullable: true
+      mbrRebuild:
+        $ref: '#/definitions/StorageWriteguardMBRRebuild'
+        x-nullable: true
+      rootSandboxClaim:
+        $ref: '#/definitions/StorageWriteguardRootSandboxClaim'
+        x-nullable: true
+      mountBindings:
+        type: object
+        additionalProperties:
+          $ref: '#/definitions/StorageWriteguardFilesystemBinding'
+        x-nullable: true
+      action:
+        type: string
+        x-nullable: false
+      targets:
+        type: array
+        items:
+          $ref: '#/definitions/StorageWriteguardTarget'
+        x-nullable: true
+      capabilities:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      parameters:
+        $ref: '#/definitions/StorageJSON'
+    required:
+    - action
+    - targets
+    - capabilities
+    - parameters
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/writeguard.Request
+  StorageWriteguardFilesystemReplacement:
+    type: object
+    properties:
+      diskId:
+        type: string
+        x-nullable: false
+      blockId:
+        type: string
+        x-nullable: false
+      type:
+        type: string
+        x-nullable: false
+      uuid:
+        type: string
+        x-nullable: false
+    required:
+    - diskId
+    - blockId
+    - type
+    - uuid
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/writeguard.FilesystemReplacement
+  StorageWriteguardMBRRebuild:
+    type: object
+    properties:
+      diskId:
+        type: string
+        x-nullable: false
+      digest:
+        type: string
+        x-nullable: false
+      partitions:
+        type: object
+        additionalProperties:
+          $ref: '#/definitions/StorageWriteguardMBRFilesystem'
+        x-nullable: true
+    required:
+    - diskId
+    - digest
+    - partitions
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/writeguard.MBRRebuild
+  StorageWriteguardMBRFilesystem:
+    type: object
+    properties:
+      number:
+        type: integer
+        x-nullable: false
+        format: uint32
+      type:
+        type: string
+        x-nullable: false
+      uuid:
+        type: string
+        x-nullable: false
+    required:
+    - number
+    - type
+    - uuid
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/writeguard.MBRFilesystem
+  StorageWriteguardRootSandboxClaim:
+    type: object
+    properties:
+      volumeId:
+        type: string
+        x-nullable: false
+      taskId:
+        type: string
+        x-nullable: false
+    required:
+    - volumeId
+    - taskId
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/writeguard.RootSandboxClaim
+  StorageWriteguardFilesystemBinding:
+    type: object
+    properties:
+      filesystem:
+        type: string
+        x-nullable: false
+      BlockID:
+        type: string
+        x-nullable: false
+      UUID:
+        type: string
+        x-nullable: false
+      DiskSequence:
+        type: string
+        x-nullable: false
+      Bytes:
+        type: string
+        x-nullable: false
+    required:
+    - BlockID
+    - UUID
+    - DiskSequence
+    - Bytes
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/writeguard.FilesystemBinding
+  StorageWriteguardTarget:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      mode:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - mode
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/writeguard.Target
+  StorageWriteguardCheck:
+    type: object
+    properties:
+      fingerprint:
+        type: string
+        x-nullable: false
+      lockKeys:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      resources:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryResource'
+        x-nullable: true
+    required:
+    - fingerprint
+    - lockKeys
+    - resources
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/writeguard.Check
+  StorageInventoryResource:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      kind:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      parents:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      owner:
+        type: string
+        x-nullable: false
+      currentPath:
+        type: string
+        x-nullable: false
+      identity:
+        $ref: '#/definitions/StorageInventoryIdentity'
+      revision:
+        type: string
+        x-nullable: false
+      readState:
+        $ref: '#/definitions/StorageInventoryState'
+      capacity:
+        $ref: '#/definitions/StorageInventoryCapacity'
+      extent:
+        $ref: '#/definitions/StorageInventoryExtent'
+        x-nullable: true
+      consumers:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryConsumer'
+        x-nullable: true
+      operations:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryOperation'
+        x-nullable: true
+      protected:
+        type: boolean
+        x-nullable: false
+      readOnly:
+        type: boolean
+        x-nullable: false
+      filesystem:
+        type: string
+        x-nullable: false
+      partitionTable:
+        type: string
+        x-nullable: false
+      model:
+        type: string
+        x-nullable: false
+      transport:
+        type: string
+        x-nullable: false
+      mounts:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      details:
+        type: object
+        additionalProperties:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - id
+    - kind
+    - name
+    - parents
+    - owner
+    - currentPath
+    - identity
+    - revision
+    - readState
+    - capacity
+    - extent
+    - consumers
+    - operations
+    - protected
+    - readOnly
+    - mounts
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.Resource
+  StorageInventoryIdentity:
+    type: object
+    properties:
+      key:
+        type: string
+        x-nullable: false
+      scope:
+        type: string
+        description: boot表示身份仅在当前内核启动及设备实例有效；缺省保留原硬件或所有者身份语义。
+      bootId:
+        type: string
+        description: 观测时的内核启动标识，用于使旧操作计划失效，不代表跨重启硬件身份。
+      diskSequence:
+        type: string
+        description: 内核磁盘实例序号，使用十进制字符串避免精度损失。
+      reliable:
+        type: boolean
+        x-nullable: false
+      wwn:
+        type: string
+        x-nullable: false
+      serial:
+        type: string
+        x-nullable: false
+      uuid:
+        type: string
+        x-nullable: false
+      reasonCode:
+        type: string
+        x-nullable: false
+    required:
+    - key
+    - reliable
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.Identity
+  StorageInventoryState:
+    type: string
+    x-nullable: false
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.State
+  StorageInventoryCapacity:
+    type: object
+    properties:
+      blockBytes:
+        type: string
+        x-nullable: true
+      filesystemBytes:
+        type: string
+        x-nullable: true
+      usedBytes:
+        type: string
+        x-nullable: true
+      availableBytes:
+        type: string
+        x-nullable: true
+      metadataUsedPercent:
+        type: number
+        x-nullable: true
+      dataUsedPercent:
+        type: number
+        x-nullable: true
+      vgFreeBytes:
+        type: string
+        x-nullable: true
+      source:
+        type: string
+        x-nullable: false
+      sampledAt:
+        type: string
+        x-nullable: false
+    required:
+    - blockBytes
+    - filesystemBytes
+    - usedBytes
+    - availableBytes
+    - metadataUsedPercent
+    - dataUsedPercent
+    - vgFreeBytes
+    - source
+    - sampledAt
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.Capacity
+  StorageInventoryExtent:
+    type: object
+    properties:
+      startSector:
+        type: string
+        x-nullable: false
+      lengthSectors:
+        type: string
+        x-nullable: false
+      logicalSectorBytes:
+        type: string
+        x-nullable: false
+    required:
+    - startSector
+    - lengthSectors
+    - logicalSectorBytes
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.Extent
+  StorageInventoryConsumer:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      purpose:
+        type: string
+        x-nullable: false
+      destination:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - purpose
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.Consumer
+  StorageInventoryOperation:
+    type: object
+    properties:
+      name:
+        type: string
+        x-nullable: false
+      allowed:
+        type: boolean
+        x-nullable: false
+      reasons:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryReason'
+        x-nullable: true
+    required:
+    - name
+    - allowed
+    - reasons
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.Operation
+  StorageInventoryReason:
+    type: object
+    properties:
+      code:
+        type: string
+        x-nullable: false
+      message:
+        type: string
+        x-nullable: false
+    required:
+    - code
+    - message
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.Reason
+  StorageExecutionTask:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      digest:
+        type: string
+        x-nullable: false
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      state:
+        type: string
+        x-nullable: false
+      createdAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      updatedAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      steps:
+        type: array
+        items:
+          $ref: '#/definitions/StorageExecutionStepResult'
+        x-nullable: true
+      error:
+        type: string
+        x-nullable: false
+      observedResources:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryResource'
+        x-nullable: true
+      observedReadState:
+        $ref: '#/definitions/StorageInventoryState'
+      observedTopology:
+        type: string
+        x-nullable: false
+      response:
+        $ref: '#/definitions/StorageJSON'
+    required:
+    - id
+    - digest
+    - plan
+    - state
+    - createdAt
+    - updatedAt
+    - steps
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/execution.Task
+  StorageExecutionStepResult:
+    type: object
+    properties:
+      commandsSucceeded:
+        type: integer
+        x-nullable: false
+        format: int64
+      name:
+        type: string
+        x-nullable: false
+      state:
+        type: string
+        x-nullable: false
+      error:
+        type: string
+        x-nullable: false
+    required:
+    - name
+    - state
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/execution.StepResult
+  StorageApplyRequest:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageSignedPlan'
+      idempotencyKey:
+        type: string
+        x-nullable: false
+        x-go-name: Key
+      confirmation:
+        type: string
+        x-nullable: false
+      acknowledged:
+        type: boolean
+        x-nullable: false
+  StorageRAIDSelectedApplyRequest:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageSignedPlan'
+      key:
+        type: string
+        x-nullable: false
+      confirm:
+        type: string
+        x-nullable: false
+  StorageRAIDPrepareRequest:
+    type: object
+    properties:
+      action:
+        type: string
+        x-nullable: false
+      body:
+        $ref: '#/definitions/StorageJSON'
+  StorageExt4Draft:
+    type: object
+    properties:
+      kind:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      mountPoint:
+        type: string
+        x-nullable: false
+      formatOnly:
+        type: boolean
+        x-nullable: false
+      autoMount:
+        type: boolean
+        x-nullable: true
+        description: Omitted preserves legacy enabled boot mounting; false saves a disabled UUID policy after this mount.
+      ext4Journal:
+        type: boolean
+        x-nullable: true
+        description: EXT4 formatting only. Omitted keeps journaling enabled.
+    required:
+    - kind
+    - resourceId
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.Draft
+  StorageOrdinaryPlanRequest:
+    type: object
+    properties:
+      operations:
+        type: array
+        items:
+          $ref: '#/definitions/StorageExt4Draft'
+  StorageLvmDraft:
+    type: object
+    properties:
+      kind:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      purpose:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      initialization:
+        type: string
+        x-nullable: false
+      mountPoint:
+        type: string
+        x-nullable: false
+      autoMount:
+        type: boolean
+        x-nullable: true
+    required:
+    - kind
+    - resourceId
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/lvm.Draft
+  StorageLVMPlanRequest:
+    type: object
+    properties:
+      operations:
+        type: array
+        items:
+          $ref: '#/definitions/StorageLvmDraft'
+  StorageExt4EditorDraft:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      kind:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      startSector:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      mountPoint:
+        type: string
+        x-nullable: false
+      purpose:
+        type: string
+        x-nullable: false
+      alignmentMiB:
+        type: integer
+        x-nullable: false
+        format: uint64
+      partitionName:
+        type: string
+        x-nullable: false
+      noMount:
+        type: boolean
+        x-nullable: false
+      autoMount:
+        type: boolean
+        x-nullable: true
+        description: Only ordinary file create/format with mounting. Omitted keeps legacy boot mounting.
+      filesystem:
+        type: string
+        enum: [ext4, btrfs]
+        x-nullable: false
+      ext4Journal:
+        type: boolean
+        x-nullable: true
+        description: EXT4 only. Omitted keeps journaling enabled.
+    required:
+    - id
+    - kind
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.EditorDraft
+  StorageEditorPlanRequest:
+    type: object
+    properties:
+      ready:
+        $ref: '#/definitions/StorageSignedPlan'
+      operations:
+        type: array
+        items:
+          $ref: '#/definitions/StorageExt4EditorDraft'
+  StorageTaskLookup:
+    type: object
+    properties:
+      state:
+        type: string
+        x-nullable: false
+        enum:
+        - found
+        - not-found
+      task: &id001
+        $ref: '#/definitions/StorageExecutionTask'
+  StorageRequested:
+    type: object
+    properties:
+      requested:
+        type: boolean
+        x-nullable: false
+  StorageAcknowledged:
+    type: object
+    properties:
+      acknowledged:
+        type: boolean
+        x-nullable: false
+  StorageIDResult:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+  StorageMountPointResult:
+    type: object
+    properties:
+      mountPoint:
+        type: string
+        x-nullable: false
+  StorageInventorySnapshot:
+    type: object
+    properties:
+      schemaVersion:
+        type: integer
+        x-nullable: false
+        format: int64
+      sampledAt:
+        type: string
+        x-nullable: false
+      topologyRevision:
+        type: string
+        x-nullable: false
+      capabilityRevision:
+        type: string
+        x-nullable: false
+      readState:
+        $ref: '#/definitions/StorageInventoryState'
+      sources:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventorySource'
+        x-nullable: true
+      capabilities:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryCapability'
+        x-nullable: true
+      resources:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryResource'
+        x-nullable: true
+      usageRevision:
+        type: string
+        x-nullable: false
+    required:
+    - schemaVersion
+    - sampledAt
+    - topologyRevision
+    - capabilityRevision
+    - readState
+    - sources
+    - capabilities
+    - resources
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.Snapshot
+  StorageInventorySource:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      readState:
+        $ref: '#/definitions/StorageInventoryState'
+      lastError:
+        type: string
+        x-nullable: false
+      sampledAt:
+        type: string
+        x-nullable: false
+      lastSuccessfulAt:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - readState
+    - sampledAt
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.Source
+  StorageInventoryCapability:
+    type: object
+    properties:
+      feature:
+        type: string
+        x-nullable: false
+      state:
+        type: string
+        x-nullable: false
+      reasonCode:
+        type: string
+        x-nullable: false
+      message:
+        type: string
+        x-nullable: false
+      nextAction:
+        type: string
+        x-nullable: false
+      sampledAt:
+        type: string
+        x-nullable: false
+    required:
+    - feature
+    - state
+    - reasonCode
+    - message
+    - sampledAt
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.Capability
+  StorageInventoryResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageInventorySnapshot'
+    required:
+    - success
+  StorageTasksResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        type: array
+        items: *id001
+    required:
+    - success
+  StorageTaskResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageTaskByKeyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageTaskLookup'
+    required:
+    - success
+  StorageTaskReconcileResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageSubmissionCancelResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageExt4Preview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      impacts:
+        type: array
+        items:
+          $ref: '#/definitions/StorageExt4Impact'
+        x-nullable: true
+      steps:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      confirmation:
+        type: string
+        x-nullable: false
+    required:
+    - plan
+    - impacts
+    - steps
+    - confirmation
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.Preview
+  StorageExt4Impact:
+    type: object
+    properties:
+      identity:
+        $ref: '#/definitions/StorageInventoryIdentity'
+      model:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      path:
+        type: string
+        x-nullable: false
+      effect:
+        type: string
+        x-nullable: false
+      range:
+        $ref: '#/definitions/StorageInventoryExtent'
+      metadata:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryExtent'
+        x-nullable: true
+      preserved:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - identity
+    - model
+    - resourceId
+    - name
+    - path
+    - effect
+    - range
+    - metadata
+    - preserved
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.Impact
+  StorageExt4EditorScope:
+    type: object
+    properties:
+      rebuildGPT:
+        type: boolean
+        x-nullable: false
+      legacyWholeDevice:
+        type: boolean
+        x-nullable: false
+      diskId:
+        type: string
+        x-nullable: false
+      rangeId:
+        type: string
+        x-nullable: false
+      baseline:
+        type: string
+        x-nullable: false
+    required:
+    - diskId
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.EditorScope
+  StorageLvmPreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      steps:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      impacts:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      confirmation:
+        type: string
+        x-nullable: false
+      volume:
+        $ref: '#/definitions/StorageLvmVolumePreview'
+        x-nullable: true
+    required:
+    - plan
+    - steps
+    - impacts
+    - confirmation
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/lvm.Preview
+  StorageLvmVolumePreview:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      initialization:
+        type: string
+        x-nullable: false
+      mountPoint:
+        type: string
+        x-nullable: false
+      autoMount:
+        type: boolean
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      filesystemReady:
+        type: boolean
+        x-nullable: false
+      fsUUID:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - name
+    - initialization
+    - autoMount
+    - bytes
+    - filesystemReady
+    - fsUUID
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/lvm.VolumePreview
+  StoragePurposeDraft:
+    type: object
+    properties:
+      kind:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      keepExisting:
+        type: boolean
+        x-nullable: false
+      uses:
+        type: array
+        items:
+          $ref: '#/definitions/StoragePurposeUse'
+        x-nullable: true
+      mountPoint:
+        type: string
+        x-nullable: false
+    required:
+    - kind
+    - resourceId
+    - keepExisting
+    - uses
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/purpose.Draft
+  StoragePurposeUse:
+    type: object
+    properties:
+      purpose:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      remaining:
+        type: boolean
+        x-nullable: false
+    required:
+    - purpose
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/purpose.Use
+  StoragePurposePreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+        x-nullable: true
+      clear:
+        $ref: '#/definitions/StorageInventoryExtent'
+      metadata:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryExtent'
+        x-nullable: true
+      preserved:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryResource'
+        x-nullable: true
+      parts:
+        type: array
+        items:
+          $ref: '#/definitions/StoragePurposePart'
+        x-nullable: true
+      unusedBytes:
+        type: string
+        x-nullable: false
+      alignmentBytes:
+        type: string
+        x-nullable: false
+      steps:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      blockedReasons:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryReason'
+        x-nullable: true
+      confirmation:
+        type: string
+        x-nullable: false
+    required:
+    - plan
+    - clear
+    - metadata
+    - preserved
+    - parts
+    - unusedBytes
+    - alignmentBytes
+    - steps
+    - blockedReasons
+    - confirmation
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/purpose.Preview
+  StoragePurposePart:
+    type: object
+    properties:
+      purpose:
+        type: string
+        x-nullable: false
+      number:
+        type: integer
+        x-nullable: false
+        format: uint32
+      name:
+        type: string
+        x-nullable: false
+      bounds:
+        $ref: '#/definitions/StorageExt4Bounds'
+      bytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      fsUUID:
+        type: string
+        x-nullable: false
+      pool:
+        $ref: '#/definitions/StorageOwnershipPool'
+      poolCapacity:
+        $ref: '#/definitions/StorageLvmCapacityPolicy'
+        x-nullable: true
+    required:
+    - purpose
+    - number
+    - name
+    - bounds
+    - bytes
+    - pool
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/purpose.Part
+  StorageExt4Bounds:
+    type: object
+    properties:
+      start:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      end:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+    required:
+    - start
+    - end
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.Bounds
+  StorageOwnershipPool:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      source:
+        $ref: '#/definitions/StorageOwnershipSource'
+      tag:
+        type: string
+        x-nullable: false
+      vgName:
+        type: string
+        x-nullable: false
+      poolName:
+        type: string
+        x-nullable: false
+      pvUUID:
+        type: string
+        x-nullable: false
+      vgUUID:
+        type: string
+        x-nullable: false
+      poolUUID:
+        type: string
+        x-nullable: false
+      state:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - source
+    - tag
+    - vgName
+    - poolName
+    - state
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ownership.Pool
+  StorageOwnershipSource:
+    type: object
+    properties:
+      key:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      sector:
+        type: string
+        x-nullable: false
+      parentKey:
+        type: string
+        x-nullable: false
+      start:
+        type: string
+        x-nullable: false
+      length:
+        type: string
+        x-nullable: false
+    required:
+    - key
+    - bytes
+    - sector
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ownership.Source
+  StorageLvmCapacityPolicy:
+    type: object
+    properties:
+      extentBytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      chunkBytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      metadataBytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      spareBytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      vgReserveBytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      dataBytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      vgBytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      maxVolumes:
+        type: integer
+        x-nullable: false
+        format: int64
+      metadataMaxThins:
+        type: integer
+        x-nullable: false
+        format: int64
+    required:
+    - extentBytes
+    - chunkBytes
+    - metadataBytes
+    - spareBytes
+    - vgReserveBytes
+    - dataBytes
+    - vgBytes
+    - maxVolumes
+    - metadataMaxThins
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/lvm.CapacityPolicy
+  StoragePlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageExt4Preview'
+    required:
+    - success
+  StorageEditorPlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageExt4EditorPreview'
+    required:
+    - success
+  StorageEditorInspectResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageExt4EditorStatus'
+    required:
+    - success
+  StorageEditorMountPointResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageMountPointResult'
+    required:
+    - success
+  StorageLvmPlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageLvmPreview'
+    required:
+    - success
+  StoragePurposePlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StoragePurposePreview'
+    required:
+    - success
+  StoragePlansApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageLayoutApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageDockerappStatus:
+    type: object
+    properties:
+      canPlan:
+        type: boolean
+        x-nullable: false
+      runtime:
+        $ref: '#/definitions/StorageDockerappRuntime'
+        x-nullable: true
+      handoff:
+        $ref: '#/definitions/StorageDockerappState'
+        x-nullable: true
+      ready:
+        type: boolean
+        x-nullable: false
+      reason:
+        type: string
+        x-nullable: false
+      recovery:
+        type: string
+        x-nullable: false
+    required:
+    - canPlan
+    - runtime
+    - handoff
+    - ready
+    - reason
+    - recovery
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/dockerapp.Status
+  StorageDockerappRuntime:
+    type: object
+    properties:
+      bytesKnown:
+        type: boolean
+        x-nullable: false
+      path:
+        type: string
+        x-nullable: false
+      configDigest:
+        type: string
+        x-nullable: false
+      running:
+        type: boolean
+        x-nullable: false
+      liveRestore:
+        type: boolean
+        x-nullable: false
+      driver:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      containers:
+        type: integer
+        x-nullable: false
+        format: int64
+      containerIds:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - path
+    - configDigest
+    - running
+    - liveRestore
+    - driver
+    - bytes
+    - containers
+    - containerIds
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/dockerapp.Runtime
+  StorageDockerappState:
+    type: object
+    properties:
+      configuredDigest:
+        type: string
+        x-nullable: false
+      version:
+        type: integer
+        x-nullable: false
+        format: int64
+      phase:
+        type: string
+        x-nullable: false
+      parameters:
+        $ref: '#/definitions/StorageDockerappParameters'
+      updatedAt:
+        type: string
+        x-nullable: false
+    required:
+    - version
+    - phase
+    - parameters
+    - updatedAt
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/dockerapp.State
+  StorageDockerappParameters:
+    type: object
+    properties:
+      kind:
+        type: string
+        x-nullable: false
+      mode:
+        type: string
+        x-nullable: false
+      backupPath:
+        type: string
+        x-nullable: false
+      targetContents:
+        type: string
+        x-nullable: false
+      targetContainerIds:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+      source:
+        $ref: '#/definitions/StorageDockerappBinding'
+      target:
+        $ref: '#/definitions/StorageDockerappBinding'
+      runtime:
+        $ref: '#/definitions/StorageDockerappRuntime'
+      requiredBytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      stateDigest:
+        type: string
+        x-nullable: false
+    required:
+    - kind
+    - source
+    - target
+    - runtime
+    - requiredBytes
+    - stateDigest
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/dockerapp.Parameters
+  StorageDockerappBinding:
+    $ref: '#/definitions/StorageAppvolumeBinding'
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/dockerapp.Binding
+  StorageAppvolumeBinding:
+    type: object
+    properties:
+      resourceId:
+        type: string
+        x-nullable: false
+      identity:
+        type: string
+        x-nullable: false
+      uuid:
+        type: string
+        x-nullable: false
+      ancestry:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      mountPoint:
+        type: string
+        x-nullable: false
+      mountRoot:
+        type: string
+        x-nullable: false
+      path:
+        type: string
+        x-nullable: false
+      filesystemBytes:
+        type: string
+        x-nullable: false
+      inode:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+    required:
+    - resourceId
+    - identity
+    - uuid
+    - ancestry
+    - mountPoint
+    - mountRoot
+    - path
+    - filesystemBytes
+    - inode
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/appvolume.Binding
+  StorageDockerResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageDockerappStatus'
+    required:
+    - success
+  StorageDockerappDraft:
+    type: object
+    properties:
+      kind:
+        type: string
+        x-nullable: false
+      mode:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      mountPoint:
+        type: string
+        x-nullable: false
+      path:
+        type: string
+        x-nullable: false
+    required:
+    - kind
+    - resourceId
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/dockerapp.Draft
+  StorageDockerappPreview:
+    type: object
+    properties:
+      mode:
+        type: string
+        x-nullable: false
+      targetContents:
+        type: string
+        x-nullable: false
+      backupPath:
+        type: string
+        x-nullable: false
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      source:
+        $ref: '#/definitions/StorageDockerappBinding'
+      target:
+        $ref: '#/definitions/StorageDockerappBinding'
+      requiredBytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      availableBytes:
+        type: string
+        x-nullable: true
+      steps:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      confirmation:
+        type: string
+        x-nullable: false
+    required:
+    - plan
+    - source
+    - target
+    - requiredBytes
+    - availableBytes
+    - steps
+    - confirmation
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/dockerapp.Preview
+  StorageDockerPlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageDockerappPreview'
+    required:
+    - success
+  StorageDockerApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageHostappStatus:
+    type: object
+    properties:
+      state:
+        $ref: '#/definitions/StorageHostappState'
+        x-nullable: true
+      ready:
+        type: boolean
+        x-nullable: false
+      canPlan:
+        type: boolean
+        x-nullable: false
+      reason:
+        type: string
+        x-nullable: false
+      ownerURL:
+        type: string
+        x-nullable: false
+      returnTo:
+        type: string
+        x-nullable: false
+    required:
+    - state
+    - ready
+    - canPlan
+    - reason
+    - ownerURL
+    - returnTo
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/hostapp.Status
+  StorageHostappState:
+    type: object
+    properties:
+      configDigest:
+        type: string
+        x-nullable: false
+      ownerKey:
+        type: string
+        x-nullable: false
+      ownerStatus:
+        type: string
+        x-nullable: false
+      intent:
+        $ref: '#/definitions/StorageHostappParameters'
+      updatedAt:
+        type: string
+        x-nullable: false
+      version:
+        type: integer
+        x-nullable: false
+        format: int64
+      phase:
+        type: string
+        x-nullable: false
+      management:
+        $ref: '#/definitions/StorageAppvolumeBinding'
+      pool:
+        $ref: '#/definitions/StorageHostappPool'
+        x-nullable: true
+      operationId:
+        type: string
+        x-nullable: false
+    required:
+    - ownerKey
+    - intent
+    - updatedAt
+    - version
+    - phase
+    - management
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/hostapp.State
+  StorageHostappParameters:
+    type: object
+    properties:
+      configDigest:
+        type: string
+        x-nullable: false
+      ownerKey:
+        type: string
+        x-nullable: false
+      kind:
+        type: string
+        x-nullable: false
+      management:
+        $ref: '#/definitions/StorageAppvolumeBinding'
+      source:
+        $ref: '#/definitions/StorageHostappPoolSource'
+        x-nullable: true
+      poolName:
+        type: string
+        x-nullable: false
+      previousDigest:
+        type: string
+        x-nullable: false
+      runtimeDigest:
+        type: string
+        x-nullable: false
+      returnTo:
+        type: string
+        x-nullable: false
+    required:
+    - ownerKey
+    - kind
+    - management
+    - previousDigest
+    - runtimeDigest
+    - returnTo
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/hostapp.Parameters
+  StorageHostappPoolSource:
+    type: object
+    properties:
+      gptDigest:
+        type: string
+        x-nullable: false
+      resource:
+        $ref: '#/definitions/StorageInventoryResource'
+      fingerprint:
+        type: string
+        x-nullable: false
+      usageRevision:
+        type: string
+        x-nullable: false
+    required:
+    - resource
+    - fingerprint
+    - usageRevision
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/hostapp.PoolSource
+  StorageHostappPool:
+    type: object
+    properties:
+      name:
+        type: string
+        x-nullable: false
+      sourceId:
+        type: string
+        x-nullable: false
+      identity:
+        type: string
+        x-nullable: false
+      pvUUID:
+        type: string
+        x-nullable: false
+      vgUUID:
+        type: string
+        x-nullable: false
+      vgName:
+        type: string
+        x-nullable: false
+      thinUUID:
+        type: string
+        x-nullable: false
+    required:
+    - name
+    - sourceId
+    - identity
+    - pvUUID
+    - vgUUID
+    - vgName
+    - thinUUID
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/hostapp.Pool
+  StorageLighthostResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageHostappStatus'
+    required:
+    - success
+  StorageHostappDraft:
+    type: object
+    properties:
+      kind:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      mountPoint:
+        type: string
+        x-nullable: false
+      path:
+        type: string
+        x-nullable: false
+    required:
+    - kind
+    - resourceId
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/hostapp.Draft
+  StorageHostappPreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      management:
+        $ref: '#/definitions/StorageAppvolumeBinding'
+      minimumAvailableBytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      availableBytes:
+        type: string
+        x-nullable: true
+      confirmation:
+        type: string
+        x-nullable: false
+      steps:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      returnTo:
+        type: string
+        x-nullable: false
+    required:
+    - plan
+    - management
+    - minimumAvailableBytes
+    - availableBytes
+    - confirmation
+    - steps
+    - returnTo
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/hostapp.Preview
+  StorageLighthostPlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageHostappPreview'
+    required:
+    - success
+  StorageLighthostApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageLoopdiskStatus:
+    type: object
+    properties:
+      items:
+        type: array
+        items:
+          $ref: '#/definitions/StorageLoopdiskItem'
+        x-nullable: true
+      capabilities:
+        type: object
+        additionalProperties:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      error:
+        type: string
+        x-nullable: false
+    required:
+    - items
+    - capabilities
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/loopdisk.Status
+  StorageLoopdiskItem:
+    type: object
+    properties:
+      image:
+        $ref: '#/definitions/StorageFilebackingImage'
+      devices:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      state:
+        type: string
+        x-nullable: false
+      reason:
+        type: string
+        x-nullable: false
+      consumers:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      allocatedBytes:
+        type: string
+        x-nullable: false
+      allowed:
+        type: object
+        additionalProperties:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - image
+    - devices
+    - state
+    - consumers
+    - allowed
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/loopdisk.Item
+  StorageFilebackingImage:
+    type: object
+    properties:
+      filesystems:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      id:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      purpose:
+        type: string
+        x-nullable: false
+      path:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      inode:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      parentInode:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      carrier:
+        $ref: '#/definitions/StorageFilebackingCarrier'
+      created:
+        type: boolean
+        x-nullable: false
+      readOnly:
+        type: boolean
+        x-nullable: false
+      autoAttach:
+        type: boolean
+        x-nullable: false
+      phase:
+        type: string
+        x-nullable: false
+      lastError:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - name
+    - purpose
+    - path
+    - bytes
+    - inode
+    - parentInode
+    - carrier
+    - created
+    - readOnly
+    - autoAttach
+    - phase
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/filebacking.Image
+  StorageFilebackingCarrier:
+    type: object
+    properties:
+      resourceId:
+        type: string
+        x-nullable: false
+      identity:
+        type: string
+        x-nullable: false
+      uuid:
+        type: string
+        x-nullable: false
+      mountPoint:
+        type: string
+        x-nullable: false
+      mountRoot:
+        type: string
+        x-nullable: false
+      ancestry:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      rootInode:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+    required:
+    - resourceId
+    - identity
+    - uuid
+    - mountPoint
+    - mountRoot
+    - ancestry
+    - rootInode
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/filebacking.Carrier
+  StorageLoopsResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageLoopdiskStatus'
+    required:
+    - success
+  StorageLoopdiskDraft:
+    type: object
+    properties:
+      action:
+        type: string
+        x-nullable: false
+      id:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      mountPoint:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      purpose:
+        type: string
+        x-nullable: false
+      path:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      allocation:
+        type: string
+        x-nullable: false
+      readOnly:
+        type: boolean
+        x-nullable: false
+      autoAttach:
+        type: boolean
+        x-nullable: false
+    required:
+    - action
+    - readOnly
+    - autoAttach
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/loopdisk.Draft
+  StorageLoopdiskPreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      confirmation:
+        type: string
+        x-nullable: false
+      impact:
+        type: string
+        x-nullable: false
+      image:
+        $ref: '#/definitions/StorageFilebackingImage'
+      steps:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - plan
+    - confirmation
+    - impact
+    - image
+    - steps
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/loopdisk.Preview
+  StorageLoopsPlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageLoopdiskPreview'
+    required:
+    - success
+  StorageLoopsApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageSandboxappStatus:
+    type: object
+    properties:
+      state:
+        type: string
+        x-nullable: false
+      association:
+        $ref: '#/definitions/StorageSandboxappAssociation'
+        x-nullable: true
+      restoration:
+        $ref: '#/definitions/StorageSandboxappRestoration'
+        x-nullable: true
+      maintenance:
+        $ref: '#/definitions/StorageSandboxappMaintenance'
+        x-nullable: true
+      readState:
+        $ref: '#/definitions/StorageInventoryState'
+      bootId:
+        type: string
+        x-nullable: false
+      sampledAt:
+        type: string
+        x-nullable: false
+      current:
+        $ref: '#/definitions/StorageSandboxappCurrent'
+        x-nullable: true
+      candidates:
+        type: array
+        items:
+          $ref: '#/definitions/StorageSandboxappCandidate'
+        x-nullable: true
+      reason:
+        type: string
+        x-nullable: false
+      enableReason:
+        type: string
+        x-nullable: false
+      resumeReason:
+        type: string
+        x-nullable: false
+      pointReason:
+        type: string
+        x-nullable: false
+      maintenanceReason:
+        type: string
+        x-nullable: false
+      exitReason:
+        type: string
+        x-nullable: false
+      reenterReason:
+        type: string
+        x-nullable: false
+      releaseReason:
+        type: string
+        x-nullable: false
+      resetReason:
+        type: string
+        x-nullable: false
+      commitReason:
+        type: string
+        x-nullable: false
+    required:
+    - state
+    - association
+    - readState
+    - bootId
+    - sampledAt
+    - current
+    - candidates
+    - reason
+    - enableReason
+    - resumeReason
+    - pointReason
+    - maintenanceReason
+    - exitReason
+    - reenterReason
+    - releaseReason
+    - resetReason
+    - commitReason
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/sandboxapp.Status
+  StorageSandboxappAssociation:
+    type: object
+    properties:
+      name:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      volumeId:
+        type: string
+        x-nullable: false
+      taskId:
+        type: string
+        x-nullable: false
+      taskState:
+        type: string
+        x-nullable: false
+      phase:
+        type: string
+        x-nullable: false
+      reason:
+        type: string
+        x-nullable: false
+    required:
+    - name
+    - bytes
+    - resourceId
+    - volumeId
+    - taskId
+    - taskState
+    - phase
+    - reason
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/sandboxapp.Association
+  StorageSandboxappRestoration:
+    type: object
+    properties:
+      taskId:
+        type: string
+        x-nullable: false
+      pointId:
+        type: string
+        x-nullable: false
+      rootTaskId:
+        type: string
+        x-nullable: false
+      sourceId:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      beforeBootId:
+        type: string
+        x-nullable: false
+      phase:
+        type: string
+        x-nullable: false
+      taskState:
+        type: string
+        x-nullable: false
+    required:
+    - taskId
+    - pointId
+    - rootTaskId
+    - sourceId
+    - resourceId
+    - beforeBootId
+    - phase
+    - taskState
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/sandboxapp.Restoration
+  StorageSandboxappMaintenance:
+    type: object
+    properties:
+      taskId:
+        type: string
+        x-nullable: false
+      action:
+        type: string
+        x-nullable: false
+      rootTaskId:
+        type: string
+        x-nullable: false
+      sourceId:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      beforeBootId:
+        type: string
+        x-nullable: false
+      phase:
+        type: string
+        x-nullable: false
+      taskState:
+        type: string
+        x-nullable: false
+      exitTaskId:
+        type: string
+        x-nullable: false
+      commitPhase:
+        type: string
+        x-nullable: false
+      baseVerified:
+        type: boolean
+        x-nullable: false
+    required:
+    - taskId
+    - action
+    - rootTaskId
+    - sourceId
+    - resourceId
+    - beforeBootId
+    - phase
+    - taskState
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/sandboxapp.Maintenance
+  StorageSandboxappCurrent:
+    type: object
+    properties:
+      name:
+        type: string
+        x-nullable: false
+      path:
+        type: string
+        x-nullable: false
+      identityReliable:
+        type: boolean
+        x-nullable: false
+      kind:
+        type: string
+        x-nullable: false
+      root:
+        $ref: '#/definitions/StorageInventoryRootOverlay'
+      filesystemId:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      uuid:
+        type: string
+        x-nullable: false
+      lvUuid:
+        type: string
+        x-nullable: false
+      vgUuid:
+        type: string
+        x-nullable: false
+      capacity:
+        $ref: '#/definitions/StorageInventoryCapacity'
+    required:
+    - name
+    - path
+    - identityReliable
+    - kind
+    - root
+    - filesystemId
+    - resourceId
+    - uuid
+    - lvUuid
+    - vgUuid
+    - capacity
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/sandboxapp.Current
+  StorageInventoryRootOverlay:
+    type: object
+    properties:
+      upper:
+        type: string
+        x-nullable: false
+      work:
+        type: string
+        x-nullable: false
+      lower:
+        type: string
+        x-nullable: false
+      mountPoint:
+        type: string
+        x-nullable: false
+      device:
+        type: string
+        x-nullable: false
+      filesystem:
+        type: string
+        x-nullable: false
+    required:
+    - upper
+    - work
+    - lower
+    - mountPoint
+    - device
+    - filesystem
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/inventory.RootOverlay
+  StorageSandboxappCandidate:
+    type: object
+    properties:
+      resourceId:
+        type: string
+        x-nullable: false
+      volumeId:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      poolId:
+        type: string
+        x-nullable: false
+      reason:
+        type: string
+        x-nullable: false
+    required:
+    - resourceId
+    - volumeId
+    - name
+    - bytes
+    - poolId
+    - reason
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/sandboxapp.Candidate
+  StorageSandboxResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageSandboxappStatus'
+    required:
+    - success
+  StorageSandboxappDraft:
+    type: object
+    properties:
+      kind:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+    required:
+    - kind
+    - resourceId
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/sandboxapp.Draft
+  StorageSandboxappPreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      resourceId:
+        type: string
+        x-nullable: false
+      kind:
+        type: string
+        x-nullable: false
+      willFormat:
+        type: boolean
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      sourceName:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      steps:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      confirmation:
+        type: string
+        x-nullable: false
+    required:
+    - plan
+    - resourceId
+    - kind
+    - willFormat
+    - name
+    - sourceName
+    - bytes
+    - steps
+    - confirmation
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/sandboxapp.Preview
+  StorageSandboxPlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageSandboxappPreview'
+    required:
+    - success
+  StorageSandboxApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageRecoveryStatus:
+    type: object
+    properties:
+      sources: &id002
+        type: array
+        items:
+          $ref: '#/definitions/StorageRecoverySource'
+        x-nullable: true
+      points: &id003
+        type: array
+        items:
+          $ref: '#/definitions/StorageRecoveryPoint'
+        x-nullable: true
+      partial: &id004
+        type: boolean
+        x-nullable: false
+      reason: &id005
+        type: string
+        x-nullable: false
+      retention: &id006
+        type: string
+        x-nullable: false
+    required:
+    - sources
+    - points
+    - partial
+    - retention
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.Status
+  StorageRecoverySource:
+    type: object
+    properties:
+      owner:
+        type: string
+        x-nullable: false
+      id:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      kind:
+        type: string
+        x-nullable: false
+      generation:
+        type: integer
+        x-nullable: false
+        format: int64
+      consistency:
+        type: string
+        x-nullable: false
+      coverage:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      exclusions:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      reason:
+        type: string
+        x-nullable: false
+      blockedActions:
+        type: object
+        additionalProperties:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - owner
+    - id
+    - resourceId
+    - name
+    - kind
+    - generation
+    - consistency
+    - coverage
+    - exclusions
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.Source
+  StorageRecoveryPoint:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      sourceId:
+        type: string
+        x-nullable: false
+      owner:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      state:
+        type: string
+        x-nullable: false
+      consistency:
+        type: string
+        x-nullable: false
+      scope:
+        type: string
+        x-nullable: false
+      createdAt:
+        type: string
+        x-nullable: false
+      reason:
+        type: string
+        x-nullable: false
+      space:
+        $ref: '#/definitions/StorageRecoveryPointSpace'
+        x-nullable: true
+      managedDiskCount:
+        type: integer
+        x-nullable: true
+        format: int64
+    required:
+    - id
+    - sourceId
+    - owner
+    - name
+    - state
+    - consistency
+    - scope
+    - createdAt
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.Point
+  StorageRecoveryPointSpace:
+    type: object
+    properties:
+      before:
+        type: object
+        additionalProperties:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      after:
+        type: object
+        additionalProperties:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      state:
+        type: string
+        x-nullable: false
+    required:
+    - before
+    - state
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.PointSpace
+  StorageRecoveryResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRecoveryStatus'
+    required:
+    - success
+  StorageRecoveryDraft:
+    type: object
+    properties:
+      owner:
+        type: string
+        x-nullable: false
+      sourceId:
+        type: string
+        x-nullable: false
+      action:
+        type: string
+        x-nullable: false
+      pointId:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+    required:
+    - owner
+    - sourceId
+    - action
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.Draft
+  StorageRecoveryPreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      source:
+        $ref: '#/definitions/StorageRecoverySource'
+      point:
+        $ref: '#/definitions/StorageRecoveryPoint'
+        x-nullable: true
+      confirmation:
+        type: string
+        x-nullable: false
+      impact:
+        type: string
+        x-nullable: false
+      retention:
+        type: string
+        x-nullable: false
+    required:
+    - plan
+    - source
+    - confirmation
+    - impact
+    - retention
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.Preview
+  StorageRecoveryPlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRecoveryPreview'
+    required:
+    - success
+  StorageRecoveryApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageSandboxappMaintenanceDraft:
+    type: object
+    properties:
+      action:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+    required:
+    - action
+    - resourceId
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/sandboxapp.MaintenanceDraft
+  StorageSandboxappMaintenancePreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      action:
+        type: string
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      name:
+        type: string
+        x-nullable: false
+      bytes:
+        type: string
+        x-nullable: false
+      confirmation:
+        type: string
+        x-nullable: false
+      impact:
+        type: string
+        x-nullable: false
+    required:
+    - plan
+    - action
+    - resourceId
+    - name
+    - bytes
+    - confirmation
+    - impact
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/sandboxapp.MaintenancePreview
+  StorageSandboxMaintenancePlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageSandboxappMaintenancePreview'
+    required:
+    - success
+  StorageSandboxMaintenanceApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageRecoveryRootPointStatus:
+    type: object
+    properties:
+      sources: *id002
+      points: *id003
+      partial: *id004
+      reason: *id005
+      retention: *id006
+      readState:
+        $ref: '#/definitions/StorageInventoryState'
+      sampledAt:
+        type: string
+        x-nullable: false
+    required:
+    - sources
+    - points
+    - partial
+    - retention
+    - readState
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.RootPointStatus
+  StorageSandboxPointsResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRecoveryRootPointStatus'
+    required:
+    - success
+  StorageSandboxPointsPlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRecoveryPreview'
+    required:
+    - success
+  StorageSandboxPointsApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageRecoveryBackupStatus:
+    type: object
+    properties:
+      state:
+        $ref: '#/definitions/StorageRecoveryBackupState'
+      available:
+        type: boolean
+        x-nullable: false
+      reason:
+        type: string
+        x-nullable: false
+      coverage:
+        type: string
+        x-nullable: false
+    required:
+    - state
+    - available
+    - coverage
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.BackupStatus
+  StorageRecoveryBackupState:
+    type: object
+    properties:
+      version:
+        type: integer
+        x-nullable: false
+        format: int64
+      jobs:
+        type: array
+        items:
+          $ref: '#/definitions/StorageRecoveryBackupJob'
+        x-nullable: true
+      restores:
+        type: array
+        items:
+          $ref: '#/definitions/StorageRecoveryRestoreJob'
+        x-nullable: true
+    required:
+    - version
+    - jobs
+    - restores
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.BackupState
+  StorageRecoveryBackupJob:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      parameters:
+        $ref: '#/definitions/StorageRecoveryBackupParameters'
+      state:
+        type: string
+        x-nullable: false
+      result:
+        $ref: '#/definitions/StorageRecoveryBackupResult'
+      createdAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      updatedAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      error:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - parameters
+    - state
+    - result
+    - createdAt
+    - updatedAt
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.BackupJob
+  StorageRecoveryBackupParameters:
+    type: object
+    properties:
+      source:
+        $ref: '#/definitions/StorageRecoverySource'
+      point:
+        $ref: '#/definitions/StorageRecoveryPoint'
+      workspace:
+        $ref: '#/definitions/StorageAppvolumeBinding'
+      repository:
+        $ref: '#/definitions/StorageAppvolumeBinding'
+      roots:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      initialize:
+        type: boolean
+        x-nullable: false
+      repositoryId:
+        type: string
+        x-nullable: false
+      guestPolicy:
+        type: string
+        x-nullable: false
+    required:
+    - source
+    - point
+    - workspace
+    - repository
+    - roots
+    - initialize
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.BackupParameters
+  StorageRecoveryBackupResult:
+    type: object
+    properties:
+      repositoryId:
+        type: string
+        x-nullable: false
+      revisionId:
+        type: string
+        x-nullable: false
+      roots:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      repositoryVerified:
+        type: boolean
+        x-nullable: false
+    required:
+    - repositoryId
+    - revisionId
+    - roots
+    - repositoryVerified
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.BackupResult
+  StorageRecoveryRestoreJob:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      backupId:
+        type: string
+        x-nullable: false
+      destination:
+        $ref: '#/definitions/StorageAppvolumeBinding'
+      state:
+        type: string
+        x-nullable: false
+      proof:
+        $ref: '#/definitions/StorageRecoveryFileVerification'
+        x-nullable: true
+      updatedAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      error:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - backupId
+    - destination
+    - state
+    - updatedAt
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.RestoreJob
+  StorageRecoveryFileVerification:
+    type: object
+    properties:
+      files:
+        type: integer
+        x-nullable: false
+        format: int64
+      directories:
+        type: integer
+        x-nullable: false
+        format: int64
+      symlinks:
+        type: integer
+        x-nullable: false
+        format: int64
+      bytes:
+        type: string
+        pattern: ^[0-9]+$
+        x-nullable: false
+        description: Unsigned decimal integer as JSON string; never round through floating point
+      method:
+        type: string
+        x-nullable: false
+    required:
+    - files
+    - directories
+    - symlinks
+    - bytes
+    - method
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.FileVerification
+  StorageBackupsResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRecoveryBackupStatus'
+    required:
+    - success
+  StorageRecoveryBackupDraft:
+    type: object
+    properties:
+      owner:
+        type: string
+        x-nullable: false
+      sourceId:
+        type: string
+        x-nullable: false
+      pointId:
+        type: string
+        x-nullable: false
+      workspace:
+        $ref: '#/definitions/StorageRecoveryDirectoryDraft'
+      repository:
+        $ref: '#/definitions/StorageRecoveryDirectoryDraft'
+      roots:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      initialize:
+        type: boolean
+        x-nullable: false
+    required:
+    - owner
+    - sourceId
+    - pointId
+    - workspace
+    - repository
+    - roots
+    - initialize
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.BackupDraft
+  StorageRecoveryDirectoryDraft:
+    type: object
+    properties:
+      resourceId:
+        type: string
+        x-nullable: false
+      path:
+        type: string
+        x-nullable: false
+    required:
+    - resourceId
+    - path
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.DirectoryDraft
+  StorageRecoveryBackupPreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      parameters:
+        $ref: '#/definitions/StorageRecoveryBackupParameters'
+      confirmation:
+        type: string
+        x-nullable: false
+      impact:
+        type: string
+        x-nullable: false
+      coverage:
+        type: string
+        x-nullable: false
+    required:
+    - plan
+    - parameters
+    - confirmation
+    - impact
+    - coverage
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.BackupPreview
+  StorageBackupsPlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRecoveryBackupPreview'
+    required:
+    - success
+  StorageBackupsApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageRecoveryRestoreDraft:
+    type: object
+    properties:
+      backupId:
+        type: string
+        x-nullable: false
+      destination:
+        $ref: '#/definitions/StorageRecoveryDirectoryDraft'
+    required:
+    - backupId
+    - destination
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.RestoreDraft
+  StorageRecoveryRestorePreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      parameters:
+        $ref: '#/definitions/StorageRecoveryRestoreParameters'
+      confirmation:
+        type: string
+        x-nullable: false
+      impact:
+        type: string
+        x-nullable: false
+    required:
+    - plan
+    - parameters
+    - confirmation
+    - impact
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.RestorePreview
+  StorageRecoveryRestoreParameters:
+    type: object
+    properties:
+      backup:
+        $ref: '#/definitions/StorageRecoveryBackupJob'
+      destination:
+        $ref: '#/definitions/StorageAppvolumeBinding'
+    required:
+    - backup
+    - destination
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/recovery.RestoreParameters
+  StorageBackupsRestorePlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRecoveryRestorePreview'
+    required:
+    - success
+  StorageBackupsRestoreApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageBackupsCancelResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRequested'
+    required:
+    - success
+  StorageRaidrestoreDiscovery:
+    type: object
+    properties:
+      groups:
+        type: array
+        items:
+          $ref: '#/definitions/StorageRaidrestoreGroup'
+        x-nullable: true
+      errors:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - groups
+    - errors
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/raidrestore.Discovery
+  StorageRaidrestoreGroup:
+    $ref: '#/definitions/StorageRaidmetadataGroup'
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/raidrestore.Group
+  StorageRaidmetadataGroup:
+    type: object
+    properties:
+      uuid:
+        type: string
+        x-nullable: false
+      members:
+        type: array
+        items:
+          $ref: '#/definitions/StorageRaidmetadataMember'
+        x-nullable: true
+      activeDevice:
+        type: string
+        x-nullable: false
+      eligible:
+        type: boolean
+        x-nullable: false
+      reasons:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - uuid
+    - members
+    - eligible
+    - reasons
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/raidmetadata.Group
+  StorageRaidmetadataMember:
+    type: object
+    properties:
+      gptDigest:
+        type: string
+        x-nullable: false
+      resource:
+        $ref: '#/definitions/StorageInventoryResource'
+      uuid:
+        type: string
+        x-nullable: false
+      deviceUUID:
+        type: string
+        x-nullable: false
+      metadata:
+        type: string
+        x-nullable: false
+      level:
+        type: string
+        x-nullable: false
+      devices:
+        type: integer
+        x-nullable: false
+        format: int64
+      role:
+        type: integer
+        x-nullable: false
+        format: int64
+      events:
+        type: string
+        x-nullable: false
+      dataOffset512:
+        type: string
+        x-nullable: false
+      component512:
+        type: string
+        x-nullable: false
+      layout:
+        type: string
+        x-nullable: false
+      chunk:
+        type: string
+        x-nullable: false
+      clean:
+        type: boolean
+        x-nullable: false
+      completeRoles:
+        type: boolean
+        x-nullable: false
+      reason:
+        type: string
+        x-nullable: false
+    required:
+    - resource
+    - uuid
+    - deviceUUID
+    - metadata
+    - level
+    - devices
+    - role
+    - events
+    - dataOffset512
+    - component512
+    - layout
+    - chunk
+    - clean
+    - completeRoles
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/raidmetadata.Member
+  StorageRaidSelectedResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRaidrestoreDiscovery'
+    required:
+    - success
+  StorageRaidReplacementResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRaidmetadataReplacement'
+    required:
+    - success
+  StorageRaidrestorePreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      parameters:
+        $ref: '#/definitions/StorageRaidrestoreParameters'
+      impact:
+        type: string
+        x-nullable: false
+    required:
+    - plan
+    - parameters
+    - impact
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/raidrestore.Preview
+  StorageRaidrestoreParameters:
+    type: object
+    properties:
+      uuid:
+        type: string
+        x-nullable: false
+      device:
+        type: string
+        x-nullable: false
+      group:
+        $ref: '#/definitions/StorageRaidrestoreGroup'
+    required:
+    - uuid
+    - device
+    - group
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/raidrestore.Parameters
+  StorageRaidSelectedPlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageRaidrestorePreview'
+    required:
+    - success
+  StorageRaidSelectedApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result: *id001
+    required:
+    - success
+  StorageRaidPrepareResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageStorageRaidApproval'
+    required:
+    - success
+  StorageMaintenanceState:
+    type: object
+    properties:
+      pendingLegacy:
+        type: boolean
+        x-nullable: false
+      devicePreferences:
+        type: array
+        items:
+          $ref: '#/definitions/StorageMaintenanceDevicePreference'
+        x-nullable: true
+      version:
+        type: integer
+        x-nullable: false
+        format: int64
+      schedules:
+        type: array
+        items:
+          $ref: '#/definitions/StorageMaintenanceSchedule'
+        x-nullable: true
+      active:
+        type: array
+        items:
+          $ref: '#/definitions/StorageMaintenanceActive'
+        x-nullable: true
+      samples:
+        type: array
+        items:
+          $ref: '#/definitions/StorageMaintenanceSample'
+        x-nullable: true
+      events:
+        type: array
+        items:
+          $ref: '#/definitions/StorageMaintenanceEvent'
+        x-nullable: true
+    required:
+    - version
+    - schedules
+    - active
+    - samples
+    - events
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/maintenance.State
+  StorageMaintenanceDevicePreference:
+    type: object
+    properties:
+      binding:
+        $ref: '#/definitions/StorageMaintenanceBinding'
+      tmpDiff:
+        type: integer
+        x-nullable: false
+        format: int64
+      tmpMax:
+        type: integer
+        x-nullable: false
+        format: int64
+    required:
+    - binding
+    - tmpDiff
+    - tmpMax
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/maintenance.DevicePreference
+  StorageMaintenanceBinding:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      identity:
+        type: string
+        x-nullable: false
+      physical:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - id
+    - identity
+    - physical
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/maintenance.Binding
+  StorageMaintenanceSchedule:
+    type: object
+    properties:
+      calendar:
+        $ref: '#/definitions/StorageLegacySmartConfigTask'
+        x-nullable: true
+      id:
+        type: string
+        x-nullable: false
+      binding:
+        $ref: '#/definitions/StorageMaintenanceBinding'
+      action:
+        type: string
+        x-nullable: false
+      intervalHours:
+        type: integer
+        x-nullable: false
+        format: int64
+      nextAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      enabled:
+        type: boolean
+        x-nullable: false
+      lastTask:
+        type: string
+        x-nullable: false
+      deferred:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - binding
+    - action
+    - intervalHours
+    - nextAt
+    - enabled
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/maintenance.Schedule
+  StorageLegacySmartConfigTask:
+    type: object
+    properties:
+      dayPerMonth:
+        type: string
+        x-nullable: false
+      dayPerWeek:
+        type: string
+        x-nullable: false
+      devicePath:
+        type: string
+        x-nullable: false
+      hour:
+        type: string
+        x-nullable: false
+      month:
+        type: string
+        x-nullable: false
+      type:
+        type: string
+        x-nullable: false
+    x-domain-go-type: github.com/istoreos/quickstart/backend/models.SmartConfigTask
+  StorageMaintenanceActive:
+    type: object
+    properties:
+      binding:
+        $ref: '#/definitions/StorageMaintenanceBinding'
+      action:
+        type: string
+        x-nullable: false
+      key:
+        type: string
+        x-nullable: false
+      taskId:
+        type: string
+        x-nullable: false
+      startedAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      report:
+        $ref: '#/definitions/StorageMaintenanceReport'
+    required:
+    - binding
+    - action
+    - key
+    - taskId
+    - startedAt
+    - report
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/maintenance.Active
+  StorageMaintenanceReport:
+    type: object
+    properties:
+      selfState:
+        type: string
+        x-nullable: false
+      offlineState:
+        type: string
+        x-nullable: false
+      historyFingerprint:
+        type: string
+        x-nullable: false
+      baselineFingerprint:
+        type: string
+        x-nullable: false
+      observedRunning:
+        type: boolean
+        x-nullable: false
+      evidenceCursor:
+        type: string
+        x-nullable: false
+      evidenceBoot:
+        type: string
+        x-nullable: false
+      requestedAction:
+        type: string
+        x-nullable: false
+      state:
+        type: string
+        x-nullable: false
+      message:
+        type: string
+        x-nullable: false
+      sampledAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      exitStatus:
+        type: integer
+        x-nullable: true
+        format: int64
+      health:
+        type: string
+        x-nullable: false
+      action:
+        type: string
+        x-nullable: false
+      completed:
+        type: string
+        x-nullable: true
+      total:
+        type: string
+        x-nullable: true
+      mismatchSectors:
+        type: string
+        x-nullable: true
+      degraded:
+        type: string
+        x-nullable: true
+      details:
+        type: string
+        x-nullable: false
+    required:
+    - state
+    - message
+    - sampledAt
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/maintenance.Report
+  StorageMaintenanceSample:
+    type: object
+    properties:
+      binding:
+        $ref: '#/definitions/StorageMaintenanceBinding'
+      report:
+        $ref: '#/definitions/StorageMaintenanceReport'
+    required:
+    - binding
+    - report
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/maintenance.Sample
+  StorageMaintenanceEvent:
+    type: object
+    properties:
+      at:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      resourceId:
+        type: string
+        x-nullable: false
+      state:
+        type: string
+        x-nullable: false
+      message:
+        type: string
+        x-nullable: false
+      taskId:
+        type: string
+        x-nullable: false
+    required:
+    - at
+    - resourceId
+    - state
+    - message
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/maintenance.Event
+  StorageMaintenanceResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageMaintenanceState'
+    required:
+    - success
+  StorageMaintenancePreview:
+    type: object
+    properties:
+      binding:
+        $ref: '#/definitions/StorageMaintenanceBinding'
+      action:
+        type: string
+        x-nullable: false
+      impact:
+        type: string
+        x-nullable: false
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+    required:
+    - binding
+    - action
+    - impact
+    - plan
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/maintenance.Preview
+  StorageMaintenanceApply:
+    type: object
+    properties:
+      preview:
+        $ref: '#/definitions/StorageMaintenancePreviewInput'
+      key:
+        type: string
+        x-nullable: false
+      confirm:
+        type: string
+        x-nullable: false
+    required:
+    - preview
+    - key
+    - confirm
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/maintenance.Apply
+  StorageMaintenanceAcknowledgeResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageAcknowledged'
+    required:
+    - success
+  StorageMaintenanceRefreshResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageMaintenanceReport'
+    required:
+    - success
+  StorageMaintenancePlansResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageMaintenancePreview'
+    required:
+    - success
+  StorageMaintenanceApplyResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageMaintenanceReport'
+    required:
+    - success
+  StorageMaintenanceSchedulesResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageMaintenanceState'
+    required:
+    - success
+  StorageAttentionState:
+    type: object
+    properties:
+      version:
+        type: integer
+        x-nullable: false
+        format: int64
+      channel:
+        $ref: '#/definitions/StorageAttentionChannelView'
+      events:
+        type: array
+        items:
+          $ref: '#/definitions/StorageAttentionEvent'
+        x-nullable: true
+      aliases:
+        type: array
+        items:
+          $ref: '#/definitions/StorageAttentionAlias'
+        x-nullable: true
+      deliveries:
+        type: array
+        items:
+          $ref: '#/definitions/StorageAttentionDelivery'
+        x-nullable: true
+      sampledAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      observationState:
+        type: string
+        x-nullable: false
+    required:
+    - version
+    - channel
+    - events
+    - aliases
+    - deliveries
+    - sampledAt
+    - observationState
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/attention.State
+  StorageAttentionChannelView:
+    type: object
+    properties:
+      enabled:
+        type: boolean
+        x-nullable: false
+      configured:
+        type: boolean
+        x-nullable: false
+      hasSecret:
+        type: boolean
+        x-nullable: false
+      destination:
+        type: string
+        x-nullable: false
+    required:
+    - enabled
+    - configured
+    - hasSecret
+    - destination
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/attention.ChannelView
+  StorageAttentionEvent:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      binding:
+        $ref: '#/definitions/StorageAttentionBinding'
+      kind:
+        type: string
+        x-nullable: false
+      message:
+        type: string
+        x-nullable: false
+      active:
+        type: boolean
+        x-nullable: false
+      read:
+        type: boolean
+        x-nullable: false
+      occurrence:
+        type: integer
+        x-nullable: false
+        format: uint64
+      firstAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      changedAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      recoveredAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: true
+      resolution:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - binding
+    - kind
+    - message
+    - active
+    - read
+    - occurrence
+    - firstAt
+    - changedAt
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/attention.Event
+  StorageAttentionBinding:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      identity:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - identity
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/attention.Binding
+  StorageAttentionAlias:
+    type: object
+    properties:
+      binding:
+        $ref: '#/definitions/StorageAttentionBinding'
+      name:
+        type: string
+        x-nullable: false
+    required:
+    - binding
+    - name
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/attention.Alias
+  StorageAttentionDelivery:
+    type: object
+    properties:
+      id:
+        type: string
+        x-nullable: false
+      eventId:
+        type: string
+        x-nullable: false
+      occurrence:
+        type: integer
+        x-nullable: false
+        format: uint64
+      transition:
+        type: string
+        x-nullable: false
+      state:
+        type: string
+        x-nullable: false
+      attempts:
+        type: integer
+        x-nullable: false
+        format: int64
+      roundAttempts:
+        type: integer
+        x-nullable: false
+        format: int64
+      createdAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      nextAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      updatedAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      message:
+        type: string
+        x-nullable: false
+    required:
+    - id
+    - eventId
+    - occurrence
+    - transition
+    - state
+    - attempts
+    - roundAttempts
+    - createdAt
+    - nextAt
+    - updatedAt
+    - message
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/attention.Delivery
+  StorageAttentionResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageAttentionState'
+    required:
+    - success
+  StorageAttentionDiagnostic:
+    type: object
+    properties:
+      version:
+        type: integer
+        x-nullable: false
+        format: int64
+      generatedAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      architecture:
+        type: string
+        x-nullable: false
+      runtime:
+        type: string
+        x-nullable: false
+      os:
+        type: string
+        x-nullable: false
+      kernel:
+        type: string
+        x-nullable: false
+      readState:
+        $ref: '#/definitions/StorageInventoryState'
+      resources:
+        type: array
+        items:
+          $ref: '#/definitions/StorageAttentionDiagnosticResource'
+        x-nullable: true
+      tasks:
+        type: array
+        items:
+          $ref: '#/definitions/StorageAttentionDiagnosticTask'
+        x-nullable: true
+      partial:
+        type: boolean
+        x-nullable: false
+    required:
+    - version
+    - generatedAt
+    - architecture
+    - runtime
+    - os
+    - readState
+    - resources
+    - tasks
+    - partial
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/attention.Diagnostic
+  StorageAttentionDiagnosticResource:
+    type: object
+    properties:
+      reference:
+        type: string
+        x-nullable: false
+      kind:
+        type: string
+        x-nullable: false
+      parents:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      state:
+        $ref: '#/definitions/StorageInventoryState'
+      readOnly:
+        type: boolean
+        x-nullable: false
+      capacity:
+        $ref: '#/definitions/StorageInventoryCapacity'
+    required:
+    - reference
+    - kind
+    - parents
+    - state
+    - readOnly
+    - capacity
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/attention.DiagnosticResource
+  StorageAttentionDiagnosticTask:
+    type: object
+    properties:
+      reference:
+        type: string
+        x-nullable: false
+      state:
+        type: string
+        x-nullable: false
+      stages:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - reference
+    - state
+    - stages
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/attention.DiagnosticTask
+  StorageDiagnosticsResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageAttentionDiagnostic'
+    required:
+    - success
+  StorageAttentionChannelUpdate:
+    type: object
+    properties:
+      enabled:
+        type: boolean
+        x-nullable: false
+      url:
+        type: string
+        x-nullable: false
+      secret:
+        type: string
+        x-nullable: false
+      clearSecret:
+        type: boolean
+        x-nullable: false
+    required:
+    - enabled
+    - url
+    - secret
+    - clearSecret
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/attention.ChannelUpdate
+  StorageAttentionReadResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageAttentionState'
+    required:
+    - success
+  StorageAttentionAliasResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageAttentionState'
+    required:
+    - success
+  StorageAttentionChannelResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageAttentionState'
+    required:
+    - success
+  StorageAttentionTestResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageIDResult'
+    required:
+    - success
+  StorageAttentionRetryResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageAttentionState'
+    required:
+    - success
+  StorageExt4EditorStatus:
+    type: object
+    properties:
+      scope:
+        $ref: '#/definitions/StorageExt4EditorScope'
+      ready:
+        $ref: '#/definitions/StorageExecutionPlan'
+        x-nullable: true
+      unmount:
+        $ref: '#/definitions/StorageExt4Preview'
+        x-nullable: true
+      resources:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryResource'
+        x-nullable: true
+      preparation:
+        type: array
+        items:
+          $ref: '#/definitions/StorageExt4EditorPreparation'
+    required:
+    - scope
+    - resources
+    - preparation
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.EditorStatus
+  StorageExt4EditorPreparation:
+    type: object
+    properties:
+      resourceId:
+        type: string
+      state:
+        type: string
+        enum: [ready, needs-unmount]
+      reasonCode:
+        type: string
+    required:
+    - resourceId
+    - state
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.EditorPreparation
+  StorageRaidmetadataReplacement:
+    type: object
+    properties:
+      eligible:
+        type: boolean
+        x-nullable: false
+      branch:
+        type: string
+        x-nullable: false
+      candidateId:
+        type: string
+        x-nullable: false
+      identity:
+        type: string
+        x-nullable: false
+      logicalSectorBytes:
+        type: string
+        x-nullable: false
+      physicalSectorBytes:
+        type: string
+        x-nullable: false
+      availableSectors512:
+        type: string
+        x-nullable: false
+      requiredSectors512:
+        type: string
+        x-nullable: false
+      warnings:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+      reasons:
+        type: array
+        items:
+          type: string
+          x-nullable: false
+        x-nullable: true
+    required:
+    - eligible
+    - branch
+    - candidateId
+    - identity
+    - logicalSectorBytes
+    - physicalSectorBytes
+    - availableSectors512
+    - requiredSectors512
+    - warnings
+    - reasons
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/raidmetadata.Replacement
+  StorageStorageRaidApproval:
+    type: object
+    properties:
+      ticket:
+        type: string
+        x-nullable: false
+      effect:
+        type: string
+        x-nullable: false
+      expiresAt:
+        type: string
+        x-nullable: false
+        description: RFC3339 timestamp
+      check:
+        $ref: '#/definitions/StorageWriteguardCheck'
+    required:
+    - ticket
+    - effect
+    - expiresAt
+    - check
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage.RaidApproval
+  StorageSignedPlan:
+    type: object
+    properties:
+      request:
+        $ref: '#/definitions/StorageWriteguardRequest'
+      check:
+        $ref: '#/definitions/StorageWriteguardCheck'
+      expiresAt:
+        type: string
+        description: RFC3339 timestamp; encoded by the owning domain, never rewritten by transport
+        x-nullable: false
+      signature:
+        type: string
+        x-nullable: false
+    required:
+    - request
+    - check
+    - expiresAt
+    - signature
+    description: Opaque signed execution plan at request boundary. Validate in the original domain; preserve action
+      parameters and MAC semantics.
+    x-go-type:
+      type: RawMessage
+      import:
+        package: encoding/json
+        alias: json
+  StorageSuccessResponse:
+    type: object
+    required:
+    - success
+    - result
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      result: {}
+  StorageMaintenancePreviewInput:
+    type: object
+    properties:
+      binding:
+        $ref: '#/definitions/StorageMaintenanceBinding'
+      action:
+        type: string
+        x-nullable: false
+      impact:
+        type: string
+        x-nullable: false
+      plan:
+        $ref: '#/definitions/StorageSignedPlan'
+    required:
+    - binding
+    - action
+    - impact
+    - plan
+  StorageRAIDConfiguredArray:
+    type: object
+    properties:
+      device: &id007
+        type: string
+        x-nullable: false
+      uuid: *id007
+    required:
+    - device
+    - uuid
+  StorageRAIDArraySource:
+    type: object
+    properties:
+      state: *id007
+      data:
+        type: array
+        items:
+          $ref: '#/definitions/StorageRAIDConfiguredArray'
+      error:
+        type: string
+    required:
+    - state
+    - data
+  StorageRAIDMemberSource:
+    type: object
+    properties:
+      state: *id007
+      data:
+        type: array
+        items: *id007
+      error:
+        type: string
+    required:
+    - state
+    - data
+  StorageRAIDDiscovery:
+    type: object
+    properties:
+      sampledAt: *id007
+      configured:
+        $ref: '#/definitions/StorageRAIDArraySource'
+      active:
+        $ref: '#/definitions/StorageRAIDArraySource'
+      members:
+        $ref: '#/definitions/StorageRAIDMemberSource'
+    required:
+    - sampledAt
+    - configured
+    - active
+    - members
+  StorageRAIDDiscoveryResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      result:
+        $ref: '#/definitions/StorageRAIDDiscovery'
+      error:
+        type: string
+      detail:
+        type: string
+    required:
+    - success
+
+  StorageExt4EditorBounds:
+    type: object
+    properties:
+      start:
+        type: string
+        pattern: '^(0|[1-9][0-9]*)$'
+      end:
+        type: string
+        pattern: '^(0|[1-9][0-9]*)$'
+    required: [start, end]
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.Bounds
+  StorageExt4EditorOwner:
+    type: object
+    properties:
+      purpose:
+        type: string
+      capabilities:
+        type: array
+        items:
+          type: string
+      payload:
+        type: object
+        additionalProperties: true
+    required: [purpose, capabilities, payload]
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.EditorOwnerSpec
+  StorageExt4EditorOperation:
+    type: object
+    properties:
+      id:
+        type: string
+      kind:
+        type: string
+      original:
+        $ref: '#/definitions/StorageInventoryResource'
+      bounds:
+        $ref: '#/definitions/StorageExt4EditorBounds'
+      bytes:
+        type: string
+      number:
+        type: integer
+        format: uint32
+      expectedPath:
+        type: string
+      mountPoint:
+        type: string
+      fsUUID:
+        type: string
+      oldUUIDs:
+        type: array
+        items:
+          type: string
+      dependsOn:
+        type: array
+        items:
+          type: string
+      purpose:
+        type: string
+      owner:
+        $ref: '#/definitions/StorageExt4EditorOwner'
+      alignmentMiB:
+        type: integer
+        format: uint64
+      partitionName:
+        type: string
+      noMount:
+        type: boolean
+      autoMount:
+        type: boolean
+        x-nullable: true
+      filesystem:
+        type: string
+      ext4Journal:
+        type: boolean
+    required: [id, kind, bounds, bytes, number, expectedPath, oldUUIDs, dependsOn, purpose]
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.EditorOperation
+  StorageExt4EditorPreview:
+    type: object
+    properties:
+      plan:
+        $ref: '#/definitions/StorageExecutionPlan'
+      operations:
+        type: array
+        items:
+          $ref: '#/definitions/StorageExt4EditorOperation'
+      preserved:
+        type: array
+        items:
+          $ref: '#/definitions/StorageInventoryResource'
+      confirmation:
+        type: string
+      initializeGPT:
+        type: boolean
+        x-nullable: false
+      rebuildGPT:
+        type: boolean
+      steps:
+        type: array
+        items:
+          type: string
+    required: [plan, operations, preserved, confirmation, initializeGPT, steps]
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/ext4.EditorPreview
+  StorageHostappLocation:
+    type: object
+    properties:
+      resource:
+        $ref: '#/definitions/StorageInventoryResource'
+      mountPoint:
+        type: string
+        x-nullable: false
+      path:
+        type: string
+        x-nullable: false
+      eligible:
+        type: boolean
+        x-nullable: false
+      reason:
+        type: string
+        x-nullable: false
+    required:
+    - resource
+    - mountPoint
+    - path
+    - eligible
+    - reason
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/hostapp.Location
+  StorageHostappLocations:
+    type: object
+    properties:
+      readState:
+        $ref: '#/definitions/StorageInventoryState'
+      topologyRevision:
+        type: string
+        x-nullable: false
+      capabilityRevision:
+        type: string
+        x-nullable: false
+      canManage:
+        type: boolean
+        x-nullable: false
+      minimumAvailableBytes:
+        type: string
+        pattern: ^(0|[1-9][0-9]*)$
+        x-nullable: false
+      items:
+        type: array
+        items:
+          $ref: '#/definitions/StorageHostappLocation'
+        x-nullable: false
+    required:
+    - readState
+    - topologyRevision
+    - capabilityRevision
+    - canManage
+    - minimumAvailableBytes
+    - items
+    x-domain-go-type: github.com/istoreos/quickstart/backend/modules/storage/hostapp.Locations
+  StorageLighthostLocationsResponse:
+    type: object
+    properties:
+      success:
+        type: integer
+        x-nullable: false
+      error:
+        type: string
+      detail:
+        type: string
+      result:
+        $ref: '#/definitions/StorageHostappLocations'
+    required:
+    - success

@@ -2,6 +2,7 @@ package diskinventory
 
 import (
 	"encoding/json"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -14,14 +15,15 @@ type DiskInfo struct {
 }
 
 type DiskInfoRoot struct {
-	Name        string
-	DisplayName string
-	Path        string
-	PType       string
-	TranName    string
-	SizeIntStr  string
-	SizeStr     string
-	Type        string
+	Name         string
+	DisplayName  string
+	IsQEMUVirtio bool
+	Path         string
+	PType        string
+	TranName     string
+	SizeIntStr   string
+	SizeStr      string
+	Type         string
 }
 
 type DiskInfoChildren struct {
@@ -56,6 +58,7 @@ type lsblkNasDisk struct {
 	Path          string          `json:"path"`
 	Pttype        string          `json:"pttype"`
 	Tran          string          `json:"tran"`
+	Subsystems    string          `json:"subsystems"`
 	Label         string          `json:"label"`
 	Childs        []*lsblkNasDisk `json:"children"`
 }
@@ -86,8 +89,14 @@ func ParseLSBLKDisks(raw []byte) ([]*DiskInfo, error) {
 			TranName:    item.Tran,
 			Type:        item.Type,
 			DisplayName: strings.Trim(strings.Trim(item.Vendor, " ")+" "+strings.Trim(item.Model, " ")+" "+strings.Trim(item.Serial, " "), " "),
-			SizeStr:     utils.ByteCountBinary(item.Size),
-			SizeIntStr:  strconv.FormatUint(item.Size, 10),
+			// Match the QEMU disk identity and the VirtIO subsystem together.
+			// A missing transport alone must not make an unknown disk external.
+			IsQEMUVirtio: item.Type == "disk" &&
+				strings.TrimSpace(item.Vendor) == "QEMU" &&
+				strings.TrimSpace(item.Model) == "QEMU HARDDISK" &&
+				slices.Contains(strings.Split(item.Subsystems, ":"), "virtio"),
+			SizeStr:    utils.ByteCountBinary(item.Size),
+			SizeIntStr: strconv.FormatUint(item.Size, 10),
 		}
 		if item.Vendor == "" && item.Model == "" {
 			disk.Root.DisplayName = ""

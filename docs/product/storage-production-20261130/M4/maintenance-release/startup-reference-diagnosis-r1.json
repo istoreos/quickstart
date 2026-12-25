@@ -1,0 +1,71 @@
+{
+  "status": "read-only-startup-reference-diagnosis",
+  "bootId": "eba0523d-52c5-4211-a61f-c02c87b252d3",
+  "baseUUID": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+  "rootFSUUID": "40407275-326d-484e-b646-161b6716ac48",
+  "fstabProjection": [
+    {
+      "kind": "global"
+    },
+    {
+      "kind": "mount",
+      "uuid": "1234-ABCD",
+      "target": "/boot",
+      "enabled": "0"
+    },
+    {
+      "kind": "mount",
+      "uuid": "2ac1fa54-566d88a4-5838f13f-ec43954e",
+      "target": "/rom",
+      "enabled": "0"
+    },
+    {
+      "kind": "mount",
+      "uuid": "312ccce2-cad9-4a07-a471-2313743dd0b6",
+      "target": "/mnt/vio3-1",
+      "enabled": "1"
+    },
+    {
+      "kind": "mount",
+      "uuid": "8fa0b1ff-56ab-4296-8796-87e776f3f19d",
+      "target": "/overlay",
+      "enabled": "1"
+    },
+    {
+      "kind": "mount",
+      "fstype": "ext4",
+      "uuid": "bfb33ca1-b37c-4f29-8284-0cdfb8fe05ec",
+      "target": "/mnt/m2-generic-4e272682d10fe112-manual",
+      "enabled": "0"
+    },
+    {
+      "kind": "mount",
+      "enabled": "1",
+      "fstype": "ext4",
+      "uuid": "b123e071-32fb-4a37-a8f7-52fc9592731e",
+      "target": "/mnt/volume-bb4fac85a0196c6b2e2f943c"
+    },
+    {
+      "kind": "mount",
+      "uuid": "48982417-627f-4d1e-bd3b-70da2f77c63b",
+      "target": "/mnt/m3-source",
+      "enabled": "1"
+    },
+    {
+      "kind": "mount",
+      "fstype": "ext4",
+      "uuid": "f1d085ff-21fc-4ff5-b695-3883315d9edc",
+      "target": "/mnt/volume-07b9189ed1abf9128c0fb390",
+      "enabled": "1"
+    },
+    {
+      "kind": "mount",
+      "target": "/mnt/f4a-independent",
+      "enabled": "1",
+      "fstype": "ext4",
+      "uuid": "4ae91d58-bd52-4b87-ba3b-2e22ebfd4ebb"
+    }
+  ],
+  "mountInfo": "15 25 8:2 / /rom ro,relatime - squashfs /dev/root ro,errors=continue\n16 25 0:16 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw\n17 25 0:17 / /sys rw,nosuid,nodev,noexec,relatime - sysfs sysfs rw\n18 17 0:18 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime - cgroup2 cgroup2 rw,nsdelegate\n21 25 0:21 / /tmp rw,nosuid,nodev,noatime - tmpfs tmpfs rw\n22 25 8:3 / /overlay rw,relatime - ext4 /dev/sda3 rw\n25 1 0:22 / / rw,noatime - overlay overlayfs:/overlay rw,lowerdir=/,upperdir=/overlay/upper,workdir=/overlay/work,xino=off\n26 25 0:25 / /mnt rw,relatime shared:1 - tmpfs tmpfs rw,size=4096k\n27 25 8:1 / /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro\n28 27 8:1 /boot /boot rw,noatime - vfat /dev/sda1 rw,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro\n20 25 0:20 / /dev rw,nosuid,noexec,noatime - tmpfs tmpfs rw,size=512k,mode=755\n29 20 0:26 / /dev/pts rw,nosuid,noexec,noatime - devpts devpts rw,mode=600,ptmxmode=000\n19 17 0:5 / /sys/kernel/debug rw,nosuid,nodev,noexec,noatime - debugfs debugfs rw\n30 17 0:19 / /sys/fs/bpf rw,nosuid,nodev,noexec,noatime - bpf bpffs rw,mode=700\n31 26 253:5 / /mnt/f4a-independent rw,relatime shared:2 - ext4 /dev/dm-5 rw,stripe=16\n33 21 0:31 / /tmp/lib/lxcfs rw,nosuid,nodev,relatime - fuse.lxcfs lxcfs rw,user_id=0,group_id=0,allow_other\n35 16 0:36 / /proc/fs/nfsd rw,relatime - nfsd nfsd rw\n36 21 0:21 /run/netns /tmp/run/netns rw,nosuid,nodev,noatime shared:3 - tmpfs tmpfs rw\n37 36 0:4 net:[4026532298] /tmp/run/netns/dhns rw shared:4 - nsfs nsfs rw\n",
+  "applyCount": 0
+}

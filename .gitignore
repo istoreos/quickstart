@@ -8,6 +8,10 @@
 *.so
 *.dylib
 
+# Python tool caches
+__pycache__/
+*.py[cod]
+
 # Test binary, built with `go test -c`
 *.test
 
@@ -40,41 +44,76 @@ go.work.sum
 # Release artifacts
 bin/
 
-# Generated acceptance evidence (keep source scripts, summaries and input manifests)
-/docs/evidence/**/*.png
-/docs/evidence/**/*.jpg
-/docs/evidence/**/*.jpeg
-/docs/evidence/**/*.webp
-/docs/evidence/**/*.gif
-/docs/evidence/**/*.mp4
-/docs/evidence/**/*.webm
-/docs/evidence/**/*.zip
-/docs/evidence/**/*.tar
-/docs/evidence/**/*.tar.gz
-/docs/evidence/**/*.tgz
-/docs/evidence/**/*.log
-/docs/evidence/**/*.txt
-/docs/evidence/**/*.tsv
-/docs/evidence/**/report.json
-/docs/evidence/**/attempt-*.json
+# Generated acceptance artifacts: retain scripts, summaries and input fixtures.
+# Keep this policy in sync with docs/maintenance.md; do not blanket-ignore JSON.
+/docs/**/evidence/**/*.png
+/docs/**/evidence/**/*.jpg
+/docs/**/evidence/**/*.jpeg
+/docs/**/evidence/**/*.webp
+/docs/**/evidence/**/*.gif
+/docs/**/evidence/**/*.mp4
+/docs/**/evidence/**/*.webm
+/docs/**/evidence/**/*.zip
+/docs/**/evidence/**/*.tar
+/docs/**/evidence/**/*.tar.gz
+/docs/**/evidence/**/*.tgz
+/docs/**/evidence/**/*.gz
+/docs/**/evidence/**/*.log
+/docs/**/evidence/**/*.jsonl
+/docs/**/evidence/**/*.tap
+/docs/**/evidence/**/*.stderr
+/docs/**/evidence/**/*.strace
+/docs/**/evidence/**/*.txt
+/docs/**/evidence/**/*.tsv
+/docs/**/evidence/**/failure.html
+/docs/**/evidence/**/report.json
+/docs/**/evidence/**/attempt-*.json
+/docs/product/ui-design/**/*.png
+/docs/product/ui-design/**/*.jpg
+/docs/product/ui-design/**/*.jpeg
+/docs/product/ui-design/**/*.webp
+/docs/product/ui-design/**/*.gif
+/docs/product/ui-design/**/*.mp4
+/docs/product/ui-design/**/*.webm
+/docs/product/ui-design/**/*.zip
+/docs/product/ui-design/**/*.tar
+/docs/product/ui-design/**/*.tar.gz
+/docs/product/ui-design/**/*.tgz
+/docs/product/ui-design/**/*.gz
+/docs/product/ui-design/**/*.log
+/docs/product/ui-design/**/*.jsonl
+/docs/product/ui-design/**/*.tap
+/docs/product/ui-design/**/*.stderr
+/docs/product/ui-design/**/*.strace
+/docs/product/ui-design/**/*.txt
+/docs/product/ui-design/**/*.tsv
+/docs/product/ui-design/**/failure.html
+/docs/product/ui-design/**/report.json
+/docs/product/ui-design/**/attempt-*.json
+/docs/product/storage-production-*/**/*.png
+/docs/product/storage-production-*/**/*.jpg
+/docs/product/storage-production-*/**/*.jpeg
+/docs/product/storage-production-*/**/*.webp
+/docs/product/storage-production-*/**/*.gif
+/docs/product/storage-production-*/**/*.mp4
+/docs/product/storage-production-*/**/*.webm
+/docs/product/storage-production-*/**/*.zip
+/docs/product/storage-production-*/**/*.tar
+/docs/product/storage-production-*/**/*.tar.gz
+/docs/product/storage-production-*/**/*.tgz
+/docs/product/storage-production-*/**/*.gz
+/docs/product/storage-production-*/**/*.log
+/docs/product/storage-production-*/**/*.jsonl
+/docs/product/storage-production-*/**/*.tap
+/docs/product/storage-production-*/**/*.stderr
+/docs/product/storage-production-*/**/*.strace
+/docs/product/storage-production-*/**/*.txt
+/docs/product/storage-production-*/**/*.tsv
+/docs/product/storage-production-*/**/failure.html
+/docs/product/storage-production-*/**/report.json
+/docs/product/storage-production-*/**/attempt-*.json
 
-# Archived acceptance evidence follows the same artifact policy.
-/docs/archive/evidence/**/*.png
-/docs/archive/evidence/**/*.jpg
-/docs/archive/evidence/**/*.jpeg
-/docs/archive/evidence/**/*.webp
-/docs/archive/evidence/**/*.gif
-/docs/archive/evidence/**/*.mp4
-/docs/archive/evidence/**/*.webm
-/docs/archive/evidence/**/*.zip
-/docs/archive/evidence/**/*.tar
-/docs/archive/evidence/**/*.tar.gz
-/docs/archive/evidence/**/*.tgz
-/docs/archive/evidence/**/*.log
-/docs/archive/evidence/**/*.txt
-/docs/archive/evidence/**/*.tsv
-/docs/archive/evidence/**/report.json
-/docs/archive/evidence/**/attempt-*.json
+/docs/product/storage-production-*/**/A-REVIEW.html
 
 # This historical source document was tracked before relocation.
 !/docs/archive/prototypes/lan-device-management/coverage.md

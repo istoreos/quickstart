@@ -1,0 +1,27 @@
+{
+  "status": "stopped-preserve-consumer-boot-and-original-records",
+  "phase": "observe",
+  "checks": [
+    "new boot on the original dedicated base VM and two disks",
+    "native restart starts the identical migrated container in the new boot",
+    "SDK binaries Web native init and hotplug bytes survive boot",
+    "native driver data-root and security options preserved",
+    "native dockerd still reports the exact connection patch marker",
+    "existing product reads the original active Docker target as ready"
+  ],
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "manualDockerStarts": 0,
+  "rootRuntimeQualified": false,
+  "bootBefore": "d695ac55-8e3a-4ea0-8ddf-267c70ce1ad2",
+  "sshUnavailableSamples": 1,
+  "bootAfter": "be465acb-a414-4c2c-bd55-39a05cd8e992",
+  "nativeStartupSamples": 0,
+  "containerAfter": {
+    "id": "79517dcc0d1321002eda848b92df456cc914d5fb906a65501e92d719604b3799",
+    "image": "sha256:32167d3cac946a533fc07a6be533055aeb7b61751ec856bf74e2207e5b037082",
+    "startedAt": "2026-12-03T02:51:13.005167971Z",
+    "pid": 11460
+  },
+  "error": ""
+}

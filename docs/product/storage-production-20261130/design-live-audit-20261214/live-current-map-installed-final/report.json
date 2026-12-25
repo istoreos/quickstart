@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "real sda3 scope locks and preserves sda1/sda2 in the candidate UI",
+    "current layout retains the original selected partition while the plan changes below",
+    "real sibling ranges remain locked after sda3 is staged for deletion",
+    "two new drafts are editable only in the selected extent",
+    "native preflight review preserves both siblings and changes sda3 only"
+  ],
+  "blocked": [],
+  "errors": [],
+  "allowedPreflights": [
+    "inspect",
+    "inspect",
+    "inspect",
+    "plans"
+  ],
+  "storageApplyCount": 0,
+  "status": "passed"
+}

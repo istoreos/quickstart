@@ -1,0 +1,13 @@
+iifname "eth0" jump input_lan comment "!fw4: Handle lan IPv4/IPv6 input traffic"
+iifname "eth0" jump input_wan comment "!fw4: Handle wan IPv4/IPv6 input traffic"
+ip saddr 172.16.0.0/12 jump input_docker comment "!fw4: Handle docker IPv4 input traffic"
+ip saddr 10.0.2.2 tcp dport { 22, 80 } counter packets 1 bytes 44 accept comment "!fw4: QS_M4_PRIVATE_ADMIN"
+firewall.qs_m4_private_admin.name='QS_M4_PRIVATE_ADMIN'
+firewall.qs_m4_private_admin.src='lan'
+firewall.qs_m4_private_admin.src_ip='10.0.2.2'
+firewall.qs_m4_private_admin.dest_port='22 80'
+firewall.qs_m4_private_admin.proto='tcp'
+firewall.qs_m4_private_admin.family='ipv4'
+firewall.qs_m4_private_admin.target='ACCEPT'
+drwxr-xr-x    2 root     root            69 Nov 30 15:06 /rom/usr/share/quickstart
+APP_PATH_UNTRUSTED: share (uid=0 mode=40775)

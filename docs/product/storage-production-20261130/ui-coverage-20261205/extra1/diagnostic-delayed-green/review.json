@@ -1,0 +1,95 @@
+{
+  "status": "passed-synthetic-readonly-quick-flow",
+  "scope": "synthetic read-only state replay in actual LuCI shell; NOT native storage verification",
+  "checks": [
+    "390-dark unknown acceptance preserves one key and queries without another apply",
+    "390-dark unknown-original-submission no overflow",
+    "390-dark closing unknown request preserves receipt",
+    "390-dark partial failure keeps original task and offers no blind format retry",
+    "390-dark partial-failure no overflow"
+  ],
+  "screens": [
+    "390-dark-unknown-original-submission.png",
+    "390-dark-partial-failure.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "simulatedPlans": [
+    {
+      "tag": "390-dark",
+      "operations": [
+        {
+          "id": "8fc7b192069d888c266f36b3d7065094",
+          "kind": "format",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "purpose": "files",
+          "mountPoint": "/mnt/replay-files",
+          "number": 1,
+          "bounds": {
+            "start": "131072",
+            "end": "33552383"
+          },
+          "bytes": "17111711744",
+          "expectedPath": "/dev/sdb1",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "tag": "390-dark",
+      "operations": [
+        {
+          "id": "07adca12ac403a3da77ba9c80ec28aca",
+          "kind": "format",
+          "resourceId": "partition:f959e31eda188f99ede236ea4f2987bf",
+          "purpose": "files",
+          "mountPoint": "/mnt/replay-files",
+          "number": 1,
+          "bounds": {
+            "start": "131072",
+            "end": "33552383"
+          },
+          "bytes": "17111711744",
+          "expectedPath": "/dev/sdb1",
+          "fsUUID": "12345678-1234-4234-8234-123456789abc",
+          "oldUUIDs": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "simulatedApplies": 2,
+  "forwardedStoragePosts": 0,
+  "diagnostic": [
+    {
+      "event": "query-dispatched",
+      "at": 1796478611030,
+      "key": "1a85e1a91294f2c3deb6701579281491"
+    },
+    {
+      "event": "query-dispatched",
+      "at": 1796478611281,
+      "key": "1a85e1a91294f2c3deb6701579281491"
+    },
+    {
+      "event": "query-dispatched",
+      "at": 1796478612501,
+      "key": "c58841d78389f148288cade2ded0b88e"
+    }
+  ],
+  "lookupEvidence": [
+    {
+      "tag": "390-dark",
+      "key": "1a85e1a91294f2c3deb6701579281491",
+      "queriedKeys": [
+        "1a85e1a91294f2c3deb6701579281491",
+        "1a85e1a91294f2c3deb6701579281491"
+      ],
+      "responseState": "not-found",
+      "appliesBefore": 1,
+      "appliesAfter": 1
+    }
+  ]
+}

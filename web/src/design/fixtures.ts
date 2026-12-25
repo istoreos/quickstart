@@ -1,4 +1,7 @@
+import {storageCurrentReadOnlyFixture} from './storageCurrentReadOnlyFixture'
 import {cardFixture} from './cardFixture'
+import {smartWorkbenchFixture} from './smartWorkbenchFixture'
+import {raidWorkbenchFixture} from './raidWorkbenchFixture'
 // Synthetic fixtures, used exclusively by the independently loaded design entry.
 import { reactive } from 'vue'
 import { inventory } from './devices'
@@ -19,7 +22,7 @@ let hiddenModules: string[] = []
 const at = 1791972000
 const base = '/cgi-bin/luci/istore'
 const simple: Record<string, unknown> = {
-  '/u/network/status/': { defaultInterface: 'wan', internetConnected: true, networkInfo: 'netSuccess', proto: 'static', ipv4addr: '192.168.30.7', ipv4mask: 24, gateway: '192.168.30.1', dnsList: ['192.168.30.1'], dnsProto: 'manual', uptimeStamp: 109000, dnsReady: true },
+  '/u/network/status/': { defaultInterface: 'wan', internetConnected: true, networkInfo: 'netSuccess', proto: 'static', ipv4addr: '192.168.30.7', lanInterface:'br-lan', lanIpv4addr:'192.168.31.1', ipv4mask: 24, gateway: '192.168.30.1', dnsList: ['192.168.30.1'], dnsProto: 'manual', uptimeStamp: 109000, dnsReady: true },
   '/u/network/statistics/': { slots: 10, items: [210,410,430,140,260,380,430,420,270,360].map((n,i) => ({ startTime: at-60+i*6, endTime: at-54+i*6, downloadSpeed: n*1024, uploadSpeed: (n/20+2)*1024 })) },
   '/network/device/list/': { devices: [1,2,3].map(i=>({ name: `家庭设备 ${i}`, ipv4addr:`192.168.30.${100+i}`,mac:`02:00:00:00:00:0${i}` })) },
   '/network/port/list/': { ports: [0,1,2].map(i=>({ name: `eth${i}`,macAddress:`02:00:00:00:01:0${i}`,linkSpeed:'',linkState:i===0?'UP':'DOWN',rx_packets:'10',tx_packets:'10',interfaceNames:i===0?['WAN','WAN6']:['LAN'],master:'',duplex:'full' })) },
@@ -49,6 +52,9 @@ export function installFixtures() {
     if (!url.pathname.startsWith('/cgi-bin/') && url.origin === location.origin) return realFetch(input instanceof URL ? input.href : input, init)
     let status = 200, data: unknown
     const key = url.pathname.startsWith(base) ? url.pathname.slice(base.length) : url.pathname
+    const storageReply=url.origin===location.origin?storageCurrentReadOnlyFixture(key,method,init?.body?JSON.parse(String(init.body)):undefined):undefined
+    const smartReply=url.origin===location.origin?smartWorkbenchFixture(key,method,JSON.parse(String(init?.body||'{}'))):undefined
+    const raidReply=url.origin===location.origin&&!storageReply?raidWorkbenchFixture(key,method,JSON.parse(String(init?.body||'{}'))):undefined
     const cardReply=url.origin===location.origin?cardFixture(key,method,JSON.parse(String(init?.body||'{}'))):undefined
     const networkReply=url.origin===location.origin&&(demo.layout==='ordered'||!params.has('layout'))?networkFixture(key,method,JSON.parse(String(init?.body||'{}')),demo.scenario,demo.recovered):undefined
     if(method==='GET'&&key==='/u/network/status/'&&demo.scenario==='network-loading'&&!demo.recovered)await new Promise(resolve=>setTimeout(resolve,1800))
@@ -57,6 +63,9 @@ export function installFixtures() {
     const businessReply=url.origin===location.origin&&(demo.layout==='ordered'||!params.has('layout'))?businessFixture(key,method,JSON.parse(String(init?.body||'{}')),demo.scenario,demo.recovered):undefined
     const launcherReply=url.origin===location.origin?launcherFixture(key,method,JSON.parse(String(init?.body||'{}')),url.searchParams.has('launcher-retry')?'normal':demo.scenario):undefined
     if (url.origin !== location.origin) { status=403; data={error:'External requests are disabled in design mode'} }
+    else if(storageReply){status=storageReply.status;data=storageReply.data}
+    else if(smartReply){status=smartReply.status;data=smartReply.data}
+    else if(raidReply){status=raidReply.status;data=raidReply.data}
     else if(cardReply){status=cardReply.status;data=cardReply.data}
     else if(launcherReply){status=launcherReply.status;data=launcherReply.data}
     else if(networkReply){status=networkReply.status;data=networkReply.data}

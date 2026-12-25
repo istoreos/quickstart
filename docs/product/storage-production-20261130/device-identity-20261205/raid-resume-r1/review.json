@@ -1,0 +1,78 @@
+{
+  "status": "stopped-preserve-native-task-and-disk-state",
+  "phase": "raid-resume",
+  "round": 1,
+  "bootId": "c32b39b6-bba2-4e52-b2ee-7f2b0f2c5c16",
+  "tasks": [
+    {
+      "label": "delete-retained-raid1",
+      "id": "25127f58a65d1798658116c45deeb1454e7e6dcadd75607de8fb0ce0ac9b2d13",
+      "state": "succeeded",
+      "error": "",
+      "steps": [
+        {
+          "name": "raid/delete",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "卸载实际文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "停止已核实的阵列句柄",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 2,
+          "name": "清除本次确认成员的RAID元数据",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存阵列配置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "准备存储或更新服务",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核实阵列开机启用",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "original array autoassembled after reboot: exact UUIDs/members/file and five original terminal tasks",
+    "delete-retained-raid1: legacy CGI repeat retains original task bytes"
+  ],
+  "newSubmissions": 1,
+  "sameKeyPosts": 1,
+  "systemReboots": 0,
+  "originalArray": {
+    "path": "/dev/md1",
+    "uuid": "12ed7cdc-2251-8a41-fcbf-79274e250261",
+    "filesystemUUID": "f58f148d-7ae3-48c2-9056-c53257cefe63",
+    "mount": "/mnt/data_md1",
+    "members": [
+      "/dev/sdc1",
+      "/dev/sdb1"
+    ]
+  },
+  "priorBootId": "f3429b87-f81b-4f98-92fa-38b52981b6de",
+  "error": "KeyError: 'filesystem'"
+}

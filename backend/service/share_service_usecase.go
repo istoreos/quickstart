@@ -19,7 +19,7 @@ type shareServiceFacade interface {
 }
 
 var newShareService = func() shareServiceFacade {
-	return shareservice.NewService(defaultShareServiceStore{})
+	return shareservice.NewServiceWithPathPolicy(defaultShareServiceStore{}, shareservice.NewMountPathPolicy())
 }
 
 type defaultShareServiceStore struct{}

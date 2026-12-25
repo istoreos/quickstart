@@ -1,0 +1,55 @@
+{
+  "scope": "5180 design prototype only; no router requests or VM mutations",
+  "results": {
+    "round-1": {
+      "status": "passed-design-only",
+      "checks": 244,
+      "screens": 28,
+      "failures": 0,
+      "errors": 0,
+      "network": 0
+    },
+    "native-entry": {
+      "status": "passed-design-only",
+      "checks": 20,
+      "screens": 4,
+      "failures": 0,
+      "errors": 0,
+      "network": 0
+    },
+    "home-regression": {
+      "status": "passed-design-only",
+      "checks": 164,
+      "screens": 20,
+      "failures": 0,
+      "errors": 0,
+      "network": 0
+    },
+    "scroll-regression": {
+      "status": "passed",
+      "checks": 158,
+      "screens": 8,
+      "failures": 0,
+      "errors": 0,
+      "network": 0
+    }
+  },
+  "checks": 586,
+  "screens": 60,
+  "correction": "首页真实工具按钮直接渲染 LauncherToolAction，而非仅走旧 action 工厂。首次真实入口检查未通过；补齐设计 Vite 对直接渲染入口的替换后，原按钮20项与最终首页164项回归通过。原型主流程244项和滚动158项通过。",
+  "protected_home_git_blob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "sha256": {
+    "web/src/design/StorageSandboxPrototype.vue": "9956860872ee8678a82ecb1a1e5174335a1c35d03a27701c6229345b330a09fd",
+    "web/src/design/StorageSandboxDialogPrototype.vue": "cc72caf9365b97a6eb1f5c8b614ff9598fdc44d48ed0fdf6ec2e3e826797d0fa",
+    "web/src/design/storageSandboxPrototype.ts": "551ede6b1d73a1b988acaadfd2eb2ff3fc2507b6ac407ace1566c400b00683db",
+    "web/src/design/storageSandboxPrototype.css": "5219a0cabfdaa460dc8fa6abe6e0a6e588e9368831929c39f754da77ac20e99c",
+    "web/src/design/StorageCarePrototype.vue": "360499ae0a75b5c227b000ad2a09e7599de6685674763ae312214f70517226a4",
+    "web/src/design/StoragePoolsRefinementPrototype.vue": "de2b4a7071a9d7b3034dccb1a7938c074173a27c211707fa41ef0f6bc3b5f98f",
+    "web/src/design/StorageVolumeUsagePrototype.vue": "c64a5179523bf1278de325385969223dfc5e7ee274a2863349efb9c517adcfb0",
+    "web/src/design/storageVolumeLifecyclePrototype.ts": "1f137a994fa21965133c366c62d496db3d67bfa7918a86409558eee74411e203",
+    "web/src/design/storageCapabilitiesPrototype.ts": "bf055203e60a37736d7897e14a5dd1ff3b3156965beca2163cc014091f9dbb9c",
+    "web/src/design/storagePoolsReviewPrototype.ts": "89366024198ac18777d613ec9982df49e0761b8cb8d2eb89e85c8e17b7afe080",
+    "web/src/design/NativeBusinessHost.vue": "f0da5aba576fc2c17c6a75155879bf9f67e1db3bf4678df8077918912a41b471",
+    "web/vite.design.config.ts": "f97b7935b9fee0566baa9d8c93fc671193bf438d7861d7b52a1012f100fda0d0"
+  }
+}

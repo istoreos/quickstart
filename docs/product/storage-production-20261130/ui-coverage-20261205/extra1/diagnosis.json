@@ -1,0 +1,31 @@
+{
+  "status": "diagnosed-test-observation-scope-defect-full-gate-still-failed",
+  "hypotheses": [
+    "assertion ran before second lookup response",
+    "lookup used a changed submission key",
+    "query repeated a storage apply"
+  ],
+  "minimalReproduction": {
+    "baseline": "diagnostic-red/review.json (first minimized run passed)",
+    "delayedRed": "diagnostic-delayed-red/review.json",
+    "delayedGreen": "diagnostic-delayed-green/review.json",
+    "delayMs": 200,
+    "productChangedForLookup": false
+  },
+  "fullGateEvidence": {
+    "tag": "390-dark",
+    "key": "063876f4f34d43daad6c315fe36227ab",
+    "queriedKeys": [
+      "5595940520c097f6941e656f7d00cc58",
+      "063876f4f34d43daad6c315fe36227ab",
+      "063876f4f34d43daad6c315fe36227ab"
+    ],
+    "responseState": "not-found",
+    "appliesBefore": 5,
+    "appliesAfter": 5
+  },
+  "finding": "The completed original-key response is correct and apply count is unchanged. The full test also compares an earlier successful submission lookup against the current receipt; the history needs explicit submission boundaries. That assertion has not been edited or rerun after this failure.",
+  "storageApplyCount": 0,
+  "componentDeployments": 0,
+  "authorizationConsumed": 1
+}

@@ -1,0 +1,31 @@
+{
+  "status": "passed-readonly-original-MBR-files-and-volume-bytes",
+  "label": "batch",
+  "storageApplyCount": 0,
+  "formatCount": 0,
+  "fsckCount": 0,
+  "checks": [
+    "original vfat file retained; full raw filesystem bytes unchanged by readonly probe",
+    "original ext4 file and hardlink/inode/mode/owner retained; full raw filesystem bytes unchanged by readonly probe",
+    "all selected filesystems returned to unmounted; complete configuration unchanged"
+  ],
+  "volumes": [
+    {
+      "partId": "partition:8b117ff3f113e5b7fc18b4e13006755e",
+      "uuid": "F1E8-3149",
+      "fileSHA256": "28fd07aee1ca7800b04bf3dc0feffbf6fc3053124c980e301edd013e99e8ebed",
+      "rawFilesystemSHA256Before": "dd174945da18b83ecccefa8f825919fa1428fac389c846d62420dd72a72c5260",
+      "rawFilesystemSHA256After": "dd174945da18b83ecccefa8f825919fa1428fac389c846d62420dd72a72c5260",
+      "readOnlyMountOptions": "ro,noatime"
+    },
+    {
+      "partId": "partition:288eac007d6afa1481f89231f3b85887",
+      "uuid": "35d65354-88f3-4cf0-a0fc-78bb6a314cc0",
+      "fileSHA256": "348e7b8c8adffe100f520544d155e97ab661ebfb2d19d1e0c7eba61ca4e40aa9",
+      "rawFilesystemSHA256Before": "1dfbda7c602bd636023d2128db0209df1fb71a526e189ef9813a71816cafbead",
+      "rawFilesystemSHA256After": "1dfbda7c602bd636023d2128db0209df1fb71a526e189ef9813a71816cafbead",
+      "readOnlyMountOptions": "ro,noload,noatime"
+    }
+  ],
+  "beforeConfiguration": "e7ff8bd470f95f132d9b48b4a3a899891bafbe3598f158b9335ce87bcb525ca9  /etc/config/fstab\n6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd\ndd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b  /overlay/upper/etc/quickstart/storage/system-volumes.json\nf23324a64c5a3b029ce70e60bed51b01c59e32e4cb9ecf876705938d0060a333  /overlay/upper/etc/quickstart/storage/root-base-generation.json"
+}

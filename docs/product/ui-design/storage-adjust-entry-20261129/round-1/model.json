@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "SDB free range can prepare and apply while mounted EXT4 and Incus source are untouched",
+    "ordinary partition scope unloads only itself; deletion remains a draft until final apply",
+    "unmount-failed cannot open editor or queue destructive changes",
+    "busy cannot open editor or queue destructive changes",
+    "other-mount cannot open editor or queue destructive changes",
+    "unknown cannot open editor or queue destructive changes",
+    "error cannot open editor or queue destructive changes",
+    "managed, protected and unallocated overlap remain blocked",
+    "missing range never falls back to the whole disk",
+    "pinned ordinary scope cannot switch to siblings or create in their free space",
+    "late sibling topology or device identity change invalidates free-range plan",
+    "system free scope keeps boot/root protected and creates after them",
+    "abandoning prepared ordinary edit does not silently remount or remove source"
+  ],
+  "failures": [],
+  "status": "passed-design-only"
+}

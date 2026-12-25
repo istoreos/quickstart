@@ -1,0 +1,6 @@
+# quickstart-hotplug-policy-v4: firmware-owned block hotplug policy.
+[ "$ACTION" = add -o "$ACTION" = remove ] || return 0
+case "$DEVNAME" in
+    dm-*|loop*) /usr/libexec/block-hotplug-policy block ;;
+    *) /sbin/block hotplug ;;
+esac

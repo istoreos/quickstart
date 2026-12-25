@@ -1,0 +1,6 @@
+QS_M4_LAN_BEFORE=table inet fw4 {
+QS_M4_LAN_BEFORE=	chain input_lan { # handle 7
+QS_M4_LAN_BEFORE=		jump accept_from_lan # handle 444
+QS_M4_LAN_BEFORE=	}
+QS_M4_LAN_BEFORE=}
+QS_M4_ADMIN_RULE_RESULT=0

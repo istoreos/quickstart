@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "checks": [
+    "fixed owned guest",
+    "same running root before native gate",
+    "native test executable hash read back",
+    "native cancellation test passed",
+    "real kernel D wait survived SIGKILL until resume",
+    "production supervisor resumed before and after reaping without rescue",
+    "root point records, owner, boot and both data files unchanged",
+    "actual root remains running with same filesystem identity",
+    "public recovery and maintenance remain closed"
+  ],
+  "scope": "native root origin queued I/O cancellation, not full LVM freeze sequence",
+  "proofBefore": "c314b144-f2e3-4fcf-ac96-df266564d191\n52986dcd0d9304ed4c15df5ff96f47048cb58dfc08e61e80452366f3efb102f1  /overlay/upper/etc/quickstart/sandbox/root.json\na6d3dd1fc1a06e1e415a2bd774b0b91c752857faef9065a2416ba1325e8d21bf  /overlay/upper/etc/quickstart/storage/root-points.json\nec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved\n36dd1faa3318600cfe4364198fd260e3600ce5f5aab5af06f8b7d0b4a7d3f07c  /mnt/m4f-points-data/m4c-sentinel\n640:0:0\n640:0:0",
+  "artifactSHA256": "b65055f03b731990e52f0f679abfdd2a5227c94811e3881cbcfb76ec09d799f6",
+  "nativeExitCode": 0,
+  "nativeOutput": "=== RUN   TestNativeRootFrozenIOCancellationOwnedM4\n    root_command_native_m4_test.go:203: NATIVE_ROOT_FROZEN_IO_M4 {\"childOutput\":\"\",\"childReaped\":true,\"cleanupCalls\":2,\"device\":\"253:4\",\"error\":\"signal: killed\\ncontext canceled\",\"kernelDStateObserved\":true,\"rescueFired\":false,\"seconds\":0.068802093,\"stateAfterKillBeforeResume\":\"D\"}\n--- PASS: TestNativeRootFrozenIOCancellationOwnedM4 (0.09s)\nPASS\n",
+  "nativeStderr": "",
+  "native": {
+    "childOutput": "",
+    "childReaped": true,
+    "cleanupCalls": 2,
+    "device": "253:4",
+    "error": "signal: killed\ncontext canceled",
+    "kernelDStateObserved": true,
+    "rescueFired": false,
+    "seconds": 0.068802093,
+    "stateAfterKillBeforeResume": "D"
+  },
+  "proofAfter": "c314b144-f2e3-4fcf-ac96-df266564d191\n52986dcd0d9304ed4c15df5ff96f47048cb58dfc08e61e80452366f3efb102f1  /overlay/upper/etc/quickstart/sandbox/root.json\na6d3dd1fc1a06e1e415a2bd774b0b91c752857faef9065a2416ba1325e8d21bf  /overlay/upper/etc/quickstart/storage/root-points.json\nec1023fadbfbe9d4e55ef6cc7e436f7889cb8f92a9637cb6bc489b25e0c4aea1  /root/qs-m4e-resume-preserved\n36dd1faa3318600cfe4364198fd260e3600ce5f5aab5af06f8b7d0b4a7d3f07c  /mnt/m4f-points-data/m4c-sentinel\n640:0:0\n640:0:0",
+  "seconds": 9.172
+}

@@ -1,0 +1,71 @@
+{
+  "backendAll": "go test ./... exited 0 (Go 1.26.11, SSD cache)",
+  "race": [
+    "guestfs",
+    "recovery",
+    "hotplug",
+    "lease"
+  ],
+  "raceResult": "passed",
+  "web": {
+    "passed": 75,
+    "failed": 0,
+    "skipped": 0
+  },
+  "types": "passed",
+  "productionBuild": "passed",
+  "designBuild": "passed",
+  "buildLogTails": {
+    "web-test": [
+      "✔ legacy idle statistics response displays zero rates (0.093897ms)",
+      "ℹ tests 75",
+      "ℹ suites 0",
+      "ℹ pass 75",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 1095.423164"
+    ],
+    "tsc": [
+      "",
+      "> web@0.0.0 tsc",
+      "> vue-tsc --noEmit",
+      ""
+    ],
+    "production": [
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/index.html                                        0.61 kB │ gzip:   0.32 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/card-runtime-v1.js       114.05 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/style.css                545.83 kB │ gzip:  72.13 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/index.js                   1.44 kB │ gzip:   0.72 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/installClient.js           3.59 kB │ gzip:   1.77 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/FastnetInstallDialog.js    4.54 kB │ gzip:   2.10 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/vendor.js                673.84 kB │ gzip: 233.49 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/app.js                   908.85 kB │ gzip: 287.22 kB",
+      "✓ built in 5.86s"
+    ],
+    "design": [
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/index.html                                     0.53 kB │ gzip:   0.29 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/luci-static/quickstart/card-runtime-v1.js    114.05 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/FastnetInstallDialog-B5I8AJF2.css       4.60 kB │ gzip:   1.19 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/mount-BKkWGLBG.css                    862.30 kB │ gzip: 121.92 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/installClient-lZmCRHrS.js               3.15 kB │ gzip:   1.60 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/FastnetInstallDialog-DjiOTKnf.js        4.53 kB │ gzip:   2.10 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/index-BZWmce5P.js                      94.98 kB │ gzip:  32.92 kB",
+      "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/mount-C_Al4LCO.js                   1,752.99 kB │ gzip: 577.89 kB",
+      "✓ built in 7.06s"
+    ]
+  },
+  "crossCompile": {
+    "arm64": {
+      "bytes": 7036766,
+      "sha256": "fadbb65d8badcd7fde1a63e6c099333c15f64e7afae4ee1f30ac22a49fd88b8e",
+      "scope": "build only; no target runtime claim"
+    },
+    "armv7": {
+      "bytes": 7200360,
+      "sha256": "4b6dab6881e37b74b9a1f58ef3282c44ee53e9cb3d538242c971a03afd4a528e",
+      "scope": "build only; no target runtime claim"
+    }
+  }
+}

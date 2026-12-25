@@ -1,0 +1,194 @@
+{
+  "status": "failed",
+  "checks": [
+    "new dedicated image created; no existing disk selected",
+    "1440-light default one, plus splits into two",
+    "1440-light custom removal confirmation, Escape and undo retain draft",
+    "1440-light exact real preview; back retains name; no layout writes before confirmation",
+    "1440-dark default one, plus splits into two",
+    "1440-dark custom removal confirmation, Escape and undo retain draft",
+    "1440-dark exact real preview; back retains name; no layout writes before confirmation",
+    "390-light default one, plus splits into two",
+    "390-light custom removal confirmation, Escape and undo retain draft",
+    "390-light exact real preview; back retains name; no layout writes before confirmation",
+    "390-dark default one, plus splits into two",
+    "390-dark custom removal confirmation, Escape and undo retain draft",
+    "390-dark real 30s background poll keeps DOM, focus, input and scroll",
+    "390-dark exact real preview; back retains name; no layout writes before confirmation",
+    "actual mobile final apply creates exact 32/16 MiB EXT4 with names, verified UUIDs and no mounts",
+    "result action enters shared real preserve-file mount flow"
+  ],
+  "screens": [
+    "planning-1440-light.png",
+    "review-1440-light.png",
+    "planning-1440-dark.png",
+    "review-1440-dark.png",
+    "planning-390-light.png",
+    "review-390-light.png",
+    "planning-390-dark.png",
+    "review-390-dark.png",
+    "actual-result-mobile-dark.png"
+  ],
+  "errors": [
+    "RPC call to uci/get failed with ubus code 6: 没有权限\n  at ClassConstructor.handleCallReply (http://192.168.30.7/luci-static/resources/rpc.js?v=26.225.08225~b28d7f1-1796003532:15:3)",
+    "RPC call to uci/get failed with ubus code 6: 没有权限\n  at ClassConstructor.handleCallReply (http://192.168.30.7/luci-static/resources/rpc.js?v=26.225.08225~b28d7f1-1796003532:15:3)",
+    "RPC call to uci/get failed with ubus code 6: 没有权限\n  at ClassConstructor.handleCallReply (http://192.168.30.7/luci-static/resources/rpc.js?v=26.225.08225~b28d7f1-1796003532:15:3)",
+    "RPC call to uci/get failed with ubus code 6: 没有权限\n  at ClassConstructor.handleCallReply (http://192.168.30.7/luci-static/resources/rpc.js?v=26.225.08225~b28d7f1-1796003532:15:3)"
+  ],
+  "tasks": [
+    {
+      "id": "b8afb75a44fc7c6c4d20dd1bfe68e654be6d938021ff93cfef9c2a34a1ca77d5",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "新建镜像并关联",
+          "state": "succeeded"
+        },
+        {
+          "name": "核对镜像与内核最终状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "新建镜像并关联",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "6c3f53b2d8afd49e7ba67ae4346eaf21d3baf148366fa9270c313ff259f76f83",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "应用已确认的整份硬盘调整方案",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部分区变更并核对实际范围",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 5,
+          "name": "应用已确认分区表变更",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "完成全部文件系统准备",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop40p1 · 格式化已确认文件区为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop40p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop40p2 · 格式化已确认文件区为EXT4",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "EXT4格式化",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "loop40p2 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "交接所选应用与主机用途",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "核对文件系统与所选挂载结果",
+          "state": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "323e044961c32500b0c0bb719303e330e065a7ff659842dfe770fa1cc717c601",
+      "state": "succeeded",
+      "steps": [
+        {
+          "name": "重新核对整份计划、来源及挂载位置",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop40p1 · 核实EXT4类型与预期UUID",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop40p1 · 挂载并验证真实文件系统",
+          "state": "succeeded"
+        },
+        {
+          "name": "loop40p1 · 按UUID保存并核对开机挂载",
+          "state": "succeeded"
+        },
+        {
+          "name": "读取执行后实际状态",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "挂载已核实的EXT4文件系统",
+          "state": "succeeded"
+        },
+        {
+          "commandsSucceeded": 1,
+          "name": "原子保存UUID开机挂载",
+          "state": "succeeded"
+        }
+      ]
+    }
+  ],
+  "imageID": "1be40a5074b536cef94e963b8401b4b2",
+  "imagePath": "/mnt/quickstart-m07-3d0a-files/quickstart-images/1be40a5074b536cef94e963b8401b4b2.img",
+  "filesystems": [
+    {
+      "partID": "partition:9ae2036b077521cc11a7fcf745abbeb5",
+      "path": "/dev/loop40p1",
+      "uuid": "26c2b27c-daa6-4c53-8ee9-ecaa616ab564",
+      "name": "照片 与下载 \"A\"",
+      "bytes": "33554432"
+    },
+    {
+      "partID": "partition:f2699eb311d1900da3ec42fd515ab111",
+      "path": "/dev/loop40p2",
+      "uuid": "c1e702d0-b726-42a7-9eae-9f7c065f7376",
+      "name": "归档资料",
+      "bytes": "16777216"
+    }
+  ],
+  "mount": "/mnt/qs-a-gpt-1be40a5074b5",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'RPC call to uci/get failed with ubus code 6: 没有权限\\n' +\n+     '  at ClassConstructor.handleCallReply (http://192.168.30.7/luci-static/resources/rpc.js?v=26.225.08225~b28d7f1-1796003532:15:3)',\n+   'RPC call to uci/get failed with ubus code 6: 没有权限\\n' +\n+     '  at ClassConstructor.handleCallReply (http://192.168.30.7/luci-static/resources/rpc.js?v=26.225.08225~b28d7f1-1796003532:15:3)',\n+   'RPC call to uci/get failed with ubus code 6: 没有权限\\n' +\n+     '  at ClassConstructor.handleCallReply (http://192.168.30.7/luci-static/resources/rpc.js?v=26.225.08225~b28d7f1-1796003532:15:3)',\n+   'RPC call to uci/get failed with ubus code 6: 没有权限\\n' +\n+     '  at ClassConstructor.handleCallReply (http://192.168.30.7/luci-static/resources/rpc.js?v=26.225.08225~b28d7f1-1796003532:15:3)'\n+ ]\n- []\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-a-gpt-live.cjs:40:10"
+}

@@ -1,0 +1,882 @@
+{
+  "status": "stopped-preserve-native-matrix-and-original-receipt",
+  "target": "http://192.168.30.7",
+  "bootId": "f3429b87-f81b-4f98-92fa-38b52981b6de",
+  "storageApplyCount": 0,
+  "notificationSendCount": 0,
+  "controlTaskCount": 0,
+  "cases": [
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/inventory/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": "fresh",
+      "reason": null
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/tasks/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/task/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "open task 0000000000000000000000000000000000000000000000000000000000000000: no such file or directory"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/task-by-key/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": "not-found",
+      "reason": null
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/task/reconcile/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected end of JSON input"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/submission/cancel/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/inspect/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/editor/mount-point/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/lvm/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/purpose/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/layout/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/docker/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": null,
+      "reason": "APP_PATH_UNTRUSTED: config (uid=0 mode=40775)"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/docker/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/docker/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/lighthost/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": null,
+      "reason": "LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先完成LightHost配套运行时安装"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/lighthost/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/lighthost/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/loops/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": null,
+      "reason": null
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/loops/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/loops/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": "unknown",
+      "reason": "SANDBOX_ROOT_FILESYSTEM_UNKNOWN"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/recovery/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": null,
+      "reason": null
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/recovery/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/recovery/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/maintenance/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/points/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": "stale",
+      "reason": "ROOT_POINTS_CHECKING: 保留原记录，等待后台核实"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/points/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/sandbox/points/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": {
+        "version": 1,
+        "jobs": [],
+        "restores": []
+      },
+      "reason": "BACKUPREPO_UNAVAILABLE: 备份引擎尚未安装"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/restore/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/restore/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/backups/cancel/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/selected/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": null,
+      "reason": null
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/replacement/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "RAID_REPLACEMENT_ARRAY_UNKNOWN"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/selected/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/selected/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/raid/prepare/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected EOF"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": null,
+      "reason": null
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/acknowledge/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected end of JSON input"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/refresh/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected end of JSON input"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/plans/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected end of JSON input"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/apply/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected end of JSON input"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/maintenance/schedules/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected end of JSON input"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": null,
+      "reason": null
+    },
+    {
+      "method": "GET",
+      "path": "/cgi-bin/luci/istore/storage/v1/diagnostics/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": 0,
+        "error": ""
+      },
+      "coverage": "success-read",
+      "state": "fresh",
+      "reason": null
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/read/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected end of JSON input"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/alias/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected end of JSON input"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    },
+    {
+      "method": "POST",
+      "path": "/cgi-bin/luci/istore/storage/v1/attention/channel/",
+      "authenticationRefusal": {
+        "http": 200,
+        "success": -1001,
+        "error": "Forbidden"
+      },
+      "authenticated": {
+        "http": 200,
+        "success": -1000,
+        "error": "unexpected end of JSON input"
+      },
+      "coverage": "parameter-or-capability-refusal"
+    }
+  ],
+  "checks": [],
+  "error": "Expecting value: line 1 column 1 (char 0)"
+}

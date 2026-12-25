@@ -1,0 +1,36 @@
+{
+  "status": "passed-sampled-extra2-resource-budget-only",
+  "newGuests": 1,
+  "newGuestMemoryMiB": 1024,
+  "vCPUs": 2,
+  "heavyConcurrentLimit": 1,
+  "samples": 153,
+  "hostAvailableMinimumGiB": 13.28,
+  "ssdFreeMinimumGiB": 46.05,
+  "guestQEMURSSMaximumMiB": 1049.3,
+  "load1Maximum": 10.08642578125,
+  "hostCPUs": 8,
+  "guestAvailableMinimumMiBDuringE1": 645.4,
+  "observedOOMKillCounterMaximumDuringE1": 0,
+  "scope": "5-second host samples after read-only package-reference correction; E1 native-frame guest samples; not a full load or minimum-RAM qualification",
+  "nativeStops": [
+    {
+      "stage": "normal",
+      "pid": 8661,
+      "TERMToDaemonExitSeconds": 1.032704,
+      "nativeDaemonKILLObserved": false,
+      "postTERMStackUnavailableBecause": "original daemon exited before the one-second sample"
+    },
+    {
+      "stage": "interrupt",
+      "pid": 15363,
+      "TERMToDaemonExitSeconds": 1.040781,
+      "nativeDaemonKILLObserved": false,
+      "postTERMStackUnavailableBecause": "original daemon exited before the one-second sample"
+    }
+  ],
+  "oldFailureRootCauseResolved": false,
+  "oldVMKillsOrShutdowns": 0,
+  "historicalHostPausedAfterAcceptance": 35,
+  "hostPauseReport": "historical-host-pause.json"
+}

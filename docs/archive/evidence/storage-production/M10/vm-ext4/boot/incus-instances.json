@@ -1,0 +1,1440 @@
+[
+  {
+    "architecture": "x86_64",
+    "config": {
+      "boot.autostart": "true",
+      "boot.host_shutdown_timeout": "30",
+      "image.description": "QuickStart M07 local Go PID1 fixture",
+      "image.os": "QuickStartFixture",
+      "image.release": "m07",
+      "limits.cpu": "1",
+      "limits.memory": "268435456",
+      "raw.lxc": "lxc.signal.halt=SIGTERM",
+      "security.nesting": "true",
+      "user.lighthost.create_source": "image",
+      "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+      "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+      "volatile.idmap.base": "0",
+      "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+      "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+      "volatile.lan0.host_name": "vethcbb8b885",
+      "volatile.last_state.idmap": "[]",
+      "volatile.last_state.power": "RUNNING",
+      "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+      "volatile.uuid.generation": "db25494d-9a3d-4e23-9777-d23a72b2545a"
+    },
+    "devices": {
+      "lan0": {
+        "hwaddr": "6a:5d:69:c0:8d:7c",
+        "name": "eth0",
+        "nictype": "bridged",
+        "parent": "lighthost-lan",
+        "type": "nic"
+      },
+      "root": {
+        "boot.priority": "20",
+        "path": "/",
+        "pool": "qs_host_8912884757e627c3",
+        "type": "disk"
+      }
+    },
+    "ephemeral": false,
+    "profiles": [
+      "default"
+    ],
+    "stateful": false,
+    "description": "",
+    "created_at": "2026-11-22T21:29:11.47358915Z",
+    "expanded_config": {
+      "boot.autostart": "true",
+      "boot.host_shutdown_timeout": "30",
+      "image.description": "QuickStart M07 local Go PID1 fixture",
+      "image.os": "QuickStartFixture",
+      "image.release": "m07",
+      "limits.cpu": "1",
+      "limits.memory": "268435456",
+      "raw.lxc": "lxc.signal.halt=SIGTERM",
+      "security.nesting": "true",
+      "user.lighthost.create_source": "image",
+      "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+      "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+      "volatile.idmap.base": "0",
+      "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+      "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+      "volatile.lan0.host_name": "vethcbb8b885",
+      "volatile.last_state.idmap": "[]",
+      "volatile.last_state.power": "RUNNING",
+      "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+      "volatile.uuid.generation": "db25494d-9a3d-4e23-9777-d23a72b2545a"
+    },
+    "expanded_devices": {
+      "lan0": {
+        "hwaddr": "6a:5d:69:c0:8d:7c",
+        "name": "eth0",
+        "nictype": "bridged",
+        "parent": "lighthost-lan",
+        "type": "nic"
+      },
+      "root": {
+        "boot.priority": "20",
+        "path": "/",
+        "pool": "qs_host_8912884757e627c3",
+        "type": "disk"
+      }
+    },
+    "name": "lh-01a20529bd297ff0a52e2ee036c1812b",
+    "status": "Running",
+    "status_code": 103,
+    "last_used_at": "2026-11-23T10:31:54.185592153Z",
+    "location": "none",
+    "type": "container",
+    "project": "default",
+    "backups": null,
+    "state": {
+      "status": "Running",
+      "status_code": 103,
+      "disk": {
+        "root": {
+          "usage": 4509696,
+          "total": 0
+        }
+      },
+      "memory": {
+        "usage": 3018752,
+        "usage_peak": 0,
+        "total": 268435456,
+        "swap_usage": 0,
+        "swap_usage_peak": 0
+      },
+      "network": {
+        "erspan0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00:00:00",
+          "host_name": "",
+          "mtu": 1450,
+          "state": "down",
+          "type": "broadcast"
+        },
+        "eth0": {
+          "addresses": [
+            {
+              "family": "inet6",
+              "address": "fe80::685d:69ff:fec0:8d7c",
+              "netmask": "64",
+              "scope": "link"
+            }
+          ],
+          "counters": {
+            "bytes_received": 2581,
+            "bytes_sent": 796,
+            "packets_received": 19,
+            "packets_sent": 10,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "6a:5d:69:c0:8d:7c",
+          "host_name": "vethcbb8b885",
+          "mtu": 1500,
+          "state": "up",
+          "type": "broadcast"
+        },
+        "gre0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00",
+          "host_name": "",
+          "mtu": 1476,
+          "state": "down",
+          "type": "unknown"
+        },
+        "gretap0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00:00:00",
+          "host_name": "",
+          "mtu": 1462,
+          "state": "down",
+          "type": "broadcast"
+        },
+        "ip6gre0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00",
+          "host_name": "",
+          "mtu": 1448,
+          "state": "down",
+          "type": "unknown"
+        },
+        "ip6tnl0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00",
+          "host_name": "",
+          "mtu": 1452,
+          "state": "down",
+          "type": "unknown"
+        },
+        "lo": {
+          "addresses": [
+            {
+              "family": "inet",
+              "address": "127.0.0.1",
+              "netmask": "8",
+              "scope": "local"
+            },
+            {
+              "family": "inet6",
+              "address": "::1",
+              "netmask": "128",
+              "scope": "local"
+            }
+          ],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "",
+          "host_name": "",
+          "mtu": 65536,
+          "state": "up",
+          "type": "loopback"
+        },
+        "sit0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00",
+          "host_name": "",
+          "mtu": 1480,
+          "state": "down",
+          "type": "unknown"
+        },
+        "tunl0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00",
+          "host_name": "",
+          "mtu": 1480,
+          "state": "down",
+          "type": "unknown"
+        }
+      },
+      "pid": 12516,
+      "processes": 4,
+      "cpu": {
+        "usage": 51156000,
+        "allocated_time": 1000000000
+      },
+      "started_at": "2026-11-23T10:31:54.23Z",
+      "os_info": null
+    },
+    "snapshots": [
+      {
+        "expires_at": "0001-01-01T00:00:00Z",
+        "architecture": "x86_64",
+        "config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "created_at": "2026-11-23T01:39:13.696400893Z",
+        "description": "",
+        "devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "ephemeral": false,
+        "expanded_config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "expanded_devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "last_used_at": "0001-01-01T00:00:00Z",
+        "name": "lhsp-01a2060ea2937e909c0ae72458d9ace2",
+        "profiles": [
+          "default"
+        ],
+        "stateful": false,
+        "size": -1
+      },
+      {
+        "expires_at": "0001-01-01T00:00:00Z",
+        "architecture": "x86_64",
+        "config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "created_at": "2026-11-23T06:26:15.235541119Z",
+        "description": "",
+        "devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "ephemeral": false,
+        "expanded_config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "expanded_devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "last_used_at": "0001-01-01T00:00:00Z",
+        "name": "lhsp-01a2071568e476dcb44350949382092c",
+        "profiles": [
+          "default"
+        ],
+        "stateful": false,
+        "size": -1
+      },
+      {
+        "expires_at": "0001-01-01T00:00:00Z",
+        "architecture": "x86_64",
+        "config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "created_at": "2026-11-23T06:33:48.306136885Z",
+        "description": "",
+        "devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "ephemeral": false,
+        "expanded_config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "expanded_devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "last_used_at": "0001-01-01T00:00:00Z",
+        "name": "lhsp-01a2071c593278b7b5610031057c33a5",
+        "profiles": [
+          "default"
+        ],
+        "stateful": false,
+        "size": -1
+      },
+      {
+        "expires_at": "0001-01-01T00:00:00Z",
+        "architecture": "x86_64",
+        "config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "created_at": "2026-11-23T06:35:28.529065269Z",
+        "description": "",
+        "devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "ephemeral": false,
+        "expanded_config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "expanded_devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "last_used_at": "0001-01-01T00:00:00Z",
+        "name": "lhsp-01a2071dda5475859072a8ffd6ac4d00",
+        "profiles": [
+          "default"
+        ],
+        "stateful": false,
+        "size": -1
+      },
+      {
+        "expires_at": "0001-01-01T00:00:00Z",
+        "architecture": "x86_64",
+        "config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "created_at": "2026-11-23T06:39:04.857327793Z",
+        "description": "",
+        "devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "ephemeral": false,
+        "expanded_config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "expanded_devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "last_used_at": "0001-01-01T00:00:00Z",
+        "name": "lhsp-01a20721286570318e9b513a3275d693",
+        "profiles": [
+          "default"
+        ],
+        "stateful": false,
+        "size": -1
+      },
+      {
+        "expires_at": "0001-01-01T00:00:00Z",
+        "architecture": "x86_64",
+        "config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "created_at": "2026-11-23T06:56:36.294643238Z",
+        "description": "",
+        "devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "ephemeral": false,
+        "expanded_config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M07 local Go PID1 fixture",
+          "image.os": "QuickStartFixture",
+          "image.release": "m07",
+          "limits.cpu": "1",
+          "limits.memory": "268435456",
+          "raw.lxc": "lxc.signal.halt=SIGTERM",
+          "security.nesting": "true",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+          "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+          "volatile.cloud-init.instance-id": "9ee2f1e8-dc80-4fe6-b92e-83b7c1cfb089",
+          "volatile.idmap.base": "0",
+          "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+          "volatile.last_state.idmap": "[]",
+          "volatile.last_state.power": "STOPPED",
+          "volatile.last_state.ready": "false",
+          "volatile.uuid": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2",
+          "volatile.uuid.generation": "d17f42fb-ef6a-4d3e-ab94-21ffc14b7be2"
+        },
+        "expanded_devices": {
+          "lan0": {
+            "hwaddr": "6a:5d:69:c0:8d:7c",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "last_used_at": "0001-01-01T00:00:00Z",
+        "name": "lhsp-01a2073133b17900bc3a2f724c8c9abb",
+        "profiles": [
+          "default"
+        ],
+        "stateful": false,
+        "size": -1
+      }
+    ]
+  },
+  {
+    "architecture": "x86_64",
+    "config": {
+      "boot.autostart": "true",
+      "boot.host_shutdown_timeout": "30",
+      "image.description": "QuickStart M07 local Go PID1 fixture",
+      "image.os": "QuickStartFixture",
+      "image.release": "m07",
+      "limits.cpu": "1",
+      "limits.memory": "268435456",
+      "raw.lxc": "lxc.signal.halt=SIGTERM",
+      "security.nesting": "true",
+      "user.lighthost.create_source": "image",
+      "user.lighthost.environment_id": "01a20745-26c1-76a3-8282-1c9274c1776a",
+      "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+      "volatile.cloud-init.instance-id": "ee95491a-7565-4157-8e46-a6ef2c6f33aa",
+      "volatile.idmap.base": "0",
+      "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+      "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+      "volatile.lan0.host_name": "vethfa03acfb",
+      "volatile.last_state.idmap": "[]",
+      "volatile.last_state.power": "RUNNING",
+      "volatile.uuid": "c2404166-27b1-4d13-ada8-902bd9d3a6b0",
+      "volatile.uuid.generation": "c2404166-27b1-4d13-ada8-902bd9d3a6b0"
+    },
+    "devices": {
+      "lan0": {
+        "hwaddr": "96:de:ec:81:c9:36",
+        "name": "eth0",
+        "nictype": "bridged",
+        "parent": "lighthost-lan",
+        "type": "nic"
+      },
+      "root": {
+        "boot.priority": "20",
+        "path": "/",
+        "pool": "qs_host_8912884757e627c3",
+        "type": "disk"
+      }
+    },
+    "ephemeral": false,
+    "profiles": [
+      "default"
+    ],
+    "stateful": false,
+    "description": "",
+    "created_at": "2026-11-23T07:18:22.48546777Z",
+    "expanded_config": {
+      "boot.autostart": "true",
+      "boot.host_shutdown_timeout": "30",
+      "image.description": "QuickStart M07 local Go PID1 fixture",
+      "image.os": "QuickStartFixture",
+      "image.release": "m07",
+      "limits.cpu": "1",
+      "limits.memory": "268435456",
+      "raw.lxc": "lxc.signal.halt=SIGTERM",
+      "security.nesting": "true",
+      "user.lighthost.create_source": "image",
+      "user.lighthost.environment_id": "01a20745-26c1-76a3-8282-1c9274c1776a",
+      "volatile.base_image": "fefe7649bd385ccc5a1ecf0c93da2bc393820a105a4c65d99dca2b8b76996506",
+      "volatile.cloud-init.instance-id": "ee95491a-7565-4157-8e46-a6ef2c6f33aa",
+      "volatile.idmap.base": "0",
+      "volatile.idmap.current": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+      "volatile.idmap.next": "[{\"Isuid\":true,\"Isgid\":false,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000},{\"Isuid\":false,\"Isgid\":true,\"Hostid\":1000000,\"Nsid\":0,\"Maprange\":1000000000}]",
+      "volatile.lan0.host_name": "vethfa03acfb",
+      "volatile.last_state.idmap": "[]",
+      "volatile.last_state.power": "RUNNING",
+      "volatile.uuid": "c2404166-27b1-4d13-ada8-902bd9d3a6b0",
+      "volatile.uuid.generation": "c2404166-27b1-4d13-ada8-902bd9d3a6b0"
+    },
+    "expanded_devices": {
+      "lan0": {
+        "hwaddr": "96:de:ec:81:c9:36",
+        "name": "eth0",
+        "nictype": "bridged",
+        "parent": "lighthost-lan",
+        "type": "nic"
+      },
+      "root": {
+        "boot.priority": "20",
+        "path": "/",
+        "pool": "qs_host_8912884757e627c3",
+        "type": "disk"
+      }
+    },
+    "name": "lh-01a2074526c176a382821c9274c1776a",
+    "status": "Running",
+    "status_code": 103,
+    "last_used_at": "2026-11-23T10:31:53.277813379Z",
+    "location": "none",
+    "type": "container",
+    "project": "default",
+    "backups": null,
+    "state": {
+      "status": "Running",
+      "status_code": 103,
+      "disk": {
+        "root": {
+          "usage": 4489216,
+          "total": 0
+        }
+      },
+      "memory": {
+        "usage": 5390336,
+        "usage_peak": 0,
+        "total": 268435456,
+        "swap_usage": 0,
+        "swap_usage_peak": 0
+      },
+      "network": {
+        "erspan0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00:00:00",
+          "host_name": "",
+          "mtu": 1450,
+          "state": "down",
+          "type": "broadcast"
+        },
+        "eth0": {
+          "addresses": [
+            {
+              "family": "inet6",
+              "address": "fe80::94de:ecff:fe81:c936",
+              "netmask": "64",
+              "scope": "link"
+            }
+          ],
+          "counters": {
+            "bytes_received": 3155,
+            "bytes_sent": 796,
+            "packets_received": 23,
+            "packets_sent": 10,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "96:de:ec:81:c9:36",
+          "host_name": "vethfa03acfb",
+          "mtu": 1500,
+          "state": "up",
+          "type": "broadcast"
+        },
+        "gre0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00",
+          "host_name": "",
+          "mtu": 1476,
+          "state": "down",
+          "type": "unknown"
+        },
+        "gretap0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00:00:00",
+          "host_name": "",
+          "mtu": 1462,
+          "state": "down",
+          "type": "broadcast"
+        },
+        "ip6gre0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00",
+          "host_name": "",
+          "mtu": 1448,
+          "state": "down",
+          "type": "unknown"
+        },
+        "ip6tnl0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00",
+          "host_name": "",
+          "mtu": 1452,
+          "state": "down",
+          "type": "unknown"
+        },
+        "lo": {
+          "addresses": [
+            {
+              "family": "inet",
+              "address": "127.0.0.1",
+              "netmask": "8",
+              "scope": "local"
+            },
+            {
+              "family": "inet6",
+              "address": "::1",
+              "netmask": "128",
+              "scope": "local"
+            }
+          ],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "",
+          "host_name": "",
+          "mtu": 65536,
+          "state": "up",
+          "type": "loopback"
+        },
+        "sit0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00",
+          "host_name": "",
+          "mtu": 1480,
+          "state": "down",
+          "type": "unknown"
+        },
+        "tunl0": {
+          "addresses": [],
+          "counters": {
+            "bytes_received": 0,
+            "bytes_sent": 0,
+            "packets_received": 0,
+            "packets_sent": 0,
+            "errors_received": 0,
+            "errors_sent": 0,
+            "packets_dropped_outbound": 0,
+            "packets_dropped_inbound": 0
+          },
+          "hwaddr": "00:00:00:00",
+          "host_name": "",
+          "mtu": 1480,
+          "state": "down",
+          "type": "unknown"
+        }
+      },
+      "pid": 12278,
+      "processes": 3,
+      "cpu": {
+        "usage": 55883000,
+        "allocated_time": 1000000000
+      },
+      "started_at": "2026-11-23T10:31:53.33Z",
+      "os_info": null
+    },
+    "snapshots": null
+  },
+  {
+    "architecture": "x86_64",
+    "config": {
+      "boot.autostart": "false",
+      "boot.host_shutdown_timeout": "30",
+      "image.description": "QuickStart M10 GPT EXT4 file-backup fixture",
+      "image.os": "Linux",
+      "image.requirements.secureboot": "false",
+      "limits.cpu": "1",
+      "limits.memory": "805306368",
+      "security.secureboot": "false",
+      "user.lighthost.create_source": "image",
+      "user.lighthost.environment_id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+      "volatile.apply_template": "create",
+      "volatile.base_image": "9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+      "volatile.cloud-init.instance-id": "b9956932-c5ca-40de-a677-6471ebecb166",
+      "volatile.uuid": "7825b653-860e-4775-8983-241c705c1995",
+      "volatile.uuid.generation": "7825b653-860e-4775-8983-241c705c1995"
+    },
+    "devices": {
+      "lan0": {
+        "hwaddr": "3a:36:d2:92:62:ad",
+        "name": "eth0",
+        "nictype": "bridged",
+        "parent": "lighthost-lan",
+        "type": "nic"
+      },
+      "root": {
+        "boot.priority": "20",
+        "path": "/",
+        "pool": "qs_host_8912884757e627c3",
+        "type": "disk"
+      }
+    },
+    "ephemeral": false,
+    "profiles": [
+      "default"
+    ],
+    "stateful": false,
+    "description": "",
+    "created_at": "2026-11-23T09:40:52.973829004Z",
+    "expanded_config": {
+      "boot.autostart": "false",
+      "boot.host_shutdown_timeout": "30",
+      "image.description": "QuickStart M10 GPT EXT4 file-backup fixture",
+      "image.os": "Linux",
+      "image.requirements.secureboot": "false",
+      "limits.cpu": "1",
+      "limits.memory": "805306368",
+      "security.secureboot": "false",
+      "user.lighthost.create_source": "image",
+      "user.lighthost.environment_id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+      "volatile.apply_template": "create",
+      "volatile.base_image": "9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+      "volatile.cloud-init.instance-id": "b9956932-c5ca-40de-a677-6471ebecb166",
+      "volatile.uuid": "7825b653-860e-4775-8983-241c705c1995",
+      "volatile.uuid.generation": "7825b653-860e-4775-8983-241c705c1995"
+    },
+    "expanded_devices": {
+      "lan0": {
+        "hwaddr": "3a:36:d2:92:62:ad",
+        "name": "eth0",
+        "nictype": "bridged",
+        "parent": "lighthost-lan",
+        "type": "nic"
+      },
+      "root": {
+        "boot.priority": "20",
+        "path": "/",
+        "pool": "qs_host_8912884757e627c3",
+        "type": "disk"
+      }
+    },
+    "name": "lh-01a207c79f607b12894949ba7829090d",
+    "status": "Stopped",
+    "status_code": 102,
+    "last_used_at": "1970-01-01T00:00:00Z",
+    "location": "none",
+    "type": "virtual-machine",
+    "project": "default",
+    "backups": null,
+    "state": {
+      "status": "Stopped",
+      "status_code": 102,
+      "disk": null,
+      "memory": {
+        "usage": 0,
+        "usage_peak": 0,
+        "total": 0,
+        "swap_usage": 0,
+        "swap_usage_peak": 0
+      },
+      "network": null,
+      "pid": 0,
+      "processes": -1,
+      "cpu": {
+        "usage": 0,
+        "allocated_time": 0
+      },
+      "started_at": "0001-01-01T00:00:00Z",
+      "os_info": null
+    },
+    "snapshots": [
+      {
+        "expires_at": "0001-01-01T00:00:00Z",
+        "architecture": "x86_64",
+        "config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M10 GPT EXT4 file-backup fixture",
+          "image.os": "Linux",
+          "image.requirements.secureboot": "false",
+          "limits.cpu": "1",
+          "limits.memory": "805306368",
+          "security.secureboot": "false",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+          "volatile.apply_template": "create",
+          "volatile.base_image": "9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+          "volatile.cloud-init.instance-id": "b9956932-c5ca-40de-a677-6471ebecb166",
+          "volatile.uuid": "7825b653-860e-4775-8983-241c705c1995",
+          "volatile.uuid.generation": "7825b653-860e-4775-8983-241c705c1995"
+        },
+        "created_at": "2026-11-23T09:46:20.784768344Z",
+        "description": "",
+        "devices": {
+          "lan0": {
+            "hwaddr": "3a:36:d2:92:62:ad",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "ephemeral": false,
+        "expanded_config": {
+          "boot.autostart": "true",
+          "boot.host_shutdown_timeout": "30",
+          "image.description": "QuickStart M10 GPT EXT4 file-backup fixture",
+          "image.os": "Linux",
+          "image.requirements.secureboot": "false",
+          "limits.cpu": "1",
+          "limits.memory": "805306368",
+          "security.secureboot": "false",
+          "user.lighthost.create_source": "image",
+          "user.lighthost.environment_id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+          "volatile.apply_template": "create",
+          "volatile.base_image": "9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+          "volatile.cloud-init.instance-id": "b9956932-c5ca-40de-a677-6471ebecb166",
+          "volatile.uuid": "7825b653-860e-4775-8983-241c705c1995",
+          "volatile.uuid.generation": "7825b653-860e-4775-8983-241c705c1995"
+        },
+        "expanded_devices": {
+          "lan0": {
+            "hwaddr": "3a:36:d2:92:62:ad",
+            "name": "eth0",
+            "nictype": "bridged",
+            "parent": "lighthost-lan",
+            "type": "nic"
+          },
+          "root": {
+            "boot.priority": "20",
+            "path": "/",
+            "pool": "qs_host_8912884757e627c3",
+            "type": "disk"
+          }
+        },
+        "last_used_at": "0001-01-01T00:00:00Z",
+        "name": "lhsp-01a207cc9f6c76a8babec84357c88336",
+        "profiles": [
+          "default"
+        ],
+        "stateful": false,
+        "size": -1
+      }
+    ]
+  },
+  {
+    "architecture": "x86_64",
+    "config": {
+      "boot.autostart": "false",
+      "boot.host_shutdown_timeout": "30",
+      "image.description": "QuickStart M10 GPT EXT4 file-backup fixture",
+      "image.os": "Linux",
+      "image.requirements.secureboot": "false",
+      "limits.cpu": "1",
+      "limits.memory": "805306368",
+      "security.secureboot": "false",
+      "user.lighthost.create_source": "image",
+      "user.quickstart.point": "01a207cc-9f6c-76a8-babe-c84357c88336",
+      "user.quickstart.view": "probe-3d0a",
+      "volatile.apply_template": "copy",
+      "volatile.base_image": "9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+      "volatile.cloud-init.instance-id": "87100215-bdcb-4884-82ab-d9930eb1f087",
+      "volatile.uuid": "9ef8b281-86ca-4a6f-9778-c245960fa114",
+      "volatile.uuid.generation": "9ef8b281-86ca-4a6f-9778-c245960fa114"
+    },
+    "devices": {
+      "lan0": {
+        "hwaddr": "3a:36:d2:92:62:ad",
+        "name": "eth0",
+        "nictype": "bridged",
+        "parent": "lighthost-lan",
+        "type": "nic"
+      },
+      "root": {
+        "boot.priority": "20",
+        "path": "/",
+        "pool": "qs_host_8912884757e627c3",
+        "type": "disk"
+      }
+    },
+    "ephemeral": false,
+    "profiles": [
+      "default"
+    ],
+    "stateful": false,
+    "description": "",
+    "created_at": "2026-11-23T09:50:40.561605453Z",
+    "expanded_config": {
+      "boot.autostart": "false",
+      "boot.host_shutdown_timeout": "30",
+      "image.description": "QuickStart M10 GPT EXT4 file-backup fixture",
+      "image.os": "Linux",
+      "image.requirements.secureboot": "false",
+      "limits.cpu": "1",
+      "limits.memory": "805306368",
+      "security.secureboot": "false",
+      "user.lighthost.create_source": "image",
+      "user.quickstart.point": "01a207cc-9f6c-76a8-babe-c84357c88336",
+      "user.quickstart.view": "probe-3d0a",
+      "volatile.apply_template": "copy",
+      "volatile.base_image": "9d2199fb6048581c848edbb70712ae15da31dd5486fd5c9a33bbec5eee6c2a31",
+      "volatile.cloud-init.instance-id": "87100215-bdcb-4884-82ab-d9930eb1f087",
+      "volatile.uuid": "9ef8b281-86ca-4a6f-9778-c245960fa114",
+      "volatile.uuid.generation": "9ef8b281-86ca-4a6f-9778-c245960fa114"
+    },
+    "expanded_devices": {
+      "lan0": {
+        "hwaddr": "3a:36:d2:92:62:ad",
+        "name": "eth0",
+        "nictype": "bridged",
+        "parent": "lighthost-lan",
+        "type": "nic"
+      },
+      "root": {
+        "boot.priority": "20",
+        "path": "/",
+        "pool": "qs_host_8912884757e627c3",
+        "type": "disk"
+      }
+    },
+    "name": "qv-3d0a-probe",
+    "status": "Stopped",
+    "status_code": 102,
+    "last_used_at": "1970-01-01T00:00:00Z",
+    "location": "none",
+    "type": "virtual-machine",
+    "project": "default",
+    "backups": null,
+    "state": {
+      "status": "Stopped",
+      "status_code": 102,
+      "disk": null,
+      "memory": {
+        "usage": 0,
+        "usage_peak": 0,
+        "total": 0,
+        "swap_usage": 0,
+        "swap_usage_peak": 0
+      },
+      "network": null,
+      "pid": 0,
+      "processes": -1,
+      "cpu": {
+        "usage": 0,
+        "allocated_time": 0
+      },
+      "started_at": "0001-01-01T00:00:00Z",
+      "os_info": null
+    },
+    "snapshots": null
+  }
+]

@@ -1,0 +1,17 @@
+[
+  "/var/cache/build-cache/run.sh",
+  "--",
+  "env",
+  "-u",
+  "GOROOT",
+  "/config/.local/share/mise/installs/go/1.26.11/bin/go",
+  "test",
+  "./modules/storage/lvm",
+  "./modules/storage/sandboxapp",
+  "-run",
+  "TestStopped|TestMaintenanceExitAndReenter",
+  "-count=1",
+  "-race",
+  "-timeout",
+  "90s"
+]

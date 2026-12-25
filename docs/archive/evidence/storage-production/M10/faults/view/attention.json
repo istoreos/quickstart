@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "channel": {
+    "enabled": false,
+    "configured": true,
+    "hasSecret": false,
+    "destination": "http://192.168.30.7:9219"
+  },
+  "events": [
+    {
+      "id": "a32e364e4a984c757a24134b26b511ebb23fa578cc07198f2fe24f498d338c50",
+      "binding": {
+        "id": "filesystem:ec641dd30ba5448497df299573b94534",
+        "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+      },
+      "kind": "mount-failed",
+      "message": "已登记应用挂载未就绪；应用保持受启动守卫保护",
+      "active": false,
+      "read": false,
+      "occurrence": 1,
+      "firstAt": "2026-11-23T00:22:47.607651419Z",
+      "changedAt": "2026-11-23T00:27:00.389992405Z",
+      "recoveredAt": "2026-11-23T00:27:00.389992405Z"
+    },
+    {
+      "id": "b724637f74e378ea35ed2da2486a24c07fcea019d2724f0db350c8a66df7d881",
+      "binding": {
+        "id": "md:bd4df286cba274455cbfd5766ab3b3a9",
+        "identity": "md:fc001faf-a704-d753-314b-657d4378f9da"
+      },
+      "kind": "md-degraded",
+      "message": "阵列成员缺失；查看成员及恢复资格",
+      "active": false,
+      "read": true,
+      "occurrence": 2,
+      "firstAt": "2026-11-23T00:27:00.389992405Z",
+      "changedAt": "2026-11-23T00:33:36.080011761Z",
+      "recoveredAt": "2026-11-23T00:33:36.080011761Z"
+    },
+    {
+      "id": "b938752084020105a638ffaf69ec870f2d38988b590b50c88b207445ad0dd0b8",
+      "binding": {
+        "id": "filesystem:ec641dd30ba5448497df299573b94534",
+        "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+      },
+      "kind": "backup-failed",
+      "message": "备份失败；查看原任务，原数据与恢复点需分别核实",
+      "active": true,
+      "read": false,
+      "occurrence": 2,
+      "firstAt": "2026-11-23T07:47:38.517908824Z",
+      "changedAt": "2026-11-23T08:26:28.097343358Z"
+    },
+    {
+      "id": "cca5725527a3994bc933aafd6b35db873703da4301e49341e326a428c6c80c57",
+      "binding": {
+        "id": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+        "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+      },
+      "kind": "backup-failed",
+      "message": "备份失败；查看原任务，原数据与恢复点需分别核实",
+      "active": true,
+      "read": false,
+      "occurrence": 2,
+      "firstAt": "2026-11-23T07:47:38.517908824Z",
+      "changedAt": "2026-11-23T08:26:28.097343358Z"
+    },
+    {
+      "id": "ac0b35f416e9f0e01dd51b4ac00c3b181d83462aa8d4f3957f047313432eb52c",
+      "binding": {
+        "id": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+        "identity": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq"
+      },
+      "kind": "backup-failed",
+      "message": "备份失败；查看原任务，原数据与恢复点需分别核实",
+      "active": true,
+      "read": false,
+      "occurrence": 2,
+      "firstAt": "2026-11-23T07:47:38.517908824Z",
+      "changedAt": "2026-11-23T08:26:28.097343358Z"
+    }
+  ],
+  "aliases": [
+    {
+      "binding": {
+        "id": "disk:4502cab0f335b2d610cdd747f70ad530",
+        "identity": "test-image:106902959bc592066724bce7e85d1423"
+      },
+      "name": "M09 原生测试盘"
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "8bc64950cbe25e49cc3f1b97e8b1afdf",
+      "eventId": "a32e364e4a984c757a24134b26b511ebb23fa578cc07198f2fe24f498d338c50",
+      "occurrence": 1,
+      "transition": "active",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T00:22:47.607651419Z",
+      "nextAt": "2026-11-23T00:22:47.607651419Z",
+      "updatedAt": "2026-11-23T00:22:47.607651419Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "9004f43ca73d202c4902c0bfdc264c50",
+      "eventId": "test",
+      "occurrence": 1,
+      "transition": "test",
+      "state": "accepted",
+      "attempts": 2,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T00:23:00.760862322Z",
+      "nextAt": "2026-11-23T00:26:17.48616939Z",
+      "updatedAt": "2026-11-23T00:25:17.501896144Z",
+      "message": "接收方HTTP已确认；未证明最终送达"
+    },
+    {
+      "id": "ccfba77fbb35b2788e00a3baf86a2f0d",
+      "eventId": "test",
+      "occurrence": 1,
+      "transition": "test",
+      "state": "pending",
+      "attempts": 2,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T00:26:55.790618317Z",
+      "nextAt": "2026-11-23T00:34:36.055114078Z",
+      "updatedAt": "2026-11-23T00:30:36.055113889Z",
+      "message": "投递失败或确认丢失；接收方可能已收到，以同一投递ID重试"
+    },
+    {
+      "id": "530290b4723580d3ebd59beb2e0143b5",
+      "eventId": "a32e364e4a984c757a24134b26b511ebb23fa578cc07198f2fe24f498d338c50",
+      "occurrence": 1,
+      "transition": "recovered",
+      "state": "accepted",
+      "attempts": 2,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T00:27:00.389992405Z",
+      "nextAt": "2026-11-23T00:33:51.256430724Z",
+      "updatedAt": "2026-11-23T00:32:51.278951215Z",
+      "message": "接收方HTTP已确认；未证明最终送达"
+    },
+    {
+      "id": "759b8e69954ce55ddb9a0aaeeac1055b",
+      "eventId": "b724637f74e378ea35ed2da2486a24c07fcea019d2724f0db350c8a66df7d881",
+      "occurrence": 1,
+      "transition": "active",
+      "state": "accepted",
+      "attempts": 2,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T00:27:00.389992405Z",
+      "nextAt": "2026-11-23T00:34:06.249632428Z",
+      "updatedAt": "2026-11-23T00:33:06.267654409Z",
+      "message": "接收方HTTP已确认；未证明最终送达"
+    },
+    {
+      "id": "8ebf459d5051da2845a62f9e365b90a8",
+      "eventId": "b724637f74e378ea35ed2da2486a24c07fcea019d2724f0db350c8a66df7d881",
+      "occurrence": 1,
+      "transition": "recovered",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T00:29:51.136408472Z",
+      "nextAt": "2026-11-23T00:29:51.136408472Z",
+      "updatedAt": "2026-11-23T00:29:51.136408472Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "973fccd5e21bbfb2f666dd66c748448a",
+      "eventId": "test",
+      "occurrence": 1,
+      "transition": "test",
+      "state": "accepted",
+      "attempts": 2,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T00:30:33.218951876Z",
+      "nextAt": "2026-11-23T00:34:21.169976193Z",
+      "updatedAt": "2026-11-23T00:33:21.189844897Z",
+      "message": "接收方HTTP已确认；未证明最终送达"
+    },
+    {
+      "id": "53ae3d391beae82932605879f6cdc2a9",
+      "eventId": "b724637f74e378ea35ed2da2486a24c07fcea019d2724f0db350c8a66df7d881",
+      "occurrence": 2,
+      "transition": "active",
+      "state": "accepted",
+      "attempts": 2,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T00:31:35.966322478Z",
+      "nextAt": "2026-11-23T00:34:36.093214217Z",
+      "updatedAt": "2026-11-23T00:33:36.120111323Z",
+      "message": "接收方HTTP已确认；未证明最终送达"
+    },
+    {
+      "id": "abfce726806d72c160bd5a32d76b4b77",
+      "eventId": "b724637f74e378ea35ed2da2486a24c07fcea019d2724f0db350c8a66df7d881",
+      "occurrence": 2,
+      "transition": "recovered",
+      "state": "pending",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T00:33:36.080011761Z",
+      "nextAt": "2026-11-23T00:33:36.080011761Z",
+      "updatedAt": "2026-11-23T00:33:36.080011761Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "abd2bd0ed42a48be4bc3f660d946335f",
+      "eventId": "b938752084020105a638ffaf69ec870f2d38988b590b50c88b207445ad0dd0b8",
+      "occurrence": 1,
+      "transition": "active",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T07:47:38.517908824Z",
+      "nextAt": "2026-11-23T07:47:38.517908824Z",
+      "updatedAt": "2026-11-23T07:47:38.517908824Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "64dfa9459cdf024e03486902f0dd0893",
+      "eventId": "cca5725527a3994bc933aafd6b35db873703da4301e49341e326a428c6c80c57",
+      "occurrence": 1,
+      "transition": "active",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T07:47:38.517908824Z",
+      "nextAt": "2026-11-23T07:47:38.517908824Z",
+      "updatedAt": "2026-11-23T07:47:38.517908824Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "4b0cebb10ebe34b293170f5423dc712b",
+      "eventId": "ac0b35f416e9f0e01dd51b4ac00c3b181d83462aa8d4f3957f047313432eb52c",
+      "occurrence": 1,
+      "transition": "active",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T07:47:38.517908824Z",
+      "nextAt": "2026-11-23T07:47:38.517908824Z",
+      "updatedAt": "2026-11-23T07:47:38.517908824Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "ada805363d2223e2a816092119c23170",
+      "eventId": "ac0b35f416e9f0e01dd51b4ac00c3b181d83462aa8d4f3957f047313432eb52c",
+      "occurrence": 1,
+      "transition": "recovered",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T08:22:46.313861326Z",
+      "nextAt": "2026-11-23T08:22:46.313861326Z",
+      "updatedAt": "2026-11-23T08:22:46.313861326Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "7238a021b4272cb475eac8e46dff32d6",
+      "eventId": "b938752084020105a638ffaf69ec870f2d38988b590b50c88b207445ad0dd0b8",
+      "occurrence": 1,
+      "transition": "recovered",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T08:22:46.313861326Z",
+      "nextAt": "2026-11-23T08:22:46.313861326Z",
+      "updatedAt": "2026-11-23T08:22:46.313861326Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "3d2d7f727070789100cb020a0326418f",
+      "eventId": "cca5725527a3994bc933aafd6b35db873703da4301e49341e326a428c6c80c57",
+      "occurrence": 1,
+      "transition": "recovered",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T08:22:46.313861326Z",
+      "nextAt": "2026-11-23T08:22:46.313861326Z",
+      "updatedAt": "2026-11-23T08:22:46.313861326Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "75617494c3369c600b70b7d8412e6ed2",
+      "eventId": "cca5725527a3994bc933aafd6b35db873703da4301e49341e326a428c6c80c57",
+      "occurrence": 2,
+      "transition": "active",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T08:26:28.097343358Z",
+      "nextAt": "2026-11-23T08:26:28.097343358Z",
+      "updatedAt": "2026-11-23T08:26:28.097343358Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "84c6d5589a389065cf077f9702ba5751",
+      "eventId": "ac0b35f416e9f0e01dd51b4ac00c3b181d83462aa8d4f3957f047313432eb52c",
+      "occurrence": 2,
+      "transition": "active",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T08:26:28.097343358Z",
+      "nextAt": "2026-11-23T08:26:28.097343358Z",
+      "updatedAt": "2026-11-23T08:26:28.097343358Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    },
+    {
+      "id": "a97c5934a369669c8e126a85fb8e8112",
+      "eventId": "b938752084020105a638ffaf69ec870f2d38988b590b50c88b207445ad0dd0b8",
+      "occurrence": 2,
+      "transition": "active",
+      "state": "disabled",
+      "attempts": 0,
+      "roundAttempts": 0,
+      "createdAt": "2026-11-23T08:26:28.097343358Z",
+      "nextAt": "2026-11-23T08:26:28.097343358Z",
+      "updatedAt": "2026-11-23T08:26:28.097343358Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    }
+  ],
+  "sampledAt": "2026-11-23T08:29:46.778981603Z",
+  "observationState": "fresh"
+}

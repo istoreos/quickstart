@@ -1,0 +1,105 @@
+{
+  "status": "passed-ordinary-boot-no-reset-replay-original-data-and-points-retained",
+  "checks": [
+    "same dedicated VM actual new ordinary boot",
+    "file written after reset survives ordinary boot byte inode links mode owner",
+    "completed reset certificate task histories points config and marker unchanged",
+    "root original task LV FS and base stable with current verified boot",
+    "actual managed root still selected without repeated reset",
+    "current source and stable original association qualified",
+    "reset result remains historical original boot and successful task",
+    "new independent volume stays unmounted; no silent config repair",
+    "entire unmounted independent filesystem unchanged across ordinary boot",
+    "both original points remain available after ordinary boot"
+  ],
+  "resetApplyCount": 0,
+  "rebootRequests": 0,
+  "bootId": "87182460-db44-4eb3-8841-f5b7cbd26902",
+  "root": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "fdc219ea3ae67ccf9126033ad875ff6c552ffcf6971ce82fcdcc5dde97c1beba",
+    "beforeBootId": "08503133-a840-437e-8802-33ba8e633524",
+    "observedBootId": "87182460-db44-4eb3-8841-f5b7cbd26902",
+    "firmwareId": "c3a7446d199b4b744c0ffd38f5a31a1dae3e1bfb9d65864d0c4f8a1605266d82",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "8bd5ca999c83a48ec84413a3",
+      "source": {
+        "key": "serial:QS-M4-RESET-ROOT",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.8bd5ca999c83a48ec84413a3",
+      "vgName": "qs_8bd5ca999c83a48ec84413a3",
+      "poolName": "apps",
+      "pvUUID": "hc5S6W-Ptjp-gLVJ-hzfl-jeTW-xOJo-0P4leA",
+      "vgUUID": "gTcQJP-fEEw-Kzjm-djPi-CrY6-coEZ-M7vMTA",
+      "poolUUID": "KSeFyC-X3UN-Ak2Q-yhYu-SV89-AlOY-mui0eQ",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "dc0973a6f270c76da0f66915",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "KRCqyf-bWY5-53aF-S52I-ElO0-BIAM-fsZwlp",
+      "poolId": "8bd5ca999c83a48ec84413a3",
+      "name": "vol_dc0973a6f270c76da0f66915",
+      "purpose": "generic",
+      "fsUUID": "88eb1a6f-2af1-443d-81c6-82d9d50d9e07",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-01T17:30:13.408696928Z"
+  },
+  "points": {
+    "sources": [
+      {
+        "owner": "system",
+        "id": "dc0973a6f270c76da0f66915",
+        "resourceId": "lv:KRCqyf-bWY5-53aF-S52I-ElO0-BIAM-fsZwlp",
+        "name": "系统沙箱",
+        "kind": "root_overlay",
+        "generation": 1,
+        "consistency": "filesystem",
+        "coverage": [
+          "当前系统沙箱根可写层"
+        ],
+        "exclusions": [
+          "基础区与外部启动控制",
+          "独立挂载的数据和应用卷",
+          "跨卷数据库一致性"
+        ],
+        "blockedActions": {
+          "cleanup": "ROOT_CLEANUP_NOT_PENDING: 当前没有已核实的待清理恢复点",
+          "clone": "ROOT_RECOVERY_CLONE_UNSUPPORTED"
+        }
+      }
+    ],
+    "points": [
+      {
+        "id": "0d66ea4fc7f273372032ab754068cb1e",
+        "sourceId": "dc0973a6f270c76da0f66915",
+        "owner": "system",
+        "name": "F4c 重置前 A",
+        "state": "available",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T17:18:21.865211213Z"
+      },
+      {
+        "id": "9a48707f24db08f19651da0a35fc6368",
+        "sourceId": "dc0973a6f270c76da0f66915",
+        "owner": "system",
+        "name": "F4c 重置前 B",
+        "state": "available",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-01T17:18:45.01469701Z"
+      }
+    ],
+    "partial": false,
+    "retention": "手动保留，按所属模块限制；不会自动删除旧恢复点。快照仍依赖原存储，不能代替独立备份。",
+    "readState": "fresh",
+    "sampledAt": "2026-12-01T17:31:16.983271458Z"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "reviewed-selected-deployed-screens-with-known-remaining-A-gap",
+  "screens": [
+    "browser/390-light-home-disk.png",
+    "browser/1440-dark-raid.png"
+  ],
+  "findings": [
+    "首页旧紧凑系统盘弹窗可读且可滚动，未格式化/删除/挂载任何资源",
+    "桌面暗色RAID真实空状态显示正确，无虚构阵列",
+    "保留引导小分区快捷入口显示仍未完全对齐后端禁用资格：后端实际format/delete均不允许，记录于boot-reserved-readonly.json，不能计作完整A通过"
+  ],
+  "scope": "实际目标部署与只读显示核对，不是全部生产功能最终验收"
+}

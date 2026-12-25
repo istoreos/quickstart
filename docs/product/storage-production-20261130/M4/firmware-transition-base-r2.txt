@@ -1,0 +1,28 @@
+d8246be1-472f-4290-bb53-a8b0f91775dc
+QS-M4-ROOT-20261130 
+{"firmwareId":"526ce3aee0b1c6cf31ae1023e4759f52775f277fc6591f87501b23b789e43723","kernel":"6.6.144","protocol":"quickstart-root-sandbox-v1"}
+/dev/sda3: UUID="aeff47af-c4e3-43a2-a78b-92f13cfe5655" LABEL="etc" VERSION="1.0" MOUNT="/overlay" TYPE="ext4"
+/dev/dm-4: UUID="27842762-2031-43fa-86d8-03c2c07672fb" VERSION="1.0" TYPE="ext4"
+34653cb337ffb6773da327f87895be389a724ce1027ebeb749cecef8a4d40c28  /overlay/upper/etc/quickstart/sandbox/root.json
+b5304e2fb6386434f492ea4867b208e1a228bd880d2795faaa4ece08dd36b001  /etc/config/fstab
+6588c5ee862598a36ab6f36a04a05adc0fe4d311da123a14e5bdc2c534966e0b  /etc/config/dockerd
+385e9f9ad76bcdec7ddfcf9462020124d101b8e763e77ac6c09bccdd78883f89  /etc/init.d/dockerd
+[   10.549522] Starting lvm2 during preinit
+[   10.748725]   Found volume group "qs_ff3e1229ecab42222047d575" using metadata type lvm2
+[   11.496512]   2 logical volume(s) in volume group "qs_ff3e1229ecab42222047d575" now active
+[   11.594856] mount_root: - mount overlayfs -
+[   11.652558] mount_root: overlay: filesystem ext4 found
+[   11.739199] e2fsck 1.47.0 (5-Feb-2023)
+[   11.973009] resize2fs 1.47.0 (5-Feb-2023)
+[   11.976283] The filesystem is already 524288 (4k) blocks long.  Nothing to do!
+[   11.976283] 
+[   12.129724] EXT4-fs (sda3): mounted filesystem aeff47af-c4e3-43a2-a78b-92f13cfe5655 r/w with ordered data mode. Quota mode: disabled.
+[   12.134071] mount_root: overlay: successfully mounted
+[   12.670925] SANDBOX_FIRMWARE_CHANGED
+[   12.673969] mount_root: managed sandbox not prepared; use base without replaying legacy extroot
+[   13.951889] Reset packages in /overlay: blkid block-mount ca-bundle cgi-io curl dnsmasq-full dropbear firewall4 jansson4 jshn kernel libblkid1 libblobmsg-json20240329 libc libcap libcurl4 libgcc1 libgmp10 libiwinfo-data libiwinfo20230701 libjson-c5 libjson-script20240329 liblua5.1.5 liblucihttp-lua liblucihttp-ucode liblucihttp0 libmbedtls21 libmnl0 libnetfilter-conntrack3 libnettle8 libnfnetlink0 libnftnl11 libnghttp2-14 libnl-tiny1 libopenssl3 libpthread librt libubox20240329 libubus-lua libubus20250102 libuci20250120 libucode20230711 libudebug libustream-mbedtls20201210 libuuid1 libuv1 libwebsockets-full libzstd lua luci-app-firewall luci-app-package-manager luci-base luci-compat luci-lib-base luci-lib-ip luci-lib-jsonc luci-lib-nixio luci-light luci-lua-runtime luci-mod-admin-full luci-mod-network luci-mod-status luci-mod-system luci-proto-ipv6 luci-proto-ppp luci-ssl luci-theme-bootstrap netifd nftables-json procd px5g-mbedtls rpcd rpcd-mod-file rpcd-mo
+[   13.951899] d-iwinfo rpcd-mod-luci rpcd-mod-rrdns rpcd-mod-ucode ttyd ubox ubus ubusd ucode ucode-mod-fs ucode-mod-html ucode-mod-lua ucode-mod-math ucode-mod-ubus ucode-mod-uci uhttpd uhttpd-mod-ubus zlib
+[   14.888971] overlayfs: null uuid detected in lower fs '/', falling back to xino=off,index=off,nfs_export=off.
+[   15.279456] FAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[   15.290335] urandom-seed: Seeding with /etc/urandom.seed
+[   15.610739] procd: - early -

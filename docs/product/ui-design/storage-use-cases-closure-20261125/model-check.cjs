@@ -1,0 +1,23 @@
+// Acceptance of prototype transitions and refusals; no real device provider.
+const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict'),Module=require('node:module');
+const root=path.resolve(__dirname,'../../../..'),esbuild=require(path.join(root,'web/node_modules/esbuild'));
+(async()=>{
+ const build=await esbuild.build({stdin:{contents:"export * from './web/src/design/storageWorkbenchPrototype';export * from './web/src/design/storageCapabilitiesPrototype';export * from './web/src/design/storageDiskIdentityPrototype';export * from './web/src/design/storageLegacyHomePrototype'",resolveDir:root,loader:'ts'},bundle:true,platform:'node',format:'cjs',write:false,logLevel:'silent'});
+ const filename=path.join(root,'web/prototype-acceptance.cjs'),module=new Module(filename);module._compile(build.outputFiles[0].text,filename);
+ const m=module.exports,checks=[],report={status:'running',checks};
+ const scene=name=>{m.setCapabilityProfile('ready');m.seedDiskIdentity(name,true)};
+ const filePlan=(size,mount)=>({purpose:'files',files:size,hosts:0,apps:0,management:'existing',managementSize:0,fileMount:mount});
+ try{
+  scene('system-spare');let d=m.workbench.drives[0],p=d.parts.find(p=>p.id==='sda3');const kept=JSON.stringify(d.parts.filter(p=>p!==d.parts[2]));assert.ok(m.resetDiskIssue(d));assert.equal(await m.quickApply(d,p,'format','/mnt/spare'),'');assert.equal(p.used,0);assert.equal(JSON.stringify(d.parts.filter(p=>p.id!=='sda3')),kept);checks.push('system siblings unchanged; system whole reset rejected');
+  scene('physical');d=m.workbench.drives.find(d=>d.id==='sda');p=d.parts[0];const uuid=p.mountConfig.uuid;m.mountPart(p.id);assert.equal(p.mount,'');assert.equal(p.mountConfig.path,'/mnt/usb');assert.ok(m.mountPathIssue('/mnt/usb',d.parts[1]));assert.equal(await m.quickApply(d,p,'mount','/mnt/changed'),'');assert.equal(p.mountConfig.uuid,uuid);assert.equal(p.used,1);assert.equal(p.mountConfig.path,'/mnt/changed');checks.push('UUID policy retained on unmount and updated on remount; reserved path protected');
+  scene('legacy');d=m.workbench.drives.find(d=>d.id==='sdb');p=d.parts[0];let before=JSON.stringify(d.parts);m.workbench.failNext=true;assert.ok(await m.quickApply(d,p,'format','/mnt/no-success'));assert.equal(JSON.stringify(d.parts),before);assert.equal(m.workbench.jobs[0].status,'失败');checks.push('simulated executor failure has no success or resource mutation');
+  scene('legacy');d=m.workbench.drives.find(d=>d.id==='sdb');before=JSON.stringify(d.parts);assert.ok(m.queueResetDisk(d,'/mnt/reset'));m.setCapabilityProfile('forbidden');await m.applyChanges();assert.equal(m.workbench.jobs[0].status,'失败');assert.equal(JSON.stringify(d.parts),before);checks.push('capability changes after planning stop disk reset');
+  scene('legacy');d=m.workbench.drives.find(d=>d.id==='sdb');before=JSON.stringify(d.parts);assert.ok(m.queueResetDisk(d,'/mnt/reset'));d.serial+='-REPLACED';await m.applyChanges();assert.equal(m.workbench.jobs[0].status,'失败');assert.equal(JSON.stringify(d.parts),before);checks.push('device replacement after planning stops reset');
+  scene('legacy');d=m.workbench.drives.find(d=>d.id==='sdc');p=d.parts[0];p.consumers=['下载服务'];assert.ok(m.resetDiskIssue(d));assert.ok(m.quickIssue(d,p,'format'));p.consumers=[];m.setCapabilityProfile('no-ext4');assert.equal(m.quickIssue(d,p,'mount'),'');assert.ok(m.quickIssue(d,p,'format'));checks.push('application dependencies block clearing; EXT4 mount independent of format tool');
+  scene('legacy');d=m.workbench.drives.find(d=>d.id==='sdb');p=d.parts[0];before=JSON.stringify(d.parts);assert.ok(m.queueSetup(p.id,filePlan(p.size,'/mnt/future')));m.setCapabilityProfile('no-ext4');await m.applyChanges();assert.equal(m.workbench.jobs[0].status,'失败');assert.equal(JSON.stringify(d.parts),before);checks.push('capability rechecked for new partition plan');
+  scene('physical');d=m.workbench.drives.find(d=>d.id==='sda');p=d.parts.find(p=>p.kind==='free');before=JSON.stringify(d.parts[0]);assert.ok(m.queueSetup(p.id,filePlan(p.size,'/mnt/space')));await m.applyChanges();assert.equal(m.workbench.jobs[0].status,'完成');assert.equal(d.parts[1].mount,'/mnt/space');assert.equal(d.parts[1].mountConfig.path,'/mnt/space');assert.equal(JSON.stringify(d.parts[0]),before);assert.match(m.workbench.jobs[0].detail,/\/mnt\/space/);checks.push('partial free range uses requested path and keeps neighboring files');
+  report.status='passed-design-only';
+ }catch(e){report.status='failed';report.failure=String(e.stack||e);throw e}
+ finally{fs.writeFileSync(path.join(__dirname,'model-check.json'),JSON.stringify(report,null,2)+'\n')}
+ console.log(JSON.stringify(report));
+})().catch(e=>{console.error(e.message);process.exitCode=1});

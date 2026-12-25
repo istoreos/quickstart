@@ -261,6 +261,15 @@ func TestServiceFormatByDevicePathUnmountsThenRemounts(t *testing.T) {
 	}
 }
 
+func TestLegacyFormatRejectsMDPartitionBeforeUnmount(t *testing.T) {
+	store := &fakeCommandStore{}
+	reader := &fakeSnapshotReader{}
+	_, err := NewService(reader, store, &fakeMountPointGenerator{}).FormatByDevicePath(context.Background(), FormatByDevicePathInput{DevicePath: "/dev/md1p1"})
+	if err == nil || reader.readAllCalls != 0 || len(store.unmountCalls)+len(store.ext4Calls) != 0 {
+		t.Fatalf("legacy format must reject MD without effects: %v %#v", err, store)
+	}
+}
+
 func TestServiceInitDiskHandlesMDAndRegularDisks(t *testing.T) {
 	skipLifecycleWaits(t)
 
@@ -272,14 +281,8 @@ func TestServiceInitDiskHandlesMDAndRegularDisks(t *testing.T) {
 	}
 	mdStore := &fakeCommandStore{}
 	mdSvc := NewService(mdReader, mdStore, &fakeMountPointGenerator{name: "data_md0"})
-	if _, err := mdSvc.InitDisk(context.Background(), InitInput{Name: "md0", Path: "/dev/md0"}); err != nil {
-		t.Fatalf("unexpected md init error: %v", err)
-	}
-	if len(mdStore.ext4Calls) != 1 || mdStore.ext4Calls[0] != "/dev/md0" {
-		t.Fatalf("expected direct ext4 on md device, got %#v", mdStore.ext4Calls)
-	}
-	if len(mdStore.makePartCalls) != 0 {
-		t.Fatalf("did not expect MakePart for md device, got %#v", mdStore.makePartCalls)
+	if _, err := mdSvc.InitDisk(context.Background(), InitInput{Name: "md0", Path: "/dev/md0"}); err == nil || len(mdStore.ext4Calls)+len(mdStore.makePartCalls)+len(mdStore.eraseCalls)+len(mdStore.unmountCalls) != 0 {
+		t.Fatalf("legacy md route must reject before any write: %v %#v", err, mdStore)
 	}
 
 	regularReader := &fakeSnapshotReader{
@@ -304,11 +307,20 @@ func TestServiceInitDiskHandlesMDAndRegularDisks(t *testing.T) {
 	if len(regularStore.makePartCalls) != 1 || regularStore.makePartCalls[0] != "/dev/sda" {
 		t.Fatalf("unexpected makepart calls: %#v", regularStore.makePartCalls)
 	}
-	if len(regularStore.unMountCalls) != 1 || regularStore.unMountCalls[0] != "/dev/sda1" {
-		t.Fatalf("expected device unmount before child format, got %#v", regularStore.unMountCalls)
+	if len(regularStore.unMountCalls) != 0 {
+		t.Fatalf("unmounted new partition must not be unmounted again, got %#v", regularStore.unMountCalls)
 	}
 	if disk == nil || len(disk.Childrens) != 1 || disk.Childrens[0].MountPoint != "/mnt/data_sda1" {
 		t.Fatalf("unexpected initialized disk result: %#v", disk)
+	}
+}
+
+func TestInitRestRejectsLegacyMDRouteBeforeWrites(t *testing.T) {
+	reader := &fakeSnapshotReader{readDiskIncludeFreeResults: []*DiskSnapshot{{Name: "md1", Path: "/dev/md1", Partitions: []PartitionSnapshot{{Name: "free", Filesystem: "Free Space"}}}}}
+	store := &fakeCommandStore{}
+	_, err := NewService(reader, store, &fakeMountPointGenerator{}).InitDiskRest(context.Background(), InitRestInput{Name: "md1", Path: "/dev/md1"})
+	if err == nil || len(store.makePartRangeCalls)+len(store.fixGPTTableCalls)+len(store.ext4Calls) != 0 {
+		t.Fatalf("legacy rest route must reject md before any write: %v %#v", err, store)
 	}
 }
 
@@ -362,8 +374,8 @@ func TestServiceInitDiskRestHandlesFreeSpaceAndGPT(t *testing.T) {
 	if len(store.ext4Calls) != 1 || store.ext4Calls[0] != "/dev/sda2" {
 		t.Fatalf("expected ext4 on new child partition, got %#v", store.ext4Calls)
 	}
-	if len(store.unMountCalls) != 1 || store.unMountCalls[0] != "/dev/sda2" {
-		t.Fatalf("expected direct unmount before remounting child, got %#v", store.unMountCalls)
+	if len(store.unMountCalls) != 0 {
+		t.Fatalf("new unmounted child must not be unmounted again, got %#v", store.unMountCalls)
 	}
 	if disk == nil || len(disk.Childrens) != 2 || disk.Childrens[1].MountPoint != "/mnt/existing" {
 		t.Fatalf("unexpected init-rest result: %#v", disk)

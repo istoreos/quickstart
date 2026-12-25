@@ -1,0 +1,59 @@
+{
+  "status": "failed",
+  "checks": [],
+  "screens": [],
+  "errors": [],
+  "mutations": [],
+  "before": {
+    "state": "failed",
+    "association": {
+      "name": "vol_e46b46405cae59e91dcc8aae",
+      "bytes": "4294967296",
+      "resourceId": "lv:Bu6cgW-hw9e-XfEz-kiV8-3awg-lN1K-Vfkoa7",
+      "volumeId": "e46b46405cae59e91dcc8aae",
+      "taskId": "21f119210da5fbfa435a89443619bd8ab0a9594285a705ab92fd93b9e29f215a",
+      "taskState": "failed",
+      "phase": "initializing",
+      "reason": "执行失败；已完成步骤不会自动回滚"
+    },
+    "readState": "fresh",
+    "bootId": "0a8a263a-ac7d-4353-825c-d0e5892698d5",
+    "sampledAt": "2026-11-30T11:51:48.998996927Z",
+    "current": {
+      "name": "sda3",
+      "path": "/dev/sda3",
+      "identityReliable": false,
+      "kind": "base",
+      "root": {
+        "upper": "/overlay/upper",
+        "work": "/overlay/work",
+        "lower": "/",
+        "mountPoint": "/overlay",
+        "device": "8:3",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+      "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+      "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "lvUuid": "",
+      "vgUuid": "",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": "2147483648",
+        "usedBytes": "262176768",
+        "availableBytes": "1757224960",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-30T11:51:48.998996927Z"
+      }
+    },
+    "candidates": [],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+    "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'initializing'\n- 'boot-failed'\n\n    at checkCurrent (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-readonly-live.cjs:33:11)\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-sandbox-readonly-live.cjs:50:35"
+}

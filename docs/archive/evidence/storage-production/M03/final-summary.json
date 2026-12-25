@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "sourceCommit": "e9e70ae",
+  "optimizationRounds": 2,
+  "backendPackages": 29,
+  "backendPassTestResults": 1374,
+  "webPassed": 215,
+  "webSkipped": 1,
+  "race": "passed storage/server after shared guard changes",
+  "typecheck": "passed initial; no TypeScript changes after initial acceptance checks",
+  "productionBuild": "passed initial; existing Sass deprecation warnings",
+  "reviews": {
+    "Standards": "passed final limited review",
+    "Spec": "passed final limited review",
+    "evidence": "review-final.md"
+  },
+  "acceptance": {
+    "M03-01": [
+      "initial/vm-preserve.json",
+      "optimization-2/live-browser/review.json"
+    ],
+    "M03-02": [
+      "initial/vm-reboot.json",
+      "initial/boot-before.txt",
+      "initial/boot-attachment-after.txt",
+      "optimization-2/vm-scope-final-check.json"
+    ],
+    "M03-03": [
+      "optimization-2/vm-range-512-bound.json",
+      "optimization-2/vm-range-4096-bound.json",
+      "optimization-2/vm-scope-final-check.json",
+      "EXT4 geometry/GPT/MBR eligibility/naming/boundary tests"
+    ],
+    "M03-04": [
+      "initial/vm-fault-mkfs.json",
+      "initial/vm-fault-mount.json",
+      "optimization-1/vm-fd-pin-current.json",
+      "optimization-1/ui-browser/review.json",
+      "execution cancellation/idempotency tests"
+    ],
+    "M03-05": [
+      "production StorageResourceActions real LinkEase/Samba/iStore links confirmed against target VM LuCI controller/menu",
+      "missing component capability fallback and copyable mount path"
+    ]
+  },
+  "scope": "root@192.168.30.7 VM, only explicitly created and enrolled image-backed devices for destructive tests; actual VM OS/storage services not replaced",
+  "limits": [
+    "physical hardware tests deferred by user",
+    "system-protection flags in range experiments simulated only on task-owned mounted replica",
+    "LVM/thin/LightHost absence simulated only in identified capability rows; EXT4 commands real",
+    "MBR table edits/overlapping extended partitions not enabled; qualified existing primary EXT4 preserve-mount only",
+    "label-bound mount sources remain protected until explicit unique-UUID configuration; no silent conversion",
+    "new >=16TiB filesystems not qualified"
+  ],
+  "homePrototypeBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "upstreamWorktree": "clean"
+}

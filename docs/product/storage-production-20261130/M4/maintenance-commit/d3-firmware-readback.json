@@ -1,0 +1,74 @@
+{
+  "status": "passed-offline-v5-commit-artifact-only",
+  "checks": [
+    "reviewed source and exact ROM partition preserved",
+    "all seven immutable dependencies read back",
+    "console node retained",
+    "initial generation provisioned only in new clean EXT4 copy",
+    "existing authority cannot be relabelled",
+    "actual disk base partition matches seeded copy",
+    "GPT and all bytes outside ROM/base unchanged",
+    "source unchanged"
+  ],
+  "firmwareId": "dcbfae8cf4d988d5d24cd0ff0f41a166b12485e62147cd7877246c2d42f97ee0",
+  "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+  "initialGeneration": {
+    "version": 1,
+    "kind": "initial",
+    "firmwareId": "dcbfae8cf4d988d5d24cd0ff0f41a166b12485e62147cd7877246c2d42f97ee0",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "taskId": "dcbfae8cf4d988d5d24cd0ff0f41a166b12485e62147cd7877246c2d42f97ee0"
+  },
+  "manifest": {
+    "files": {
+      "/lib/preinit/80_lvm2": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240",
+      "/sbin/dmsetup": "6d727a658c2efa7f4e45fd94faed70f326d19e63d1178df1b3a0c7708a47b2fd",
+      "/sbin/lvm": "328d05e41d77c91cab41ffb52cd20642174b09d39eb24a025c375d40a54b3d67",
+      "/usr/bin/lsblk": "7bb631e26617c2686b8a47e9d776b0e900414ff1e58c4dd9b89f7b06cf91343b",
+      "/usr/libexec/quickstart-storage-guard": "ac408f906505c177b44714cdb259774363f9ea63de86d017fc4e55e95e065c89",
+      "/usr/sbin/mount_root": "e8726bb73216f61482bf0ea51aa0225d84a39c97c6cf23c7ac86c993349994aa",
+      "/usr/sbin/thin_check": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e"
+    },
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1",
+    "version": 5
+  },
+  "composeBeforeProvision": {
+    "kind": "owned-offline-firmware-artifact",
+    "bytes": 2554331136,
+    "sourceSHA256": "485eedb3e9dd47b29a4cccc9b323856028ebe3e041d352c1badf81c6911992c7",
+    "basePayloadSHA256": "cef43ad78b9aba773803ebbbabe257957837bbc9c2039fb8659cec843bc625e5",
+    "romSHA256": "2979376b27d25c14455150d263d83afe9e8d30247a7846e2842cef112387bc09",
+    "bootPayloadSHA256": {
+      "1": "ca5cb46a1038227087b8f177855dffddccc0e68d3c6057b9186528ff0682f499",
+      "128": "94f8ab68a0cb31eed95d1a3b75428de3f3ba6437ebb4bd78dbcd7a38ffb8bac0"
+    },
+    "outsideROMUnchanged": true,
+    "sourcePreserved": true,
+    "coldBootVerified": false
+  },
+  "outsideROMAndBaseUnchanged": true,
+  "basePayloadSHA256": "6c2a1d8f6c6f98b33db6ada5020f2104efd95783791f4c7df706b9a18d8dc25d",
+  "baseArtifactSHA256": "91d6c54da5f5ff6870478074012242ba43c3211b2548250e679559912c4a5d2f",
+  "romSHA256": "2979376b27d25c14455150d263d83afe9e8d30247a7846e2842cef112387bc09",
+  "romBytes": 267681792,
+  "coldBootVerified": false,
+  "commitVerified": false,
+  "cleanBasePreparation": {
+    "status": "passed-isolated-v6-normal-journal-replay-and-full-unmount",
+    "kernel": "6.6.144",
+    "sourceImageUnchanged": true,
+    "sourcePartUnchanged": true,
+    "originalSourceSHA256": "485eedb3e9dd47b29a4cccc9b323856028ebe3e041d352c1badf81c6911992c7",
+    "cleanBaseSHA256": "f6fb8bb802535f4f8dea5d5acb02728e7499029805aef1fd7562ab87e8d6239b",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "registryOriginalBytesPreserved": true,
+    "registrySHA256": "dd3f778af9f27bf3124a597632642a2ec428c73e14f9ab9aa65cffbf00be0e8b",
+    "readonlyFsckExit": 0,
+    "rootAssociationAbsent": true,
+    "rootEnableCount": 0,
+    "formatCount": 0,
+    "fsckWriteCount": 0,
+    "productionColdBootVerified": false
+  }
+}

@@ -15,7 +15,11 @@ import (
 	"time"
 
 	"github.com/istoreos/quickstart/backend/dhns"
+	"github.com/istoreos/quickstart/backend/internal/storageguard"
 	"github.com/istoreos/quickstart/backend/models"
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
+	"github.com/istoreos/quickstart/backend/modules/storage/loopdisk"
+	"github.com/istoreos/quickstart/backend/modules/storage/lvm"
 	"github.com/istoreos/quickstart/backend/server"
 	"github.com/istoreos/quickstart/backend/service"
 	"github.com/urfave/cli/v2"
@@ -28,6 +32,13 @@ var (
 
 func startMain(httpAddr, unixAddr string) error {
 	l.Debugln("start HTTP socket at", httpAddr, "internal socket at", unixAddr)
+	recovery, cancelRecovery := context.WithTimeout(context.Background(), 2*time.Minute)
+	if err := hotplug.RecoverMask(recovery); err != nil {
+		cancelRecovery()
+		return fmt.Errorf("hotplug mask startup recovery: %w", err)
+	}
+	cancelRecovery()
+	service.WarmManufData()
 
 	lis, err := listenUnix(httpAddr)
 	if err != nil {
@@ -45,11 +56,47 @@ func startMain(httpAddr, unixAddr string) error {
 		}
 		defer local.Close()
 	}
+	startupContext, stopStartup := context.WithCancel(context.Background())
+	defer stopStartup()
+	if err := lvm.MigrateVolumeBootSupport(); err != nil {
+		l.Warnln("volume boot script migration pending:", err)
+	}
+	go func() {
+		if err := storageguard.ReconcileOwnedVGLists(startupContext); err != nil && startupContext.Err() == nil {
+			l.Warnln("volume hotplug ownership projection pending:", err)
+		}
+	}()
 
 	serviceBackend := service.NewServiceBackend()
+	httpRouter := server.RouterInit(serviceBackend)
 	policyContext, stopPolicies := context.WithCancel(context.Background())
 	defer stopPolicies()
+	go func() {
+		ctx, cancel := context.WithTimeout(policyContext, 90*time.Second)
+		defer cancel()
+		if err := loopdisk.RestoreDefault(ctx); err != nil {
+			l.Warnln("file image restoration pending:", err)
+		}
+	}()
 	serviceBackend.StartLANPolicyReconciliation(policyContext)
+	if serviceBackend.StorageMaintenance != nil {
+		go serviceBackend.RunStorageMaintenance(policyContext)
+	}
+	if serviceBackend.StorageAttention != nil {
+		go serviceBackend.StorageAttention.Run(policyContext)
+	}
+	if serviceBackend.StorageBackups != nil {
+		go serviceBackend.StorageBackups.Run(policyContext)
+	}
+	if serviceBackend.StorageSandbox != nil {
+		go serviceBackend.StorageSandbox.Run(policyContext, func(err error) {
+			// procd captures stderr; the facility logger writes to stdout.
+			log.Println("root sandbox reconciliation pending:", err)
+		})
+	}
+	if serviceBackend.StorageRootPoints != nil {
+		go serviceBackend.StorageRootPoints.Run(policyContext, func(err error) { log.Println("root point reconciliation pending:", err) })
+	}
 
 	serveErr := make(chan error, 2)
 	if local != nil {
@@ -64,7 +111,7 @@ func startMain(httpAddr, unixAddr string) error {
 	}
 
 	s := http.Server{
-		Handler:           server.RouterInit(serviceBackend),
+		Handler:           httpRouter,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       30 * time.Second,
 		IdleTimeout:       30 * time.Second,
@@ -77,13 +124,30 @@ func startMain(httpAddr, unixAddr string) error {
 }
 
 func main() {
+	if len(os.Args) >= 2 && os.Args[1] == "hotplug-mask-watch" {
+		os.Exit(hotplug.RunMaskWatcher())
+	}
+	if len(os.Args) >= 2 && os.Args[1] == "storage-internal" {
+		os.Exit(storageguard.Run(os.Args[2:]))
+	}
 	cliApp := &cli.App{
 		Name:  "quickstart",
 		Usage: "quickstart for iStoreOS.",
 		Action: func(c *cli.Context) error {
+			if c.Args().Len() != 0 {
+				return cli.Exit("unsupported quickstart command: "+c.Args().First(), 2)
+			}
 			return mainPrompt()
 		},
 		Commands: []*cli.Command{
+			{Name: "loop-restore", Usage: "Restore explicitly enrolled file disks without replaying tasks", Action: func(c *cli.Context) error {
+				ctx, cancel := context.WithTimeout(c.Context, 90*time.Second)
+				defer cancel()
+				if err := loopdisk.RestoreDefault(ctx); err != nil {
+					return cli.Exit(err.Error(), 1)
+				}
+				return nil
+			}},
 			{
 				Name:  "version",
 				Usage: "Show the current version",

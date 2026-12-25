@@ -1,0 +1,78 @@
+{
+  "status": "passed-native-legacy-RAID-read-and-ticket-refusal-only",
+  "bootId": "f3429b87-f81b-4f98-92fa-38b52981b6de",
+  "storageApplyCount": 0,
+  "cases": [
+    {
+      "action": "list",
+      "http": 200,
+      "success": 0,
+      "successFieldPresent": false,
+      "error": "",
+      "coverage": "read-success"
+    },
+    {
+      "action": "create/list",
+      "http": 200,
+      "success": 0,
+      "successFieldPresent": false,
+      "error": "",
+      "coverage": "read-success"
+    },
+    {
+      "action": "create",
+      "http": 200,
+      "success": -1000,
+      "successFieldPresent": true,
+      "error": "CONFIRMATION_EXPIRED: 请重新核对操作",
+      "coverage": "expired-ticket-transport-refusal"
+    },
+    {
+      "action": "add",
+      "http": 200,
+      "success": -1000,
+      "successFieldPresent": true,
+      "error": "CONFIRMATION_EXPIRED: 请重新核对操作",
+      "coverage": "expired-ticket-transport-refusal"
+    },
+    {
+      "action": "remove",
+      "http": 200,
+      "success": -1000,
+      "successFieldPresent": true,
+      "error": "CONFIRMATION_EXPIRED: 请重新核对操作",
+      "coverage": "expired-ticket-transport-refusal"
+    },
+    {
+      "action": "recover",
+      "http": 200,
+      "success": -1000,
+      "successFieldPresent": true,
+      "error": "CONFIRMATION_EXPIRED: 请重新核对操作",
+      "coverage": "expired-ticket-transport-refusal"
+    },
+    {
+      "action": "delete",
+      "http": 200,
+      "success": -1000,
+      "successFieldPresent": true,
+      "error": "CONFIRMATION_EXPIRED: 请重新核对操作",
+      "coverage": "expired-ticket-transport-refusal"
+    },
+    {
+      "action": "autofix",
+      "http": 200,
+      "success": -1000,
+      "successFieldPresent": true,
+      "error": "CONFIRMATION_EXPIRED: 请重新核对操作",
+      "coverage": "expired-ticket-transport-refusal"
+    }
+  ],
+  "checks": [
+    "two original read APIs and all six write ticket transports",
+    "original task/configuration bytes, MD status, UUIDs, mount table and boot unchanged"
+  ],
+  "unverified": [
+    "no array exists on this reset VM; positive RAID lifecycle is not verified here"
+  ]
+}

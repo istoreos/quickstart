@@ -1,0 +1,235 @@
+{
+  "status": "passed-production-released-ext4-ordinary-mount-ui",
+  "checks": [
+    "released exact original LV becomes ordinary existing EXT4; manual mnt path and auto-mount without initialization",
+    "signed ordinary mount review binds existing FS UUID and target path; final confirmation still wrote nothing",
+    "one ordinary mount apply succeeds and actual mounted result is shown; same boot and no sandbox mutation"
+  ],
+  "screens": [
+    "phone-light-existing-ext4-mount-form.png",
+    "phone-light-existing-ext4-signed-mount-review.png",
+    "phone-light-original-ext4-mounted-result.png"
+  ],
+  "errors": [],
+  "storagePosts": [
+    "/cgi-bin/luci/istore/storage/v1/lvm/plans/",
+    "/cgi-bin/luci/istore/storage/v1/layout/apply/"
+  ],
+  "applyCount": 1,
+  "root": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "096b09f9b3ea8e626f44a6b4e6dfc34f25bf2c7d6e4f15c0cf4b0f3014311747",
+    "beforeBootId": "43beb80f-bd23-4fb2-b0a1-3f3fa5ac7188",
+    "observedBootId": "5817b4e0-7a6b-4206-b4d0-234b8b1a3c91",
+    "firmwareId": "6e3bbe80776f3b197fbc566a3fa5255fe5c76cdc3a345a4d0530e8a160fae39f",
+    "baseUuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+    "pool": {
+      "id": "7db8e8d0cbd29e79f0a15ce9",
+      "source": {
+        "key": "serial:QS-M4-MAINT-ROOT",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.7db8e8d0cbd29e79f0a15ce9",
+      "vgName": "qs_7db8e8d0cbd29e79f0a15ce9",
+      "poolName": "apps",
+      "pvUUID": "nKxBQ6-OgQm-NuW9-xYIP-M0tc-8kpF-juZske",
+      "vgUUID": "zxF2Tq-Zv0N-MtSt-ok7f-KPxv-zJJS-1Rzibk",
+      "poolUUID": "qvt2vt-2lFk-boUv-0SCe-n6Bh-pUmb-NBCBgu",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "164f38acc263da38c769e97b",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "CmDjB1-9h6D-439C-hJSJ-X3CZ-t374-XR7oMi",
+      "poolId": "7db8e8d0cbd29e79f0a15ce9",
+      "name": "vol_164f38acc263da38c769e97b",
+      "purpose": "generic",
+      "fsUUID": "40407275-326d-484e-b646-161b6716ac48",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-01T13:10:58.907214391Z"
+  },
+  "mountPoint": "/mnt/f4b-released-root",
+  "beforeBootId": "5afe1e1f-3b98-4353-920c-60497656e74d",
+  "releaseTaskId": "a4800d62f52a44c24653134da667e51f2140102b388b3b898922587dec21f6ea",
+  "dataEvidence": "docs/product/storage-production-20261130/M4/maintenance-release/release-base-baseline-r2/baseline.json",
+  "registryBefore": {
+    "version": 1,
+    "pools": [
+      {
+        "id": "e4d890138f651e00cbb57aa1",
+        "source": {
+          "key": "test-image:7a4d6e364a76eb54cf8c674ad4b00858",
+          "bytes": "1073741824",
+          "sector": "512"
+        },
+        "tag": "quickstart.e4d890138f651e00cbb57aa1",
+        "vgName": "qs_e4d890138f651e00cbb57aa1",
+        "poolName": "apps",
+        "pvUUID": "N81xKy-8usm-PKMa-JOnE-gayq-DfX1-4QFyD8",
+        "vgUUID": "wDcUFc-iUBV-Q67S-XfhD-qfxZ-4P3U-WTeasn",
+        "poolUUID": "2Vz1Mj-mP12-ChLH-1UZV-UwKQ-IJke-FTbtaF",
+        "state": "ready"
+      },
+      {
+        "id": "7db8e8d0cbd29e79f0a15ce9",
+        "source": {
+          "key": "serial:QS-M4-MAINT-ROOT",
+          "bytes": "8589934592",
+          "sector": "512"
+        },
+        "tag": "quickstart.7db8e8d0cbd29e79f0a15ce9",
+        "vgName": "qs_7db8e8d0cbd29e79f0a15ce9",
+        "poolName": "apps",
+        "pvUUID": "nKxBQ6-OgQm-NuW9-xYIP-M0tc-8kpF-juZske",
+        "vgUUID": "zxF2Tq-Zv0N-MtSt-ok7f-KPxv-zJJS-1Rzibk",
+        "poolUUID": "qvt2vt-2lFk-boUv-0SCe-n6Bh-pUmb-NBCBgu",
+        "state": "ready"
+      }
+    ],
+    "volumes": [
+      {
+        "id": "a3bdbf0003a4b06db834f15d",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "1BulNd-1Y18-yYxJ-zKCU-wP16-NQAM-TCg0uh",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_a3bdbf0003a4b06db834f15d",
+        "purpose": "generic",
+        "fsUUID": "2152b4e1-1d77-450b-8d9c-caf57dca2f71",
+        "initialization": "format"
+      },
+      {
+        "id": "63b3a58fb0f3573d3b8cd62d",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "GKdyxY-4fDS-1Ui0-Ky0v-IhLo-jJdR-ArUaSy",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_63b3a58fb0f3573d3b8cd62d",
+        "purpose": "generic",
+        "fsUUID": "9d7783cf-8aaf-4b16-9fd8-0d93a930ff5d",
+        "initialization": "format"
+      },
+      {
+        "id": "7c81f9b1f7975a241827019a",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "jXK4pU-ZU9x-zDzH-6Fg6-EW16-8eQf-xWNpXc",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_7c81f9b1f7975a241827019a",
+        "purpose": "generic",
+        "fsUUID": "bfb33ca1-b37c-4f29-8284-0cdfb8fe05ec",
+        "initialization": "mount",
+        "mountPoint": "/mnt/m2-generic-4e272682d10fe112-manual"
+      },
+      {
+        "id": "bb4fac85a0196c6b2e2f943c",
+        "state": "ready",
+        "reservationBytes": "67108864",
+        "uuid": "JFL9jm-0Dq4-0MC5-fbi1-0IQk-ZSyJ-VNSMIs",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_bb4fac85a0196c6b2e2f943c",
+        "purpose": "generic",
+        "fsUUID": "b123e071-32fb-4a37-a8f7-52fc9592731e",
+        "initialization": "mount",
+        "mountPoint": "/mnt/volume-bb4fac85a0196c6b2e2f943c",
+        "autoMount": true
+      },
+      {
+        "id": "07b9189ed1abf9128c0fb390",
+        "state": "ready",
+        "reservationBytes": "536870912",
+        "uuid": "pbdXFY-t2DK-RlXk-sX06-XJwk-EeEF-7M7iZ7",
+        "poolId": "e4d890138f651e00cbb57aa1",
+        "name": "vol_07b9189ed1abf9128c0fb390",
+        "purpose": "generic",
+        "fsUUID": "f1d085ff-21fc-4ff5-b695-3883315d9edc",
+        "initialization": "mount",
+        "mountPoint": "/mnt/volume-07b9189ed1abf9128c0fb390",
+        "autoMount": true
+      },
+      {
+        "id": "164f38acc263da38c769e97b",
+        "state": "ready",
+        "reservationBytes": "4294967296",
+        "uuid": "CmDjB1-9h6D-439C-hJSJ-X3CZ-t374-XR7oMi",
+        "poolId": "7db8e8d0cbd29e79f0a15ce9",
+        "name": "vol_164f38acc263da38c769e97b",
+        "purpose": "generic",
+        "fsUUID": "40407275-326d-484e-b646-161b6716ac48",
+        "initialization": "raw"
+      },
+      {
+        "id": "581491197f1c5462bfe30515",
+        "state": "ready",
+        "reservationBytes": "134217728",
+        "uuid": "GsJI18-LQDC-1CrT-X3Yd-2lx9-8zrl-JmqUqg",
+        "poolId": "7db8e8d0cbd29e79f0a15ce9",
+        "name": "vol_581491197f1c5462bfe30515",
+        "purpose": "generic",
+        "fsUUID": "4ae91d58-bd52-4b87-ba3b-2e22ebfd4ebb",
+        "initialization": "mount",
+        "mountPoint": "/mnt/f4a-independent",
+        "autoMount": true
+      }
+    ]
+  },
+  "fstabBeforeSHA256": "0e2422a4afb5b334b2d9563d9c883b60d29caf7be644b14158a03a4e6167dd23",
+  "protectedProofCommand": "sha256sum /overlay/upper/etc/quickstart/storage/root-maintenance.json /overlay/upper/etc/quickstart/storage/root-points.json /overlay/upper/etc/quickstart/storage/tasks/096b09f9b3ea8e626f44a6b4e6dfc34f25bf2c7d6e4f15c0cf4b0f3014311747.json /overlay/upper/etc/quickstart/storage/tasks/a4800d62f52a44c24653134da667e51f2140102b388b3b898922587dec21f6ea.json /root/qs-f4a-root-data /mnt/f4a-independent/f4a-peer /rom/usr/share/quickstart/root-sandbox.json /rom/usr/libexec/quickstart-storage-guard",
+  "protectedProofBefore": "cf228b92984e02afe38826691dbbb8fe90a31ab183f358600c26f943dbe83fc6  /overlay/upper/etc/quickstart/storage/root-maintenance.json\n0223eb8b8b05d9e9cd6b264bcb1f36523ce0a4b5537c70f0cfff1be321709153  /overlay/upper/etc/quickstart/storage/root-points.json\nf57a683710807b5028f13bc4a958fe0e232e7bf92ba04fa8f6570c5a8c2e14ce  /overlay/upper/etc/quickstart/storage/tasks/096b09f9b3ea8e626f44a6b4e6dfc34f25bf2c7d6e4f15c0cf4b0f3014311747.json\n8fa980c73d4284c6606cc3358806df137418935d979b73c04f1a4dbc7ff8ae8e  /overlay/upper/etc/quickstart/storage/tasks/a4800d62f52a44c24653134da667e51f2140102b388b3b898922587dec21f6ea.json\n6553dfed6a720fbb6dd01328cdf10dbf4866a3a172c286f4bc9b03ec413640c5  /root/qs-f4a-root-data\ne4fc3f2744fda4d944e9b76572e55017c14e2c4fe58418f759afc171ac2008d0  /mnt/f4a-independent/f4a-peer\n2266f2915d9b2522ecdbfc6fcc54bebecf687665ae7a716cac7689803a2a48e7  /rom/usr/share/quickstart/root-sandbox.json\n526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa  /rom/usr/libexec/quickstart-storage-guard\n",
+  "preflightResponses": [
+    {
+      "httpStatus": 200,
+      "success": 0
+    }
+  ],
+  "volumeSummary": {
+    "id": "164f38acc263da38c769e97b",
+    "name": "F4a 系统沙箱",
+    "initialization": "mount",
+    "mountPoint": "/mnt/f4b-released-root",
+    "autoMount": true,
+    "bytes": "4294967296",
+    "filesystemReady": true,
+    "fsUUID": "40407275-326d-484e-b646-161b6716ac48"
+  },
+  "key": "7486e01aa450203226422fc4bc3e579a",
+  "expectedTaskId": "626cddbf00210e7b5fd1cee1512752398a2071213d00ebd3dd9e3d5fb39a79c3",
+  "task": {
+    "id": "626cddbf00210e7b5fd1cee1512752398a2071213d00ebd3dd9e3d5fb39a79c3",
+    "state": "succeeded",
+    "steps": [
+      {
+        "name": "系统卷操作：mount-system-volume",
+        "state": "succeeded"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "挂载已核实的EXT4文件系统",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "持久保存卷归属与容量预留",
+        "state": "succeeded"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+// Explicit read-only zero-active fixture; does not resolve any real VM reminders.
+const {chromium}=require('/config/playwright-runner/node_modules/playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict');
+(async()=>{const out=process.env.STORAGE_A_IMPLEMENTATION_OUT;assert.ok(out);fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({executablePath:'/config/.cache/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox']});try{
+ const p=await b.newPage();await p.goto('http://127.0.0.1:5180/storage?review=implementation&presentation=1');await p.getByRole('button',{name:'需要关注：3 项',exact:true}).waitFor();
+ await p.evaluate(()=>{const original=window.fetch;window.fetch=async(url,init)=>{const response=await original(url,init);if(String(url).endsWith('/storage/v1/attention/')){const body=await response.json();body.result.events.forEach(e=>e.active=false);return new Response(JSON.stringify(body),{status:200,headers:{'Content-Type':'application/json'}})}return response}});
+ await p.getByRole('button',{name:'需要关注：3 项',exact:true}).click();await p.getByRole('button',{name:'刷新提醒',exact:true}).click();await p.locator('[data-storage-attention-summary][aria-label="需要关注：0 项"]').waitFor();await p.getByText('暂无待处理提醒；设备健康仍以各项实际检测为准。',{exact:true}).waitFor();assert.equal(await p.getByRole('button',{name:'通知设置',exact:true}).count(),0);await p.screenshot({path:out+'/attention-zero.png'});await p.keyboard.press('Escape');
+ await p.locator('.storage-page-more>summary').click();await p.getByRole('button',{name:'存储提醒',exact:true}).click();await p.getByRole('button',{name:'历史（10）',exact:true}).waitFor();
+ fs.writeFileSync(out+'/attention-zero.json',JSON.stringify({status:'passed',scope:'explicit browser GET response fixture, all ten records inactive; real VM unchanged',checks:['zero active summary and empty state do not claim verified health','all ten inactive records remain reachable through More/history']},null,2)+'\n');console.log('zero-active attention fixture passed');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

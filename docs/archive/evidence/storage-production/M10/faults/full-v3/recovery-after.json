@@ -1,0 +1,182 @@
+{
+  "sources": [
+    {
+      "owner": "lighthost",
+      "id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+      "name": "QuickStart M07 local sample",
+      "kind": "system_container",
+      "generation": 1,
+      "consistency": "stopped",
+      "coverage": [
+        "所属模块的主机根卷及配置；具体以恢复点 scope 为准"
+      ],
+      "exclusions": [
+        "外部 bind mount、单独挂载的自定义卷、外部数据库、未纳入根卷的设备数据"
+      ]
+    },
+    {
+      "owner": "system",
+      "id": "c1d2c883530ce96b400eecba",
+      "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+      "name": "vol_c1d2c883530ce96b400eecba",
+      "kind": "system_ext4",
+      "generation": 1,
+      "consistency": "offline",
+      "coverage": [
+        "所选系统应用卷内的全部 EXT4 数据"
+      ],
+      "exclusions": [
+        "其他卷、外部 bind mount 和跨卷数据库一致性"
+      ],
+      "blockedActions": {
+        "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+      }
+    }
+  ],
+  "points": [
+    {
+      "id": "01a20735-c6d8-79d1-a063-df3e84b38c82",
+      "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "owner": "lighthost",
+      "name": "QuickStart M10 API lifecycle qualification-1",
+      "state": "error",
+      "consistency": "stopped",
+      "scope": "legacy_root_config",
+      "createdAt": "2026-11-23T07:01:34.552932944Z"
+    },
+    {
+      "id": "01a20731-33b1-7900-bc3a-2f724c8c9abb",
+      "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "owner": "lighthost",
+      "name": "QuickStart M10 API lifecycle diag-baseline",
+      "state": "available",
+      "consistency": "stopped",
+      "scope": "legacy_root_config",
+      "createdAt": "2026-11-23T06:56:34.737693115Z"
+    },
+    {
+      "id": "01a20721-2865-7031-8e9b-513a3275d693",
+      "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "owner": "lighthost",
+      "name": "QuickStart M10 API lifecycle v4",
+      "state": "available",
+      "consistency": "stopped",
+      "scope": "legacy_root_config",
+      "createdAt": "2026-11-23T06:39:03.269104374Z"
+    },
+    {
+      "id": "01a2071d-da54-7585-9072-a8ffd6ac4d00",
+      "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "owner": "lighthost",
+      "name": "QuickStart M10 API lifecycle v3",
+      "state": "available",
+      "consistency": "stopped",
+      "scope": "legacy_root_config",
+      "createdAt": "2026-11-23T06:35:26.676282739Z"
+    },
+    {
+      "id": "01a2071c-5932-78b7-b561-0031057c33a5",
+      "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "owner": "lighthost",
+      "name": "QuickStart M10 API lifecycle v2",
+      "state": "available",
+      "consistency": "stopped",
+      "scope": "legacy_root_config",
+      "createdAt": "2026-11-23T06:33:48.08275657Z"
+    },
+    {
+      "id": "01a20715-68e4-76dc-b443-50949382092c",
+      "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "owner": "lighthost",
+      "name": "QuickStart M10 API lifecycle",
+      "state": "available",
+      "consistency": "stopped",
+      "scope": "legacy_root_config",
+      "createdAt": "2026-11-23T06:26:13.348587713Z"
+    },
+    {
+      "id": "01a2060e-a293-7e90-9c0a-e72458d9ace2",
+      "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "owner": "lighthost",
+      "name": "QuickStart M10 3d0a owner snapshot",
+      "state": "available",
+      "consistency": "stopped",
+      "scope": "legacy_root_config",
+      "createdAt": "2026-11-23T01:39:12.147486639Z"
+    },
+    {
+      "id": "01a20601-12e6-7808-8c08-95c90fed2dfa",
+      "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+      "owner": "lighthost",
+      "name": "QuickStart M10 3d0a owner snapshot",
+      "state": "error",
+      "consistency": "stopped",
+      "scope": "legacy_root_config",
+      "createdAt": "2026-11-23T01:24:23.39865256Z"
+    },
+    {
+      "id": "8febb5ecbc407ae4faec8c230d494e42",
+      "sourceId": "c1d2c883530ce96b400eecba",
+      "owner": "system",
+      "name": "QuickStart M10 3d0a system point",
+      "state": "used",
+      "consistency": "offline",
+      "scope": "offline_ext4",
+      "createdAt": "2026-11-23T02:47:50.839661985Z"
+    },
+    {
+      "id": "553101a4b3cae0a6ec83ac2d307506cf",
+      "sourceId": "c1d2c883530ce96b400eecba",
+      "owner": "system",
+      "name": "QuickStart M10 3d0a deletion sample",
+      "state": "deleted",
+      "consistency": "offline",
+      "scope": "offline_ext4",
+      "createdAt": "2026-11-23T05:17:00.657901343Z"
+    },
+    {
+      "id": "25fd17d8dfd81e7101eca408c5722ec2",
+      "sourceId": "c1d2c883530ce96b400eecba",
+      "owner": "system",
+      "name": "QuickStart M10 3d0a in-place reclaim sample",
+      "state": "deleted",
+      "consistency": "offline",
+      "scope": "offline_ext4",
+      "createdAt": "2026-11-23T05:20:06.258238165Z"
+    },
+    {
+      "id": "5141ee41aa0acafb1515f42e95f0c574",
+      "sourceId": "c1d2c883530ce96b400eecba",
+      "owner": "system",
+      "name": "QuickStart M10 3d0a backup sample",
+      "state": "available",
+      "consistency": "offline",
+      "scope": "offline_ext4",
+      "createdAt": "2026-11-23T05:21:01.147311096Z"
+    },
+    {
+      "id": "3c5b3b99b82d9bfd78866a4b7d56ea9e",
+      "sourceId": "c1d2c883530ce96b400eecba",
+      "owner": "system",
+      "name": "QuickStart M10 filesystem-consistent sample",
+      "state": "unknown",
+      "consistency": "filesystem",
+      "scope": "filesystem_ext4",
+      "createdAt": "2026-11-23T05:57:22.135503891Z",
+      "reason": "原任务未完成登记，请核对原恢复点；不会重新创建"
+    },
+    {
+      "id": "81b09f5103e989e8932b980747a42b6f",
+      "sourceId": "c1d2c883530ce96b400eecba",
+      "owner": "system",
+      "name": "QuickStart M10 filesystem-consistent sample",
+      "state": "available",
+      "consistency": "filesystem",
+      "scope": "filesystem_ext4",
+      "createdAt": "2026-11-23T06:03:13.960530569Z"
+    }
+  ],
+  "partial": false,
+  "retention": "手动保留，按所属模块限制；不会自动删除旧恢复点。快照仍依赖原存储，不能代替独立备份。"
+}

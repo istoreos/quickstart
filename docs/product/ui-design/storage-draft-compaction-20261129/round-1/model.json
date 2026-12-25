@@ -1,0 +1,41 @@
+{
+  "checks": [
+    "remove indices 0,1,2 packs and undoes once",
+    "screenshot case keeps existing EXT4 and Incus pool, last source can fill all 32 GiB",
+    "system free scope does not move or unmount protected partitions",
+    "mixed 1/4 MiB alignment retains sizes and only mandatory gaps",
+    "repacked adjacent boundary still changes only two drafts",
+    "unknown request or stale identity blocks compaction with original plan retained"
+  ],
+  "failures": [
+    {
+      "name": "remove indices 0 packs and undoes once",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ -0\n- 0\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:3:516\n    at async run (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:1:628)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:3:56"
+    },
+    {
+      "name": "remove indices 1 packs and undoes once",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ -0\n- 0\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:3:516\n    at async run (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:1:628)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:3:56"
+    },
+    {
+      "name": "remove indices 2 packs and undoes once",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ -0\n- 0\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:3:516\n    at async run (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:1:628)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:3:56"
+    },
+    {
+      "name": "remove indices 0,1 packs and undoes once",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ -0\n- 0\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:3:516\n    at async run (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:1:628)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:3:56"
+    },
+    {
+      "name": "remove indices 0,2 packs and undoes once",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ -0\n- 0\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:3:516\n    at async run (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:1:628)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:3:56"
+    },
+    {
+      "name": "separate free ranges repack independently and retained filesystem stays intact",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     -0,\n-     0,\n      10\n    ],\n    [\n      10,\n      20\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:5:466\n    at async run (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:1:628)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:5:1"
+    },
+    {
+      "name": "random removals keep aligned budget and one-step undo",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ -0\n- 0\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:10:459\n    at async run (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:1:628)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/docs/product/ui-design/storage-draft-compaction-20261129/model.cjs:10:1"
+    }
+  ],
+  "status": "failed"
+}

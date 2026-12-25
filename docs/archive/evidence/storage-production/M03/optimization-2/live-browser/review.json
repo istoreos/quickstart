@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "scope": "production Vue to isolated authorized VM harness; only enrolled task-created loop mount/unmount; no physical disk writes",
+  "checks": [
+    "正式页面连接真实VM库存，受限于已登记镜像来源",
+    "手机正式抽屉：保留文件卸载→统一核对→真实任务完成",
+    "手机正式抽屉：已有EXT4保留挂载→UUID配置→真实任务完成"
+  ],
+  "errors": [],
+  "writes": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/",
+      "kinds": [
+        "unmount"
+      ],
+      "targets": [
+        "partition:847e392eac5e43988d8550247cbb5757"
+      ]
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/apply/",
+      "idempotencyKey": "6f201bf5a72de2a80738a6336a10b1f7"
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/",
+      "kinds": [
+        "mount-existing-ext4"
+      ],
+      "targets": [
+        "partition:847e392eac5e43988d8550247cbb5757"
+      ]
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/plans/apply/",
+      "idempotencyKey": "f7b81864bdbf5658e8b017a490437a23"
+    }
+  ],
+  "resourceId": "partition:847e392eac5e43988d8550247cbb5757",
+  "fsUUID": "fcdbaed1-5b92-4dd6-920b-c27fd7ee1906",
+  "mount": "/mnt/quickstart-m03-3d0a-smoke"
+}

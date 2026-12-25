@@ -1,0 +1,43 @@
+{
+  "status": "passed-native-subset-product-boundary-pending",
+  "sourcePin": "source-pin.json",
+  "candidate": "candidate-artifacts-r4.json",
+  "firmware": {
+    "firmwareId": "c3a7446d199b4b744c0ffd38f5a31a1dae3e1bfb9d65864d0c4f8a1605266d82",
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1"
+  },
+  "currentBootId": "87182460-db44-4eb3-8841-f5b7cbd26902",
+  "gates": {
+    "localStorageRaidLegacyRegression": "backend-full-final-r1.log passed",
+    "localRace": "opaque-runtime-green-race-r1.log plus prior seven-package races passed",
+    "offlineArtifact": 6,
+    "coldBoot": 11,
+    "rawFixtureTasks": 3,
+    "baseFixtureTasks": 1,
+    "actualEnable": 15,
+    "runningFixtureTasks": 5,
+    "actualRootReset": 14,
+    "ordinaryBootNoReplay": 10
+  },
+  "configurationPreserved": false,
+  "configurationProtectionImplemented": false,
+  "productionResetUIConnected": false,
+  "prototype": {
+    "commit": "657a733c",
+    "checks": 822,
+    "screens": 84,
+    "humanConfirmed": false,
+    "scope": "design only"
+  },
+  "notVerified": [
+    "real partial-delete process interruption",
+    "physical power loss/disks/ARM",
+    "external state/task file loss combinations",
+    "post-reset Docker/Incus business continuity",
+    "C3 production browser and no-flicker gates",
+    "F4d base commit/backup",
+    "complete A/M5",
+    "outer VM deployment"
+  ]
+}

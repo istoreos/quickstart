@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "productionCommit": "0ca9142",
+  "optimizationRounds": 0,
+  "backend": {
+    "test-pass": 1571,
+    "package-pass": 38
+  },
+  "web": {
+    "passed": 236,
+    "skipped": 1
+  },
+  "reviews": [
+    "review-spec.md",
+    "review-standards.md"
+  ],
+  "checks": {
+    "race": "hostapp/dockerapp/lvm/purpose/storage/server passed",
+    "types": "vue-tsc passed",
+    "builds": "production and design passed",
+    "guardCrossCompile": [
+      "linux/arm64",
+      "linux/armv7"
+    ],
+    "raidUI": "raid-ui/review.json"
+  },
+  "evidence": {
+    "nativeRegressions": "../initial/vm-final-provider-regression.txt",
+    "ownerGuest": "../initial/owner-guest-3/summary.json",
+    "threePurposes": "../initial/vm-three-purpose-development.json",
+    "bootMatrix": "../initial/boot-cases-summary.json",
+    "latestNormalReboot": "../initial/boot-normal-final/summary.json",
+    "mockedBrowser": "../initial/browser-mocked-3/review.json",
+    "actualReadOnlyBrowser": "../initial/browser-live/review.json"
+  },
+  "limits": [
+    "VM enrolled loop images only; no physical hardware qualification",
+    "Actual owner API and guest exercised; owner frontend navigation mocked, not a claim of full owner GUI acceptance",
+    "Native owner and boot matrix use independent EXT4 management; same qualification for existing/new EXT4 and system management LV additionally unit-tested, not all placement origins boot-tested separately",
+    "Owner matching runtime must be installed by its own installation flow; fixture completed missing package postinst prerequisites",
+    "Only inspected LightHost 10.3.0-r88 and matching init script hashes supported; unknown/custom scripts disabled",
+    "Existing owner-managed data migration and subsequent pool modifications remain owner operations",
+    "Partially created unverified source is preserved for explicit owner review, never automatically cleared"
+  ],
+  "vmFixtureAftercare": {
+    "failureHook": "S85 disabled/removed after latest normal reboot",
+    "arrivalFixtures": "S09 M05/M06 and S10 M07 enrolled-image and fixture bridge restore retained for subsequent VM tests; normal mode",
+    "retained": "old Docker data root, enrolled images, state, guest and original init backups retained"
+  },
+  "preservedHomeBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1"
+}

@@ -1,0 +1,513 @@
+{
+  "task": {
+    "id": "7e1a01bac396948151fe5cbe285382e8906fe1fc3fb000ffbba032626aaa2b1a",
+    "digest": "2ef9a09e31e92823d985022c00e919e0e1a68d5dcafcdf61b9eb8409f6dfaf2b",
+    "plan": {
+      "request": {
+        "action": "recovery-create",
+        "targets": [
+          {
+            "id": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "mode": "maintain"
+          }
+        ],
+        "capabilities": [
+          "lvm",
+          "thin"
+        ],
+        "parameters": {
+          "draft": {
+            "owner": "system",
+            "sourceId": "c1d2c883530ce96b400eecba",
+            "action": "create",
+            "name": "QuickStart M10 filesystem-consistent sample"
+          },
+          "source": {
+            "owner": "system",
+            "id": "c1d2c883530ce96b400eecba",
+            "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "kind": "system_ext4",
+            "generation": 1,
+            "consistency": "filesystem",
+            "coverage": [
+              "\u6240\u9009\u7cfb\u7edf\u5e94\u7528\u5377\u5185\u7684\u5168\u90e8 EXT4 \u6570\u636e"
+            ],
+            "exclusions": [
+              "\u5176\u4ed6\u5377\u3001\u5916\u90e8 bind mount \u548c\u8de8\u5377\u6570\u636e\u5e93\u4e00\u81f4\u6027"
+            ],
+            "blockedActions": {
+              "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: \u7cfb\u7edf\u5377\u514b\u9686\u5c1a\u672a\u5f00\u653e",
+              "restore": "RECOVERY_VOLUME_MOUNTED: \u5148\u4ece\u6240\u5c5e\u6a21\u5757\u505c\u6b62\u5e76\u5378\u8f7d\u6b64\u5377\uff0c\u518d\u6838\u5bf9\u79bb\u7ebf\u6062\u590d"
+            }
+          }
+        }
+      },
+      "check": {
+        "fingerprint": "11517f28053c1dd6123094d012f0d8637f55c5e6f7860b133bfe11aa2ff7b99f",
+        "lockKeys": [
+          "disk:023c36d69b61ce40746d44dc807e0541",
+          "lv:TPlCCX-dOwK-XCs4-r0ep-PlFH-xeKw-svUB4i",
+          "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+          "partition:ab32506189860e2886f54d3aaa767e62",
+          "vg:C8ULof-YNj1-2j4N-sFRb-P6GC-72yU-ZP03D1"
+        ],
+        "resources": [
+          {
+            "id": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "kind": "lv",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "parents": [
+              "lv:TPlCCX-dOwK-XCs4-r0ep-PlFH-xeKw-svUB4i"
+            ],
+            "owner": "system",
+            "currentPath": "/dev/dm-14",
+            "identity": {
+              "key": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+              "reliable": true,
+              "uuid": "VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq"
+            },
+            "revision": "a2c30436907a98e17d272bee57ba6594",
+            "readState": "fresh",
+            "capacity": {
+              "blockBytes": "134217728",
+              "filesystemBytes": null,
+              "usedBytes": null,
+              "availableBytes": null,
+              "metadataUsedPercent": null,
+              "dataUsedPercent": null,
+              "vgFreeBytes": null,
+              "source": "lvs",
+              "sampledAt": "2026-11-23T08:51:32.000061902Z"
+            },
+            "extent": null,
+            "consumers": [
+              {
+                "id": "mount:/mnt/quickstart-m10-3d0a-system",
+                "purpose": "\u6302\u8f7d\u4e8e /mnt/quickstart-m10-3d0a-system"
+              }
+            ],
+            "operations": [
+              {
+                "name": "prepare",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "format",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "delete",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "mount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "unmount",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "grow",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              },
+              {
+                "name": "create-volume",
+                "allowed": false,
+                "reasons": [
+                  {
+                    "code": "BACKEND_NOT_CONNECTED",
+                    "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+                  }
+                ]
+              }
+            ],
+            "protected": false,
+            "readOnly": false,
+            "filesystem": "ext4",
+            "mounts": [
+              "/mnt/quickstart-m10-3d0a-system"
+            ],
+            "details": {
+              "blockType": "lvm",
+              "chunk_size": "0",
+              "discards": "passdown",
+              "dmName": "qs_9a43cbc1f3789cd89651620b_apps-vol_c1d2c883530ce96b400eecba",
+              "dmUUID": "LVM-C8ULofYNj12j4NsFRbP6GC72yUZP03D1VPww9XTOAUdWP331qmzXOg0ltuEeI1uq",
+              "filesystemUUID": "02b23017-1127-49a0-82e9-83453c2e8854",
+              "holdersState": "fresh",
+              "kernelName": "dm-14",
+              "logicalSectorBytes": "4096",
+              "lv_attr": "Vwi-XXtz--",
+              "lv_health_status": "",
+              "lv_metadata_size": "",
+              "lv_role": "public,origin,thinorigin,multithinorigin",
+              "lv_tags": "quickstart.9a43cbc1f3789cd89651620b_apps",
+              "majorMinor": "253:14",
+              "mountState": "fresh",
+              "origin": "",
+              "physicalSectorBytes": "4096",
+              "pool_lv": "apps",
+              "seg_monitor": "",
+              "segtype": "thin",
+              "systemOwnershipState": "verified",
+              "systemPoolID": "9a43cbc1f3789cd89651620b_apps",
+              "systemVolumeID": "c1d2c883530ce96b400eecba",
+              "systemVolumePurpose": "docker",
+              "systemVolumeReason": "\u5377\u5df2\u521b\u5efa\uff0c\u5c1a\u672a\u7531Docker/LightHost\u63a5\u6536",
+              "systemVolumeReservationBytes": "134217728",
+              "systemVolumeSampledAt": "2026-11-23T08:51:32.000061902Z",
+              "systemVolumeState": "unattached",
+              "vgUUID": "C8ULof-YNj1-2j4N-sFRb-P6GC-72yU-ZP03D1"
+            }
+          }
+        ]
+      },
+      "expiresAt": "2026-11-23T08:56:32.95760825Z",
+      "signature": "4e59827e880e9084a595dd10d653f12b5eda62768de4add183751cdc301b90fb"
+    },
+    "state": "failed",
+    "createdAt": "2026-11-23T08:51:33.816633219Z",
+    "updatedAt": "2026-11-23T08:52:20.752485087Z",
+    "steps": [
+      {
+        "name": "\u7531\u6240\u5c5e\u6a21\u5757\u6267\u884c\u5e76\u6838\u5bf9\u6062\u590d\u70b9\u7ed3\u679c",
+        "state": "failed",
+        "error": "SNAPSHOT_GUARD_FAILED: exit status 1; \u6062\u590d\u70b9\u51bb\u7ed3\u4fdd\u62a4\u672a\u5b8c\u6210\uff0c\u9700\u6838\u5bf9\u539f\u4efb\u52a1\u4e0e\u6587\u4ef6\u7cfb\u7edf\u72b6\u6001"
+      },
+      {
+        "commandsSucceeded": 1,
+        "name": "\u6240\u5c5e\u6a21\u5757\u64cd\u4f5c\u5df2\u63a5\u6536\uff1ac415ab92072c5b30ae02a26dbd05ca9e",
+        "state": "succeeded"
+      },
+      {
+        "name": "\u7531 LVM \u539f\u751f\u51bb\u7ed3\u521b\u5efa\u6062\u590d\u70b9\u5e76\u6838\u5bf9\u6062\u590d\u6620\u5c04",
+        "state": "failed",
+        "error": "SNAPSHOT_GUARD_FAILED: exit status 1; \u6062\u590d\u70b9\u51bb\u7ed3\u4fdd\u62a4\u672a\u5b8c\u6210\uff0c\u9700\u6838\u5bf9\u539f\u4efb\u52a1\u4e0e\u6587\u4ef6\u7cfb\u7edf\u72b6\u6001"
+      }
+    ],
+    "error": "\u6267\u884c\u5931\u8d25\uff1b\u5df2\u5b8c\u6210\u6b65\u9aa4\u4e0d\u4f1a\u81ea\u52a8\u56de\u6eda",
+    "observedResources": [
+      {
+        "id": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+        "kind": "lv",
+        "name": "vol_c1d2c883530ce96b400eecba",
+        "parents": [
+          "lv:TPlCCX-dOwK-XCs4-r0ep-PlFH-xeKw-svUB4i"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/dm-14",
+        "identity": {
+          "key": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+          "reliable": true,
+          "uuid": "VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq"
+        },
+        "revision": "a2c30436907a98e17d272bee57ba6594",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "134217728",
+          "filesystemBytes": null,
+          "usedBytes": null,
+          "availableBytes": null,
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lvs",
+          "sampledAt": "2026-11-23T08:52:19.830206164Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "mount:/mnt/quickstart-m10-3d0a-system",
+            "purpose": "\u6302\u8f7d\u4e8e /mnt/quickstart-m10-3d0a-system"
+          }
+        ],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "filesystem": "ext4",
+        "mounts": [
+          "/mnt/quickstart-m10-3d0a-system"
+        ],
+        "details": {
+          "blockType": "lvm",
+          "chunk_size": "0",
+          "discards": "passdown",
+          "dmName": "qs_9a43cbc1f3789cd89651620b_apps-vol_c1d2c883530ce96b400eecba",
+          "dmUUID": "LVM-C8ULofYNj12j4NsFRbP6GC72yUZP03D1VPww9XTOAUdWP331qmzXOg0ltuEeI1uq",
+          "filesystemUUID": "02b23017-1127-49a0-82e9-83453c2e8854",
+          "holdersState": "fresh",
+          "kernelName": "dm-14",
+          "logicalSectorBytes": "4096",
+          "lv_attr": "Vwi-XXtz--",
+          "lv_health_status": "",
+          "lv_metadata_size": "",
+          "lv_role": "public,origin,thinorigin,multithinorigin",
+          "lv_tags": "quickstart.9a43cbc1f3789cd89651620b_apps",
+          "majorMinor": "253:14",
+          "mountState": "fresh",
+          "origin": "",
+          "physicalSectorBytes": "4096",
+          "pool_lv": "apps",
+          "seg_monitor": "",
+          "segtype": "thin",
+          "systemOwnershipState": "verified",
+          "systemPoolID": "9a43cbc1f3789cd89651620b_apps",
+          "systemVolumeID": "c1d2c883530ce96b400eecba",
+          "systemVolumePurpose": "docker",
+          "systemVolumeReason": "\u5377\u5df2\u521b\u5efa\uff0c\u5c1a\u672a\u7531Docker/LightHost\u63a5\u6536",
+          "systemVolumeReservationBytes": "134217728",
+          "systemVolumeSampledAt": "2026-11-23T08:52:19.830206164Z",
+          "systemVolumeState": "unattached",
+          "vgUUID": "C8ULof-YNj1-2j4N-sFRb-P6GC-72yU-ZP03D1"
+        }
+      },
+      {
+        "id": "filesystem:71b54a3a17bd61fb36ed07b4aff900c7",
+        "kind": "filesystem",
+        "name": "ext4",
+        "parents": [
+          "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq"
+        ],
+        "owner": "system",
+        "currentPath": "/dev/dm-14",
+        "identity": {
+          "key": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+          "reliable": true,
+          "uuid": "02b23017-1127-49a0-82e9-83453c2e8854"
+        },
+        "revision": "7bce827284385804708360114c0cc73e",
+        "readState": "fresh",
+        "capacity": {
+          "blockBytes": "134217728",
+          "filesystemBytes": "134217728",
+          "usedBytes": "33726464",
+          "availableBytes": "65855488",
+          "metadataUsedPercent": null,
+          "dataUsedPercent": null,
+          "vgFreeBytes": null,
+          "source": "lsblk+ext4-superblock",
+          "sampledAt": "2026-11-23T08:52:19.830206164Z"
+        },
+        "extent": null,
+        "consumers": [
+          {
+            "id": "mount:/mnt/quickstart-m10-3d0a-system",
+            "purpose": "\u6302\u8f7d\u4e8e /mnt/quickstart-m10-3d0a-system"
+          }
+        ],
+        "operations": [
+          {
+            "name": "prepare",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "format",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "delete",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "mount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "unmount",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "grow",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          },
+          {
+            "name": "create-volume",
+            "allowed": false,
+            "reasons": [
+              {
+                "code": "BACKEND_NOT_CONNECTED",
+                "message": "\u6b64\u64cd\u4f5c\u5c1a\u672a\u63a5\u5165\u751f\u4ea7\u6267\u884c\u670d\u52a1"
+              }
+            ]
+          }
+        ],
+        "protected": false,
+        "readOnly": false,
+        "filesystem": "ext4",
+        "mounts": [
+          "/mnt/quickstart-m10-3d0a-system"
+        ],
+        "details": {
+          "ext4GeometrySampledAt": "2026-11-23T08:52:19.830206164Z",
+          "ext4GeometrySource": "ext4-superblock",
+          "ext4GeometryState": "fresh",
+          "ext4OfflineResizeReady": "false",
+          "ext4SuperblockState": "1",
+          "kernelName": "dm-14",
+          "majorMinor": "253:14",
+          "mountState": "fresh"
+        }
+      }
+    ],
+    "observedReadState": "fresh",
+    "observedTopology": "811017664ce7c9dc93bfc327d9d7bd5c",
+    "response": {
+      "point": {
+        "id": "c415ab92072c5b30ae02a26dbd05ca9e",
+        "sourceId": "c1d2c883530ce96b400eecba",
+        "owner": "system",
+        "name": "QuickStart M10 filesystem-consistent sample",
+        "state": "preparing",
+        "consistency": "unknown",
+        "scope": "filesystem_ext4",
+        "createdAt": "2026-11-23T08:51:43.576041142Z"
+      }
+    }
+  },
+  "unmounted": true
+}

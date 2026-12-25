@@ -1,0 +1,42 @@
+{
+  "status": "passed-offline-artifact-only",
+  "scope": "artifact readback; not actual boot or root restore",
+  "checks": [
+    "version-2 immutable manifest",
+    "all seven dependency byte hashes read back from package",
+    "console retained character device 5:1",
+    "boot/GPT/base/outside-ROM bytes unchanged",
+    "original source preserved"
+  ],
+  "firmwareId": "6e3bbe80776f3b197fbc566a3fa5255fe5c76cdc3a345a4d0530e8a160fae39f",
+  "romBytes": 267579392,
+  "romSHA256": "5ea6d2cffbc20f781fb7d502eedeaf92cac903c6d06e6573246ded429e94f9a3",
+  "compose": {
+    "kind": "owned-offline-firmware-artifact",
+    "bytes": 2554331136,
+    "sourceSHA256": "485eedb3e9dd47b29a4cccc9b323856028ebe3e041d352c1badf81c6911992c7",
+    "basePayloadSHA256": "cef43ad78b9aba773803ebbbabe257957837bbc9c2039fb8659cec843bc625e5",
+    "romSHA256": "5ea6d2cffbc20f781fb7d502eedeaf92cac903c6d06e6573246ded429e94f9a3",
+    "bootPayloadSHA256": {
+      "1": "ca5cb46a1038227087b8f177855dffddccc0e68d3c6057b9186528ff0682f499",
+      "128": "94f8ab68a0cb31eed95d1a3b75428de3f3ba6437ebb4bd78dbcd7a38ffb8bac0"
+    },
+    "outsideROMUnchanged": true,
+    "sourcePreserved": true,
+    "coldBootVerified": false
+  },
+  "manifest": {
+    "files": {
+      "/lib/preinit/80_lvm2": "abcf439a00bbfa3641e6749d9094889211388bff13b7360dfff74d832582b240",
+      "/sbin/dmsetup": "6d727a658c2efa7f4e45fd94faed70f326d19e63d1178df1b3a0c7708a47b2fd",
+      "/sbin/lvm": "328d05e41d77c91cab41ffb52cd20642174b09d39eb24a025c375d40a54b3d67",
+      "/usr/bin/lsblk": "7bb631e26617c2686b8a47e9d776b0e900414ff1e58c4dd9b89f7b06cf91343b",
+      "/usr/libexec/quickstart-storage-guard": "526a9dfd338e51399b74b8e808d1b3905c2d7a8610ebd136e96b64aaae1f0dfa",
+      "/usr/sbin/mount_root": "e8726bb73216f61482bf0ea51aa0225d84a39c97c6cf23c7ac86c993349994aa",
+      "/usr/sbin/thin_check": "46b83be75d9665383ffd70cb96e38683a090da0cf0371c817bec702f1cd67e6e"
+    },
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1",
+    "version": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "replan-inspect",
+  "status": "previewed-native-whole-replan",
+  "blocked": [],
+  "errors": [],
+  "checks": [
+    "whole disk release confirmation leads to two editable replacement drafts"
+  ],
+  "applies": [],
+  "bootId": "0e03965d-1dca-4af9-a5f5-1e1228fbcefd",
+  "before": "{\n   \"blockdevices\": [\n      {\n         \"name\": \"sda\",\n         \"path\": \"/dev/sda\",\n         \"type\": \"disk\",\n         \"size\": 17179869184,\n         \"fstype\": null,\n         \"uuid\": null,\n         \"mountpoint\": null,\n         \"children\": [\n            {\n               \"name\": \"sda1\",\n               \"path\": \"/dev/sda1\",\n               \"type\": \"part\",\n               \"size\": 17171480576,\n               \"fstype\": \"ext4\",\n               \"uuid\": \"b5ee08d7-6965-4615-bb80-d86122e51285\",\n               \"mountpoint\": null\n            }\n         ]\n      }\n   ]\n}\n",
+  "reviewText": "核对完整调整方案\n\nSDA · 16 GiB · QEMU HARDDISK ·\n\n1 · 再次核对硬盘与保留项\n2 · 删除已释放分区\n3 · 新建、格式化并挂载\n保留\n\n无原分区保留；下面列出全部修改。\n\n将执行\n删除 sda1，原文件将不可直接访问\n原目录：/mnt/vio3-1\n新建 /dev/sda1 · 8 GiB · 普通文件存储 · 覆盖已确认的旧 EXT4 签名 · 预计 /mnt/vio3-1\n新建 /dev/sda2 · 8 GiB · 普通文件存储 · 覆盖已确认的旧 EXT4 签名 · 预计 /mnt/vio3-2\n\n本次先完成全部分区变更，再创建文件系统、自动挂载，并保存开机挂载配置；原未分配范围的新建不会删除邻分区。\n\n所选未分配范围检测到旧 EXT4 文件系统签名；确认后会覆盖该旧文件系统。请先确认其中没有需要保留的数据。执行失败不承诺自动回滚。\n\n输入 sda 确认硬盘\n我已备份所需文件，确认上述删除、格式化或旧签名覆盖范围。\n返回修改\n确认覆盖并应用 3 项修改"
+}

@@ -1,0 +1,173 @@
+{
+  "deploymentKind": "manual-payload",
+  "SDKQualified": false,
+  "status": "passed-native-SDK-commit-and-independent-consumer-only",
+  "phase": "observe",
+  "checks": [
+    "actual new kernel boot belongs to original dedicated resources",
+    "one original task succeeds only after verified base and complete cleanup",
+    "original result binds same root LV FS and actual changed base",
+    "new independent base generation retains exact commit and root ownership",
+    "immutable sampler independently confirms the actual entire new base",
+    "old available points remain visible and cannot restore new base",
+    "same active original root owner LV FS and base UUID remain",
+    "actual complete managed filesystem remains root upper and work",
+    "controls registry all point histories fstab and original marker remain",
+    "all original task states and bytes remain without replacement",
+    "same LV identities thin IDs snapshot origins and sizes remain",
+    "original upper and work identities and attributes remain",
+    "current view and actual base retain committed content hardlinks modes and symlink",
+    "committed fixture was cleaned from original upper without following peer symlink",
+    "independent post-point file bytes owner and mode remain",
+    "original independent container and image start natively on unchanged target",
+    "independent container bytes hardlinks symlink and xattr remain",
+    "all installed SDK program Web hook and Docker bytes remain",
+    "production current root and completed commit reflect actual new boot"
+  ],
+  "bootId": "b282ce0b-a786-41a5-8475-526da32328b2",
+  "rootAssociation": {
+    "version": 1,
+    "phase": "active",
+    "taskId": "f324678db2bf2bf8b503e465608d73c39bfa738c123ddbfe04cbf159c39b7560",
+    "beforeBootId": "f58745b7-987d-4682-8201-84013d24f503",
+    "observedBootId": "b282ce0b-a786-41a5-8475-526da32328b2",
+    "firmwareId": "621901e15ae1361f92476f6a91098ebf09b38587de3d5af36b96b7c8905ae294",
+    "baseUuid": "66879fc9-ff3f-4011-a1b3-aa519e5979a3",
+    "pool": {
+      "id": "b476fd551ae54289b01e93aa",
+      "source": {
+        "key": "serial:QS-M5-MANUAL-BATCH",
+        "bytes": "8589934592",
+        "sector": "512"
+      },
+      "tag": "quickstart.b476fd551ae54289b01e93aa",
+      "vgName": "qs_b476fd551ae54289b01e93aa",
+      "poolName": "apps",
+      "pvUUID": "AwPbZz-nujY-1JV9-bM2C-8fKs-fkxP-jzxU0W",
+      "vgUUID": "dwR1RY-OJ7w-Aj0u-W1Vs-pEsF-0EUx-ErubJA",
+      "poolUUID": "YNRieE-UJOA-jSBq-6C73-r5m5-dmvZ-3LP5z3",
+      "state": "ready"
+    },
+    "volume": {
+      "id": "32ab736b0eb895c1cc3e4617",
+      "state": "ready",
+      "reservationBytes": "4294967296",
+      "uuid": "T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA",
+      "poolId": "b476fd551ae54289b01e93aa",
+      "name": "vol_32ab736b0eb895c1cc3e4617",
+      "purpose": "generic",
+      "fsUUID": "9117c421-ce6d-4700-9866-22052d741e3a",
+      "initialization": "raw"
+    },
+    "updatedAt": "2026-12-05T03:08:16.138954412Z"
+  },
+  "applyCount": 0,
+  "manualRebootRequests": 0,
+  "manualServiceStarts": 0,
+  "taskID": "49615a09b37145315749cf4cf7c5fb3032ff8ed014a045cb06289f748e381dec",
+  "taskState": "succeeded",
+  "response": {
+    "action": "commit",
+    "bootId": "b282ce0b-a786-41a5-8475-526da32328b2",
+    "rootTaskId": "f324678db2bf2bf8b503e465608d73c39bfa738c123ddbfe04cbf159c39b7560",
+    "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA",
+    "fsUuid": "9117c421-ce6d-4700-9866-22052d741e3a",
+    "state": "running",
+    "baseDigest": "28ea7c9b13311402fcadcf98a36c9e464f2f48eff24aa823dc109a6c1878844c"
+  },
+  "steps": [
+    {
+      "name": "核对原根并保存独立维护任务",
+      "state": "succeeded"
+    },
+    {
+      "name": "核实下一启动选择并等待新启动结果",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "保存独立维护意图，保留原沙箱归属",
+      "state": "succeeded"
+    },
+    {
+      "commandsSucceeded": 1,
+      "name": "保存下一启动选择；不改原卷或恢复点",
+      "state": "succeeded"
+    }
+  ],
+  "generation": {
+    "version": 1,
+    "kind": "commit",
+    "firmwareId": "621901e15ae1361f92476f6a91098ebf09b38587de3d5af36b96b7c8905ae294",
+    "baseUuid": "66879fc9-ff3f-4011-a1b3-aa519e5979a3",
+    "taskId": "49615a09b37145315749cf4cf7c5fb3032ff8ed014a045cb06289f748e381dec",
+    "rootTaskId": "f324678db2bf2bf8b503e465608d73c39bfa738c123ddbfe04cbf159c39b7560",
+    "treeSHA256": "9e8a45f53a4b4877d865a9c891716abd503521a6d706a73aed46abac2d512153"
+  },
+  "resultBase": {
+    "version": 1,
+    "firmwareId": "621901e15ae1361f92476f6a91098ebf09b38587de3d5af36b96b7c8905ae294",
+    "baseUuid": "66879fc9-ff3f-4011-a1b3-aa519e5979a3",
+    "digest": "28ea7c9b13311402fcadcf98a36c9e464f2f48eff24aa823dc109a6c1878844c",
+    "objects": 276,
+    "bytes": "28306226"
+  },
+  "pointView": {
+    "sources": [
+      {
+        "owner": "system",
+        "id": "32ab736b0eb895c1cc3e4617",
+        "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA",
+        "name": "系统沙箱",
+        "kind": "root_overlay",
+        "generation": 1,
+        "consistency": "filesystem",
+        "coverage": [
+          "当前系统沙箱根可写层"
+        ],
+        "exclusions": [
+          "基础区与外部启动控制",
+          "独立挂载的数据和应用卷",
+          "跨卷数据库一致性"
+        ],
+        "blockedActions": {
+          "cleanup": "ROOT_CLEANUP_NOT_PENDING: 当前没有已核实的待清理恢复点",
+          "clone": "ROOT_RECOVERY_CLONE_UNSUPPORTED"
+        }
+      }
+    ],
+    "points": [
+      {
+        "id": "ed2a71186dc3cc8000d6d44d3d079d4e",
+        "sourceId": "32ab736b0eb895c1cc3e4617",
+        "owner": "system",
+        "name": "Q3 根恢复点 A",
+        "state": "used",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-05T03:00:19.586777511Z"
+      },
+      {
+        "id": "0e71570dbd824bd4f98db11b9983833c",
+        "sourceId": "32ab736b0eb895c1cc3e4617",
+        "owner": "system",
+        "name": "Q3 根恢复点 B",
+        "state": "unknown",
+        "consistency": "filesystem",
+        "scope": "root_overlay",
+        "createdAt": "2026-12-05T03:00:40.034194252Z",
+        "reason": "ROOT_RECOVERY_BASE_CHANGED: 基础层内容已变化，保留原恢复点"
+      }
+    ],
+    "partial": false,
+    "retention": "手动保留，按所属模块限制；不会自动删除旧恢复点。快照仍依赖原存储，不能代替独立备份。",
+    "readState": "fresh",
+    "sampledAt": "2026-12-05T03:08:42.880665469Z"
+  },
+  "committedFileProof": {
+    "sha256": "5a6e124f2108d2af2568bbdf130d65f8af61beb3b67ebf734156e0fa910b316b",
+    "attributes": "2:640:0:0",
+    "symlink": "/mnt/volume-361643bffe6bfd9e304df5fd/docker/qs-rootqual-postpoint"
+  },
+  "resourcesAfter": "MemAvailable:     658624 kB\noom_kill 0\n"
+}

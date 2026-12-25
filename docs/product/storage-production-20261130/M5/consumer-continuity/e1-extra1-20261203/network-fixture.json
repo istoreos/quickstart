@@ -1,0 +1,20 @@
+{
+  "status": "passed-new-guest-native-LAN-fixture-only",
+  "dmi": "QS-M5-ROOTQUAL-20261203",
+  "bootId": "9915cca3-613c-44d4-8421-0b68ee335b37",
+  "scope": "rootqual4 only; original guests and outer unchanged",
+  "checks": [
+    "same dedicated boot",
+    "native br-lan uses actual eth0 and original NAT address/default route",
+    "exact original network bytes retained privately",
+    "Docker fstab handoff and volume-registration bytes unchanged"
+  ],
+  "reloadRequests": 1,
+  "storageApplyCount": 0,
+  "networkBefore": "c5214c4839a003ea1fb6d1116ef1e14d01d7b7a89d93f0e8be45d993a3107b81",
+  "businessBefore": "07894471cfc47e41d5486f929ba79e613f4ba13d02d8b3c2656baa2cafa7612d  /etc/config/dockerd\n7ea12d66f121bad81b36d0a70d0667988d3215d6fd50cff19eaabfe6b497e1ca  /etc/config/fstab\n6f08782fdc9c31fbfdacdd1c0bf1e6cf21cf844630bd4954df956f477c1f34f5  /etc/quickstart/storage/docker.json\n7c6bd3ca863c3f997a392dee6b564caeda4811fa29eac73881923940bf171e2d  /etc/quickstart/storage/system-volumes.json\n",
+  "networkAfter": "697d0d62e87bbfcf1736f2b0257083bf1cc2f54ad1cdc5812bbe14c3c9392e89",
+  "bridge": "up\n16: br-lan    inet 10.0.2.15/24 brd 10.0.2.255 scope global br-lan\\       valid_lft forever preferred_lft forever\ndefault via 10.0.2.2 dev br-lan proto static \n",
+  "businessChanges": 0,
+  "rebootRequests": 0
+}

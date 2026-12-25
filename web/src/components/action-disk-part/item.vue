@@ -54,6 +54,7 @@
     </div>
 </template>
 <script setup lang="ts">
+import {isRAIDDisk,openStorageEditor} from '../../storage/legacyStorageNavigation'
 import { computed, PropType } from 'vue';
 import { useGettext,formatNumber } from '/@/plugins/i18n'
 const { $gettext,$ngettext } = useGettext()
@@ -109,6 +110,7 @@ const onMount = () => {
     })
 }
 const onInitRest = async () => {
+	if(!isRAIDDisk(props.disk)){openStorageEditor(props.disk,props.part);return}
     const load = Toast.Loading($gettext("处理中..."))
     try {
         const res = await request.Nas.Disk.InitRest.POST({

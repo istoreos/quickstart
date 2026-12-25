@@ -1,0 +1,30 @@
+{
+  "status": "passed-readonly-integrated-manual-R2-continuity",
+  "SDKQualified": false,
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "checks": [
+    "same original dedicated manual R2 and ordinary-boot kernel",
+    "all nine pre-GPT and pre-generic tasks retain exact bytes",
+    "same running original root LV and EXT4 identity",
+    "selected used point and other available point records unchanged",
+    "same native Docker directory and container remain ready",
+    "independent post-point file remains unchanged",
+    "ordinary EXT4 sentinel retains hash at new actual mount",
+    "ordinary EXT4 UUID and actual mount agree with real inventory",
+    "guest has zero OOM kills in recorded boot"
+  ],
+  "bootId": "3f817217-9549-4f6c-8d52-66123836cf22",
+  "originalTaskHashes": "c12d5b9f439f3378f16d69c92a331821436eff3853af169c98bc8eb61343c9d3  /etc/quickstart/storage/tasks/102d729def7d3b700184221a856c31dc0260ae98bed3f798e9c5881c2e843603.json\n6fac40ed315196a5430385e467baedca67e9b83ca5d67febb5127295e131ecf0  /etc/quickstart/storage/tasks/445f726d84fea46e0cf5d40331bd4b725589ac67e086f3b3953c31800eb77c9a.json\n2f938c2f2b2d240b31f696d5e4ee272af78c9ccc74825416c15aa7325fb07dd4  /etc/quickstart/storage/tasks/46e3ee294371b85c8e9aebb4c924133a3e4a75e2e80ee789d364773baf09bdbc.json\na9d3cab02ba5bb892d491c73d87e5b241f4246a2682ae500973daef9b88c8bd7  /etc/quickstart/storage/tasks/71b3bfad194856e8de174bcaec7aed3c4c8abd0bbc466e8f9e818a0c34b56fd9.json\n96279e1c50bef19e3728353a83a58111cd901f08719f33d344b6db420138f247  /etc/quickstart/storage/tasks/788a0135d95862c192cd5969499134650625f1be2d48053ebb08de3cf5071b50.json\nad7db04f7af66d990fb7416641cb12f77accb0bef21ff37c2dc4f067ad2b0e7f  /etc/quickstart/storage/tasks/9dfb3c2204a21321d3761609e5a1ad903ceb6c6bf04c323c1b28185f3d3e9def.json\n3b1d209022cee90b75b1f89578eb5db9089ea80fe2bc1119ada2a5c72655d15a  /etc/quickstart/storage/tasks/b3b070e60e43bc59d8a64198d7230363de31b0a54395be0127ecd23118380607.json\ncbcd277308a1872dd70a6261daa28a2d38e1a5414d3a8cd6698b6a78a8b3b7c9  /etc/quickstart/storage/tasks/d6274061766955ac9d41909c44be35e6ff5deb01c920a80495f479fe26757f4b.json\n4cc9fe4f0a740fd298f1ab70110a604f75a169ba54c513c87fcd3f1c84f5975e  /etc/quickstart/storage/tasks/dc4f7c04441cb30b0b172253d9ac494cb4240c702f0258b701055b79acc48f35.json\n",
+  "originalTaskCount": 9,
+  "rootFSUUID": "7f62440e-be70-4325-83f1-e4da864467ac",
+  "rootLVUUID": "ZIU2aF-ieVr-Eoxy-jMa3-12Tm-P93q-WmVNy8",
+  "dockerContainerID": "e90ca9b9a3322187b52a798443227d542a939d0fc2fc25290e5539c828fd0a1e",
+  "ordinaryEXT4": {
+    "uuid": "df352e30-18ce-42a1-9c97-6b8cffc548ba",
+    "sha256": "30d0f3b25fdbfb09ab60b18025eb0975b17235f1a188e4fb4492a129781c4341",
+    "mount": "/mnt/qs-m5-ui-native-manual",
+    "unmountFstabSHA256": "ab436850fe1461ec77f5225e64b49533d65b5d352e604a6f218501ef5abc50e9"
+  },
+  "guestOOMCount": 0
+}

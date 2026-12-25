@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "source": "a48d832",
+  "optimizationRounds": 0,
+  "backend": {
+    "packages": 37,
+    "testsPassed": 1538,
+    "failures": 0
+  },
+  "web": {
+    "passed": 233,
+    "skipped": 1,
+    "failed": 0
+  },
+  "typecheck": "passed",
+  "productionBuild": "passed; SSD m06-production-build.log",
+  "designBuild": "passed; SSD m06-design-build.log",
+  "guardCrossCompilation": [
+    "linux/arm64 passed",
+    "linux/arm/v7 passed"
+  ],
+  "reviews": {
+    "standards": "passed",
+    "spec": "passed"
+  },
+  "evidence": {
+    "boot": "../initial/boot-cases-summary.json",
+    "capacity": "../initial/vm-space-change-verified.json",
+    "recoveredCopy": "../initial/vm-cold-copy-after-space-recovered.json",
+    "stageFaults": "../initial/vm-fault-sequence-native.json",
+    "liveUI": "../initial/live-browser-verified/review.json",
+    "raidUI": "raid-ui/review.json"
+  },
+  "limits": [
+    "VM enrolled image/loop devices only; physical hardware deferred",
+    "ARM compilation only; no ARM runtime claim",
+    "One actual browser migration; subsequent readonly continuation checks the same accepted task",
+    "Native boot fixtures explicitly enroll images and inject arrival/failure; production guard tested independently of fixture actions"
+  ]
+}

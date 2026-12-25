@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/julienschmidt/httprouter"
 	"github.com/istoreos/quickstart/backend/internal/httpapi"
 	"github.com/istoreos/quickstart/backend/models"
+	"github.com/julienschmidt/httprouter"
 )
 
 type fakeShareBackend struct {
@@ -126,6 +126,30 @@ func (backend *fakeShareBackend) PostShareSambaConfig(ctx context.Context, req m
 	return normalShareResponse(), nil
 }
 
+func (backend *fakeShareBackend) GetShareRuntime(ctx context.Context) (*models.ShareRuntimeResponse, error) {
+	backend.record("runtimeGet")
+	if backend.err != nil {
+		return nil, backend.err
+	}
+	return &models.ShareRuntimeResponse{Result: &models.ShareRuntimeConfig{}}, nil
+}
+
+func (backend *fakeShareBackend) PostShareRuntime(ctx context.Context, req models.ShareRuntimeConfig) (*models.SDKNormalResponse, error) {
+	backend.record("runtimePost")
+	if backend.err != nil {
+		return nil, backend.err
+	}
+	return normalShareResponse(), nil
+}
+
+func (backend *fakeShareBackend) PostShareQuickSetup(ctx context.Context, req models.ShareQuickSetupRequest) (*models.SDKNormalResponse, error) {
+	backend.record("quickSetup")
+	if backend.err != nil {
+		return nil, backend.err
+	}
+	return normalShareResponse(), nil
+}
+
 func TestRegisterShareRoutesMapsEndpointsToBackendMethods(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -139,6 +163,9 @@ func TestRegisterShareRoutesMapsEndpointsToBackendMethods(t *testing.T) {
 			path:     "/cgi-bin/luci/istore/share/user/list/",
 			wantCall: "userList",
 		},
+		{name: "runtime get", method: http.MethodGet, path: "/cgi-bin/luci/istore/share/runtime/", wantCall: "runtimeGet"},
+		{name: "runtime post", method: http.MethodPost, path: "/cgi-bin/luci/istore/share/runtime/", wantCall: "runtimePost"},
+		{name: "quick setup", method: http.MethodPost, path: "/cgi-bin/luci/istore/share/quick-setup/", wantCall: "quickSetup"},
 		{
 			name:     "user create",
 			method:   http.MethodPost,

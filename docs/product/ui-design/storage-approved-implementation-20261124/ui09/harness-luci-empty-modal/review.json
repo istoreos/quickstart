@@ -1,0 +1,30 @@
+{
+  "scope": "real deployed LuCI and native inventory; no storage mutations",
+  "checks": [],
+  "views": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "name": "disks"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "name": "file-detail"
+    }
+  ],
+  "errors": [],
+  "httpFailures": [],
+  "blockedWrites": [],
+  "readPosts": [
+    "/ubus/",
+    "/ubus/",
+    "/ubus/",
+    "/ubus/",
+    "/ubus/",
+    "/ubus/"
+  ],
+  "natural": [],
+  "status": "failed",
+  "failure": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').filter({ visible: true }) to be hidden\u001b[22m\n\u001b[2m    43 × locator resolved to visible <div class=\"modal\" role=\"dialog\" aria-modal=\"true\"></div>\u001b[22m\n\n    at close (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-approved-release-live.cjs:7:1482)\n    at async /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-approved-release-live.cjs:8:1113"
+}

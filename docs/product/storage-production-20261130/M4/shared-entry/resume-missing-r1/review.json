@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "phase": "missing",
+  "checks": [
+    "exact independent resume child",
+    "new kernel boot after the passed first enable",
+    "worker records current actual root outcome",
+    "original LV and filesystem association retained",
+    "current phase and boot persisted",
+    "historical succeeded task bytes never change",
+    "global task control retains the same history",
+    "base root remains unmodified by automatic resume",
+    "public failure keeps the original successful task",
+    "actual NVMe absence blocks resume without inventing firmware failure"
+  ],
+  "sandbox": {
+    "state": "failed",
+    "association": {
+      "name": "vol_419e0beb65c70cd1f323772d",
+      "bytes": "4294967296",
+      "resourceId": "lv:1Cdxaq-otNg-GPDy-kMbp-pfEo-av2S-ZvTvk3",
+      "volumeId": "419e0beb65c70cd1f323772d",
+      "taskId": "9b96c3d4d904dc040d31cfcee602bc3060bad44586a134b6d452ed595b0467f3",
+      "taskState": "succeeded",
+      "phase": "boot-failed",
+      "reason": "历史开启任务已成功；当前启动未启用原沙箱，原卷与文件保留"
+    },
+    "readState": "fresh",
+    "bootId": "fe1e0440-1ee7-41a5-bd6c-57e606d8cd36",
+    "sampledAt": "2026-11-30T16:13:31.70710108Z",
+    "current": {
+      "name": "sda3",
+      "path": "/dev/sda3",
+      "identityReliable": false,
+      "kind": "base",
+      "root": {
+        "upper": "/overlay/upper",
+        "work": "/overlay/work",
+        "lower": "/",
+        "mountPoint": "/overlay",
+        "device": "8:3",
+        "filesystem": "ext4"
+      },
+      "filesystemId": "filesystem:7aff55d86a5a79329ce9a8d5da626c50",
+      "resourceId": "partition:800dbbe89cb2d87eb4daffa5b9ac3d80",
+      "uuid": "aeff47af-c4e3-43a2-a78b-92f13cfe5655",
+      "lvUuid": "",
+      "vgUuid": "",
+      "capacity": {
+        "blockBytes": "2147483648",
+        "filesystemBytes": "2147483648",
+        "usedBytes": "262070272",
+        "availableBytes": "1757331456",
+        "metadataUsedPercent": null,
+        "dataUsedPercent": null,
+        "vgFreeBytes": null,
+        "source": "lsblk+ext4-superblock",
+        "sampledAt": "2026-11-30T16:13:31.70710108Z"
+      }
+    },
+    "candidates": [],
+    "reason": "",
+    "enableReason": "SANDBOX_EXISTING_INTENT: 保留原卷与任务；不能从新建入口初始化第二个来源",
+    "resumeReason": "SANDBOX_PREREQUISITES_UNVERIFIED: 沙箱来源、原卷或启动条件尚未核实；保留原卷和任务",
+    "pointReason": "SANDBOX_ROOT_POINTS_UNAVAILABLE: 根沙箱恢复点尚未核实",
+    "maintenanceReason": "SANDBOX_MAINTENANCE_UNAVAILABLE: 根沙箱维护的持久任务与重启对账尚未接入"
+  },
+  "bootId": "fe1e0440-1ee7-41a5-bd6c-57e606d8cd36"
+}

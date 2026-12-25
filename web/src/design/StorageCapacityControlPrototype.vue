@@ -1,0 +1,23 @@
+<!-- DESIGN ONLY: confirmed capacity interaction restored from af/3d0a-disk-ui-impl. -->
+<template>
+ <section class="ac" data-capacity-control :data-alignment="alignment">
+  <div class="ac-heading"><strong>容量 <b>{{identityCapacity(modelValue)}}</b></strong><div><button type="button" :disabled="disabled||extent.size<minimum" @click="setSize(extent.size/2)">一半</button><button type="button" :disabled="disabled||extent.size<minimum" @click="setSize(extent.size)">{{adjacent?'可调上限':'使用全部'}}</button></div></div>
+  <input class="ac-slider" type="range" @pointerdown="$emit('editStart')" @pointerup="$emit('editEnd')" @pointercancel="$emit('editEnd')" @keydown.left="$emit('editStart')" @keydown.right="$emit('editStart')" @keyup.left="$emit('editEnd')" @keyup.right="$emit('editEnd')" :aria-label="label||'分区容量'" :aria-valuetext="identityCapacity(modelValue)" :min="16" :max="Math.max(16,Math.floor(extent.size*1024))" :step="alignment" :value="modelValue*1024" :disabled="disabled||extent.size<minimum" @input="setSize(Number(($event.target as HTMLInputElement).value)/1024)" />
+  <p class="ac-summary">本次 {{identityCapacity(modelValue)}} · {{adjacent?'可从相邻新分区增加':'此范围剩余'}} {{identityCapacity(Math.max(0,capacity-modelValue))}}</p>
+  <p v-if="extent.leading+extent.tail>1e-8" class="ac-summary">对齐保留 {{identityCapacity(extent.leading+extent.tail)}}，不并入新分区。</p>
+  <details class="ac-advanced"><summary>高级设置</summary><slot name="advanced" /><div><label>对齐粒度<select :value="alignment" :disabled="disabled" aria-label="对齐粒度" @change="setAlignment(Number(($event.target as HTMLSelectElement).value))"><option :value="4">4 MiB（系统推荐）</option></select></label><label>精确容量（GiB）<input type="number" :value="modelValue" :step="alignment/1024" :min="minimum" :max="extent.size" :disabled="disabled" aria-label="精确分区容量" @change="setSize(Number(($event.target as HTMLInputElement).value))" /></label></div><p>起点自动对齐至 {{identityCapacity(extent.start)}}；仅安排新建范围，保留分区不移动。</p></details>
+  <p v-if="extent.size<minimum" role="status" class="ac-summary">对齐后空间不足 16 MiB，无法新建。</p>
+ </section>
+</template>
+<script setup lang="ts">
+import {computed} from 'vue'
+import {alignedExtent,alignedSize} from './storageAllocationPrototype'
+import {identityCapacity} from './storageDiskIdentityPrototype'
+const props=defineProps<{modelValue:number;capacity:number;start?:number;alignment:number;disabled?:boolean;label?:string;adjacent?:boolean}>(),emit=defineEmits<{change:[value:{size:number;alignment:number}];editStart:[];editEnd:[]}>()
+const minimum=16/1024,extent=computed(()=>alignedExtent(props.start||0,props.capacity,props.alignment))
+function setSize(value:number){if(props.disabled)return;emit('change',{size:alignedSize(Math.max(minimum,value),extent.value.size,props.alignment),alignment:props.alignment})}
+function setAlignment(grain:number){if(props.disabled||grain!==4)return;emit('change',{size:alignedSize(Math.max(minimum,props.modelValue),alignedExtent(props.start||0,props.capacity,grain).size,grain),alignment:grain})}
+</script>
+<style scoped>
+.ac{font:13px/1.6 system-ui;color:var(--c-text,var(--sw-text,#263143));min-width:0;margin:18px 0}.ac-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.ac-heading strong{font-size:12px}.ac-heading b{font-size:17px;margin-left:8px;font-weight:600}.ac-heading>div{display:flex;gap:12px}.ac .ac-heading button{border:0!important;background:none!important;padding:5px 0!important;color:var(--c-accent,var(--sw-accent,#625be8));font:inherit;cursor:pointer;min-height:32px}.ac input.ac-slider{display:block;width:100%;height:36px;accent-color:var(--c-accent,var(--sw-accent,#625be8));padding:0;border:0;background:none;cursor:ew-resize;touch-action:pan-y;box-sizing:border-box}.ac .ac-summary,.ac-advanced p{font-size:11px;color:var(--c-muted,var(--sw-muted,#64748b));margin:8px 0;overflow-wrap:anywhere}.ac-advanced{margin-top:12px;font-size:12px;color:var(--c-muted,var(--sw-muted,#64748b))}.ac-advanced summary{cursor:pointer;padding:5px 0}.ac-advanced>div{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.ac-advanced label{display:grid;gap:5px;flex:1;min-width:130px}.ac-advanced input,.ac-advanced select{box-sizing:border-box;width:100%;min-width:0;padding:8px;border:1px solid var(--c-line,var(--sw-line,#dfe5ee));border-radius:6px;background:var(--c-panel,var(--sw-panel,#fff));color:inherit;font:inherit}.ac :focus-visible{outline:2px solid var(--c-accent,var(--sw-accent,#625be8));outline-offset:2px}@media(max-width:600px){.ac-heading>div button,.ac-advanced summary{min-height:44px}.ac input.ac-slider{height:44px}.ac-heading b{font-size:16px}}
+</style>

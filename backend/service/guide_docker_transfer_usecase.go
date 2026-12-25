@@ -5,7 +5,6 @@ import (
 	"errors"
 
 	"github.com/istoreos/quickstart/backend/models"
-	dockertransfer "github.com/istoreos/quickstart/backend/modules/guidestorage/dockertransfer"
 )
 
 type guideDockerTransferFacade interface {
@@ -25,13 +24,11 @@ type GuideDockerTransferInput struct {
 
 type GuideDockerTransferService struct {
 	reader GuideDockerTransferReader
-	writer GuideDockerTransferWriter
 }
 
 func newGuideDockerTransferService() *GuideDockerTransferService {
 	return &GuideDockerTransferService{
 		reader: newDefaultGuideDockerTransferReader(),
-		writer: newDefaultGuideDockerTransferWriter(),
 	}
 }
 
@@ -49,23 +46,7 @@ func (service *GuideDockerTransferService) GetPartitionList(ctx context.Context)
 	return resp, nil
 }
 
+// Transfer keeps the legacy response type, but cannot bypass the durable plan.
 func (service *GuideDockerTransferService) Transfer(ctx context.Context, input GuideDockerTransferInput) (*models.GuideDockerTransferResponse, error) {
-	root, err := service.reader.ReadDockerRootPath(ctx)
-	if err != nil {
-		return nil, err
-	}
-	if err := service.writer.ValidateTargetPath(ctx, input.Path, root.Path); err != nil {
-		return nil, err
-	}
-	result, err := service.writer.TransferPath(ctx, input.Path, input.Force, input.OverwriteDir, root.Path)
-	if err != nil {
-		if errors.Is(err, dockertransfer.ErrEmptyTargetDirectory) {
-			return &models.GuideDockerTransferResponse{Result: result}, nil
-		}
-		return nil, err
-	}
-	if err := service.writer.UpdateDockerRootPath(ctx, input.Path); err != nil {
-		return nil, err
-	}
-	return &models.GuideDockerTransferResponse{}, nil
+	return nil, errors.New("DOCKER_MIGRATION_PLAN_REQUIRED: 请使用Docker存储迁移计划")
 }

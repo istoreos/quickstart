@@ -14,6 +14,15 @@ load_target_env
 : "${EXPECTED_VENDOR_SHA:=}"
 : "${EXPECTED_ASSET_VERSION:=}"
 
+case "$REMOTE_HEALTH_URL" in unix:*)
+    remote_shell "test -f /usr/lib/lua/luci/controller/istore_backend.lua && \
+        grep -Fq /var/run/quickstart/http.sock /usr/lib/lua/luci/controller/istore_backend.lua && \
+        ! grep -Eq 'ISTOREOS_PORT[[:space:]]*=[[:space:]]*3038' /usr/lib/lua/luci/controller/istore_backend.lua" || {
+        log 'verify failed: LuCI requires the Unix HTTP gateway adapter' >&2
+        exit 1
+    }
+;; esac
+
 if remote_shell "
 set -eu
 test -x '${REMOTE_BINARY}'

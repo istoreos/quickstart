@@ -1,0 +1,29 @@
+{
+  "status": "failed",
+  "scope": "synthetic state replay in actual LuCI; NOT native raw/root/point execution",
+  "checks": [
+    "1440-light normal commit preflight binds original root and shows independent data and no rollback promise",
+    "1440-light normal-commit-review no horizontal overflow",
+    "1440-light commit back preserves original root and returns opener focus",
+    "1440-light release review preserves EXT4 files and requires no reboot",
+    "1440-light release-confirm no horizontal overflow",
+    "1440-light release back restores original opener without removing association",
+    "1440-light ordinary EXT4 uses existing legacy workflow without LVM restore points"
+  ],
+  "screens": [
+    "1440-light-normal-commit-review.png",
+    "1440-light-release-confirm.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "fakePlans": [
+    {
+      "tag": "1440-light",
+      "action": "commit",
+      "resourceId": "lv:T4Xc1g-rL1w-BStf-rpje-eeTT-7PX2-uyd5cA"
+    }
+  ],
+  "forwardedStoragePosts": 0,
+  "failure": "AssertionError [ERR_ASSERTION]: 1440-light legacy remains inside one visible centered modal and all actions meet 44px\n    at check (/config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-ui-sandbox-states-readonly.cjs:21:130)\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-ui-sandbox-states-readonly.cjs:26:710",
+  "failureBody": "iStoreOS\n首页\n网络向导\n系统\niStore\n服务\n网络存储\n网络\n未设置密码！\n\n尚未设置密码。请设置管理员密码以保护此设备。\n\n转到密码配置…\niStoreOS官网\n网络流量\n下载\n上传\n下载速度\n6.1 KB/s\n上传速度\n171.9 KB/s\n测速\n网络连接\n网络向导\n⋮\n网络连接正常\n5小时 12分20秒\nIPv4（wan）\n••••••••••\n静态网络\nIPv6\n暂无地址\nDNS\n192.168.30.1\n手动配置\n网络接口\n接口配置\n⋮\neth0\nwan / wan6\n已连接\n速率待确认\neth1\nlan\n未连接\n速率待确认\n设备列表\n查看全部\n⋮\n0\n在线\n1 台 · 本次开机发现\n↻\niStoreOS\n192.168.100.1\n离线\n仅显示本机观察到的设备\n地址与路线权限\n应用工具\n查看全部\n⋮\n内网配置\n终端\n固件更新\nDNS配置\n软件源配置\n开启沙箱\n日志查看\n系统维护\n磁盘信息\n文件管理\n⋮\n系统根目录\nnvme0n1【8 GiB】\n系统存储 · 用量待读取\n已挂载磁盘\nnvme1n1【2 GiB】(QEMU NVMe Ctrl)\n格式化并挂载\nnvme2n1【1 GiB】(QEMU NVMe Ctrl)\n已有存储布局\nRAID设备\nmd1【1006 MiB】\n使用率：0%\n已使用：0.3 MiB\n5 块硬盘\n展开其余 2 块 ⌄\n存储服务\n存储配置\n⋮\n易有云\n未配置\nSAMBA\n未启用\nWEBDAV\n未启用\n当前状态:\n未配置\n下载易有云客户端，随时随地相册备份、远程访问\nDocker\n数据迁移\n⋮\n运行状态\n运行中\n根目录\n/overlay/upper/opt/docker\n下载服务\n下载管理\n⋮\nAria2\n未安装\nqBittorrent\n未安装\nTransmission\n未安装\n\n尚未安装此服务，可在下载管理中配置。\n\n使用易有云APP，随时随地远程下载\n远程域名\n域名配置\nDDNSTO\n已配置\nIPv4\n未运行\nIPv6\n未运行\n访问地址\n控制台\nhttps://istore--87.kooldns.cn:443\n\n智能内网穿透服务\n\n系统信息\n信息概览\n⋮\n—\nCPU使用率\n—\nCPU温度\n—\n内存使用率\n设备型号\nQEMU Standard PC (Q35 + ICH9, 2009)\n固件版本\niStoreOS 24.10.8 2026101823\n内核 6.6.144\n系统时间\n—\n已启动\n—\n正在读取系统信息\nPowered by LuCI istoreos-24.10 branch (26.225.08225~b28d7f1) / ArgonTheme v2.2.12.4-r20260813 / iStoreOS 24.10.8 2026101823\nQUICKSTART\n沙箱模式\n×\n\n当前使用普通 EXT4 沙箱，不提供 LVM 恢复点。下列操作沿用原有沙箱业务。\n\n沙箱模式配置向导\n\n一个简易沙箱，方便用来实验系统配置和程序，方便开发未完成的软件，但不保护 Docker 和硬盘的数据\n\n当前处于沙箱环境：\n\n1、点击“提交”可将变更合并到非沙箱环境\n\n2、点击“重置”可将沙箱恢复到初始状态\n\n3、点击“退出”可退出沙箱环境，并放弃沙箱中的数据\n\n以上操作都将重启设备，设备重启完成后会自动刷新页面。如果 IP 变化可能需要手动在地址栏输入地址\n\n如需临时退出沙箱环境，请将设备关机后拔出相关磁盘，启动前插入相关磁盘可再次进入沙箱。\n注意临时退出沙箱环境以后升级固件会导致之前的沙箱数据无效\n\n提交\n重置\n退出\n取消"
+}

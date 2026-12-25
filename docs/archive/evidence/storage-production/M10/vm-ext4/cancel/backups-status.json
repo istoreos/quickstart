@@ -1,0 +1,1172 @@
+{
+  "state": {
+    "version": 1,
+    "jobs": [
+      {
+        "id": "ef51d7498e76ce0ecd050e97c0c29dd36fa2d721c968aa7925bee203365d51fb",
+        "parameters": {
+          "source": {
+            "owner": "system",
+            "id": "c1d2c883530ce96b400eecba",
+            "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "kind": "system_ext4",
+            "generation": 1,
+            "consistency": "offline",
+            "coverage": [
+              "所选系统应用卷内的全部 EXT4 数据"
+            ],
+            "exclusions": [
+              "其他卷、外部 bind mount 和跨卷数据库一致性"
+            ],
+            "blockedActions": {
+              "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+            }
+          },
+          "point": {
+            "id": "5141ee41aa0acafb1515f42e95f0c574",
+            "sourceId": "c1d2c883530ce96b400eecba",
+            "owner": "system",
+            "name": "QuickStart M10 3d0a backup sample",
+            "state": "available",
+            "consistency": "offline",
+            "scope": "offline_ext4",
+            "createdAt": "2026-11-23T05:21:01.147311096Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "39"
+          },
+          "repository": {
+            "resourceId": "filesystem:969767b246ab41a70d24a72841425e1a",
+            "identity": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+            "ancestry": [
+              "disk:023c36d69b61ce40746d44dc807e0541|test-image:258e593a8523de5c853704ac0c1dadb5",
+              "filesystem:969767b246ab41a70d24a72841425e1a|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+              "partition:a2331a2bd417768d88a3b794667a44d9|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2"
+            ],
+            "mountPoint": "/mnt/m05-3d0a-purpose-free-4k",
+            "mountRoot": "/",
+            "path": "/mnt/m05-3d0a-purpose-free-4k/m10-3d0a-api-repo-system-1",
+            "filesystemBytes": "67108864",
+            "inode": "318"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-ef51d7498e76ce0ecd050e97c0c29dd3"
+        },
+        "state": "succeeded",
+        "result": {
+          "repositoryId": "qs-ef51d7498e76ce0ecd050e97c0c29dd3",
+          "revisionId": "rev-1795414342501816142-4520465a0b12727fbc2645b98f94385a",
+          "roots": [
+            "data"
+          ],
+          "repositoryVerified": true
+        },
+        "createdAt": "2026-11-23T06:12:01.373755171Z",
+        "updatedAt": "2026-11-23T06:12:40.565785615Z"
+      },
+      {
+        "id": "8a5c111fd2713580ee24b50079088f624c60ec2f0ec895bc21c2b0eaecd2d3b3",
+        "parameters": {
+          "source": {
+            "owner": "lighthost",
+            "id": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+            "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+            "name": "QuickStart M07 local sample",
+            "kind": "system_container",
+            "generation": 1,
+            "consistency": "stopped",
+            "coverage": [
+              "所属模块的主机根卷及配置；具体以恢复点 scope 为准"
+            ],
+            "exclusions": [
+              "外部 bind mount、单独挂载的自定义卷、外部数据库、未纳入根卷的设备数据"
+            ]
+          },
+          "point": {
+            "id": "01a2060e-a293-7e90-9c0a-e72458d9ace2",
+            "sourceId": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+            "owner": "lighthost",
+            "name": "QuickStart M10 3d0a owner snapshot",
+            "state": "available",
+            "consistency": "stopped",
+            "scope": "legacy_root_config",
+            "createdAt": "2026-11-23T01:39:12.147486639Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "39"
+          },
+          "repository": {
+            "resourceId": "filesystem:969767b246ab41a70d24a72841425e1a",
+            "identity": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+            "ancestry": [
+              "disk:023c36d69b61ce40746d44dc807e0541|test-image:258e593a8523de5c853704ac0c1dadb5",
+              "filesystem:969767b246ab41a70d24a72841425e1a|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+              "partition:a2331a2bd417768d88a3b794667a44d9|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2"
+            ],
+            "mountPoint": "/mnt/m05-3d0a-purpose-free-4k",
+            "mountRoot": "/",
+            "path": "/mnt/m05-3d0a-purpose-free-4k/m10-3d0a-api-repo-lighthost-1",
+            "filesystemBytes": "67108864",
+            "inode": "374"
+          },
+          "roots": [
+            "data",
+            "sbin"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-8a5c111fd2713580ee24b50079088f62"
+        },
+        "state": "succeeded",
+        "result": {
+          "repositoryId": "qs-8a5c111fd2713580ee24b50079088f62",
+          "revisionId": "rev-1795414677705763544-3a06e7bbabf9e8ff6a942d7c2e8c0506",
+          "roots": [
+            "data",
+            "sbin"
+          ],
+          "repositoryVerified": true
+        },
+        "createdAt": "2026-11-23T06:17:47.485597643Z",
+        "updatedAt": "2026-11-23T06:18:03.056754364Z"
+      },
+      {
+        "id": "456ae03ea4c74454cd9f0b1172251aa1439f28d935fb8cb6699972b0e6842a8f",
+        "parameters": {
+          "source": {
+            "owner": "system",
+            "id": "c1d2c883530ce96b400eecba",
+            "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "kind": "system_ext4",
+            "generation": 1,
+            "consistency": "offline",
+            "coverage": [
+              "所选系统应用卷内的全部 EXT4 数据"
+            ],
+            "exclusions": [
+              "其他卷、外部 bind mount 和跨卷数据库一致性"
+            ],
+            "blockedActions": {
+              "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+            }
+          },
+          "point": {
+            "id": "5141ee41aa0acafb1515f42e95f0c574",
+            "sourceId": "c1d2c883530ce96b400eecba",
+            "owner": "system",
+            "name": "QuickStart M10 3d0a backup sample",
+            "state": "available",
+            "consistency": "offline",
+            "scope": "offline_ext4",
+            "createdAt": "2026-11-23T05:21:01.147311096Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/fault-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "58"
+          },
+          "repository": {
+            "resourceId": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+            "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+            "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+            "ancestry": [
+              "disk:b6078642038479e95c5bb8aa927960d0|test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+              "filesystem:4a02243f7a1e7f972e40b32dfee65a69|test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+            ],
+            "mountPoint": "/mnt/quickstart-m10-3d0a-fault",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m10-3d0a-fault/repo-full",
+            "filesystemBytes": "100663296",
+            "inode": "14"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-456ae03ea4c74454cd9f0b1172251aa1"
+        },
+        "state": "failed",
+        "result": {
+          "repositoryId": "",
+          "revisionId": "",
+          "roots": null,
+          "repositoryVerified": false
+        },
+        "createdAt": "2026-11-23T07:49:00.050671275Z",
+        "updatedAt": "2026-11-23T07:49:45.412195654Z",
+        "error": "BACKUPREPO_RESPONSE_INVALID\nBACKUPREPO_RESPONSE_INVALID"
+      },
+      {
+        "id": "cae69b24d7db0efdd1b3c9ba9e3c822e071a902dcf6575583db8f7b9cac2428a",
+        "parameters": {
+          "source": {
+            "owner": "system",
+            "id": "c1d2c883530ce96b400eecba",
+            "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "kind": "system_ext4",
+            "generation": 1,
+            "consistency": "offline",
+            "coverage": [
+              "所选系统应用卷内的全部 EXT4 数据"
+            ],
+            "exclusions": [
+              "其他卷、外部 bind mount 和跨卷数据库一致性"
+            ],
+            "blockedActions": {
+              "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+            }
+          },
+          "point": {
+            "id": "5141ee41aa0acafb1515f42e95f0c574",
+            "sourceId": "c1d2c883530ce96b400eecba",
+            "owner": "system",
+            "name": "QuickStart M10 3d0a backup sample",
+            "state": "available",
+            "consistency": "offline",
+            "scope": "offline_ext4",
+            "createdAt": "2026-11-23T05:21:01.147311096Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/fault-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "58"
+          },
+          "repository": {
+            "resourceId": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+            "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+            "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+            "ancestry": [
+              "disk:b6078642038479e95c5bb8aa927960d0|test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+              "filesystem:4a02243f7a1e7f972e40b32dfee65a69|test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+            ],
+            "mountPoint": "/mnt/quickstart-m10-3d0a-fault",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m10-3d0a-fault/repo-full-v2",
+            "filesystemBytes": "100663296",
+            "inode": "25"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-cae69b24d7db0efdd1b3c9ba9e3c822e"
+        },
+        "state": "failed",
+        "result": {
+          "repositoryId": "",
+          "revisionId": "",
+          "roots": null,
+          "repositoryVerified": false
+        },
+        "createdAt": "2026-11-23T08:02:22.37627903Z",
+        "updatedAt": "2026-11-23T08:03:05.76809064Z",
+        "error": "BACKUPREPO_RESPONSE_INVALID"
+      },
+      {
+        "id": "7102815ac28f803e6866694e3a87baea74fc7aafbbd59b5e04f7945344d82d23",
+        "parameters": {
+          "source": {
+            "owner": "system",
+            "id": "c1d2c883530ce96b400eecba",
+            "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "kind": "system_ext4",
+            "generation": 1,
+            "consistency": "offline",
+            "coverage": [
+              "所选系统应用卷内的全部 EXT4 数据"
+            ],
+            "exclusions": [
+              "其他卷、外部 bind mount 和跨卷数据库一致性"
+            ],
+            "blockedActions": {
+              "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+            }
+          },
+          "point": {
+            "id": "5141ee41aa0acafb1515f42e95f0c574",
+            "sourceId": "c1d2c883530ce96b400eecba",
+            "owner": "system",
+            "name": "QuickStart M10 3d0a backup sample",
+            "state": "available",
+            "consistency": "offline",
+            "scope": "offline_ext4",
+            "createdAt": "2026-11-23T05:21:01.147311096Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/fault-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "58"
+          },
+          "repository": {
+            "resourceId": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+            "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+            "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+            "ancestry": [
+              "disk:b6078642038479e95c5bb8aa927960d0|test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+              "filesystem:4a02243f7a1e7f972e40b32dfee65a69|test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+            ],
+            "mountPoint": "/mnt/quickstart-m10-3d0a-fault",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m10-3d0a-fault/repo-control",
+            "filesystemBytes": "100663296",
+            "inode": "41"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-7102815ac28f803e6866694e3a87baea"
+        },
+        "state": "failed",
+        "result": {
+          "repositoryId": "",
+          "revisionId": "",
+          "roots": null,
+          "repositoryVerified": false
+        },
+        "createdAt": "2026-11-23T08:14:00.576460229Z",
+        "updatedAt": "2026-11-23T08:14:43.867604965Z",
+        "error": "BACKUPREPO_RESPONSE_INVALID"
+      },
+      {
+        "id": "c0955451efdaac3bb4aea540ac49bec15e4ad69ef82a014eca325c5319ba5819",
+        "parameters": {
+          "source": {
+            "owner": "system",
+            "id": "c1d2c883530ce96b400eecba",
+            "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "kind": "system_ext4",
+            "generation": 1,
+            "consistency": "offline",
+            "coverage": [
+              "所选系统应用卷内的全部 EXT4 数据"
+            ],
+            "exclusions": [
+              "其他卷、外部 bind mount 和跨卷数据库一致性"
+            ],
+            "blockedActions": {
+              "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+            }
+          },
+          "point": {
+            "id": "5141ee41aa0acafb1515f42e95f0c574",
+            "sourceId": "c1d2c883530ce96b400eecba",
+            "owner": "system",
+            "name": "QuickStart M10 3d0a backup sample",
+            "state": "available",
+            "consistency": "offline",
+            "scope": "offline_ext4",
+            "createdAt": "2026-11-23T05:21:01.147311096Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/fault-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "58"
+          },
+          "repository": {
+            "resourceId": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+            "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+            "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+            "ancestry": [
+              "disk:b6078642038479e95c5bb8aa927960d0|test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+              "filesystem:4a02243f7a1e7f972e40b32dfee65a69|test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+            ],
+            "mountPoint": "/mnt/quickstart-m10-3d0a-fault",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m10-3d0a-fault/repo-control-v2",
+            "filesystemBytes": "100663296",
+            "inode": "42"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-c0955451efdaac3bb4aea540ac49bec1"
+        },
+        "state": "succeeded",
+        "result": {
+          "repositoryId": "qs-c0955451efdaac3bb4aea540ac49bec1",
+          "revisionId": "rev-1795422143789161194-0e31695536f397653f1d9f1a3bc96ebf",
+          "roots": [
+            "data"
+          ],
+          "repositoryVerified": true
+        },
+        "createdAt": "2026-11-23T08:21:56.263307132Z",
+        "updatedAt": "2026-11-23T08:22:40.895778012Z"
+      },
+      {
+        "id": "962dca145b11d1e8e8750123d4f8b4ab2bfe44283bafccb6823d91de28326beb",
+        "parameters": {
+          "source": {
+            "owner": "system",
+            "id": "c1d2c883530ce96b400eecba",
+            "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "kind": "system_ext4",
+            "generation": 1,
+            "consistency": "offline",
+            "coverage": [
+              "所选系统应用卷内的全部 EXT4 数据"
+            ],
+            "exclusions": [
+              "其他卷、外部 bind mount 和跨卷数据库一致性"
+            ],
+            "blockedActions": {
+              "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+            }
+          },
+          "point": {
+            "id": "5141ee41aa0acafb1515f42e95f0c574",
+            "sourceId": "c1d2c883530ce96b400eecba",
+            "owner": "system",
+            "name": "QuickStart M10 3d0a backup sample",
+            "state": "available",
+            "consistency": "offline",
+            "scope": "offline_ext4",
+            "createdAt": "2026-11-23T05:21:01.147311096Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/fault-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "58"
+          },
+          "repository": {
+            "resourceId": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+            "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+            "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+            "ancestry": [
+              "disk:b6078642038479e95c5bb8aa927960d0|test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+              "filesystem:4a02243f7a1e7f972e40b32dfee65a69|test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+            ],
+            "mountPoint": "/mnt/quickstart-m10-3d0a-fault",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m10-3d0a-fault/repo-full-v3",
+            "filesystemBytes": "100663296",
+            "inode": "26"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-962dca145b11d1e8e8750123d4f8b4ab"
+        },
+        "state": "failed",
+        "result": {
+          "repositoryId": "",
+          "revisionId": "",
+          "roots": null,
+          "repositoryVerified": false
+        },
+        "createdAt": "2026-11-23T08:27:09.186650275Z",
+        "updatedAt": "2026-11-23T08:27:58.105653821Z",
+        "error": "BACKUP_REPOSITORY_FULL: 备份目标可用空间已耗尽，请释放空间后按新任务核对；原数据与恢复点保留: BACKUPREPO_repository_unavailable: 备份引擎未完成操作，保留原数据和任务记录"
+      },
+      {
+        "id": "1ca84a040eb262171c7db94235e83792236061f6f2de4b0ffcbc7714e2d66446",
+        "parameters": {
+          "source": {
+            "owner": "system",
+            "id": "c1d2c883530ce96b400eecba",
+            "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "kind": "system_ext4",
+            "generation": 1,
+            "consistency": "offline",
+            "coverage": [
+              "所选系统应用卷内的全部 EXT4 数据"
+            ],
+            "exclusions": [
+              "其他卷、外部 bind mount 和跨卷数据库一致性"
+            ],
+            "blockedActions": {
+              "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+            }
+          },
+          "point": {
+            "id": "5141ee41aa0acafb1515f42e95f0c574",
+            "sourceId": "c1d2c883530ce96b400eecba",
+            "owner": "system",
+            "name": "QuickStart M10 3d0a backup sample",
+            "state": "available",
+            "consistency": "offline",
+            "scope": "offline_ext4",
+            "createdAt": "2026-11-23T05:21:01.147311096Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/fault-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "58"
+          },
+          "repository": {
+            "resourceId": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+            "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+            "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+            "ancestry": [
+              "disk:b6078642038479e95c5bb8aa927960d0|test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+              "filesystem:4a02243f7a1e7f972e40b32dfee65a69|test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+            ],
+            "mountPoint": "/mnt/quickstart-m10-3d0a-fault",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m10-3d0a-fault/repo-view",
+            "filesystemBytes": "100663296",
+            "inode": "15"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-1ca84a040eb262171c7db94235e83792"
+        },
+        "state": "failed",
+        "result": {
+          "repositoryId": "",
+          "revisionId": "",
+          "roots": null,
+          "repositoryVerified": false
+        },
+        "createdAt": "2026-11-23T08:28:56.550396874Z",
+        "updatedAt": "2026-11-23T08:29:43.407567623Z",
+        "error": "BACKUPREPO_internal: 备份引擎未完成操作，保留原数据和任务记录"
+      },
+      {
+        "id": "9505fc9e506f5ad7a6e69738010e3fca9a766d06002911200ea209f856ff0fd5",
+        "parameters": {
+          "source": {
+            "owner": "system",
+            "id": "c1d2c883530ce96b400eecba",
+            "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "kind": "system_ext4",
+            "generation": 1,
+            "consistency": "offline",
+            "coverage": [
+              "所选系统应用卷内的全部 EXT4 数据"
+            ],
+            "exclusions": [
+              "其他卷、外部 bind mount 和跨卷数据库一致性"
+            ],
+            "blockedActions": {
+              "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+            }
+          },
+          "point": {
+            "id": "5141ee41aa0acafb1515f42e95f0c574",
+            "sourceId": "c1d2c883530ce96b400eecba",
+            "owner": "system",
+            "name": "QuickStart M10 3d0a backup sample",
+            "state": "available",
+            "consistency": "offline",
+            "scope": "offline_ext4",
+            "createdAt": "2026-11-23T05:21:01.147311096Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/fault-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "58"
+          },
+          "repository": {
+            "resourceId": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+            "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+            "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+            "ancestry": [
+              "disk:b6078642038479e95c5bb8aa927960d0|test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+              "filesystem:4a02243f7a1e7f972e40b32dfee65a69|test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+            ],
+            "mountPoint": "/mnt/quickstart-m10-3d0a-fault",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m10-3d0a-fault/repo-cancel",
+            "filesystemBytes": "100663296",
+            "inode": "16"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-9505fc9e506f5ad7a6e69738010e3fca"
+        },
+        "state": "cancelled",
+        "result": {
+          "repositoryId": "",
+          "revisionId": "",
+          "roots": null,
+          "repositoryVerified": false
+        },
+        "createdAt": "2026-11-23T08:30:32.254867827Z",
+        "updatedAt": "2026-11-23T08:31:15.697517529Z",
+        "error": "context canceled"
+      },
+      {
+        "id": "2fb0f96472de2685a09f14c7493cabf18c26fb6d22284746db0592529dc2385a",
+        "parameters": {
+          "source": {
+            "owner": "system",
+            "id": "c1d2c883530ce96b400eecba",
+            "resourceId": "lv:VPww9X-TOAU-dWP3-31qm-zXOg-0ltu-EeI1uq",
+            "name": "vol_c1d2c883530ce96b400eecba",
+            "kind": "system_ext4",
+            "generation": 1,
+            "consistency": "offline",
+            "coverage": [
+              "所选系统应用卷内的全部 EXT4 数据"
+            ],
+            "exclusions": [
+              "其他卷、外部 bind mount 和跨卷数据库一致性"
+            ],
+            "blockedActions": {
+              "clone": "RECOVERY_SYSTEM_CLONE_UNSUPPORTED: 系统卷克隆尚未开放"
+            }
+          },
+          "point": {
+            "id": "5141ee41aa0acafb1515f42e95f0c574",
+            "sourceId": "c1d2c883530ce96b400eecba",
+            "owner": "system",
+            "name": "QuickStart M10 3d0a backup sample",
+            "state": "available",
+            "consistency": "offline",
+            "scope": "offline_ext4",
+            "createdAt": "2026-11-23T05:21:01.147311096Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/fault-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "58"
+          },
+          "repository": {
+            "resourceId": "filesystem:4a02243f7a1e7f972e40b32dfee65a69",
+            "identity": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+            "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+            "ancestry": [
+              "disk:b6078642038479e95c5bb8aa927960d0|test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+              "filesystem:4a02243f7a1e7f972e40b32dfee65a69|test-image:4ff4b0b973d8b12663ee2c1a48e63889"
+            ],
+            "mountPoint": "/mnt/quickstart-m10-3d0a-fault",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m10-3d0a-fault/repo-crash",
+            "filesystemBytes": "100663296",
+            "inode": "17"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-2fb0f96472de2685a09f14c7493cabf1"
+        },
+        "state": "failed",
+        "result": {
+          "repositoryId": "",
+          "revisionId": "",
+          "roots": null,
+          "repositoryVerified": false
+        },
+        "createdAt": "2026-11-23T08:47:00.14080903Z",
+        "updatedAt": "2026-11-23T08:47:00.140809139Z",
+        "error": "任务中断；已读取当前拓扑，未重放写命令；已确认查看，后续操作必须重新预检"
+      },
+      {
+        "id": "c2d055b7d08cbe56985363539bd1cf2f9b759ae100a08ee96376d9acaede3592",
+        "parameters": {
+          "source": {
+            "owner": "lighthost",
+            "id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+            "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+            "name": "QuickStart M10 single GPT EXT4 VM fixture",
+            "kind": "virtual_machine",
+            "generation": 1,
+            "consistency": "stopped",
+            "coverage": [
+              "单盘 VM 恢复点中已识别的单个 EXT4 文件系统；执行时再次核对"
+            ],
+            "exclusions": [
+              "EFI/BIOS/swap、非 EXT4、加密、来宾 LVM/RAID、多磁盘、多数据文件系统、外部挂载和根卷外配置"
+            ]
+          },
+          "point": {
+            "id": "01a207cc-9f6c-76a8-babe-c84357c88336",
+            "sourceId": "01a207c7-9f60-7b12-8949-49ba7829090d",
+            "owner": "lighthost",
+            "name": "QuickStart M10 single GPT EXT4 snapshot",
+            "state": "available",
+            "consistency": "stopped",
+            "scope": "legacy_root_config",
+            "createdAt": "2026-11-23T09:46:20.396276207Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "39"
+          },
+          "repository": {
+            "resourceId": "filesystem:969767b246ab41a70d24a72841425e1a",
+            "identity": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+            "ancestry": [
+              "disk:023c36d69b61ce40746d44dc807e0541|test-image:258e593a8523de5c853704ac0c1dadb5",
+              "filesystem:969767b246ab41a70d24a72841425e1a|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+              "partition:a2331a2bd417768d88a3b794667a44d9|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2"
+            ],
+            "mountPoint": "/mnt/m05-3d0a-purpose-free-4k",
+            "mountRoot": "/",
+            "path": "/mnt/m05-3d0a-purpose-free-4k/m10-3d0a-api-repo-vm-1",
+            "filesystemBytes": "67108864",
+            "inode": "98"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "guestPolicy": "single-disk-ext4-v1"
+        },
+        "state": "failed",
+        "result": {
+          "repositoryId": "",
+          "revisionId": "",
+          "roots": null,
+          "repositoryVerified": false
+        },
+        "createdAt": "2026-11-23T09:47:01.454924882Z",
+        "updatedAt": "2026-11-23T09:47:11.83050157Z",
+        "error": "RECOVERY_INCUS_COMMAND_FAILED: 请查看所属模块诊断和原任务"
+      },
+      {
+        "id": "c7ddfa4d36e4e1f6ca66aea1bd18741102cc27ab7c0e72edb63af9dafb9e080a",
+        "parameters": {
+          "source": {
+            "owner": "lighthost",
+            "id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+            "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+            "name": "QuickStart M10 single GPT EXT4 VM fixture",
+            "kind": "virtual_machine",
+            "generation": 2,
+            "consistency": "stopped",
+            "coverage": [
+              "单盘 VM 恢复点中已识别的单个 EXT4 文件系统；执行时再次核对"
+            ],
+            "exclusions": [
+              "EFI/BIOS/swap、非 EXT4、加密、来宾 LVM/RAID、多磁盘、多数据文件系统、外部挂载和根卷外配置"
+            ]
+          },
+          "point": {
+            "id": "01a207cc-9f6c-76a8-babe-c84357c88336",
+            "sourceId": "01a207c7-9f60-7b12-8949-49ba7829090d",
+            "owner": "lighthost",
+            "name": "QuickStart M10 single GPT EXT4 snapshot",
+            "state": "available",
+            "consistency": "stopped",
+            "scope": "legacy_root_config",
+            "createdAt": "2026-11-23T09:46:20.396276207Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "39"
+          },
+          "repository": {
+            "resourceId": "filesystem:969767b246ab41a70d24a72841425e1a",
+            "identity": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+            "ancestry": [
+              "disk:023c36d69b61ce40746d44dc807e0541|test-image:258e593a8523de5c853704ac0c1dadb5",
+              "filesystem:969767b246ab41a70d24a72841425e1a|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+              "partition:a2331a2bd417768d88a3b794667a44d9|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2"
+            ],
+            "mountPoint": "/mnt/m05-3d0a-purpose-free-4k",
+            "mountRoot": "/",
+            "path": "/mnt/m05-3d0a-purpose-free-4k/m10-3d0a-api-repo-vm-v2",
+            "filesystemBytes": "67108864",
+            "inode": "138"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "guestPolicy": "single-disk-ext4-v1"
+        },
+        "state": "failed",
+        "result": {
+          "repositoryId": "",
+          "revisionId": "",
+          "roots": null,
+          "repositoryVerified": false
+        },
+        "createdAt": "2026-11-23T10:01:17.647225058Z",
+        "updatedAt": "2026-11-23T10:01:34.68954577Z",
+        "error": "no such file or directory"
+      },
+      {
+        "id": "0bb5d7ed687ad4956516d71baf1f72b5cd389d7e31bbcfe9e6ec4c8b2e87e0f3",
+        "parameters": {
+          "source": {
+            "owner": "lighthost",
+            "id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+            "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+            "name": "QuickStart M10 single GPT EXT4 VM fixture",
+            "kind": "virtual_machine",
+            "generation": 2,
+            "consistency": "stopped",
+            "coverage": [
+              "单盘 VM 恢复点中已识别的单个 EXT4 文件系统；执行时再次核对"
+            ],
+            "exclusions": [
+              "EFI/BIOS/swap、非 EXT4、加密、来宾 LVM/RAID、多磁盘、多数据文件系统、外部挂载和根卷外配置"
+            ]
+          },
+          "point": {
+            "id": "01a207cc-9f6c-76a8-babe-c84357c88336",
+            "sourceId": "01a207c7-9f60-7b12-8949-49ba7829090d",
+            "owner": "lighthost",
+            "name": "QuickStart M10 single GPT EXT4 snapshot",
+            "state": "available",
+            "consistency": "stopped",
+            "scope": "legacy_root_config",
+            "createdAt": "2026-11-23T09:46:20.396276207Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "39"
+          },
+          "repository": {
+            "resourceId": "filesystem:969767b246ab41a70d24a72841425e1a",
+            "identity": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+            "ancestry": [
+              "disk:023c36d69b61ce40746d44dc807e0541|test-image:258e593a8523de5c853704ac0c1dadb5",
+              "filesystem:969767b246ab41a70d24a72841425e1a|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+              "partition:a2331a2bd417768d88a3b794667a44d9|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2"
+            ],
+            "mountPoint": "/mnt/m05-3d0a-purpose-free-4k",
+            "mountRoot": "/",
+            "path": "/mnt/m05-3d0a-purpose-free-4k/m10-3d0a-api-repo-vm-v3",
+            "filesystemBytes": "67108864",
+            "inode": "443"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": true,
+          "repositoryId": "qs-0bb5d7ed687ad4956516d71baf1f72b5",
+          "guestPolicy": "single-disk-ext4-v1"
+        },
+        "state": "succeeded",
+        "result": {
+          "repositoryId": "qs-0bb5d7ed687ad4956516d71baf1f72b5",
+          "revisionId": "rev-1795428615807052874-f360ba583c73fc606af7324a5abeda45",
+          "roots": [
+            "data"
+          ],
+          "repositoryVerified": true
+        },
+        "createdAt": "2026-11-23T10:09:59.436708184Z",
+        "updatedAt": "2026-11-23T10:10:24.245824586Z"
+      },
+      {
+        "id": "79a2a0f98f746af963cb3a6282787d770b256561efa68cd964b0ebda9e18767f",
+        "parameters": {
+          "source": {
+            "owner": "lighthost",
+            "id": "01a207c7-9f60-7b12-8949-49ba7829090d",
+            "resourceId": "partition:2e90caf696f2d4de7e7aa295b6183837",
+            "name": "QuickStart M10 single GPT EXT4 VM fixture",
+            "kind": "virtual_machine",
+            "generation": 2,
+            "consistency": "stopped",
+            "coverage": [
+              "单盘 VM 恢复点中已识别的单个 EXT4 文件系统；执行时再次核对"
+            ],
+            "exclusions": [
+              "EFI/BIOS/swap、非 EXT4、加密、来宾 LVM/RAID、多磁盘、多数据文件系统、外部挂载和根卷外配置"
+            ]
+          },
+          "point": {
+            "id": "01a207cc-9f6c-76a8-babe-c84357c88336",
+            "sourceId": "01a207c7-9f60-7b12-8949-49ba7829090d",
+            "owner": "lighthost",
+            "name": "QuickStart M10 single GPT EXT4 snapshot",
+            "state": "available",
+            "consistency": "stopped",
+            "scope": "legacy_root_config",
+            "createdAt": "2026-11-23T09:46:20.396276207Z"
+          },
+          "workspace": {
+            "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+            "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+            "ancestry": [
+              "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+              "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+              "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+            ],
+            "mountPoint": "/mnt/quickstart-m07-3d0a",
+            "mountRoot": "/",
+            "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-workspace-1",
+            "filesystemBytes": "4292870144",
+            "inode": "39"
+          },
+          "repository": {
+            "resourceId": "filesystem:969767b246ab41a70d24a72841425e1a",
+            "identity": "disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+            "uuid": "f05c7de2-c49c-4d64-8400-1c7a67a2553b",
+            "ancestry": [
+              "disk:023c36d69b61ce40746d44dc807e0541|test-image:258e593a8523de5c853704ac0c1dadb5",
+              "filesystem:969767b246ab41a70d24a72841425e1a|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2",
+              "partition:a2331a2bd417768d88a3b794667a44d9|disk:023c36d69b61ce40746d44dc807e0541:b023a2e3-e155-4e76-85a6-8e3561851ed2"
+            ],
+            "mountPoint": "/mnt/m05-3d0a-purpose-free-4k",
+            "mountRoot": "/",
+            "path": "/mnt/m05-3d0a-purpose-free-4k/m10-3d0a-api-repo-vm-v3",
+            "filesystemBytes": "67108864",
+            "inode": "443"
+          },
+          "roots": [
+            "data"
+          ],
+          "initialize": false,
+          "repositoryId": "qs-0bb5d7ed687ad4956516d71baf1f72b5",
+          "guestPolicy": "single-disk-ext4-v1"
+        },
+        "state": "cancelled",
+        "result": {
+          "repositoryId": "",
+          "revisionId": "",
+          "roots": null,
+          "repositoryVerified": false
+        },
+        "createdAt": "2026-11-23T10:29:22.32713369Z",
+        "updatedAt": "2026-11-23T10:29:44.023387005Z",
+        "error": "context canceled"
+      }
+    ],
+    "restores": [
+      {
+        "id": "15ac0c9dd7b5251296187ce40e9488ec38d7a1e73f1ffe943b338be8a7488cbe",
+        "backupId": "ef51d7498e76ce0ecd050e97c0c29dd36fa2d721c968aa7925bee203365d51fb",
+        "destination": {
+          "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+          "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+          "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+          "ancestry": [
+            "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+            "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+          ],
+          "mountPoint": "/mnt/quickstart-m07-3d0a",
+          "mountRoot": "/",
+          "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-restore-system-1",
+          "filesystemBytes": "4292870144",
+          "inode": "40"
+        },
+        "state": "succeeded",
+        "proof": {
+          "files": 2,
+          "directories": 1,
+          "symlinks": 0,
+          "bytes": "33554468",
+          "method": "independent-readback-blake3-256"
+        },
+        "updatedAt": "2026-11-23T06:14:39.931188495Z"
+      },
+      {
+        "id": "e725c85851fdf1eb2353d817e3523a1617c6e161e8d771d976ba280a32abdb7b",
+        "backupId": "8a5c111fd2713580ee24b50079088f624c60ec2f0ec895bc21c2b0eaecd2d3b3",
+        "destination": {
+          "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+          "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+          "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+          "ancestry": [
+            "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+            "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+          ],
+          "mountPoint": "/mnt/quickstart-m07-3d0a",
+          "mountRoot": "/",
+          "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-restore-lighthost-1",
+          "filesystemBytes": "4292870144",
+          "inode": "45"
+        },
+        "state": "succeeded",
+        "proof": {
+          "files": 3,
+          "directories": 2,
+          "symlinks": 0,
+          "bytes": "2556737",
+          "method": "independent-readback-blake3-256"
+        },
+        "updatedAt": "2026-11-23T06:19:55.317609902Z"
+      },
+      {
+        "id": "dcc669a1474a48a21d198b16f9bcd64eb3462d69d7ebe64ad057ddc2cfe41d34",
+        "backupId": "0bb5d7ed687ad4956516d71baf1f72b5cd389d7e31bbcfe9e6ec4c8b2e87e0f3",
+        "destination": {
+          "resourceId": "filesystem:ec641dd30ba5448497df299573b94534",
+          "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+          "uuid": "937f5bb8-9827-4809-ba8f-17a605c73175",
+          "ancestry": [
+            "disk:e1239f9147791e9c4e00c9e5aa90dd35|test-image:0a4455078566bb7d91473a296fe01496",
+            "filesystem:ec641dd30ba5448497df299573b94534|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc",
+            "partition:c318eead79e70fc3afce4d25054769be|disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+          ],
+          "mountPoint": "/mnt/quickstart-m07-3d0a",
+          "mountRoot": "/",
+          "path": "/mnt/quickstart-m07-3d0a/m10-3d0a/api-restore-vm-v3",
+          "filesystemBytes": "4292870144",
+          "inode": "86"
+        },
+        "state": "succeeded",
+        "proof": {
+          "files": 3,
+          "directories": 1,
+          "symlinks": 1,
+          "bytes": "1048650",
+          "method": "independent-readback-blake3-256"
+        },
+        "updatedAt": "2026-11-23T10:10:56.247711848Z"
+      }
+    ]
+  },
+  "available": true,
+  "coverage": "只备份所选目录的文件内容、权限和链接，不含外部挂载、特殊文件、ACL/扩展属性/原UID/GID/时间及根卷外的主机配置。仓库检查与恢复文件校验分别记录；应用运行仍由所属模块验证。"
+}

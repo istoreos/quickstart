@@ -1,0 +1,43 @@
+{
+  "status": "stopped-preserve-original-gpt-task-and-real-results",
+  "phase": "observe",
+  "bootId": "f3e1b337-3cf5-4e1f-a46a-9b7d595891be",
+  "diskId": "disk:de73a1bcba588ae95e5036de15e14135",
+  "diskKey": "serial:QS-M5-GPT-BATCH",
+  "applyCount": 0,
+  "checks": [],
+  "taskId": "ec3ab75a244e0740d504b5f55b6201443fcf8e9da096cbcb13fe4b3aa6530e11",
+  "observationLimitSeconds": 5400,
+  "task": {
+    "id": "ec3ab75a244e0740d504b5f55b6201443fcf8e9da096cbcb13fe4b3aa6530e11",
+    "state": "failed",
+    "error": "执行失败；已完成步骤不会自动回滚",
+    "steps": [
+      {
+        "name": "应用已确认的整份硬盘调整方案",
+        "state": "failed",
+        "error": "FACT_TIMEOUT: 等待内核移除原分区；保留当前状态，不重放写命令"
+      },
+      {
+        "name": "读取执行后实际状态",
+        "state": "not-run"
+      },
+      {
+        "commandsSucceeded": 128,
+        "name": "原子保存UUID开机挂载",
+        "state": "succeeded"
+      },
+      {
+        "name": "完成全部分区变更并核对实际范围",
+        "state": "failed",
+        "error": "FACT_TIMEOUT: 等待内核移除原分区；保留当前状态，不重放写命令"
+      },
+      {
+        "commandsSucceeded": 50,
+        "name": "应用已确认分区表变更",
+        "state": "succeeded"
+      }
+    ]
+  },
+  "error": "original task completed once without command/journal boundary failure"
+}

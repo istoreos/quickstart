@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "channel": {
+    "enabled": false,
+    "configured": false,
+    "hasSecret": false,
+    "destination": ""
+  },
+  "events": [
+    {
+      "id": "a32e364e4a984c757a24134b26b511ebb23fa578cc07198f2fe24f498d338c50",
+      "binding": {
+        "id": "filesystem:ec641dd30ba5448497df299573b94534",
+        "identity": "disk:e1239f9147791e9c4e00c9e5aa90dd35:b743b70d-213f-4c31-88be-15e6d00b07fc"
+      },
+      "kind": "mount-failed",
+      "message": "已登记应用挂载未就绪；应用保持受启动守卫保护",
+      "active": true,
+      "read": false,
+      "occurrence": 1,
+      "firstAt": "2026-11-23T00:22:47.607651419Z",
+      "changedAt": "2026-11-23T00:22:47.607651419Z"
+    }
+  ],
+  "aliases": [],
+  "deliveries": [
+    {
+      "id": "8bc64950cbe25e49cc3f1b97e8b1afdf",
+      "eventId": "a32e364e4a984c757a24134b26b511ebb23fa578cc07198f2fe24f498d338c50",
+      "occurrence": 1,
+      "transition": "active",
+      "state": "disabled",
+      "attempts": 0,
+      "createdAt": "2026-11-23T00:22:47.607651419Z",
+      "nextAt": "2026-11-23T00:22:47.607651419Z",
+      "updatedAt": "2026-11-23T00:22:47.607651419Z",
+      "message": "等待通知通道；HTTP接收不等于最终送达"
+    }
+  ],
+  "sampledAt": "2026-11-23T00:22:47.607672079Z",
+  "observationState": "fresh"
+}

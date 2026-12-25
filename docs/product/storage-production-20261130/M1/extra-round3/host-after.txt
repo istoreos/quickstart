@@ -1,0 +1,10 @@
+/usr uid=0 gid=0 mode=2755
+/usr/libexec uid=0 gid=0 mode=2755
+8fa0b1ff-56ab-4296-8796-87e776f3f19d
+6a6f7699-8cb6-4dfd-9c8a-aff3bddf5807
+/dev/sdc1 /ext_overlay ext4 rw,relatime 0 0
+overlayfs:/overlay / overlay rw,noatime,lowerdir=/overlay/upper:/,upperdir=/ext_overlay/upper,workdir=/ext_overlay/work,xino=off 0 0
+86d76751df3af43c34a3af96dd4b0b116929ec0cdeda33b4ec19b221a4bb1db0  /usr/sbin/quickstart
+d2182da6cb3febecd42a651e8455d67dc8b6720609366c66eb0fd25ddb1ef54b  /usr/libexec/quickstart-storage-guard
+2e81de3f0bf606c7469e3b619f6c802e171241f6cae4218e6748f52fad17fe0a  /etc/hotplug.d/block/10-mount
+81429e14681710b2ba7bb80c6eb00be7353abf1ce490568b5da681c929bfdcf7  /etc/config/fstab

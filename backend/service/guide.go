@@ -6,16 +6,13 @@ import (
 	"fmt"
 	"io/ioutil"
 	"net"
-	"path/filepath"
 	"strconv"
 	"strings"
 
-	"github.com/bitly/go-simplejson"
 	"github.com/digineo/go-uci"
 	"github.com/istoreos/quickstart/backend/models"
 	networkbasics "github.com/istoreos/quickstart/backend/modules/guidecore/networkbasics"
 	guidesetup "github.com/istoreos/quickstart/backend/modules/guidecore/setup"
-	dockertransfer "github.com/istoreos/quickstart/backend/modules/guidestorage/dockertransfer"
 	"github.com/istoreos/quickstart/backend/utils"
 )
 
@@ -32,10 +29,6 @@ var readGuideSetupShadowFile = ioutil.ReadFile
 
 var runGuideNetworkBasicsUCICommands = func(ctx context.Context, cmdList []string) error {
 	return utils.BatchRun(ctx, cmdList, 0)
-}
-
-var runGuideDockerTransferPathOutput = func(ctx context.Context, cmd string) ([]byte, error) {
-	return utils.BatchOutputCmd(ctx, cmd, 0)
 }
 
 func LanSetting(ip string, netmask string, ipOnly bool) error {
@@ -408,162 +401,6 @@ func uciSetInterfaceWithoutCommit(ctx context.Context, it string, proto string, 
 	}
 
 	return buildErr
-}
-
-func checkDockerPath(ctx context.Context, path string, orginPath string) error {
-	if !filepath.IsAbs(path) || !filepath.IsAbs(orginPath) || filepath.Clean(path) == "/" || strings.ContainsAny(path+orginPath, "\x00\r\n") {
-		return errors.New("路径不合法")
-	}
-
-	if path == orginPath {
-		return dockertransfer.ValidatePathSnapshot(dockertransfer.PathSnapshot{
-			TargetPath:   path,
-			OriginPath:   orginPath,
-			TargetSource: "target",
-		})
-	}
-
-	//目标路径不存在的时候，必须先创建文件夹，不然后面无法获取到目标文件系统信息
-	cmdStr := fmt.Sprintf("[ -d %v ] || mkdir -p %v", utils.ShellQuote(path), utils.ShellQuote(path))
-	_, err := runGuideDockerTransferPathOutput(ctx, cmdStr)
-	if err != nil {
-		return err
-	}
-
-	cmdStr = fmt.Sprintf("findmnt -T %v -o SOURCE,FSTYPE --json", utils.ShellQuote(path))
-	ret, err := runGuideDockerTransferPathOutput(ctx, cmdStr)
-	if err != nil {
-		l.Debugln(cmdStr, err.Error())
-		return err
-	}
-	findmntJson := &simplejson.Json{}
-	err = findmntJson.UnmarshalJSON(ret)
-	if err != nil {
-		l.Debugln("UnmarshalJSON", err.Error())
-		return err
-	}
-
-	fileSystems := findmntJson.Get("filesystems").MustArray()
-	if len(fileSystems) < 1 {
-		return errors.New("路径信息获取失败")
-	}
-	source := findmntJson.Get("filesystems").GetIndex(0).Get("source").MustString()
-	fstype := findmntJson.Get("filesystems").GetIndex(0).Get("fstype").MustString()
-
-	rootPath, err := runGuideDockerTransferPathOutput(ctx, "findmnt -T /overlay -o SOURCE|sed -n 2p")
-	if err != nil {
-		l.Debugln(err.Error())
-		return err
-	}
-	rootPathStr := strings.Replace(string(rootPath), "\n", "", -1)
-
-	cmdStr = fmt.Sprintf("findmnt -T %v -o SOURCE|sed -n 2p", utils.ShellQuote(orginPath))
-	rootPath, err = runGuideDockerTransferPathOutput(ctx, cmdStr)
-	if err != nil {
-		l.Debugln(err.Error())
-		return err
-	}
-	originRootPathStr := strings.Replace(string(rootPath), "\n", "", -1)
-	if err := dockertransfer.ValidatePathSnapshot(dockertransfer.PathSnapshot{
-		TargetPath:    path,
-		OriginPath:    orginPath,
-		TargetSource:  source,
-		TargetFSType:  fstype,
-		OverlaySource: rootPathStr,
-		OriginSource:  originRootPathStr,
-	}); err != nil {
-		return err
-	}
-	l.Debugln(originRootPathStr, " ==? ", source)
-
-	return nil
-}
-
-func transferDockerPath(ctx context.Context, targetPath string, force bool, overwriteDir bool, orginPath string) (*models.GuideDockerTransferResponseResult, error) {
-	//要判断目标空间，是否还是原来的根分区，或者是无效的分区
-	//目标文件夹是否存在
-	cmdStr := fmt.Sprintf("[ -d %v ] && echo true || echo false", utils.ShellQuote(targetPath))
-	pathResult, err := utils.BatchOutputCmd(ctx, cmdStr, 0)
-	if err != nil {
-		return nil, err
-	}
-	pathResultStr := strings.Replace(string(pathResult), "\n", "", -1)
-	l.Debugln("文件夹是否存在", pathResultStr)
-
-	if pathResultStr == "true" {
-		//文件夹存在，如果里面还有多余的文件，也不能直接覆盖，提示用户
-		cmdStr := fmt.Sprintf("ls -A %v | wc -l", utils.ShellQuote(targetPath))
-		l.Debugln("文件夹判断", cmdStr)
-		dirResult, err := utils.BatchOutputCmd(ctx, cmdStr, 0)
-		if err != nil {
-			return nil, err
-		}
-		dirResultStr := strings.Replace(string(dirResult), "\n", "", -1)
-		l.Debugln("文件是否为空", dirResultStr != "0")
-
-		if dirResultStr != "0" {
-			if force {
-				if overwriteDir {
-					l.Debugln("覆盖迁移", overwriteDir)
-					cmdList := []string{
-						fmt.Sprintf("rm -r %v", utils.ShellQuote(targetPath)),
-					}
-					l.Debugln("删除文件夹")
-					err = utils.BatchRun(ctx, cmdList, 0)
-					if err != nil {
-						return nil, err
-					}
-					l.Debugln("创建文件夹")
-					cmdList = []string{
-						fmt.Sprintf("mkdir -p %v", utils.ShellQuote(targetPath)),
-					}
-					err = utils.BatchRun(ctx, cmdList, 0)
-					if err != nil {
-						return nil, err
-					}
-					l.Debugln("复制文件", orginPath, targetPath)
-					cmdList = []string{
-						fmt.Sprintf("cp -a %v %v", utils.ShellQuote(orginPath+"/."), utils.ShellQuote(targetPath+"/")),
-					}
-					err = utils.BatchRun(ctx, cmdList, 0)
-					if err != nil {
-						return nil, err
-					}
-					l.Debugln("文件迁移完成")
-				} else {
-					l.Debugln("仅迁移目录", overwriteDir)
-					//仅迁移目录，不复制文件，只修改路径
-				}
-
-			} else {
-				l.Debugln("文件夹不为空，弹框提示")
-				return dockertransfer.BuildEmptyTargetDirectoryWarning(targetPath)
-			}
-		} else {
-			l.Debugln("文件夹为空，复制文件")
-
-			cmdList := []string{
-				fmt.Sprintf("cp -a %v %v", utils.ShellQuote(orginPath+"/."), utils.ShellQuote(targetPath+"/")),
-			}
-			err = utils.BatchRun(ctx, cmdList, 0)
-			if err != nil {
-				return nil, errors.New("复制迁移docker目录失败，请检查目标路径")
-			}
-		}
-
-	} else {
-		l.Debugln("文件夹不存在，复制文件")
-
-		cmdList := []string{
-			fmt.Sprintf("mkdir -p %v", utils.ShellQuote(targetPath)),
-			fmt.Sprintf("cp -a %v %v", utils.ShellQuote(orginPath+"/."), utils.ShellQuote(targetPath+"/")),
-		}
-		err = utils.BatchRun(ctx, cmdList, 0)
-		if err != nil {
-			return nil, errors.New("复制迁移docker目录失败，请检查目标路径")
-		}
-	}
-	return nil, nil
 }
 
 func uciSetDNSWithoutCommit(ctx context.Context, it string, dnsProto string, dnsIPs []string) error {

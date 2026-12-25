@@ -1,0 +1,51 @@
+{
+  "status": "stopped-preserve-consumer-boot-and-original-records",
+  "phase": "observe",
+  "checks": [
+    "new boot on the original dedicated base VM and two disks",
+    "native restart starts the identical migrated container in the new boot",
+    "SDK binaries Web native init and hotplug bytes survive boot",
+    "native driver data-root and security options preserved",
+    "native dockerd still reports the exact connection patch marker",
+    "existing product reads the original active Docker target as ready",
+    "target UUID and original source filesystem remain mounted explicitly"
+  ],
+  "storageApplyCount": 0,
+  "rebootRequests": 0,
+  "manualDockerStarts": 0,
+  "rootRuntimeQualified": false,
+  "bootBefore": "d695ac55-8e3a-4ea0-8ddf-267c70ce1ad2",
+  "sshUnavailableSamples": 0,
+  "bootAfter": "be465acb-a414-4c2c-bd55-39a05cd8e992",
+  "nativeStartupSamples": 0,
+  "containerAfter": {
+    "id": "79517dcc0d1321002eda848b92df456cc914d5fb906a65501e92d719604b3799",
+    "image": "sha256:32167d3cac946a533fc07a6be533055aeb7b61751ec856bf74e2207e5b037082",
+    "startedAt": "2026-12-03T02:51:13.005167971Z",
+    "pid": 11460
+  },
+  "targetMountsAfter": {
+    "uuid": "e5b5672a-f4fe-4afb-b52e-b28165e56827",
+    "parents": [
+      "lv:Dml5oZ-4ew9-2Slf-ihiu-7S5i-9uzH-cDFr8A"
+    ],
+    "mounts": [
+      "/mnt/volume-98028a8f8bd04f873a656862",
+      "/mnt/volume-98028a8f8bd04f873a656862/docker"
+    ],
+    "details": {
+      "automaticMount": "true",
+      "configuredMount": "/mnt/volume-98028a8f8bd04f873a656862",
+      "ext4GeometrySampledAt": "2026-12-03T03:01:18.439575616Z",
+      "ext4GeometrySource": "ext4-superblock",
+      "ext4GeometryState": "fresh",
+      "ext4OfflineResizeReady": "false",
+      "ext4SuperblockState": "1",
+      "kernelName": "dm-4",
+      "majorMinor": "253:4",
+      "mountRecords": "31 25 253:4 / /mnt/volume-98028a8f8bd04f873a656862 rw,relatime - ext4 /dev/dm-4 rw,stripe=16\n36 31 253:4 /docker /mnt/volume-98028a8f8bd04f873a656862/docker rw,relatime shared:1 - ext4 /dev/dm-4 rw,stripe=16",
+      "mountState": "fresh"
+    }
+  },
+  "error": ""
+}

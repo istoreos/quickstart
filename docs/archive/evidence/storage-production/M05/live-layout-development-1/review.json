@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "scope": "production Vue + live VM APIs through loopback enrolled-image-only harness; production authorization tested separately",
+  "checks": [
+    "390px 正式用途抽屉：主机规划可核对，接收方未就绪禁止应用",
+    "真实系统池创建 Docker 卷：签名预检、统一确认、持久任务与未接入状态",
+    "池详情区分真实占用、文件容量、归属与未接入，手机可返回且无横向溢出"
+  ],
+  "errors": [],
+  "writes": [
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/purpose/plans/",
+      "purpose": [
+        "host"
+      ]
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/lvm/plans/",
+      "kinds": [
+        "create-system-volume"
+      ]
+    },
+    {
+      "path": "/cgi-bin/luci/istore/storage/v1/layout/apply/",
+      "idempotencyKey": "4270fad16564f23d4a33ca6ba504191e"
+    }
+  ],
+  "poolID": "lv:4QJUmf-3dE7-9uHF-xfkG-VcIn-apg5-6zQBYn",
+  "volumeID": "lv:iXY5bJ-c75Z-7vxV-Ii9x-8pUg-d2xV-lhx6uY",
+  "fsUUID": "e9be945c-7a07-47d0-a1d5-b05d71f3161d",
+  "state": "unattached"
+}

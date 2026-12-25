@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "scope": "candidate assets on actual dedicated R3 LuCI/native inventory; old points after base commit remain unavailable",
+  "checks": [
+    "1440-light actual mounted generic volume separates capacity filesystem and mount facts",
+    "1440-light generic-volume-detail no overflow",
+    "1440-light mounted generic handoff offers scoped Docker transfer without raw-root initialization",
+    "1440-light generic-handoff no overflow",
+    "1440-light generic maintenance preserves normal unmount and delete qualifications",
+    "1440-light generic-maintenance no overflow"
+  ],
+  "screens": [
+    "1440-light-generic-volume-detail.png",
+    "1440-light-generic-handoff.png",
+    "1440-light-generic-maintenance.png"
+  ],
+  "errors": [],
+  "blocked": [],
+  "storageApplyCount": 0,
+  "failure": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-storage-detail]') to be hidden\u001b[22m\n\u001b[2m    43 × locator resolved to visible <aside role=\"dialog\" tabindex=\"-1\" aria-modal=\"true\" class=\"storage-drawer\" data-storage-detail=\"\" aria-labelledby=\"storage-detail-title\">…</aside>\u001b[22m\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-ui-volume-sandbox-readonly.cjs:11:1352",
+  "failureBody": "iStoreOS\n首页\n网络向导\n系统\niStore\n服务\n网络存储\n网络\n未设置密码！\n\n尚未设置密码。请设置管理员密码以保护此设备。\n\n转到密码配置…\n首页\n›\n硬盘与存储\n硬盘与存储\n\n看清每块硬盘上的空间，保留现有文件，再按需创建分区、存储池或阵列。\n\n硬盘与分区\n存储池与卷\nRAID 阵列\n任务记录\n更多\n⌄\n存储池与卷 1 个存储池\n\n查看池中的卷，以及每个卷的容量和使用状态。\n\n应用存储\nNVME0N1 · 7.92 GiB · 系统管理\n系统管理\n应用存储\n来源：NVME0N1 ›\n创建卷\n更多 ⌄\n池容量\n7.92 GiB\n池实际占用\n2.8%\n卷\n4 个卷\n卷\n容量上限\n文件系统\n挂载目录\n操作\n手动测试 Docker 初始位置\n256 MiB\next4\n已挂载\n/mnt/volume-7927cd0d5211b6ca558f8ea5\n打开文件\n⋯\nQ3 独立 Docker 数据\n使用方：Docker\n1 GiB\next4\n已挂载\n/mnt/volume-361643bffe6bfd9e304df5fd\n打开文件\n⋯\nQ3 系统沙箱\n使用方：系统沙箱\n4 GiB\next4\n已挂载\n系统管理 · /ext_overlay\n管理沙箱\n⋯\nqs_point_0e71570dbd824bd4f98db11b9983833c\n4 GiB\n未核实\n使用状态待核实\n—\n查看\n⋯\n卷容量上限与池实际占用分别计算。\n了解空间 ›\n部分来源尚未读取\nPowered by LuCI istoreos-24.10 branch (26.225.08225~b28d7f1) / ArgonTheme v2.2.12.4-r20260813 / iStoreOS 24.10.8 2026101823\n手动测试 Docker 初始位置\n×\n已挂载\n容量上限\n256 MiB\n文件占用\n0.5 MiB\n文件系统\next4\n挂载目录\n/mnt/volume-7927cd0d5211b6ca558f8ea5\n所属存储池\n应用存储 · NVME0N1\n打开文件\n可复制路径\n后续使用 ›\n维护 ›\n硬盘健康与检测\n›\n更多操作 ⌄\n技术信息\n返回存储池"
+}

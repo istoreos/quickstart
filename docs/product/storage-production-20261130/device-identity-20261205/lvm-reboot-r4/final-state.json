@@ -1,0 +1,57 @@
+{
+  "status": "passed-final-native-deletion-observation",
+  "observedUTC": "2026-12-05T10:24:45.688359+00:00",
+  "bootId": "b343c440-695c-4e00-8bde-789d1a87aaa3",
+  "extraStorageSubmissions": 0,
+  "extraReboots": 0,
+  "originalPoolRegistrationRetained": true,
+  "volumes": [],
+  "pool": {
+    "id": "62ba0d9f7879a3a1ed089a08",
+    "source": {
+      "key": "disk:493714a01f38c2791b410806771b1037:b4ed64ec-7359-42c6-afaa-58478282c369",
+      "bytes": "17162043392",
+      "sector": "512",
+      "parentKey": "boot:c32b39b6-bba2-4e52-b2ee-7f2b0f2c5c16:11:8:32",
+      "start": "32768",
+      "length": "33519616"
+    },
+    "tag": "quickstart.62ba0d9f7879a3a1ed089a08",
+    "vgName": "qs_62ba0d9f7879a3a1ed089a08",
+    "poolName": "apps",
+    "pvUUID": "Jx7xQh-VLY4-yF7E-F6Vk-FgW3-4Uit-ZoJ1bZ",
+    "vgUUID": "50kTx2-4gqL-mJT7-qHg3-XhUC-n1VE-1qkIq4",
+    "poolUUID": "QjZvxq-iuo6-JkUN-2fkF-2fYw-nRfl-ZzJkYD",
+    "state": "ready"
+  },
+  "deletedVolume": {
+    "id": "0f1a73856435fc9f85f4e779",
+    "uuid": "DJudvq-JR2A-yHXE-8R2P-gM1v-SPFI-CtHrXT",
+    "filesystemUUID": "14b924c0-83e8-46b0-a043-2eddd8ff7617",
+    "fileSHA256": "0e7f0d3e459d88dd07a30158280a113cb718fd672feab8877cc61b8917167f76",
+    "inode": "13:2"
+  },
+  "deletedVolumeAbsentFromInventoryAndNativeLVS": true,
+  "formerTargetUnmounted": true,
+  "fstabOnlyChange": {
+    "key": "fstab.quickstart_storage_14b924c083e846b0a0432eddd8ff7617.enabled",
+    "before": "'1'",
+    "after": "'0'"
+  },
+  "nativeLVS": {
+    "report": [
+      {
+        "lv": [
+          {
+            "lv_uuid": "QjZvxq-iuo6-JkUN-2fkF-2fYw-nRfl-ZzJkYD",
+            "vg_uuid": "50kTx2-4gqL-mJT7-qHg3-XhUC-n1VE-1qkIq4",
+            "lv_name": "apps",
+            "lv_size": "17058234368",
+            "lv_tags": "quickstart.62ba0d9f7879a3a1ed089a08"
+          }
+        ]
+      }
+    ]
+  },
+  "resources": "MemTotal:        2009332 kB\nMemFree:         1293200 kB\nMemAvailable:    1687096 kB\nsome avg10=0.42 avg60=1.35 avg300=0.73 total=7453078\nfull avg10=0.42 avg60=1.31 avg300=0.71 total=6720084\nsome avg10=0.00 avg60=0.00 avg300=0.00 total=322\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=322\n"
+}

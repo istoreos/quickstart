@@ -1,0 +1,116 @@
+{
+  "status": "failed",
+  "SDKQualified": false,
+  "checks": [
+    "two new 1GiB RAID members fenced by reliable serial and blank native state",
+    "1440 light real RAID1 scope review, back retains members, Escape restores focus; zero create",
+    "1440 dark real RAID1 scope review, back retains members, Escape restores focus; zero create",
+    "390 light real RAID1 scope review, back retains members, Escape restores focus; zero create",
+    "390 dark real RAID1 scope review, back retains members, Escape restores focus; zero create"
+  ],
+  "screens": [
+    "review-1440-light.png",
+    "review-1440-dark.png",
+    "review-390-light.png",
+    "review-390-dark.png"
+  ],
+  "previews": [
+    {
+      "effect": "raid/create",
+      "resources": [
+        {
+          "id": "disk:d4c0ab47d0836559604ef86b9a4d5103",
+          "key": "serial:QS-M5-MANUAL-RAIDA",
+          "path": "/dev/nvme2n1"
+        },
+        {
+          "id": "disk:62664ce76347d26084c383cb2555e668",
+          "key": "serial:QS-M5-MANUAL-RAIDB",
+          "path": "/dev/nvme3n1"
+        }
+      ]
+    },
+    {
+      "effect": "raid/create",
+      "resources": [
+        {
+          "id": "disk:d4c0ab47d0836559604ef86b9a4d5103",
+          "key": "serial:QS-M5-MANUAL-RAIDA",
+          "path": "/dev/nvme2n1"
+        },
+        {
+          "id": "disk:62664ce76347d26084c383cb2555e668",
+          "key": "serial:QS-M5-MANUAL-RAIDB",
+          "path": "/dev/nvme3n1"
+        }
+      ]
+    },
+    {
+      "effect": "raid/create",
+      "resources": [
+        {
+          "id": "disk:d4c0ab47d0836559604ef86b9a4d5103",
+          "key": "serial:QS-M5-MANUAL-RAIDA",
+          "path": "/dev/nvme2n1"
+        },
+        {
+          "id": "disk:62664ce76347d26084c383cb2555e668",
+          "key": "serial:QS-M5-MANUAL-RAIDB",
+          "path": "/dev/nvme3n1"
+        }
+      ]
+    },
+    {
+      "effect": "raid/create",
+      "resources": [
+        {
+          "id": "disk:d4c0ab47d0836559604ef86b9a4d5103",
+          "key": "serial:QS-M5-MANUAL-RAIDA",
+          "path": "/dev/nvme2n1"
+        },
+        {
+          "id": "disk:62664ce76347d26084c383cb2555e668",
+          "key": "serial:QS-M5-MANUAL-RAIDB",
+          "path": "/dev/nvme3n1"
+        }
+      ]
+    },
+    {
+      "effect": "raid/create",
+      "resources": [
+        {
+          "id": "disk:d4c0ab47d0836559604ef86b9a4d5103",
+          "key": "serial:QS-M5-MANUAL-RAIDA",
+          "path": "/dev/nvme2n1"
+        },
+        {
+          "id": "disk:62664ce76347d26084c383cb2555e668",
+          "key": "serial:QS-M5-MANUAL-RAIDB",
+          "path": "/dev/nvme3n1"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "deniedWrites": [],
+  "createRequests": 1,
+  "bootId": "76e7337e-1018-4796-8a7d-a33bee124841",
+  "otherProofBefore": "2c6767bd5b89aa383fbd6ee0598d5ca5f4c8b646492bd2d2acc483fb92cacfd7  /etc/config/dockerd\nd608b5ff970386d4c36d6ceff47e248929d550a5bc6da4a927aaca0934d7602c  /etc/quickstart/storage/system-volumes.json\n202f7ab55e80f1339f855e94c03ac4c609767542563ea494a4d31a11162a5e52  /etc/quickstart/storage/docker.json\n211651d9336313d8d9203e237b800f7a16163b9d77fff0aac6e201036c19096b  /etc/quickstart/storage/tasks/8f43bbb7fd515a88ce689ca2ac97d6e057ce5f8b2ef90d11d1b30c1951b71a5b.json\n95ab0af29d79a71517eaf50230f067b71c40659fb1da9cd9722c66942ef04d21  /etc/quickstart/storage/tasks/273b79f88d6600c26af1f12e3e6e49b8788d4cb704765de6f4af8679b8badb3e.json\n30d09575e5e48cd94325af3f38d7d2114275f7a223b63e37ba4be19db88dfc93  /etc/quickstart/storage/tasks/ea4acd902be048424bd5b26a9e27ac9d720a00637f444c238952540733657719.json\n44476780b01dc158980d131da7a567f36ec5c939c5046182031b9377ba366656  /etc/quickstart/storage/tasks/ee2cd7f08b60ff2c19d4dd69f8921677ea8d8929afca940911968f11b8d03a6c.json\n",
+  "baseUUIDBefore": "66879fc9-ff3f-4011-a1b3-aa519e5979a3\n",
+  "members": [
+    {
+      "id": "disk:d4c0ab47d0836559604ef86b9a4d5103",
+      "key": "serial:QS-M5-MANUAL-RAIDA",
+      "path": "/dev/nvme2n1",
+      "bytes": "1073741824"
+    },
+    {
+      "id": "disk:62664ce76347d26084c383cb2555e668",
+      "key": "serial:QS-M5-MANUAL-RAIDB",
+      "path": "/dev/nvme3n1",
+      "bytes": "1073741824"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: RAID_RANGE_CHANGED\n\n-1000 !== 0\n\n    at /config/.agentflow-workspaces/.agentflow-workspaces/quickstart-onu/3d0a-disk-ui-impl/quickstart/scripts/ops/storage-manual-raid-ui.cjs:33:386",
+  "failureBody": "iStoreOS\n首页\n网络向导\n系统\niStore\n服务\n网络存储\n网络\n iStoreOS\n未设置密码！\n\n尚未设置密码。请设置管理员密码以保护此设备。\n\n转到密码配置…\n首页\n›\n硬盘与存储\n硬盘与存储\n\n看清每块硬盘上的空间，保留现有文件，再按需创建分区、存储池或阵列。\n\n硬盘\n存储池\nRAID\n任务\n更多\n⌄\nRAID 阵列\n\n查看阵列的状态、硬盘成员和文件存储。\n\n刷新阵列\n创建阵列\n\n正在确认上次提交是否已接收。关闭页面不会取消后台任务；再次核对会沿用同一提交标识。\n\n尚未查到已接收记录；不会自动提交或重新执行。\n\n查询原任务 撤销尚未接收的提交\n\n若后台已经接收，将转到原任务；已接收的磁盘操作不会被撤销。\n\nRAID_RANGE_CHANGED · 保留上次阵列记录，暂停修改。\n\n上次提交结果尚未确认，请先查询原任务。\n\n当前阵列尚未核实。\n\n已有阵列未显示？识别、恢复与维护\n部分来源尚未读取"
+}

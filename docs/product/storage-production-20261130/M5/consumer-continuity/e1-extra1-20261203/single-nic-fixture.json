@@ -1,0 +1,33 @@
+{
+  "status": "passed-new-guest-native-single-NIC-fixture-only",
+  "bootId": "4f8788b3-7b5e-4f18-a25a-71d6578787b1",
+  "scope": "new rootqual4 only",
+  "checks": [
+    "original accepted managed root boot and task retained",
+    "effective live and base network/firewall originals saved privately before any mutation",
+    "physical eth0 is NAT WAN and br-lan has no physical port",
+    "only NAT control peer has fixture SSH/Web rules",
+    "live and base effective config bytes equal",
+    "Docker fstab registration association and original task bytes unchanged"
+  ],
+  "configBefore": {
+    "/etc/config/network": "5f7f44c38bc3adb9c6df513e26292a21e09985c531536a0990b52879879d919b",
+    "/etc/config/firewall": "86f4eb7956a0db1790e99c56d238dafeef9e7eb5aa54fc6dccb308b951942b4d",
+    "/overlay/upper/etc/config/network": "697d0d62e87bbfcf1736f2b0257083bf1cc2f54ad1cdc5812bbe14c3c9392e89",
+    "/overlay/upper/etc/config/firewall": "86f4eb7956a0db1790e99c56d238dafeef9e7eb5aa54fc6dccb308b951942b4d"
+  },
+  "businessBefore": "07894471cfc47e41d5486f929ba79e613f4ba13d02d8b3c2656baa2cafa7612d  /etc/config/dockerd\n7ea12d66f121bad81b36d0a70d0667988d3215d6fd50cff19eaabfe6b497e1ca  /etc/config/fstab\n0f91c10bedceb64ddb017fcd8c976759827725431419e16e6857ab398645602b  /etc/quickstart/storage/docker.json\n55b69f08c1991e13663d750898af45d74ef367f9f81efcd7ccb7253a0a1169fa  /etc/quickstart/storage/system-volumes.json\ncd2dd1a82950f6ca74f22b039be4b981f447c8a46b72005855711784567c8891  /overlay/upper/etc/quickstart/sandbox/root.json\n5fee8a42d6edee502cb3d37dce4e9dfddaa370324818c0809fe145d716950ec9  /etc/quickstart/storage/tasks/9125143f00aac824e441bd1dba2f6a0cf3e1d98b932ade68ec534889b3a8d108.json\n",
+  "rebootRequests": 0,
+  "storageApplyCount": 0,
+  "reloadRequests": 1,
+  "configAfter": {
+    "/etc/config/network": "58789a131324cfda238d17f947fbb2a1e3e385d9f03bb7fd62e22b46cfc985ba",
+    "/etc/config/firewall": "56a6934b84f2e150b3500c63c9f8c1810cfc30578bfcaf92e2ad1f6bbff6c6b4",
+    "/overlay/upper/etc/config/network": "58789a131324cfda238d17f947fbb2a1e3e385d9f03bb7fd62e22b46cfc985ba",
+    "/overlay/upper/etc/config/firewall": "56a6934b84f2e150b3500c63c9f8c1810cfc30578bfcaf92e2ad1f6bbff6c6b4"
+  },
+  "networkAfter": "4f8788b3-7b5e-4f18-a25a-71d6578787b1\n6: eth0    inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0\\       valid_lft forever preferred_lft forever\n17: br-lan    inet 172.31.254.1/24 brd 172.31.254.255 scope global br-lan\\       valid_lft forever preferred_lft forever\ndefault via 10.0.2.2 dev eth0 proto static \n",
+  "businessChanges": 0,
+  "uciCommitNote": "Native -P sets CLI_FLAG_NOCOMMIT; original staged deltas were inspected and committed once via -t. Failed equality precheck caused no reload. No direct config byte replacement.",
+  "technicalReference": "https://git.openwrt.org/project/uci/tree/cli.c"
+}

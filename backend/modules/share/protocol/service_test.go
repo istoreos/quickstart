@@ -17,8 +17,11 @@ type fakeStore struct {
 	updateWebdavErr error
 	updateSambaErr  error
 
-	updatedWebdav models.ShareProtocolWebdavConfig
-	updatedSamba  models.ShareProtocolSambaConfig
+	updatedWebdav  models.ShareProtocolWebdavConfig
+	updatedSamba   models.ShareProtocolSambaConfig
+	runtimeRecord  RuntimeRecord
+	runtimeErr     error
+	updatedRuntime models.ShareRuntimeConfig
 }
 
 func (store *fakeStore) ReadWebdav(ctx context.Context) (WebdavRecord, error) {
@@ -37,6 +40,31 @@ func (store *fakeStore) ReadSamba(ctx context.Context) (SambaRecord, error) {
 func (store *fakeStore) UpdateSamba(ctx context.Context, input models.ShareProtocolSambaConfig) error {
 	store.updatedSamba = input
 	return store.updateSambaErr
+}
+
+func (store *fakeStore) ReadRuntime(ctx context.Context) (RuntimeRecord, error) {
+	return store.runtimeRecord, store.runtimeErr
+}
+
+func (store *fakeStore) UpdateRuntime(ctx context.Context, input models.ShareRuntimeConfig) error {
+	store.updatedRuntime = input
+	return store.runtimeErr
+}
+
+func TestRuntimeControlsDelegateToRuntimeStore(t *testing.T) {
+	store := &fakeStore{runtimeRecord: RuntimeRecord{Enabled: true, Samba: true}}
+	svc := NewService(store)
+	config, err := svc.Runtime(context.Background())
+	if err != nil || !config.Enabled || !config.Samba || config.Webdav {
+		t.Fatalf("Runtime = %#v, err=%v", config, err)
+	}
+	input := models.ShareRuntimeConfig{Enabled: true, Samba: true, Webdav: true}
+	if err := svc.UpdateRuntime(context.Background(), input); err != nil {
+		t.Fatalf("UpdateRuntime returned error: %v", err)
+	}
+	if store.updatedRuntime != input {
+		t.Fatalf("updated runtime = %#v", store.updatedRuntime)
+	}
 }
 
 func TestWebdavConfigParsesPort(t *testing.T) {

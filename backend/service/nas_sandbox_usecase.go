@@ -98,18 +98,28 @@ func (store defaultNasSandboxRuntimeStore) RunAction(ctx context.Context, action
 	default:
 		return errors.New("unsupported sandbox action")
 	}
-	_, _, err := utils.BatchOutErr(ctx, []string{cmd}, 0)
+	_, _, err := utils.StorageOutErr(ctx, []string{cmd}, 0)
 	return err
 }
 
-type defaultNasSandboxPartitionStore struct{}
+type defaultNasSandboxPartitionStore struct{ ctx context.Context }
+
+func (store defaultNasSandboxPartitionStore) WithContext(ctx context.Context) sandboxmodule.PartitionStore {
+	return defaultNasSandboxPartitionStore{ctx: ctx}
+}
+func (store defaultNasSandboxPartitionStore) context() context.Context {
+	if store.ctx != nil {
+		return store.ctx
+	}
+	return context.Background()
+}
 
 func (store defaultNasSandboxPartitionStore) Unmount(mountPoint string) error {
-	return Unmount(mountPoint)
+	return newNasDiskCommandService().Unmount(store.context(), mountPoint)
 }
 
 func (store defaultNasSandboxPartitionStore) Ext4Partition(path string) error {
-	return Ext4Partition(path)
+	return newNasDiskCommandService().Ext4Partition(store.context(), path)
 }
 
 func (store defaultNasSandboxPartitionStore) ClearOverlayMounts(ctx context.Context) {
@@ -122,16 +132,16 @@ func (store defaultNasSandboxPartitionStore) ClearOverlayMounts(ctx context.Cont
 				"uci del fstab." + sec,
 				"uci commit fstab",
 			}
-			utils.BatchRun(ctx, cmdStr, 0)
+			utils.StorageRun(ctx, cmdStr, 0)
 		}
 	}
 }
 
 func (store defaultNasSandboxPartitionStore) AddOverlayFstab(uuid string) error {
-	_, err := AddFstab(uuid, "/overlay", false)
+	_, err := newNasDiskCommandService().AddFstab(store.context(), uuid, "/overlay", false, loadFstabMounts())
 	return err
 }
 
 func (store defaultNasSandboxPartitionStore) CommitFstab() error {
-	return commitFstab()
+	return newNasDiskCommandService().CommitFstab(store.context())
 }

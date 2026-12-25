@@ -1,0 +1,223 @@
+{
+  "milestone": "M10",
+  "state": "passed",
+  "ownerLifecycle": {
+    "status": "passed",
+    "sourceEnvironment": "01a20529-bd29-7ff0-a52e-2ee036c1812b",
+    "point": "01a20744-a49f-7726-9f2e-fb0874113fbc",
+    "independentClone": "01a20745-26c1-76a3-8282-1c9274c1776a",
+    "sourceAndCloneRunningWithOriginalSentinel": true,
+    "pointCreatedRestoredClonedDeleted": true,
+    "postSnapshotChangeReverted": true,
+    "sourceAndCloneHeartbeatAdvancing": true,
+    "hostMountPathsPreserved": true,
+    "originalPointPreserved": true,
+    "scope": "actual owner API; Incus used only for bounded readback, no direct LV writes"
+  },
+  "validNativeFaultChecks": {
+    "control-v2": {
+      "status": "passed",
+      "case": "control",
+      "task": "c0955451efdaac3bb4aea540ac49bec15e4ad69ef82a014eca325c5319ba5819",
+      "persistentOriginalFailure": false,
+      "jobState": "succeeded",
+      "viewCleanup": true,
+      "sourceHashPreserved": true,
+      "originalPointAvailable": true,
+      "alertBoundToConfirmedIdentity": false,
+      "scope": "real Backuprepo CLI and production services, faults only in enrolled 96 MiB loop filesystem or exact owned RO view"
+    },
+    "missing-v2": {
+      "status": "passed",
+      "case": "missing",
+      "task": "d9124d587f2a31e93dff49cd670b87ddd569da720b365ca74d15796494ee8e4d",
+      "persistentOriginalFailure": true,
+      "jobState": null,
+      "viewCleanup": true,
+      "sourceHashPreserved": true,
+      "originalPointAvailable": true,
+      "alertBoundToConfirmedIdentity": true,
+      "scope": "real Backuprepo CLI and production services, faults only in enrolled 96 MiB loop filesystem or exact owned RO view"
+    },
+    "full-v3": {
+      "status": "passed",
+      "case": "full",
+      "task": "962dca145b11d1e8e8750123d4f8b4ab2bfe44283bafccb6823d91de28326beb",
+      "persistentOriginalFailure": true,
+      "jobState": "failed",
+      "viewCleanup": true,
+      "sourceHashPreserved": true,
+      "originalPointAvailable": true,
+      "alertBoundToConfirmedIdentity": true,
+      "scope": "real Backuprepo CLI and production services, faults only in enrolled 96 MiB loop filesystem or exact owned RO view"
+    },
+    "view": {
+      "status": "passed",
+      "case": "view",
+      "task": "1ca84a040eb262171c7db94235e83792236061f6f2de4b0ffcbc7714e2d66446",
+      "persistentOriginalFailure": true,
+      "jobState": "failed",
+      "viewCleanup": true,
+      "sourceHashPreserved": true,
+      "originalPointAvailable": true,
+      "alertBoundToConfirmedIdentity": true,
+      "scope": "real Backuprepo CLI and production services, faults only in enrolled 96 MiB loop filesystem or exact owned RO view"
+    },
+    "cancel": {
+      "status": "passed",
+      "case": "cancel",
+      "task": "9505fc9e506f5ad7a6e69738010e3fca9a766d06002911200ea209f856ff0fd5",
+      "persistentOriginalFailure": true,
+      "jobState": "cancelled",
+      "viewCleanup": true,
+      "sourceHashPreserved": true,
+      "originalPointAvailable": true,
+      "alertBoundToConfirmedIdentity": false,
+      "scope": "real Backuprepo CLI and production services, faults only in enrolled 96 MiB loop filesystem or exact owned RO view"
+    }
+  },
+  "invalidHarnessTrials": [
+    "missing",
+    "full",
+    "full-v2",
+    "control",
+    "freeze/crash: worker not killed before normal timeout"
+  ],
+  "remaining": [],
+  "notifications": "disabled; sampling only, no external delivery",
+  "physicalDiskFormatting": false,
+  "testFilesystem": {
+    "uuid": "8482252e-2233-4c8d-9e96-c0acd1b780c2",
+    "imageKey": "test-image:4ff4b0b973d8b12663ee2c1a48e63889",
+    "bytes": 100663296,
+    "sector": 4096
+  },
+  "tests": {
+    "backendAll": "go test ./... exited 0 (Go 1.26.11, SSD cache)",
+    "race": [
+      "guestfs",
+      "recovery",
+      "hotplug",
+      "lease"
+    ],
+    "raceResult": "passed",
+    "web": {
+      "passed": 75,
+      "failed": 0,
+      "skipped": 0
+    },
+    "types": "passed",
+    "productionBuild": "passed",
+    "designBuild": "passed",
+    "buildLogTails": {
+      "web-test": [
+        "✔ legacy idle statistics response displays zero rates (0.093897ms)",
+        "ℹ tests 75",
+        "ℹ suites 0",
+        "ℹ pass 75",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1095.423164"
+      ],
+      "tsc": [
+        "",
+        "> web@0.0.0 tsc",
+        "> vue-tsc --noEmit",
+        ""
+      ],
+      "production": [
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/index.html                                        0.61 kB │ gzip:   0.32 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/card-runtime-v1.js       114.05 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/style.css                545.83 kB │ gzip:  72.13 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/index.js                   1.44 kB │ gzip:   0.72 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/installClient.js           3.59 kB │ gzip:   1.77 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/FastnetInstallDialog.js    4.54 kB │ gzip:   2.10 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/vendor.js                673.84 kB │ gzip: 233.49 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/m10-vm-final-production/luci-static/quickstart/app.js                   908.85 kB │ gzip: 287.22 kB",
+        "✓ built in 5.86s"
+      ],
+      "design": [
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/index.html                                     0.53 kB │ gzip:   0.29 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/luci-static/quickstart/card-runtime-v1.js    114.05 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/FastnetInstallDialog-B5I8AJF2.css       4.60 kB │ gzip:   1.19 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/mount-BKkWGLBG.css                    862.30 kB │ gzip: 121.92 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/installClient-lZmCRHrS.js               3.15 kB │ gzip:   1.60 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/FastnetInstallDialog-DjiOTKnf.js        4.53 kB │ gzip:   2.10 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/index-BZWmce5P.js                      94.98 kB │ gzip:  32.92 kB",
+        "../../../../../../../var/cache/build-cache/users/911/projects/quickstart-a3f8f863209c/work/vue-preview/assets/mount-C_Al4LCO.js                   1,752.99 kB │ gzip: 577.89 kB",
+        "✓ built in 7.06s"
+      ]
+    },
+    "crossCompile": {
+      "arm64": {
+        "bytes": 7036766,
+        "sha256": "fadbb65d8badcd7fde1a63e6c099333c15f64e7afae4ee1f30ac22a49fd88b8e",
+        "scope": "build only; no target runtime claim"
+      },
+      "armv7": {
+        "bytes": 7200360,
+        "sha256": "4b6dab6881e37b74b9a1f58ef3282c44ee53e9cb3d538242c971a03afd4a528e",
+        "scope": "build only; no target runtime claim"
+      }
+    }
+  },
+  "optimizationBudget": {
+    "authorized": 3,
+    "used": 3,
+    "rounds": [
+      "LightHost DM hotplug identity guard",
+      "VM snapshot private short-name COW export",
+      "VM dynamic loop private node; final v3 backup/restore passed"
+    ],
+    "harnessCorrections": "Unicode RawMessage serialization and expected interrupted state were qualification script corrections; original accepted tasks not replayed"
+  },
+  "freezeTimeout": {
+    "status": "passed",
+    "scope": "actual kernel suspension in enrolled M05 volume; 90s injected lvcreate hang bounded by production 30s guard",
+    "task": "5f498315271b28b571036f4281bf25aa234088daa5c6b2cdf19598186f3721c4",
+    "failedTaskPreserved": true,
+    "freezeState": "released",
+    "consistency": "unknown",
+    "noSnapshotClaimed": true,
+    "originalDataVerified": true,
+    "helperExit": 1,
+    "helperExitMeaning": "expected negative task, not success"
+  },
+  "freezeWorkerCrashAndBoot": {
+    "status": "passed",
+    "task": "bd568bb4bbc6ec80b317bc40cb39c677ecad2ed785ad31399b9754694c88cc56",
+    "workerKilledAfterExactIdentityCheck": true,
+    "guardRetainedHostLease": true,
+    "originalDMSuspended": "0",
+    "resumeByIndependentGuard": true,
+    "pointJournalPreserved": true,
+    "snapshotNotClaimed": true,
+    "bootReconciledAs": "boot-recovered",
+    "consistencyAfterBoot": "unknown",
+    "originalDataHashPreserved": true,
+    "taskInterruptedAndExplicitlyAcknowledgedWithoutReplay": true,
+    "bootAfter": "071581dc-91a7-43c7-bf1e-7c84cd5532ed"
+  },
+  "backupWorkerCrashAndBoot": {
+    "status": "passed",
+    "bootBefore": "8ebe0f03-3bce-4dd0-a84b-e7d29317c6ed",
+    "bootAfter": "55270787-ef6a-4580-af40-4062c77e31ae",
+    "oldBootViewCollectedBeforeOriginalExpiry": true,
+    "viewExpiresAt": "2026-11-23T08:52:02.396931585Z",
+    "collectionObservedAt": "2026-11-23T08:50:43Z",
+    "mdArraysHealthy": 2,
+    "incusSourceAndCloneSentinelsPreserved": true,
+    "dockerSentinelPreserved": true,
+    "taskInterruptedThenExplicitlyAcknowledgedWithoutReplay": true,
+    "task": "2fb0f96472de2685a09f14c7493cabf18c26fb6d22284746db0592529dc2385a"
+  },
+  "currentBoot": "0c198f00-4a81-411b-b49b-8caf83f2c6ae",
+  "homepageBlob": "45c43229552804b032470d75a63f9ea95fc2f7c1",
+  "upstreamModified": false,
+  "testEngineGate": "removed; original real engine restored",
+  "finalAcceptance": "acceptance.json",
+  "vmScope": "single-disk Linux EXT4; see support matrix",
+  "unsupportedTodoId": "ff79a9d4-2ce5-4b85-a913-716e6e0b2985"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "failed",
+  "scope": "actual cold boot/no association only; no root restore",
+  "checks": [
+    "new dedicated VM DMI",
+    "actual new boot",
+    "actual immutable firmware/kernel/dependencies audited",
+    "immutable version-2 manifest",
+    "new restore protocol executes from ROM",
+    "no root association or restore intent",
+    "actual base root with no external root",
+    "base EXT4 UUID retained"
+  ],
+  "bootId": "8df60f32-f9df-4231-a3ad-fd723103f6f2",
+  "firmware": {
+    "firmwareId": "6e3bbe80776f3b197fbc566a3fa5255fe5c76cdc3a345a4d0530e8a160fae39f",
+    "kernel": "6.6.144",
+    "protocol": "quickstart-root-sandbox-v1"
+  },
+  "error": "new dedicated target remains blank"
+}

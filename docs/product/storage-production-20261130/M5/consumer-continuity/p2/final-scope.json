@@ -1,0 +1,77 @@
+{
+  "status": "stopped-P2-after-three-rounds-stale-network-error-after-original-task-found",
+  "P1": "passed-test-SDK-build-fetch-and-payload-only",
+  "P2Complete": false,
+  "P2RoundsUsed": 3,
+  "remainingP2Rounds": 0,
+  "passedSubgates": {
+    "nativePackageChecks": 15,
+    "genericBrowserChecks": 20,
+    "genericScreens": 13,
+    "dockerBrowserFunctionalChecks": 10,
+    "dockerScreens": 5
+  },
+  "blocker": {
+    "symptom": "Failed to fetch remains visible after original task is found and pending is cleared",
+    "source": "web/src/storage/StorageDockerHandoff.vue:62",
+    "screenshot": "docker-ui-r3/docker-accepted-mobile-dark.png",
+    "screenshotSHA256": "77fa880778729db001cc451f69cbde365ffbba7e4745d4002896cc7fd99fa0b9",
+    "scriptAssertionGap": "no assertion that stale network alert is cleared"
+  },
+  "originalTaskStates": [
+    {
+      "id": "17e887fead240fa19466aac504ed442e34dd4fceb7d035094e3ab87f3031653d",
+      "state": "succeeded"
+    },
+    {
+      "id": "55d7faceb713e17fcb42ecc071f435f225d82a7cfe85dac41a7d6c4907693c08",
+      "state": "succeeded"
+    },
+    {
+      "id": "67325443e4eb998a46e26312c4e8aa735e608aa7df2204e6d1eb14499b4a00b3",
+      "state": "succeeded"
+    },
+    {
+      "id": "8090704396887079eb3a10e036106da3107a13d635c266ae98ba208580da1bb8",
+      "state": "succeeded"
+    },
+    {
+      "id": "865503afe3ff276646b9f52abe78f45554000159be8f4e0674dd6e4d33020995",
+      "state": "succeeded"
+    },
+    {
+      "id": "afc1dc21d5121e180747ce997760a5183194e0e3dedd2232df567d434578b320",
+      "state": "succeeded"
+    },
+    {
+      "id": "b0013d0d5cb1ac8f98f4ed95f5352d8d82299cea1b652f1700e18259ace6f97f",
+      "state": "succeeded"
+    },
+    {
+      "id": "c22e02c67880984f465346830b06d66c39aebcbe2f5824f43bd5b426c7d76c6c",
+      "state": "succeeded"
+    },
+    {
+      "id": "faf40de3572068ea1c79323d4a5986126bd35e08a2b8d8785d877e441ae7a931",
+      "state": "succeeded"
+    }
+  ],
+  "normalMigrationTaskID": "17e887fead240fa19466aac504ed442e34dd4fceb7d035094e3ab87f3031653d",
+  "genericSourcePoolID": "34e781021802bd7f93929106",
+  "targetFSUUID": "ebe31671-a298-41a0-8384-22dc3a21d324",
+  "sourceFSUUID": "0cbba7dd-d0b6-4612-9225-521d375a97a8",
+  "containerID": "92a94f06934e74b9cb9482525f1aafa15a847021e3d77dab8ce372bfb9863be5",
+  "storageApplyCountInSuccessfulFixtureAndFlows": 9,
+  "observedOrdinaryReboots": 0,
+  "P3": "not-started-no-reboot-request",
+  "protectedExistingResourcesChanged": false,
+  "rootRuntimeQualified": false,
+  "unverified": [
+    "new-package Incus internal-volume specimen",
+    "real interrupted Docker copy and resume with these packages",
+    "ordinary native boot with these packages",
+    "root restore/reset external application binding continuity",
+    "full A and outer deployment",
+    "ARM and physical hardware"
+  ]
+}

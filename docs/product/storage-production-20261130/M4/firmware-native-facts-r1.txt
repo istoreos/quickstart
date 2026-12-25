@@ -1,0 +1,8 @@
+de812d55-0494-41db-984e-b3f40611e17f
+inet 192.168.30.7/24 brd 192.168.30.255 scope global eth0
+inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0
+default via 10.0.2.2 dev eth0 proto static
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15
+192.168.30.0/24 dev eth0 proto kernel scope link src 192.168.30.7
+static
+10.0.2.15
