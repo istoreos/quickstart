@@ -24,7 +24,7 @@ func (p *mbrLayoutProvider) MBR(ctx context.Context, disk inventory.Resource) (M
 func (p *mbrLayoutProvider) EnsureNoAutoMountFilesystem(ctx context.Context, uuid, target, fs string) (bool, error) {
 	return p.source.EnsureNoAutoMountFilesystem(ctx, uuid, target, fs)
 }
-func (p *mbrLayoutProvider) BeginEditor(ctx context.Context, _ string, names []string) (context.Context, func() error, error) {
+func (p *mbrLayoutProvider) BeginEditor(ctx context.Context, _ string) (context.Context, func() error, error) {
 	return context.WithValue(ctx, editorExecutionKey{}, true), func() error { return nil }, nil
 }
 func (p *mbrLayoutProvider) ClearEditorRange(ctx context.Context, intent EditorRangeClear) error {

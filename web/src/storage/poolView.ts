@@ -24,11 +24,12 @@ export function poolVolumes(pool:StorageResource,resources:StorageResource[]):St
  const rootPoint=(r:StorageResource)=>r.owner==='system'&&r.details?.systemOwnershipState==='verified'&&/^[a-f0-9]{32}$/.test(r.details?.rootRecoveryPoint||'')
  return resources.filter(r=>r.kind==='lv'&&!rootPoint(r)&&!/(^|,)(data|metadata|spare)(,|$)/.test(r.details?.lv_role||'')&&poolForResource(r,resources)?.id===pool.id)
 }
-export const poolName=(entry:PoolEntry)=>!entry.group?'归属待核实':entry.group.owner==='incus'?'LightHost 主机存储':entry.group.owner==='system'?'应用存储':'未接管存储'
-export const volumePurpose=(r:StorageResource)=>({generic:'通用卷',docker:'Docker 数据卷','lighthost-management':'LightHost 管理卷'} as Record<string,string>)[r.details?.systemVolumePurpose||'']||(r.owner==='incus'?'LightHost 主机磁盘':'用途待核实')
+export const poolName=(entry:PoolEntry)=>!entry.group?'归属待核实':entry.group.owner==='incus'?'LightHost 主机存储':entry.group.owner==='system'&&entry.group.details?.systemOwnershipState==='verified'?'应用存储':'归属待核实'
+export const volumePurpose=(r:StorageResource)=>r.owner==='system'&&r.details?.systemOwnershipState!=='verified'?'用途待核实':({generic:'通用卷',docker:'Docker 数据卷','lighthost-management':'LightHost 管理卷'} as Record<string,string>)[r.details?.systemVolumePurpose||'']||(r.owner==='incus'?'LightHost 主机磁盘':'用途待核实')
 export function volumeState(r:StorageResource):string{
  if(r.readState!=='fresh')return '信息待核实'
  if(r.owner==='incus')return 'LightHost 管理'
+ if(r.owner==='system'&&r.details?.systemOwnershipState!=='verified')return '归属待核实'
  return ({unformatted:'未格式化',formatted:'未挂载',mounted:'已挂载',unattached:'未接入应用',preparing:'初始化未完成',growing:'扩容尚未完成',reformatting:'格式化结果待核实','application-referenced':'应用已引用 · 就绪待核实','needs-attention':'需要处理',unknown:'使用状态待核实'} as Record<string,string>)[r.details?.systemVolumeState||'']||'使用状态待核实'
 }
 
@@ -41,7 +42,7 @@ export function volumeMountLocation(r:StorageResource,resources:StorageResource[
 }
 export function volumePrimaryAction(r:StorageResource,resources:StorageResource[]):string{
  if(sandboxVolume(r,resources))return 'manage-sandbox'
- if(r.owner!=='system'||r.readState!=='fresh'||r.protected)return 'view'
+ if(r.owner!=='system'||r.details?.systemOwnershipState!=='verified'||r.readState!=='fresh'||r.protected)return 'view'
  if(r.details?.systemVolumeState==='preparing')return 'finish-system-volume'
  if(r.details?.systemVolumeState==='reformatting')return 'finish-reformat-system-volume'
  if(r.details?.systemVolumeState==='growing')return 'grow-system-filesystem'
@@ -55,7 +56,7 @@ export function volumePrimaryAction(r:StorageResource,resources:StorageResource[
 export const volumePrimaryLabel=(action:string)=>({'manage-sandbox':'管理沙箱','open-files':'打开文件','mount-system-volume':'挂载并保留文件','initialize-system-volume':'格式化并挂载','finish-system-volume':'继续未完成步骤','finish-reformat-system-volume':'核实格式化结果','grow-system-filesystem':'完成扩容',view:'查看'} as Record<string,string>)[action]||'查看'
 export function volumeFileURL(r:StorageResource,resources:StorageResource[]):string{
  const fs=filesystemFor(r,resources),path=fs?.mounts[0]
- return !sandboxVolume(r,resources)&&r.readState==='fresh'&&r.identity.reliable&&!r.protected&&fs?.readState==='fresh'&&fs.identity.reliable&&fs.mounts.length===1&&path?.startsWith('/mnt/')?'/cgi-bin/luci/admin/services/linkease/file/?path='+encodeURIComponent('/'+path.slice(5)):''
+ return !sandboxVolume(r,resources)&&r.details?.systemOwnershipState==='verified'&&r.readState==='fresh'&&r.identity.reliable&&!r.protected&&fs?.readState==='fresh'&&fs.identity.reliable&&fs.mounts.length===1&&path?.startsWith('/mnt/')?'/cgi-bin/luci/admin/services/linkease/file/?path='+encodeURIComponent('/'+path.slice(5)):''
 }
 export function volumeConsumer(r:StorageResource,resources:StorageResource[]):string{
  const fs=filesystemFor(r,resources),apps=[...r.consumers,...(fs?.consumers||[])].filter(c=>c.id.startsWith('app:'))

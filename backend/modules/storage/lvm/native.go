@@ -15,6 +15,7 @@ import (
 	"unsafe"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/ext4"
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
 	"github.com/istoreos/quickstart/backend/modules/storage/lease"
 	"github.com/istoreos/quickstart/backend/modules/storage/ownership"
@@ -28,6 +29,10 @@ type Reader interface {
 // Native binds each command to a pinned PV source. The workflow supplies the
 // signed-scope check, including ownership and the exact allowed transition.
 type Native struct{ Reader Reader }
+
+func (Native) BeginHotplugMask(ctx context.Context, parent string) (context.Context, func() error, error) {
+	return (hotplug.Native{}).BeginHotplugMask(ctx, parent)
+}
 
 func (n Native) ValidateFormat(ctx context.Context, size uint64) error {
 	return (ext4.System{}).ValidateFormat(ctx, size)

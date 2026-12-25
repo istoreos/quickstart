@@ -101,6 +101,19 @@ func (SystemHost) ReadFile(path string) ([]byte, error) {
 	}
 	return os.ReadFile(path)
 }
+func (c *Collector) systemRegistry(s *Snapshot) (ownership.Registry, error) {
+	var registry ownership.Registry
+	raw, err := c.host.ReadFile(ownership.Path)
+	if err == nil {
+		registry, err = ownership.Decode(raw)
+	}
+	c.source(s, "system-ownership", err)
+	c.source(s, "system-volumes", err)
+	if err != nil {
+		return ownership.Registry{}, err
+	}
+	return registry, err
+}
 func (SystemHost) ReadDir(path string) ([]string, error) {
 	entries, err := os.ReadDir(path)
 	if err != nil {
@@ -717,14 +730,15 @@ func (c *Collector) collect(ctx context.Context) Snapshot {
 	}
 	c.mounts(&s, deviceNames)
 	c.partitionRanges(ctx, &s)
+	systemRegistry, systemRegistryErr := c.systemRegistry(&s)
 	owners, ownerPaths := c.incus(ctx, &s)
-	c.lvm(ctx, &s, owners)
+	c.lvm(ctx, &s, owners, systemRegistry)
 	c.applications(ctx, &s, ownerPaths)
 	c.sandboxClaims(&s)
 	c.activities(&s)
 	c.maintenance(&s)
 	c.ext4Geometry(ctx, &s)
-	c.systemVolumes(&s)
+	c.systemVolumes(&s, systemRegistry, systemRegistryErr)
 	c.recoveryProtection(&s)
 	c.rootPointProtection(&s)
 	seal(&s)

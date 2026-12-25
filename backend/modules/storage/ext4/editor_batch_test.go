@@ -19,18 +19,7 @@ import (
 // nested observer. A provider that merely counts calls hides journal limits.
 type batchEditorProvider struct{ *layoutProvider }
 
-func (p *batchEditorProvider) BeginEditor(ctx context.Context, _ string, names []string) (context.Context, func() error, error) {
-	// Enforce the native hotplug boundary rather than accepting arbitrary lists.
-	if len(names) == 0 || len(names) > 256 {
-		return ctx, nil, fmt.Errorf("native hotplug scope budget: %d", len(names))
-	}
-	seen := map[string]bool{}
-	for _, n := range names {
-		if seen[n] {
-			return ctx, nil, fmt.Errorf("duplicate kernel name: %s", n)
-		}
-		seen[n] = true
-	}
+func (p *batchEditorProvider) BeginEditor(ctx context.Context, _ string) (context.Context, func() error, error) {
 	return ctx, func() error { return nil }, nil
 }
 

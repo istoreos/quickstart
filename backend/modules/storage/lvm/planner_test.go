@@ -27,6 +27,10 @@ type fixture struct {
 	after  func(string)
 }
 
+func (f *fixture) BeginHotplugMask(ctx context.Context, _ string) (context.Context, func() error, error) {
+	return ctx, func() error { return nil }, nil
+}
+
 func (f *fixture) Snapshot(context.Context, bool) inventory.Snapshot {
 	f.mu.Lock()
 	defer f.mu.Unlock()

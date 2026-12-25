@@ -6,11 +6,9 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"path/filepath"
 	"time"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/freeze"
-	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/lvm"
 	"github.com/istoreos/quickstart/backend/modules/storage/sandboxboot"
 )
@@ -32,9 +30,6 @@ func run(args []string) (int, error) {
 		return 2, errors.New(usage)
 	}
 	mode := args[0]
-	if mode == "hotplug-install-check" || mode == "hotplug-ready" {
-		return runHotplugCheck(mode, args[1:])
-	}
 	if len(args) != 1 {
 		return 2, errors.New(usage)
 	}
@@ -89,12 +84,6 @@ func run(args []string) (int, error) {
 			return 1, err
 		}
 		fmt.Println("quickstart-root-sandbox-ok-v1")
-	case "hotplug-version":
-		fmt.Println(hotplug.Protocol)
-	case "block-hotplug":
-		if err := runBlockHotplug(); err != nil {
-			return 1, fmt.Errorf("存储热插拔处理已推迟： %w", err)
-		}
 	default:
 		handled, err := handleFreeze(mode)
 		if !handled {
@@ -104,34 +93,6 @@ func run(args []string) (int, error) {
 			return 1, errors.New("恢复点冻结保护未完成，需核对原任务与文件系统状态")
 		}
 	}
-	return 0, nil
-}
-
-func runHotplugCheck(mode string, args []string) (int, error) {
-	if len(args) > 1 {
-		return 2, errors.New(usage)
-	}
-	root := "/"
-	if len(args) == 1 {
-		root = args[0]
-	}
-	if !filepath.IsAbs(root) || filepath.Clean(root) != root {
-		return 2, errors.New("invalid installation root")
-	}
-	native := hotplug.Native{
-		Guard:    filepath.Join(root, "usr/sbin/quickstart"),
-		HookPath: filepath.Join(root, "etc/hotplug.d/block/10-mount"),
-	}
-	var err error
-	if mode == "hotplug-install-check" {
-		err = native.CheckInstallPaths()
-	} else {
-		err = native.Ready(context.Background())
-	}
-	if err != nil {
-		return 1, err
-	}
-	fmt.Println("quickstart-block-" + mode + "-ok-v1")
 	return 0, nil
 }
 

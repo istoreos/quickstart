@@ -33,6 +33,42 @@ func compactOwnedVGs(uuids []string) ([]string, error) {
 	return out, nil
 }
 
+// ReadOwnedVGList reads the firmware projection without treating an invalid
+// list as empty. A missing file and an explicitly empty list remain distinct.
+func ReadOwnedVGList(path string) ([]string, error) {
+	info, err := os.Lstat(path)
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	owner, ok := info.Sys().(*syscall.Stat_t)
+	if !ok || owner.Uid != uint32(os.Geteuid()) || !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 || info.Size() > 4096 {
+		return nil, errors.New("HOTPLUG_VG_FILE_UNTRUSTED")
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	if len(raw) > 4096 {
+		return nil, errors.New("HOTPLUG_VG_FILE_UNTRUSTED")
+	}
+	if len(raw) == 0 {
+		return []string{}, nil
+	}
+	if raw[len(raw)-1] != '\n' {
+		return nil, errors.New("HOTPLUG_VG_LIST_INVALID")
+	}
+	ids := strings.Split(strings.TrimSuffix(string(raw), "\n"), "\n")
+	for _, id := range ids {
+		if !compactLVMID.MatchString(id) {
+			return nil, errors.New("HOTPLUG_VG_LIST_INVALID")
+		}
+	}
+	return ids, nil
+}
+
 // Stage keeps both old and new valid owners protected until the durable
 // registry rename. An invalid old ID must not prevent removal of that record.
 func StageOwnedVGList(path string, old, next []string) error {

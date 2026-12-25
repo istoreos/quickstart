@@ -31,7 +31,7 @@ type rootPointOwner struct{ guard freeze.Native }
 // history, identity checks and orphan thaw. Generic providers cannot select
 // this mode through a request field, nor read root records as ordinary EXT4.
 func NewRootSystemPoints(reader Reader, guard freeze.Native) SystemPoints {
-	return SystemPoints{Reader: reader, Ownership: ownership.Store{Path: ownership.Path}, root: &rootPointOwner{guard: guard}, HotplugReady: func(ctx context.Context) error { return (hotplug.Native{Guard: guard.Guard}).Ready(ctx) }}
+	return SystemPoints{Reader: reader, Ownership: ownership.Store{Path: ownership.Path}, root: &rootPointOwner{guard: guard}, HotplugReady: func(ctx context.Context) error { return (hotplug.Native{}).Ready(ctx) }}
 }
 
 func (n SystemPoints) validPointScope(r SystemPoint) bool {

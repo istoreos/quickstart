@@ -1,7 +1,6 @@
 package inventory
 
 import (
-	"os"
 	"strconv"
 	"strings"
 
@@ -10,17 +9,7 @@ import (
 
 // Registration describes intent. Actual filesystem/consumer facts decide the
 // displayed state; a completed create task alone never means app handoff ready.
-func (c *Collector) systemVolumes(s *Snapshot) {
-	raw, err := c.host.ReadFile(ownership.Path)
-	if os.IsNotExist(err) {
-		c.source(s, "system-volumes", nil)
-		return
-	}
-	var registry ownership.Registry
-	if err == nil {
-		registry, err = ownership.Decode(raw)
-	}
-	c.source(s, "system-volumes", err)
+func (c *Collector) systemVolumes(s *Snapshot, registry ownership.Registry, err error) {
 	if err != nil {
 		if c.last != nil {
 			for i := range s.Resources {

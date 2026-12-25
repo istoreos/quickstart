@@ -10,6 +10,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/istoreos/quickstart/backend/modules/storage/ownership"
 )
 
 func unescape(s string) string {
@@ -483,7 +485,7 @@ func (c *Collector) incus(ctx context.Context, s *Snapshot) (map[string]string, 
 	return ownerByVG, paths
 }
 
-func (c *Collector) lvm(ctx context.Context, s *Snapshot, ownerByVG map[string]string) {
+func (c *Collector) lvm(ctx context.Context, s *Snapshot, ownerByVG map[string]string, systemRegistry ownership.Registry) {
 	if !c.host.LookPath("lvm") {
 		c.source(s, "lvm", fmt.Errorf("LVM tools unavailable; detected signatures remain protected"))
 		return
@@ -519,7 +521,7 @@ func (c *Collector) lvm(ctx context.Context, s *Snapshot, ownerByVG map[string]s
 		}
 	}
 	c.source(s, "ownership", registryErr)
-	systemPools := c.systemOwners(s, pvs, vgs, lvs)
+	systemPools := c.systemOwners(s, systemRegistry, pvs, vgs, lvs)
 	// Orphan PVs also have identity and must never appear to be empty disks.
 	for _, pv := range pvs {
 		path := c.host.Resolve(text(pv["pv_name"]))

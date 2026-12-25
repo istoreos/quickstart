@@ -1,6 +1,7 @@
 package ext4
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"fmt"
@@ -90,11 +91,27 @@ func TestEditorClearsRealRangeBeforePartitionIsVisible(t *testing.T) {
 	if err != nil || !found || fields["TYPE"] != "btrfs" || !strings.EqualFold(fields["UUID"], oldUUID) {
 		t.Fatal("old Btrfs signature not established", fields, found, err)
 	}
+	start := int64(bound.Start * sector)
+	sentinel := []byte("quickstart-preserve-offset-16MiB")
+	if _, err = file.WriteAt(sentinel, start+16*1024*1024); err != nil {
+		t.Fatal(err)
+	}
+	if err = file.Sync(); err != nil {
+		t.Fatal(err)
+	}
 	blockBytes := strconv.FormatUint(size, 10)
 	disk := inventory.Resource{Kind: "disk", CurrentPath: device, Identity: inventory.Identity{Key: "test-image:" + filepath.Base(image.Name()), Reliable: true}, Capacity: inventory.Capacity{BlockBytes: &blockBytes}, Details: map[string]string{"majorMinor": fmt.Sprintf("%d:%d", unix.Major(stat.Rdev), unix.Minor(stat.Rdev)), "logicalSectorBytes": "512"}}
 	intent := EditorRangeClear{Disk: disk, Bounds: bound, GPTDigest: table.Digest, Expected: &EditorResidual{Bounds: bound, Filesystem: "btrfs", UUID: oldUUID}}
 	if err = (System{}).ClearEditorRange(context.WithValue(ctx, editorExecutionKey{}, true), intent); err != nil {
 		t.Fatal(err)
+	}
+	cleared := make([]byte, 16*1024*1024)
+	if _, err = file.ReadAt(cleared, start); err != nil || !bytes.Equal(cleared, make([]byte, len(cleared))) {
+		t.Fatal("planned partition's first 16 MiB were not fully zero", err)
+	}
+	boundary := make([]byte, len(sentinel))
+	if _, err = file.ReadAt(boundary, start+16*1024*1024); err != nil || !bytes.Equal(boundary, sentinel) {
+		t.Fatal("clear wrote beyond the planned 16 MiB", err)
 	}
 	if fileExists(device + "p2") {
 		t.Fatal("clear made partition node visible before mkpart")

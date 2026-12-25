@@ -32,6 +32,12 @@ var (
 
 func startMain(httpAddr, unixAddr string) error {
 	l.Debugln("start HTTP socket at", httpAddr, "internal socket at", unixAddr)
+	recovery, cancelRecovery := context.WithTimeout(context.Background(), 2*time.Minute)
+	if err := hotplug.RecoverMask(recovery); err != nil {
+		cancelRecovery()
+		return fmt.Errorf("hotplug mask startup recovery: %w", err)
+	}
+	cancelRecovery()
 	service.WarmManufData()
 
 	lis, err := listenUnix(httpAddr)
@@ -50,9 +56,8 @@ func startMain(httpAddr, unixAddr string) error {
 		}
 		defer local.Close()
 	}
-	startupContext, stopSkipReconcile := context.WithCancel(context.Background())
-	defer stopSkipReconcile()
-	go hotplug.ReconcileSkipList(startupContext)
+	startupContext, stopStartup := context.WithCancel(context.Background())
+	defer stopStartup()
 	if err := lvm.MigrateVolumeBootSupport(); err != nil {
 		l.Warnln("volume boot script migration pending:", err)
 	}
@@ -119,15 +124,19 @@ func startMain(httpAddr, unixAddr string) error {
 }
 
 func main() {
-	// Older immutable v6 firmware still calls storage-guard before pivot. Keep
-	// that spelling until those images have been replaced by v7 firmware.
-	if len(os.Args) >= 2 && (os.Args[1] == "storage-internal" || os.Args[1] == "storage-guard") {
+	if len(os.Args) >= 2 && os.Args[1] == "hotplug-mask-watch" {
+		os.Exit(hotplug.RunMaskWatcher())
+	}
+	if len(os.Args) >= 2 && os.Args[1] == "storage-internal" {
 		os.Exit(storageguard.Run(os.Args[2:]))
 	}
 	cliApp := &cli.App{
 		Name:  "quickstart",
 		Usage: "quickstart for iStoreOS.",
 		Action: func(c *cli.Context) error {
+			if c.Args().Len() != 0 {
+				return cli.Exit("unsupported quickstart command: "+c.Args().First(), 2)
+			}
 			return mainPrompt()
 		},
 		Commands: []*cli.Command{

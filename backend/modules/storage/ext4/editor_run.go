@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
-	"sort"
 	"strings"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/execution"
@@ -17,32 +16,25 @@ import (
 )
 
 type editorCoordinator interface {
-	BeginEditor(context.Context, string, []string) (context.Context, func() error, error)
+	BeginEditor(context.Context, string) (context.Context, func() error, error)
 }
 
 type editorExecutionKey struct{}
 
-func (System) BeginEditor(ctx context.Context, parent string, names []string) (context.Context, func() error, error) {
-	if err := (hotplug.Native{}).Ready(ctx); err != nil {
-		return ctx, nil, err
-	}
-	f, err := hotplug.BeginEditor(names)
+func (System) BeginEditor(ctx context.Context, parent string) (context.Context, func() error, error) {
+	guarded, release, err := (System{}).BeginHotplugMask(ctx, parent)
 	if err != nil {
 		return ctx, nil, err
 	}
-	token, err := hotplug.PublishSkipList(parent, names)
-	if err != nil {
-		f.Close()
-		return ctx, nil, err
-	}
-	return context.WithValue(lease.WithAuxLock(ctx, f), editorExecutionKey{}, true), func() error {
-		clearErr := hotplug.ClearSkipList(token)
-		closeErr := f.Close()
-		if clearErr != nil {
-			return clearErr
-		}
-		return closeErr
-	}, nil
+	return context.WithValue(guarded, editorExecutionKey{}, true), release, nil
+}
+
+func (System) BeginHotplugMask(ctx context.Context, parent string) (context.Context, func() error, error) {
+	return (hotplug.Native{}).BeginHotplugMask(ctx, parent)
+}
+
+func (System) BeginHotplugMasks(ctx context.Context, parents []string) (context.Context, func() error, error) {
+	return (hotplug.Native{}).BeginHotplugMasks(ctx, parents)
 }
 
 type editorRun struct {
@@ -838,31 +830,13 @@ func (m *Service) ApplyEditor(ctx context.Context, plan execution.Plan, key, typ
 		if !ok {
 			return errors.New("EDITOR_HOTPLUG_UNAVAILABLE")
 		}
-		names := []string{filepath.Base(p.Parent.CurrentPath)}
-		for _, r := range p.Original {
-			if r.Kind == "partition" {
-				names = append(names, filepath.Base(r.CurrentPath))
-			}
-		}
-		for _, op := range p.Operations {
-			names = append(names, filepath.Base(op.ExpectedPath))
-		}
-		sort.Strings(names)
-		// A replacement mentions the same kernel name as original, deletion
-		// and creation. The hotplug lease protects a set, not operation count.
-		unique := names[:0]
-		for _, name := range names {
-			if len(unique) == 0 || unique[len(unique)-1] != name {
-				unique = append(unique, name)
-			}
-		}
-		ctx, release, err := coordinator.BeginEditor(ctx, filepath.Base(p.Parent.CurrentPath), unique)
+		ctx, release, err := coordinator.BeginEditor(ctx, filepath.Base(p.Parent.CurrentPath))
 		if err != nil {
 			return err
 		}
 		defer func() {
-			if err := release(); err != nil && runErr == nil {
-				runErr = err
+			if err := release(); err != nil {
+				runErr = errors.Join(runErr, err)
 			}
 		}()
 		w := &editorRun{m: m, p: p, table: p.Before, expected: map[string]string{}, blocks: map[string]inventory.Resource{}, usage: append([]inventory.UsageFact(nil), p.Usage...)}

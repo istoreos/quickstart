@@ -149,6 +149,15 @@ func (s Store) Save(state State, previous []byte) ([]byte, error) {
 	}
 	vgList := s.vgListPath()
 	if vgList != "" {
+		if actual == nil {
+			old, readErr := hotplug.ReadOwnedVGList(vgList)
+			if readErr != nil {
+				return nil, readErr
+			}
+			if len(old) != 0 {
+				return nil, errors.New("LIGHTHOST_STATE_MISSING_WITH_PROTECTED_VGS")
+			}
+		}
 		if err = hotplug.StageOwnedVGList(vgList, stateVGs(priorState), stateVGs(state)); err != nil {
 			return nil, err
 		}

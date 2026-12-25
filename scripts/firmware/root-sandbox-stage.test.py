@@ -11,8 +11,7 @@ baseline = Path(__file__).resolve().parents[2] / "docs/product/storage-sandbox-l
 
 
 class StageTests(unittest.TestCase):
-    def test_single_binary_stage_uses_quickstart_in_v6(self):
-        import json
+    def test_v6_storage_guard_boot_path_is_retired(self):
         with tempfile.TemporaryDirectory() as tmp:
             parent = Path(tmp)
             root = parent / 'firmware'
@@ -26,15 +25,10 @@ class StageTests(unittest.TestCase):
                 target = root / name.lstrip('/')
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(baseline.read_bytes() if name == module.FILES_V6[0] else name.encode())
-            module.stage(root, backend, thin, root_commit=True, single_binary=True)
-            manifest = json.loads((root / 'usr/share/quickstart/root-sandbox.json').read_text())
-            self.assertEqual(manifest['version'], 6)
-            self.assertEqual(set(manifest['files']), set(module.FILES_V6))
-            self.assertFalse((root / 'usr/libexec/quickstart-storage-guard').exists())
-            self.assertEqual((root / 'usr/sbin/quickstart').read_bytes(), backend.read_bytes())
-            script = (root / 'usr/sbin/mount_root').read_text()
-            self.assertIn('/usr/sbin/quickstart storage-guard root-sandbox-prepare', script)
-            self.assertIn('/rom/usr/sbin/quickstart storage-guard root-sandbox-verify', script)
+            with self.assertRaisesRegex(ValueError, "v6 storage-guard boot command is retired"):
+                module.stage(root, backend, thin, root_commit=True, single_binary=True)
+            self.assertEqual((root / 'usr/sbin/mount_root').read_bytes(), baseline.read_bytes())
+            self.assertFalse((root / 'usr/share/quickstart/root-sandbox.json').exists())
 
     def test_v7_stage_uses_internal_command_and_rejects_separate_guard(self):
         import json

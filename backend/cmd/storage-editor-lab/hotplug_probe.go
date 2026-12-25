@@ -61,16 +61,11 @@ func hotplugProbe(slot string, withPolicy bool) {
 		must((ext4.System{}).CheckFstabMode(ctx, fs.Identity.UUID, target, false))
 	}
 	beforeConfig := checksum("/etc/config/fstab")
-	lock, err := hotplug.BeginEditor([]string{filepath.Base(disk.CurrentPath), filepath.Base(part.CurrentPath)})
+	guarded, mask, err := hotplug.BeginMask(ctx, filepath.Base(disk.CurrentPath))
 	must(err)
-	defer lock.Close()
-	suppressed, err := hotplug.EditorSuppressed(filepath.Base(part.CurrentPath))
-	must(err)
-	if !suppressed {
-		must(fmt.Errorf("native editor scope not held"))
-	}
+	defer mask.Close()
 	started := time.Now()
-	cmd := exec.CommandContext(ctx, "/sbin/hotplug-call", "block")
+	cmd := exec.CommandContext(guarded, "/sbin/hotplug-call", "block")
 	cmd.Env = append(os.Environ(), "ACTION=add", "SUBSYSTEM=block", "DEVTYPE=partition", "DEVNAME="+filepath.Base(part.CurrentPath), "DEVPATH=/devices/virtual/owned-probe/"+filepath.Base(part.CurrentPath))
 	output, runErr := cmd.CombinedOutput()
 	after := reader.Snapshot(ctx, true)
@@ -82,7 +77,7 @@ func hotplugProbe(slot string, withPolicy bool) {
 	}
 	actualTable, err := (ext4.System{}).GPT(ctx, disk)
 	must(err)
-	r := map[string]any{"scopeHeld": true, "disabledPolicy": withPolicy, "policyChangedFstab": beforePolicy != beforeConfig, "slot": slot, "diskSerial": "QS-M5-GPT-PROBE", "path": path, "fsUUID": fs.Identity.UUID, "mountsBefore": fs.Mounts, "mountsAfter": mounts, "elapsedMilliseconds": time.Since(started).Milliseconds(), "fstabUnchanged": beforeConfig == checksum("/etc/config/fstab"), "gptUnchanged": table.Digest == actualTable.Digest, "expectedUnmounted": len(mounts) == 0, "hookSucceeded": runErr == nil, "hookOutputBytes": len(output)}
+	r := map[string]any{"maskHeld": true, "disabledPolicy": withPolicy, "policyChangedFstab": beforePolicy != beforeConfig, "slot": slot, "diskSerial": "QS-M5-GPT-PROBE", "path": path, "fsUUID": fs.Identity.UUID, "mountsBefore": fs.Mounts, "mountsAfter": mounts, "elapsedMilliseconds": time.Since(started).Milliseconds(), "fstabUnchanged": beforeConfig == checksum("/etc/config/fstab"), "gptUnchanged": table.Digest == actualTable.Digest, "expectedUnmounted": len(mounts) == 0, "hookSucceeded": runErr == nil, "hookOutputBytes": len(output)}
 	raw, err := json.Marshal(r)
 	must(err)
 	fmt.Println(string(raw))

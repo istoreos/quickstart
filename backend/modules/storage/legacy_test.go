@@ -12,7 +12,9 @@ import (
 	"testing"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/execution"
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
+	"github.com/istoreos/quickstart/backend/modules/storage/writeguard"
 )
 
 type legacyReader struct {
@@ -40,6 +42,50 @@ func legacyFixture() *legacyReader {
 	}
 	return r
 }
+
+type fakeLegacyMask struct{ parents *[]string }
+
+func (fakeLegacyMask) BeginHotplugMask(ctx context.Context, _ string) (context.Context, func() error, error) {
+	return ctx, func() error { return nil }, nil
+}
+
+func (m fakeLegacyMask) BeginHotplugMasks(ctx context.Context, parents []string) (context.Context, func() error, error) {
+	if m.parents != nil {
+		*m.parents = append([]string(nil), parents...)
+	}
+	return ctx, func() error { return nil }, nil
+}
+
+func legacyTestWrites(next http.Handler, reader Reader, manager *execution.Manager) http.Handler {
+	return legacyWritesWithMask(next, reader, manager, nil, fakeLegacyMask{})
+}
+
+func legacyTestWritesWithConfirmations(next http.Handler, reader Reader, manager *execution.Manager, confirmations *RaidConfirmations) http.Handler {
+	return legacyWritesWithMask(next, reader, manager, confirmations, fakeLegacyMask{})
+}
+
+var _ hotplug.Coordinator = fakeLegacyMask{}
+
+func TestLegacyMaskParentUsesVerifiedInventory(t *testing.T) {
+	r := legacyFixture()
+	request := writeguard.Request{Targets: []writeguard.Target{{ID: "/dev/sdb", Mode: "erase"}}}
+	parents, err := legacyMaskParents(r.s, request)
+	if err != nil || len(parents) != 1 || parents[0] != "sdb" {
+		t.Fatalf("parents=%v err=%v", parents, err)
+	}
+	request.Targets = append(request.Targets, writeguard.Target{ID: "/dev/sdc", Mode: "erase"})
+	parents, err = legacyMaskParents(r.s, request)
+	if err != nil || len(parents) != 2 || parents[0] != "sdb" || parents[1] != "sdc" {
+		t.Fatalf("multi-device parents=%v err=%v", parents, err)
+	}
+	request.Targets[1].ID = "/dev/missing"
+	if _, err := legacyMaskParents(r.s, request); err == nil {
+		t.Fatal("missing target accepted")
+	}
+	if !legacyNeedsHotplugMask("raid/create") || !legacyNeedsHotplugMask("nas/disk/partition/format") || legacyNeedsHotplugMask("raid/delete") {
+		t.Fatal("unexpected legacy mask scope")
+	}
+}
 func callLegacy(t *testing.T, h http.Handler, path, body, key string) *httptest.ResponseRecorder {
 	t.Helper()
 	req := httptest.NewRequest("POST", "/cgi-bin/luci/istore/"+path, bytes.NewBufferString(body))
@@ -62,10 +108,14 @@ func TestLegacyWritesPreserveBodyResponseAndReplayAfterTopologyChange(t *testing
 		}
 		w.Write([]byte(`{"success":0,"result":{"path":"/dev/md0"}}`))
 	})
-	handler := LegacyWrites(original, reader, manager)
+	var parents []string
+	handler := legacyWritesWithMask(original, reader, manager, nil, fakeLegacyMask{parents: &parents})
 	first := callLegacy(t, handler, "raid/create/", body, "legacy-same-key")
 	if first.Body.String() != `{"success":0,"result":{"path":"/dev/md0"}}` || first.Header().Get("X-Storage-Task-ID") == "" {
 		t.Fatal(first)
+	}
+	if len(parents) != 2 || parents[0] != "sdb" || parents[1] != "sdc" {
+		t.Fatal("RAID member fence omitted", parents)
 	}
 	reader.s.Resources = nil // The first request intentionally changed the target.
 	repeat := callLegacy(t, handler, "raid/create/", body, "legacy-same-key")
@@ -84,7 +134,7 @@ func TestLegacyGuardsEntireMultiDiskRequestBeforeFirstWrite(t *testing.T) {
 			reader.s.Resources[1].Protected = true
 			manager := execution.New(reader, t.TempDir())
 			called := false
-			handler := LegacyWrites(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { called = true }), reader, manager)
+			handler := legacyTestWrites(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { called = true }), reader, manager)
 			body := `{"level":"raid1","devicePaths":["/dev/sdb","/dev/sdc"],"path":"/dev/sdc","home":"/missing","devicePath":"/missing"}`
 			response := callLegacy(t, handler, path, body, "guard-test-123")
 			if called || !bytes.Contains(response.Body.Bytes(), []byte(`"success":-1000`)) {
@@ -98,7 +148,7 @@ func TestLegacyReadDetailDoesNotCreateTaskOrGuard(t *testing.T) {
 	reader.s.Resources = nil
 	called := false
 	manager := execution.New(reader, t.TempDir())
-	handler := LegacyWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { called = true; w.Write([]byte(`{}`)) }), reader, manager)
+	handler := legacyTestWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { called = true; w.Write([]byte(`{}`)) }), reader, manager)
 	callLegacy(t, handler, "raid/detail/", `{"path":"/dev/md0"}`, "read-detail-123")
 	tasks, err := manager.List()
 	if !called || err != nil || len(tasks) != 0 {
@@ -127,7 +177,7 @@ func TestLegacyDeleteBindsAllMembersAndMountPosition(t *testing.T) {
 	r := arrayFixture()
 	r.s.Resources[1].Protected = true
 	called := false
-	handler := LegacyWrites(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { called = true }), r, execution.New(r, t.TempDir()))
+	handler := legacyTestWrites(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { called = true }), r, execution.New(r, t.TempDir()))
 	callLegacy(t, handler, "raid/delete/", good, "delete-system-member")
 	if called {
 		t.Fatal("system member bypassed guard")
@@ -159,7 +209,7 @@ func TestStoragePathConfigAliasesShareHostLease(t *testing.T) {
 			reader := legacyFixture()
 			manager := execution.New(reader, t.TempDir())
 			called := false
-			handler := LegacyWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { called = true; w.Write([]byte(`{"success":0}`)) }), reader, manager)
+			handler := legacyTestWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { called = true; w.Write([]byte(`{"success":0}`)) }), reader, manager)
 			result := callLegacy(t, handler, path, `{"key":"main_dir","values":["/mnt/new"]}`, "config-path-123")
 			tasks, err := manager.List()
 			if !called || err != nil || len(tasks) != 1 || result.Header().Get("X-Storage-Task-ID") == "" {
@@ -169,7 +219,7 @@ func TestStoragePathConfigAliasesShareHostLease(t *testing.T) {
 	}
 	reader := legacyFixture()
 	manager := execution.New(reader, t.TempDir())
-	handler := LegacyWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(`{"success":0}`)) }), reader, manager)
+	handler := legacyTestWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(`{"success":0}`)) }), reader, manager)
 	callLegacy(t, handler, "quickstart/set/", `{"key":"unrelated","values":["x"]}`, "other-config-123")
 	tasks, _ := manager.List()
 	if len(tasks) != 0 {
@@ -194,7 +244,7 @@ func TestMountDestinationRecheckedUnderFinalLock(t *testing.T) {
 		}
 	}
 	called := false
-	handler := LegacyWrites(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { called = true }), reader, manager)
+	handler := legacyTestWrites(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { called = true }), reader, manager)
 	body, _ := json.Marshal(map[string]string{"path": "/dev/sdb", "mountPoint": path})
 	result := callLegacy(t, handler, "nas/disk/partition/mount", string(body), "mount-swap-target-123")
 	if called || !bytes.Contains(result.Body.Bytes(), []byte("UNSAFE_MOUNT_TARGET")) {
@@ -221,7 +271,7 @@ func TestReconciledCrashCannotReplayPriorSuccess(t *testing.T) {
 	dir := t.TempDir()
 	manager := execution.New(reader, dir)
 	calls := 0
-	handler := LegacyWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { calls++; w.Write([]byte(`{"success":0,"result":{}}`)) }), reader, manager)
+	handler := legacyTestWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { calls++; w.Write([]byte(`{"success":0,"result":{}}`)) }), reader, manager)
 	body := `{"level":"raid1","devicePaths":["/dev/sdb","/dev/sdc"]}`
 	first := callLegacy(t, handler, "raid/create/", body, "crash-replay-success")
 	id := first.Header().Get("X-Storage-Task-ID")
@@ -251,7 +301,7 @@ func TestLegacyFormatCannotBypassUnknownFilesystemUUIDProtection(t *testing.T) {
 	reader.s.Resources = append(reader.s.Resources, inventory.Resource{ID: "filesystem:unknown", Kind: "filesystem", Filesystem: "ext4", Parents: []string{"/dev/sdb"}, CurrentPath: "/dev/sdb", ReadState: inventory.Fresh, Identity: inventory.Identity{Key: "unknown-fs", Reliable: true}})
 	manager := execution.New(reader, t.TempDir())
 	var calls atomic.Int32
-	handler := LegacyWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { calls.Add(1); w.Write([]byte(`{"success":0}`)) }), reader, manager)
+	handler := legacyTestWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { calls.Add(1); w.Write([]byte(`{"success":0}`)) }), reader, manager)
 	response := callLegacy(t, handler, "nas/disk/partition/format", `{"path":"/dev/sdb","mountPoint":"/mnt/new"}`, "legacy-unknown-fs")
 	if !bytes.Contains(response.Body.Bytes(), []byte("FILESYSTEM_IDENTITY_UNKNOWN")) || calls.Load() != 0 {
 		t.Fatal(response.Body.String(), calls.Load())
@@ -262,7 +312,7 @@ func TestLegacyDockerTransferCannotBypassPlanWithForceOrOverwrite(t *testing.T) 
 	reader := legacyFixture()
 	manager := execution.New(reader, t.TempDir())
 	var calls atomic.Int32
-	handler := LegacyWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { calls.Add(1) }), reader, manager)
+	handler := legacyTestWrites(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { calls.Add(1) }), reader, manager)
 	for _, body := range []string{`{"path":"/mnt/new/docker"}`, `{"path":"/mnt/new/docker","force":true,"overwriteDir":true}`, `{"path":"/mnt/new/docker","force":true,"overwriteDir":false}`} {
 		response := callLegacy(t, handler, "guide/docker/transfer/", body, "legacy-docker-rejected")
 		if !bytes.Contains(response.Body.Bytes(), []byte("DOCKER_MIGRATION_PLAN_REQUIRED")) {

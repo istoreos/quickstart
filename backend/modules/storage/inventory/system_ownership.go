@@ -1,7 +1,6 @@
 package inventory
 
 import (
-	"os"
 	"strings"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/ownership"
@@ -48,21 +47,8 @@ func sourceProof(s Snapshot, r Resource, p ownership.Source) bool {
 	return ownership.MatchesRegisteredSource(p, current)
 }
 
-func (c *Collector) systemOwners(s *Snapshot, pvs, vgs, lvs []map[string]any) map[string]ownership.Pool {
+func (c *Collector) systemOwners(s *Snapshot, registry ownership.Registry, pvs, vgs, lvs []map[string]any) map[string]ownership.Pool {
 	result := map[string]ownership.Pool{}
-	raw, err := c.host.ReadFile(ownership.Path)
-	if os.IsNotExist(err) {
-		c.source(s, "system-ownership", nil)
-		return result
-	}
-	var registry ownership.Registry
-	if err == nil {
-		registry, err = ownership.Decode(raw)
-	}
-	c.source(s, "system-ownership", err)
-	if err != nil {
-		return result
-	}
 	for _, pool := range registry.Pools {
 		if pool.PVUUID == "" || pool.VGUUID == "" {
 			continue

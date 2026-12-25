@@ -64,7 +64,6 @@ printf '%s\n' \
     "quickstart.x86_64=${binary_amd64_sha}" \
     "quickstart.aarch64=${binary_arm64_sha}" \
     "quickstart.arm=${binary_arm_sha}" \
-    "storage_guard_mode=embedded" \
     "web.index.js=${index_sha}" \
     "web.i18n.en.json=${en_sha}" \
     "web.style.css=${style_sha}" \

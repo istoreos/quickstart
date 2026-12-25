@@ -6,11 +6,13 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/execution"
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
 	"github.com/istoreos/quickstart/backend/modules/storage/writeguard"
 )
@@ -566,8 +568,46 @@ func (m *Service) Apply(ctx context.Context, plan execution.Plan, key, typed str
 	if err != nil {
 		return execution.Task{}, err
 	}
+	// Old ordinary plans still contain partition and mkfs operations. Keep
+	// their complete check/write/mount sequence inside one mask lifetime.
+	mutates := false
+	for _, op := range p.Operations {
+		if op.Kind == "format-ext4" || op.Kind == "prepare-ext4-disk" || op.Kind == "create-ext4-in-range" || op.Kind == "delete-unused-partition" {
+			mutates = true
+		}
+	}
+	if mutates {
+		original := steps
+		steps = []execution.Step{{Name: "在热插拔遮盖内执行普通存储计划", Run: func(ctx context.Context) error {
+			coordinator, ok := m.provider.(hotplug.Coordinator)
+			if !ok {
+				return errors.New("HOTPLUG_MASK_UNAVAILABLE")
+			}
+			return hotplug.RunMaskedParents(ctx, coordinator, operationMaskParents(p.Operations), func(ctx context.Context) error {
+				for _, step := range original {
+					if err := step.Run(ctx); err != nil {
+						return fmt.Errorf("%s: %w", step.Name, err)
+					}
+				}
+				return nil
+			})
+		}}}
+	}
 	steps = append(steps, m.tasks.VerificationStep(plan.Check))
 	return m.tasks.Submit(ctx, plan, key, allowed, steps)
+}
+
+func operationMaskParents(operations []Operation) []string {
+	seen := make(map[string]bool, len(operations))
+	parents := make([]string, 0, len(operations))
+	for _, op := range operations {
+		parent := filepath.Base(op.Parent.CurrentPath)
+		if !seen[parent] {
+			seen[parent] = true
+			parents = append(parents, parent)
+		}
+	}
+	return parents
 }
 func (m *Service) Describe(snapshot inventory.Snapshot) inventory.Snapshot {
 	for i := range snapshot.Resources {

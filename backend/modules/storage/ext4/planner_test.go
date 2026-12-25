@@ -163,6 +163,29 @@ type fakeProvider struct {
 	mountedUUID, target            string
 	configuredFilesystem           string
 	sector                         uint64
+	maskParents                    []string
+}
+
+func (p *fakeProvider) BeginHotplugMask(ctx context.Context, _ string) (context.Context, func() error, error) {
+	p.calls = append(p.calls, "mask-begin")
+	return ctx, func() error { p.calls = append(p.calls, "mask-end"); return nil }, nil
+}
+
+func (p *fakeProvider) BeginHotplugMasks(ctx context.Context, parents []string) (context.Context, func() error, error) {
+	p.maskParents = append([]string(nil), parents...)
+	return p.BeginHotplugMask(ctx, parents[0])
+}
+
+func TestOperationMaskParentsIncludesEveryDiskOnce(t *testing.T) {
+	operations := []Operation{
+		{Parent: inventory.Resource{CurrentPath: "/dev/loop7"}},
+		{Parent: inventory.Resource{CurrentPath: "/dev/loop8"}},
+		{Parent: inventory.Resource{CurrentPath: "/dev/loop7"}},
+	}
+	got := operationMaskParents(operations)
+	if len(got) != 2 || got[0] != "loop7" || got[1] != "loop8" {
+		t.Fatalf("wrong parents: %v", got)
+	}
 }
 
 func fixture() (*fakeReader, *fakeProvider) {
@@ -377,6 +400,9 @@ func TestWholeDiskPlanFailureRetainsNewPartitionAndNeverMounts(t *testing.T) {
 	}
 	if clear < 0 || create < 0 || clear >= create {
 		t.Fatal("new partition became visible before the signed range was cleared", p.calls)
+	}
+	if p.calls[0] != "mask-begin" || p.calls[len(p.calls)-1] != "mask-end" {
+		t.Fatal("failed ordinary format did not restore hotplug scripts", p.calls)
 	}
 	found := false
 	for _, r := range result.ObservedResources {

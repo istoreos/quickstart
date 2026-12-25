@@ -268,7 +268,15 @@ func (system System) RunBlock(ctx context.Context, phase, tool string, intent Bl
 				return writeGPTName(ctx, source, table, uint32(number), args[1])
 			}
 		}
-		return system.command(ctx, phase, tool, args, source, expected.CurrentPath)
+		if err := system.command(ctx, phase, tool, args, source, expected.CurrentPath); err != nil {
+			return err
+		}
+		if tool == "parted" && ctx.Value(editorExecutionKey{}) == true {
+			// Keep the kernel table refresh inside the same hotplug mask and
+			// pinned disk lease, before the editor checks new partition nodes.
+			return system.command(ctx, "通知内核重读分区表", "partprobe", []string{expected.CurrentPath}, source, expected.CurrentPath)
+		}
+		return nil
 	})
 }
 func (System) output(ctx context.Context, tool string, args ...string) ([]byte, error) {

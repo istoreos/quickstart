@@ -1,4 +1,4 @@
-/* Reference firmware-owned helper. Build and install with block-mount, not Quickstart. */
+/* Reference firmware-owned helper. Build and install with istoreos-files, not Quickstart. */
 #define _GNU_SOURCE
 #include <ctype.h>
 #include <errno.h>

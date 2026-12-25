@@ -9,11 +9,13 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"sort"
 	"strings"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/execution"
 	"github.com/istoreos/quickstart/backend/modules/storage/ext4"
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
 	"github.com/istoreos/quickstart/backend/modules/storage/ownership"
 	"github.com/istoreos/quickstart/backend/modules/storage/writeguard"
@@ -478,6 +480,14 @@ func (m *Service) ApplyWithOwnerSession(ctx context.Context, plan execution.Plan
 	if !acknowledged || typed != p.Parent.Name {
 		return execution.Task{}, errors.New("CONFIRMATION_REQUIRED: 核对清空范围及保留内容后输入所选硬盘名称")
 	}
-	steps := []execution.Step{{Name: "按已确认用途实施固定布局", Run: func(ctx context.Context) error { return m.applyLayout(ctx, p, ownerSession) }}, m.tasks.VerificationStep(plan.Check)}
+	steps := []execution.Step{{Name: "按已确认用途实施固定布局", Run: func(ctx context.Context) error {
+		coordinator, ok := m.blocks.(hotplug.Coordinator)
+		if !ok {
+			return errors.New("HOTPLUG_MASK_UNAVAILABLE")
+		}
+		return hotplug.RunMasked(ctx, coordinator, filepath.Base(p.Parent.CurrentPath), func(ctx context.Context) error {
+			return m.applyLayout(ctx, p, ownerSession)
+		})
+	}}, m.tasks.VerificationStep(plan.Check)}
 	return m.tasks.Submit(ctx, plan, key, allowed, steps)
 }

@@ -7,7 +7,7 @@ func TestCommandRejectsMissingAndExtraArguments(t *testing.T) {
 		nil,
 		{"block-hotplug", "extra"},
 		{"hotplug-ready", "/", "extra"},
-		{"hotplug-ready", "relative"},
+		{"hotplug-ready"},
 	} {
 		code, err := run(args)
 		if code != 2 || err == nil {

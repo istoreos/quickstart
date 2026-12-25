@@ -19,6 +19,7 @@ import (
 	"github.com/istoreos/quickstart/backend/internal/httpapi"
 	"github.com/istoreos/quickstart/backend/modules/storage/approved"
 	"github.com/istoreos/quickstart/backend/modules/storage/execution"
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
 	"github.com/istoreos/quickstart/backend/modules/storage/lease"
 	"github.com/istoreos/quickstart/backend/modules/storage/raidexec"
@@ -32,6 +33,10 @@ func LegacyWrites(next http.Handler, reader Reader, manager *execution.Manager) 
 	return LegacyWritesWithRaidConfirmations(next, reader, manager, nil)
 }
 func LegacyWritesWithRaidConfirmations(next http.Handler, reader Reader, manager *execution.Manager, confirmations *RaidConfirmations) http.Handler {
+	return legacyWritesWithMask(next, reader, manager, confirmations, hotplug.Native{})
+}
+
+func legacyWritesWithMask(next http.Handler, reader Reader, manager *execution.Manager, confirmations *RaidConfirmations, mask hotplug.Coordinator) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		action := legacyAction(r.Method, r.URL.Path)
 		if action == "" {
@@ -108,29 +113,39 @@ func LegacyWritesWithRaidConfirmations(next http.Handler, reader Reader, manager
 
 			var response []byte
 			step := execution.Step{Name: action, Run: func(ctx context.Context) error {
-				// Rebuild the body for the original handler. Context is owned by the task.
-				ctx = approved.With(ctx, plan.Request, plan.Check, reader)
-				var confirmed map[string]string
-				_ = json.Unmarshal(plan.Request.Parameters, &confirmed)
-				if member := confirmed["existingRaidMember"]; member != "" {
-					ctx = lease.WithExistingRaidMember(ctx, member)
+				run := func(ctx context.Context) error {
+					// Rebuild the body for the original handler. Context is owned by the task.
+					ctx = approved.With(ctx, plan.Request, plan.Check, reader)
+					var confirmed map[string]string
+					_ = json.Unmarshal(plan.Request.Parameters, &confirmed)
+					if member := confirmed["existingRaidMember"]; member != "" {
+						ctx = lease.WithExistingRaidMember(ctx, member)
+					}
+					req := r.Clone(inventory.WithWriteAccess(ctx, allowed))
+					req.Body = io.NopCloser(bytes.NewReader(body))
+					recorder := &legacyResponse{header: http.Header{}}
+					next.ServeHTTP(recorder, req)
+					response = append([]byte(nil), recorder.body.Bytes()...)
+					var envelope struct {
+						Success int    `json:"success"`
+						Error   string `json:"error"`
+					}
+					if recorder.overflow || (recorder.code != 0 && recorder.code != http.StatusOK) || json.Unmarshal(response, &envelope) != nil {
+						return errors.New("旧入口未返回可验证的结果")
+					}
+					if envelope.Success != 0 {
+						return errors.New(envelope.Error)
+					}
+					return nil
 				}
-				req := r.Clone(inventory.WithWriteAccess(ctx, allowed))
-				req.Body = io.NopCloser(bytes.NewReader(body))
-				recorder := &legacyResponse{header: http.Header{}}
-				next.ServeHTTP(recorder, req)
-				response = append([]byte(nil), recorder.body.Bytes()...)
-				var envelope struct {
-					Success int    `json:"success"`
-					Error   string `json:"error"`
+				if !legacyNeedsHotplugMask(action) {
+					return run(ctx)
 				}
-				if recorder.overflow || (recorder.code != 0 && recorder.code != http.StatusOK) || json.Unmarshal(response, &envelope) != nil {
-					return errors.New("旧入口未返回可验证的结果")
+				parents, err := legacyMaskParents(reader.Snapshot(ctx, true), plan.Request)
+				if err != nil {
+					return err
 				}
-				if envelope.Success != 0 {
-					return errors.New(envelope.Error)
-				}
-				return nil
+				return hotplug.RunMaskedParents(ctx, mask, parents, run)
 			}, Response: func() json.RawMessage { return response }}
 			task, err = manager.Submit(r.Context(), plan, key, allowed, []execution.Step{step, manager.VerificationStep(plan.Check)})
 			if err != nil {
@@ -163,6 +178,43 @@ func LegacyWritesWithRaidConfirmations(next http.Handler, reader Reader, manager
 			}
 		}
 	})
+}
+
+func legacyNeedsHotplugMask(action string) bool {
+	switch action {
+	case "nas/disk/init", "nas/disk/partition/format", "nas/sandbox", "raid/create", "raid/add", "raid/recover", "raid/remove":
+		return true
+	default:
+		return false
+	}
+}
+
+// Fence every signed target through live inventory, never the old handler's
+// untrusted JSON path. Multiple RAID members share one mask lifetime.
+func legacyMaskParents(s inventory.Snapshot, request writeguard.Request) ([]string, error) {
+	if len(request.Targets) == 0 {
+		return nil, errors.New("HOTPLUG_MASK_TARGET_REQUIRED")
+	}
+	parents := make([]string, 0, len(request.Targets))
+	seen := make(map[string]bool, len(request.Targets))
+	for _, target := range request.Targets {
+		r, ok := s.Resource(target.ID)
+		if !ok {
+			return nil, errors.New("HOTPLUG_MASK_TARGET_CHANGED")
+		}
+		if r.Kind == "partition" && len(r.Parents) == 1 {
+			r, ok = s.Resource(r.Parents[0])
+		}
+		if !ok || r.Kind != "disk" && r.Kind != "md" || !strings.HasPrefix(r.CurrentPath, "/dev/") {
+			return nil, errors.New("HOTPLUG_MASK_PARENT_UNVERIFIED")
+		}
+		parent := filepath.Base(r.CurrentPath)
+		if !seen[parent] {
+			seen[parent] = true
+			parents = append(parents, parent)
+		}
+	}
+	return parents, nil
 }
 func legacyAction(method, path string) string {
 	if method != http.MethodPost {

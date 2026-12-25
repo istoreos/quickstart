@@ -26,6 +26,8 @@ def replace_once(raw, before, after):
 
 
 def patch(raw, root_commit=False, single_binary=False, internal_command=False):
+    if single_binary and not internal_command:
+        raise ValueError("v6 storage-guard boot command is retired; use --storage-internal")
     raw = replace_once(raw, "mount_extroot()\n{\n", """mount_extroot()
 {
 	# Managed root selection precedes the legacy extroot configuration.
@@ -78,9 +80,8 @@ def patch(raw, root_commit=False, single_binary=False, internal_command=False):
             raise ValueError('v5 overlay profile seam changed')
         raw = raw.replace(before, 'mount -o noatime,index=off,nfs_export=off,metacopy=off,redirect_dir=nofollow,lowerdir=')
     if single_binary:
-        command = 'storage-internal' if internal_command else 'storage-guard'
-        raw = raw.replace('/rom/usr/libexec/quickstart-storage-guard ', '/rom/usr/sbin/quickstart ' + command + ' ')
-        raw = raw.replace('/usr/libexec/quickstart-storage-guard ', '/usr/sbin/quickstart ' + command + ' ')
+        raw = raw.replace('/rom/usr/libexec/quickstart-storage-guard ', '/rom/usr/sbin/quickstart storage-internal ')
+        raw = raw.replace('/usr/libexec/quickstart-storage-guard ', '/usr/sbin/quickstart storage-internal ')
     return raw
 
 
@@ -168,7 +169,7 @@ def stage(root, guard, thin, root_restore=False, root_reset=False, root_reset_co
     script.chmod(0o755)
     if root_commit:
         stage_runtime_entry(root)
-    manifest = {"version": 7 if internal_command else 6 if single_binary else 5 if root_commit else 4 if root_reset_config else 3 if root_reset else 2 if root_restore else 1, "protocol": "quickstart-root-sandbox-v1", "kernel": kernels[0].name,
+    manifest = {"version": 7 if single_binary else 5 if root_commit else 4 if root_reset_config else 3 if root_reset else 2 if root_restore else 1, "protocol": "quickstart-root-sandbox-v1", "kernel": kernels[0].name,
                 "files": {name: hashlib.sha256((root / name.lstrip("/")).read_bytes()).hexdigest() for name in files}}
     manifest_target.parent.mkdir(parents=True, exist_ok=True, mode=0o755)
     manifest_target.parent.chmod(manifest_target.parent.stat().st_mode & ~0o022)
@@ -186,7 +187,7 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, required=True)
     executable = parser.add_mutually_exclusive_group(required=True)
     executable.add_argument("--guard", type=Path, help="legacy v1-v5 guard")
-    executable.add_argument("--quickstart", type=Path, help="single quickstart binary for v6 images")
+    executable.add_argument("--quickstart", type=Path, help="single quickstart binary; requires --storage-internal")
     parser.add_argument("--thin-check", type=Path, required=True)
     parser.add_argument("--root-restore", action="store_true", help="Version-2 external restore intent boot gate; requires matching new guard and separate cold-boot acceptance")
     parser.add_argument("--root-reset", action="store_true", help="Version-3 immutable reset owner (includes restore); requires matching new guard and separate cold-boot acceptance")

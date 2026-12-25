@@ -281,6 +281,15 @@ func (s Store) Save(r Registry, original []byte) error {
 	}
 	vgList := s.vgListPath()
 	if vgList != "" {
+		if current == nil {
+			protected, readErr := hotplug.ReadOwnedVGList(vgList)
+			if readErr != nil {
+				return readErr
+			}
+			if len(protected) != 0 {
+				return errors.New("OWNERSHIP_MISSING_WITH_PROTECTED_VGS")
+			}
+		}
 		if err = hotplug.StageOwnedVGList(vgList, poolVGs(prior), poolVGs(r)); err != nil {
 			return err
 		}

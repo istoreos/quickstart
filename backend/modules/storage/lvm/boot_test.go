@@ -3,10 +3,14 @@ package lvm
 import (
 	"context"
 	"errors"
+	"os"
 	"reflect"
+	"strings"
 	"testing"
 
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
+	"github.com/istoreos/quickstart/backend/modules/storage/ownership"
 	"github.com/istoreos/quickstart/backend/modules/storage/writeguard"
 )
 
@@ -95,5 +99,22 @@ func TestGenericBootRestoresOnlyOptedInCompleteOwnedVolume(t *testing.T) {
 				t.Fatal("boot rewrote registration or tasks")
 			}
 		})
+	}
+}
+
+func TestGenericBootReportsMissingRegistryWithoutStorageWrites(t *testing.T) {
+	s, f, store, _, _ := ownedFixture(t)
+	if err := os.Remove(store.Path); err != nil {
+		t.Fatal(err)
+	}
+	f.calls = nil
+	err := s.RestoreAutoMounts(context.Background())
+	if err == nil || !strings.Contains(err.Error(), "LVM_BOOT_REGISTRY_MISSING") || len(f.calls) != 0 {
+		t.Fatalf("missing registration was silently accepted or wrote storage: %v %v", err, f.calls)
+	}
+	for _, path := range []string{ownership.Path, hotplug.SystemVGListPath, hotplug.HostAppVGListPath} {
+		if !strings.Contains(volumeKeepEntries, path+"\n") {
+			t.Fatalf("upgrade keep list omits %s", path)
+		}
 	}
 }

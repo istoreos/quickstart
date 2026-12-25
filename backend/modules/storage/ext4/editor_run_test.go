@@ -64,7 +64,7 @@ func (p *layoutProvider) EditorResiduals(_ context.Context, _ inventory.Resource
 	return result, nil
 }
 
-func (p *layoutProvider) BeginEditor(ctx context.Context, _ string, names []string) (context.Context, func() error, error) {
+func (p *layoutProvider) BeginEditor(ctx context.Context, _ string) (context.Context, func() error, error) {
 	return ctx, func() error { return nil }, nil
 }
 func (p *layoutProvider) ClearEditorRange(ctx context.Context, intent EditorRangeClear) error {

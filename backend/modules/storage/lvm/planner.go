@@ -7,9 +7,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/istoreos/quickstart/backend/modules/storage/execution"
+	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/inventory"
 	"github.com/istoreos/quickstart/backend/modules/storage/ownership"
 	"github.com/istoreos/quickstart/backend/modules/storage/writeguard"
@@ -358,6 +360,16 @@ func (m *Service) Apply(ctx context.Context, plan execution.Plan, key, typed str
 	}
 	if op.Kind == "delete-system-pool" || op.Kind == "finish-delete-system-pool" {
 		step = execution.Step{Name: "删除空的系统存储池", Run: func(ctx context.Context) error { return m.deletePool(ctx, op) }}
+	}
+	if op.Kind == "create-system-pool" || op.Kind == "create-system-volume" || op.Kind == "initialize-system-volume" || op.Kind == "reformat-system-volume" || op.Kind == "finish-reformat-system-volume" {
+		original := step.Run
+		step.Run = func(ctx context.Context) error {
+			coordinator, ok := m.provider.(hotplug.Coordinator)
+			if !ok {
+				return errors.New("HOTPLUG_MASK_UNAVAILABLE")
+			}
+			return hotplug.RunMasked(ctx, coordinator, filepath.Base(op.Source.CurrentPath), original)
+		}
 	}
 	steps := []execution.Step{step, m.tasks.VerificationStep(plan.Check)}
 	return m.tasks.Submit(ctx, plan, key, allowed, steps)

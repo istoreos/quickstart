@@ -11,7 +11,7 @@ import (
 
 type btrfsClearProvider struct{ *editorProvider }
 
-func (p *btrfsClearProvider) BeginEditor(ctx context.Context, _ string, _ []string) (context.Context, func() error, error) {
+func (p *btrfsClearProvider) BeginEditor(ctx context.Context, _ string) (context.Context, func() error, error) {
 	return context.WithValue(ctx, editorExecutionKey{}, true), func() error { return nil }, nil
 }
 

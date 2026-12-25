@@ -4,7 +4,7 @@
 
 `root-sandbox-stage.py` 只接收带 `.qs-firmware-owned` 标记的离线固件目录，以及明确构建的静态 guard 和 thin_check。`mount_root` 必须与 iStoreOS 24.10 已核实版本的 SHA256 `e0035736317e79d4f5f884eb6e997973eb939c25d5ed1ee26ac0a98fb3fd2ccb` 完全一致；修改后的文件不能重复套补丁。重新构建从原始文件开始。额外的 `!ventoy` 目录不是内核版本。固件清单绑定确切内核和七个启动依赖，运行期只从只读 SquashFS 核对，不从根 upper 的替换文件判断启动能力。
 
-新单程序固件使用 `--quickstart <静态 quickstart 二进制> --root-commit` 生成 v6 清单，启动脚本调用 `/usr/sbin/quickstart storage-guard ...`；清单校验同一 ROM 中的主程序。`--guard` 仅用于已有 v1–v5 固件的历史构建流程，旧清单和恢复点继续按原协议读取，不把在线软件包升级视为新固件启动资格。
+新单程序固件必须使用 `--quickstart <静态 quickstart 二进制> --root-commit --storage-internal` 生成 v7 清单，启动脚本调用 `/usr/sbin/quickstart storage-internal ...`；清单校验同一 ROM 中的主程序。v6 的 `storage-guard` 启动路径已停用，工具会在写入前拒绝构建。`--guard` 只用于 v1–v5 历史构建流程；在线软件包升级不会赋予旧固件新的启动资格。
 
 接缝顺序：原生 LVM preinit → 原生基础 overlay 挂载 → `root-sandbox-prepare` → 原生 OverlayFS 建立 → `root-sandbox-bind` → pivot → ROM 中的 `root-sandbox-verify`。无受管关联时退出码 10，保留原生 extroot 行为；有关联但未通过核实时不重放旧 extroot 或 reset/commit 标记。失败后观察到基础根不能记为“开启成功”，也不承诺所有业务自动回滚。脚本没有修改 Docker、LightHost 或 Incus 的 init 文件。
 
@@ -20,7 +20,7 @@
 python3 scripts/firmware/diskman-mountinfo-stage.test.py
 python3 scripts/firmware/root-sandbox-stage.test.py
 python3 scripts/firmware/compose-sandbox-lab.test.py
-/var/cache/build-cache/run.sh -- go test ./modules/storage/sandboxboot ./modules/storage/inventory ./cmd/storage-guard
+/var/cache/build-cache/run.sh -- go test ./modules/storage/sandboxboot ./modules/storage/inventory ./internal/storageguard
 ```
 
 `diskman-mountinfo-stage.py --root <离线固件树>` 是 DiskMan 0.2.18_beta 的

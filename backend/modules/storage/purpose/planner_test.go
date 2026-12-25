@@ -20,6 +20,10 @@ type fixture struct {
 	writes int
 }
 
+func (f *fixture) BeginHotplugMask(ctx context.Context, _ string) (context.Context, func() error, error) {
+	return ctx, func() error { return nil }, nil
+}
+
 func (f *fixture) Snapshot(context.Context, bool) inventory.Snapshot         { return f.s }
 func (f *fixture) GPT(context.Context, inventory.Resource) (ext4.GPT, error) { return f.table, nil }
 func (f *fixture) RunBlock(context.Context, string, string, ext4.BlockIntent, ...string) error {

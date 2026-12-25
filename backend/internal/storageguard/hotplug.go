@@ -7,67 +7,56 @@ import (
 	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/lease"
 	"github.com/istoreos/quickstart/backend/modules/storage/ownership"
-	"golang.org/x/sys/unix"
-	"os"
-	"syscall"
 )
 
-func hotplugOwnedVGs() ([]string, error) {
-	system, app, err := ownedVGSources()
-	return append(system, app...), err
-}
-
-func ownedVGSources() ([]string, []string, error) {
-	registry, _, err := (ownership.Store{Path: ownership.Path}).Load()
-	if err != nil {
-		return nil, nil, err
+func missingProtectedList(raw []byte, path, code string) error {
+	if raw != nil {
+		return nil
 	}
-	state, _, err := (hostapp.Store{Path: hostapp.StatePath}).Load()
-	if err != nil {
-		return nil, nil, err
+	old, err := hotplug.ReadOwnedVGList(path)
+	if err == nil && len(old) != 0 {
+		err = errors.New(code)
 	}
-	var system []string
-	for _, pool := range registry.Pools {
-		if pool.VGUUID != "" {
-			system = append(system, pool.VGUUID)
-		}
-	}
-	var app []string
-	if state.Pool != nil {
-		app = append(app, state.Pool.VGUUID)
-	}
-	return system, app, nil
+	return err
 }
 
 // ReconcileOwnedVGLists backfills pre-existing ownership after an upgrade and
 // repairs a projection left between the two atomic renames by an interruption.
 func ReconcileOwnedVGLists(ctx context.Context) error {
 	return lease.Run(ctx, "同步卷热插拔归属名单", func() error {
-		system, app, err := ownedVGSources()
-		if err != nil {
-			return err
-		}
-		if err = hotplug.PublishOwnedVGList(hotplug.SystemVGListPath, system); err != nil {
-			return err
-		}
-		return hotplug.PublishOwnedVGList(hotplug.HostAppVGListPath, app)
+		return reconcileOwnedVGLists(
+			ownership.Store{Path: ownership.Path},
+			hostapp.Store{Path: hostapp.StatePath},
+			hotplug.SystemVGListPath,
+			hotplug.HostAppVGListPath,
+		)
 	})
 }
 
-func runBlockHotplug() error {
-	if os.Geteuid() != 0 {
-		return errors.New("block hotplug requires root")
+func reconcileOwnedVGLists(systemStore ownership.Store, appStore hostapp.Store, systemList, appList string) error {
+	registry, systemRaw, systemErr := systemStore.Load()
+	if systemErr == nil && systemRaw == nil {
+		systemErr = missingProtectedList(systemRaw, systemList, "OWNERSHIP_MISSING_WITH_PROTECTED_VGS")
 	}
-	guard := hotplug.Guard{ReadFile: os.ReadFile, OwnedVGs: hotplugOwnedVGs}
-	if skip, err := hotplug.EditorSuppressed(os.Getenv("DEVNAME")); err != nil || skip {
-		return err
-	}
-	return guard.Run(os.Getenv("ACTION"), os.Getenv("DEVNAME"), func(pin *os.File) error {
-		if pin != nil {
-			if _, err := unix.FcntlInt(pin.Fd(), unix.F_SETFD, 0); err != nil {
-				return err
+	if systemErr == nil {
+		vgs := make([]string, 0, len(registry.Pools))
+		for _, pool := range registry.Pools {
+			if pool.VGUUID != "" {
+				vgs = append(vgs, pool.VGUUID)
 			}
 		}
-		return syscall.Exec("/sbin/block", []string{"block", "hotplug"}, os.Environ())
-	})
+		systemErr = hotplug.PublishOwnedVGList(systemList, vgs)
+	}
+	state, appRaw, appErr := appStore.Load()
+	if appErr == nil && appRaw == nil {
+		appErr = missingProtectedList(appRaw, appList, "LIGHTHOST_STATE_MISSING_WITH_PROTECTED_VGS")
+	}
+	if appErr == nil {
+		var vgs []string
+		if state.Pool != nil {
+			vgs = []string{state.Pool.VGUUID}
+		}
+		appErr = hotplug.PublishOwnedVGList(appList, vgs)
+	}
+	return errors.Join(systemErr, appErr)
 }

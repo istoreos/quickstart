@@ -9,7 +9,7 @@ test('pool choices count thin pools once, retain orphans, and isolate sibling vo
 });
 test('ambiguous owners and guest usage are not inferred; readiness remains distinct from reference',()=>{
  const rows=[r('a','vg'),r('b','vg'),r('p','thin-pool',['a','b'])];assert.equal(view.poolEntries(rows)[0].group,undefined);
- const volume=r('v','lv',[],{systemVolumeState:'application-referenced'}),fsr=r('f','filesystem',['v']);fsr.capacity.usedBytes='10';
+ const volume=r('v','lv',[],{systemOwnershipState:'verified',systemVolumeState:'application-referenced'}),fsr=r('f','filesystem',['v']);fsr.capacity.usedBytes='10';
  assert.equal(view.volumeUsed(volume,[volume,fsr]),'10');volume.owner='incus';assert.equal(view.volumeUsed(volume,[volume,fsr]),null);volume.owner='system';assert.match(view.volumeState(volume),/就绪待核实/);
  assert.equal(view.operationIssue(volume,'grow-system-volume',true),'此对象暂不支持该操作。');volume.operations=[{name:'grow-system-volume',allowed:false,reasons:[{message:'EXT4_CHECK_REQUIRED: 需要检查'}]}];assert.equal(view.operationIssue(volume,'grow-system-volume',true),'需要检查');assert.notEqual(view.operationIssue(volume,'grow-system-volume',false),'');
 });
@@ -20,7 +20,7 @@ test('growth follows the incomplete filesystem and capacity units preserve exact
 });
 
 test('generic volume primary actions separate raw filesystem mount and consumer facts',()=>{
- const volume={...r('v','lv',[],{systemVolumePurpose:'generic',systemVolumeState:'unformatted'}),identity:{uuid:'lv-uuid',reliable:true},consumers:[],mounts:[]};
+ const volume={...r('v','lv',[],{systemOwnershipState:'verified',systemVolumePurpose:'generic',systemVolumeState:'unformatted'}),identity:{uuid:'lv-uuid',reliable:true},consumers:[],mounts:[]};
  assert.equal(view.volumePrimaryAction(volume,[volume]),'initialize-system-volume');
  const fsr={...r('f','filesystem',['v']),identity:{uuid:'fs-uuid',reliable:true},filesystem:'ext4',consumers:[],mounts:[]};
  volume.details.systemVolumeState='formatted';assert.equal(view.volumePrimaryAction(volume,[volume,fsr]),'mount-system-volume');
@@ -49,4 +49,16 @@ test('verified internal root points stay in recovery, while unverified and forei
  point.details.systemOwnershipState='verified';point.owner='foreign';assert.deepEqual(Array.from(view.poolVolumes(pool,rows),x=>x.id),['v','point']);
  point.owner='system';point.details.rootRecoveryPoint='malformed';assert.deepEqual(Array.from(view.poolVolumes(pool,rows),x=>x.id),['v','point']);
  delete point.details.rootRecoveryPoint;point.details.lv_role='public,snapshot,thinsnapshot';assert.deepEqual(Array.from(view.poolVolumes(pool,rows),x=>x.id),['v','point']);
+});
+
+test('legacy owner labels do not grant verified pool and volume actions',()=>{
+ const vg=r('vg','vg'),pool=r('pool','thin-pool',['vg']);
+ const volume={...r('volume','lv',['pool'],{systemVolumePurpose:'generic',systemVolumeState:'unformatted'}),identity:{uuid:'lv',reliable:true}};
+ assert.equal(view.poolName({resource:pool,group:vg}),'归属待核实');
+ assert.equal(view.volumePurpose(volume),'用途待核实');
+ assert.equal(view.volumeState(volume),'归属待核实');
+ assert.equal(view.volumePrimaryAction(volume,[vg,pool,volume]),'view');
+ vg.details.systemOwnershipState='verified';volume.details.systemOwnershipState='verified';
+ assert.equal(view.poolName({resource:pool,group:vg}),'应用存储');
+ assert.equal(view.volumePrimaryAction(volume,[vg,pool,volume]),'initialize-system-volume');
 });

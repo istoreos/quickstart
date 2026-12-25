@@ -40,7 +40,7 @@ func TestRaidProviderRechecksOriginalApprovalAfterTaskAdmission(t *testing.T) {
 			w.Write([]byte(`{"success":0}`))
 		}
 	})
-	handler := LegacyWritesWithRaidConfirmations(provider, reader, manager, confirmations)
+	handler := legacyTestWritesWithConfirmations(provider, reader, manager, confirmations)
 	callConfirmed(handler, "raid/create", confirmCreateBody, "provider-original-approval", approval.Ticket, true)
 	if err := <-providerResult; err == nil || !strings.Contains(err.Error(), "RAID_PLAN_CHANGED") {
 		t.Fatal("provider retargeted the admitted operation", err)
@@ -90,7 +90,7 @@ func TestRaidConfirmationBindsPreviewToOriginalIdentityAndBody(t *testing.T) {
 				allowed = false
 			}
 			called := false
-			handler := LegacyWritesWithRaidConfirmations(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { called = true }), reader, manager, confirmations)
+			handler := legacyTestWritesWithConfirmations(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { called = true }), reader, manager, confirmations)
 			result := callConfirmed(handler, action, body, "changed-preview-123", approval.Ticket, allowed)
 			if called || !bytes.Contains(result.Body.Bytes(), []byte(`"success":-1000`)) {
 				t.Fatal(called, result.Body.String())
@@ -117,7 +117,7 @@ func TestRaidConfirmationSuccessAndDurableReplayWithoutLiveTicket(t *testing.T) 
 		calls++
 		w.Write([]byte(`{"success":0,"result":{"path":"/dev/md7"}}`))
 	})
-	handler := LegacyWritesWithRaidConfirmations(original, reader, manager, confirmations)
+	handler := legacyTestWritesWithConfirmations(original, reader, manager, confirmations)
 	first := callConfirmed(handler, "raid/create", confirmCreateBody, "confirmed-replay-123", approval.Ticket, true)
 	if first.Header().Get("X-Storage-Task-ID") == "" || !strings.Contains(first.Body.String(), `"/dev/md7"`) {
 		t.Fatal(first.Body.String())
@@ -125,7 +125,7 @@ func TestRaidConfirmationSuccessAndDurableReplayWithoutLiveTicket(t *testing.T) 
 	reader.s.Resources = nil
 	// Restart loses previews but cannot cause an accepted write to be repeated.
 	restarted := execution.New(reader, dir)
-	handler = LegacyWritesWithRaidConfirmations(original, reader, restarted, NewRaidConfirmations(restarted))
+	handler = legacyTestWritesWithConfirmations(original, reader, restarted, NewRaidConfirmations(restarted))
 	repeat := callConfirmed(handler, "raid/create", confirmCreateBody, "confirmed-replay-123", approval.Ticket, true)
 	if repeat.Body.String() != first.Body.String() || calls != 1 {
 		t.Fatal(repeat.Body.String(), calls)
