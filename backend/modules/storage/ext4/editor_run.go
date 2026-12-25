@@ -22,15 +22,11 @@ type editorCoordinator interface {
 type editorExecutionKey struct{}
 
 func (System) BeginEditor(ctx context.Context, parent string) (context.Context, func() error, error) {
-	guarded, release, err := (System{}).BeginHotplugMask(ctx, parent)
+	guarded, release, err := (System{}).BeginHotplugMasks(ctx, []string{parent})
 	if err != nil {
 		return ctx, nil, err
 	}
 	return context.WithValue(guarded, editorExecutionKey{}, true), release, nil
-}
-
-func (System) BeginHotplugMask(ctx context.Context, parent string) (context.Context, func() error, error) {
-	return (hotplug.Native{}).BeginHotplugMask(ctx, parent)
 }
 
 func (System) BeginHotplugMasks(ctx context.Context, parents []string) (context.Context, func() error, error) {

@@ -20,7 +20,7 @@ type fixture struct {
 	writes int
 }
 
-func (f *fixture) BeginHotplugMask(ctx context.Context, _ string) (context.Context, func() error, error) {
+func (f *fixture) BeginHotplugMasks(ctx context.Context, _ []string) (context.Context, func() error, error) {
 	return ctx, func() error { return nil }, nil
 }
 

@@ -45,10 +45,6 @@ func legacyFixture() *legacyReader {
 
 type fakeLegacyMask struct{ parents *[]string }
 
-func (fakeLegacyMask) BeginHotplugMask(ctx context.Context, _ string) (context.Context, func() error, error) {
-	return ctx, func() error { return nil }, nil
-}
-
 func (m fakeLegacyMask) BeginHotplugMasks(ctx context.Context, parents []string) (context.Context, func() error, error) {
 	if m.parents != nil {
 		*m.parents = append([]string(nil), parents...)

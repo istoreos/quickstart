@@ -30,8 +30,8 @@ type Reader interface {
 // signed-scope check, including ownership and the exact allowed transition.
 type Native struct{ Reader Reader }
 
-func (Native) BeginHotplugMask(ctx context.Context, parent string) (context.Context, func() error, error) {
-	return (hotplug.Native{}).BeginHotplugMask(ctx, parent)
+func (Native) BeginHotplugMasks(ctx context.Context, parents []string) (context.Context, func() error, error) {
+	return (hotplug.Native{}).BeginHotplugMasks(ctx, parents)
 }
 
 func (n Native) ValidateFormat(ctx context.Context, size uint64) error {

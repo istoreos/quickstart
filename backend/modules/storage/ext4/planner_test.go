@@ -166,14 +166,10 @@ type fakeProvider struct {
 	maskParents                    []string
 }
 
-func (p *fakeProvider) BeginHotplugMask(ctx context.Context, _ string) (context.Context, func() error, error) {
-	p.calls = append(p.calls, "mask-begin")
-	return ctx, func() error { p.calls = append(p.calls, "mask-end"); return nil }, nil
-}
-
 func (p *fakeProvider) BeginHotplugMasks(ctx context.Context, parents []string) (context.Context, func() error, error) {
 	p.maskParents = append([]string(nil), parents...)
-	return p.BeginHotplugMask(ctx, parents[0])
+	p.calls = append(p.calls, "mask-begin")
+	return ctx, func() error { p.calls = append(p.calls, "mask-end"); return nil }, nil
 }
 
 func TestOperationMaskParentsIncludesEveryDiskOnce(t *testing.T) {

@@ -4,6 +4,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -32,6 +33,20 @@ func main() {
 		ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 		defer cancel()
 		err := hotplug.RunMaskedParents(ctx, hotplug.Native{}, os.Args[2:4], func(context.Context) error {
+			var journal struct {
+				Parents []string `json:"parents"`
+				Armed   bool     `json:"armed"`
+			}
+			raw, err := os.ReadFile("/run/quickstart/hotplug-mask.json")
+			if err != nil {
+				return err
+			}
+			if err = json.Unmarshal(raw, &journal); err != nil {
+				return err
+			}
+			if !journal.Armed || len(journal.Parents) != 2 || journal.Parents[0] != os.Args[2] || journal.Parents[1] != os.Args[3] {
+				return fmt.Errorf("multi-device recovery journal invalid: %v", journal.Parents)
+			}
 			if _, err := os.Stat(filepath.Join(hotplug.MaskPath, "00-quickstart-mask-fence")); err != nil {
 				return err
 			}

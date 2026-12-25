@@ -21,18 +21,30 @@ import (
 )
 
 const (
-	MaskPath      = "/etc/hotplug.d/block"
-	maskLockPath  = "/var/lock/quickstart-hotplug-mask.lock"
-	maskStatePath = "/run/quickstart/hotplug-mask.json"
-	maskScript    = "00-quickstart-mask-fence"
-	maskRequest   = "/run/quickstart/hotplug-mask.request"
-	maskAck       = "/run/quickstart/hotplug-mask.ack"
+	MaskPath          = "/etc/hotplug.d/block"
+	maskLockPath      = "/var/lock/quickstart-hotplug-mask.lock"
+	maskStatePath     = "/run/quickstart/hotplug-mask.json"
+	maskScript        = "00-quickstart-mask-fence"
+	maskRequest       = "/run/quickstart/hotplug-mask.request"
+	maskAck           = "/run/quickstart/hotplug-mask.ack"
+	maxMaskStateBytes = 256 * 1024
 )
 
 type maskState struct {
-	Token   string `json:"token"`
-	Parent  string `json:"parent"`
-	MountID int    `json:"mountId"`
+	Token   string   `json:"token"`
+	Parent  string   `json:"parent"`
+	Parents []string `json:"parents,omitempty"`
+	MountID int      `json:"mountId"`
+	Armed   bool     `json:"armed,omitempty"`
+}
+
+func maskSource(token string) string { return "quickstart-mask-" + token }
+
+func (s maskState) parents() []string {
+	if len(s.Parents) != 0 {
+		return s.Parents
+	}
+	return []string{s.Parent} // Journals written by earlier versions.
 }
 
 type maskMount struct {
@@ -162,6 +174,9 @@ func writeMaskState(state maskState) error {
 	if err = json.NewEncoder(f).Encode(state); err != nil {
 		return err
 	}
+	if info, statErr := f.Stat(); statErr != nil || info.Size() > maxMaskStateBytes {
+		return errors.New("HOTPLUG_MASK_STATE_TOO_LARGE")
+	}
 	if err = f.Sync(); err != nil {
 		return err
 	}
@@ -179,18 +194,55 @@ func readMaskState() (*maskState, error) {
 	f := os.NewFile(uintptr(fd), maskStatePath)
 	defer f.Close()
 	var stat unix.Stat_t
-	if err = unix.Fstat(fd, &stat); err != nil || stat.Mode&unix.S_IFMT != unix.S_IFREG || stat.Uid != uint32(os.Geteuid()) || stat.Mode&0077 != 0 || stat.Size > 1024 {
+	if err = unix.Fstat(fd, &stat); err != nil || stat.Mode&unix.S_IFMT != unix.S_IFREG || stat.Uid != uint32(os.Geteuid()) || stat.Mode&0077 != 0 || stat.Size > maxMaskStateBytes {
 		return nil, errors.New("HOTPLUG_MASK_STATE_UNTRUSTED")
 	}
-	raw, err := io.ReadAll(io.LimitReader(f, 1025))
+	raw, err := io.ReadAll(io.LimitReader(f, maxMaskStateBytes+1))
 	if err != nil {
 		return nil, err
 	}
 	var state maskState
-	if err = json.Unmarshal(raw, &state); err != nil || len(state.Token) != 32 || strings.Trim(state.Token, "0123456789abcdef") != "" || !kernelBlockName.MatchString(state.Parent) {
+	if err = json.Unmarshal(raw, &state); err != nil || !validMaskState(state) {
 		return nil, errors.New("HOTPLUG_MASK_STATE_UNTRUSTED")
 	}
 	return &state, nil
+}
+
+func validMaskState(state maskState) bool {
+	if len(state.Token) != 32 || strings.Trim(state.Token, "0123456789abcdef") != "" || !kernelBlockName.MatchString(state.Parent) || state.MountID < 0 || state.Armed && state.MountID == 0 {
+		return false
+	}
+	if len(state.Parents) != 0 {
+		if state.Parents[0] != state.Parent {
+			return false
+		}
+		seen := make(map[string]bool, len(state.Parents))
+		for _, parent := range state.Parents {
+			if !kernelBlockName.MatchString(parent) || seen[parent] {
+				return false
+			}
+			seen[parent] = true
+		}
+	}
+	return true
+}
+
+func ownedMaskMount(state maskState, current *maskMount) bool {
+	if current == nil || current.Type != "tmpfs" || state.MountID != 0 && current.ID != state.MountID {
+		return false
+	}
+	if current.Source == maskSource(state.Token) {
+		return true
+	}
+	return state.MountID != 0 && len(state.Parents) == 0 && current.Source == "tmpfs"
+}
+
+func removeMaskState() error {
+	err := os.Remove(maskStatePath)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	return err
 }
 
 func unmountMask(state maskState) error {
@@ -199,15 +251,15 @@ func unmountMask(state maskState) error {
 		return err
 	}
 	if current == nil {
-		return os.Remove(maskStatePath)
+		return removeMaskState()
 	}
-	if current.Type != "tmpfs" || current.Source != "tmpfs" || state.MountID != 0 && current.ID != state.MountID {
+	if !ownedMaskMount(state, current) {
 		return errors.New("HOTPLUG_MASK_MOUNT_CHANGED")
 	}
 	for attempt := 0; attempt < 50; attempt++ {
 		err = unix.Unmount(MaskPath, 0)
 		if err == nil {
-			return os.Remove(maskStatePath)
+			return removeMaskState()
 		}
 		if !errors.Is(err, unix.EBUSY) {
 			return err
@@ -215,6 +267,30 @@ func unmountMask(state maskState) error {
 		time.Sleep(100 * time.Millisecond)
 	}
 	return err
+}
+
+func fenceMaskParents(ctx context.Context, state maskState, fence func(context.Context, maskState) error) error {
+	var result error
+	for _, parent := range state.parents() {
+		if err := ctx.Err(); err != nil {
+			return errors.Join(result, err)
+		}
+		current := state
+		current.Parent = parent
+		result = errors.Join(result, fence(ctx, current))
+	}
+	return result
+}
+
+func restoreMask(ctx context.Context, state maskState, fence func(context.Context, maskState) error, unmount func(maskState) error) error {
+	var fenceErr error
+	if state.Armed || len(state.Parents) == 0 && state.MountID != 0 {
+		fenceCtx, cancel := context.WithTimeout(ctx, time.Duration(len(state.parents()))*25*time.Second)
+		fenceErr = fenceMaskParents(fenceCtx, state, fence)
+		cancel()
+	}
+	// Always restore the original scripts, even when an event cannot be fenced.
+	return errors.Join(fenceErr, unmount(state))
 }
 
 // RecoverMask runs before the backend accepts requests and in the independent
@@ -257,7 +333,17 @@ func RecoverMask(ctx context.Context) error {
 		}
 		return nil
 	}
-	return unmountMask(*state)
+	current, err = currentMaskMount()
+	if err != nil {
+		return err
+	}
+	if current == nil {
+		return unmountMask(*state)
+	}
+	if !ownedMaskMount(*state, current) {
+		return errors.New("HOTPLUG_MASK_MOUNT_CHANGED")
+	}
+	return restoreMask(ctx, *state, fenceMask, unmountMask)
 }
 
 type Mask struct {
@@ -266,12 +352,6 @@ type Mask struct {
 	pipe   *os.File
 	cancel context.CancelFunc
 	done   chan struct{}
-}
-
-func (m *Mask) fence(ctx context.Context, parent string) error {
-	state := m.state
-	state.Parent = parent
-	return fenceMask(ctx, state)
 }
 
 func startMaskWatcher() (*os.File, <-chan error, error) {
@@ -294,28 +374,28 @@ func startMaskWatcher() (*os.File, <-chan error, error) {
 }
 
 func mountMask(state *maskState) error {
-	if err := unix.Mount("tmpfs", MaskPath, "tmpfs", unix.MS_RDONLY|unix.MS_NODEV|unix.MS_NOSUID|unix.MS_NOEXEC, "size=1M,mode=0700"); err != nil {
+	if err := unix.Mount(maskSource(state.Token), MaskPath, "tmpfs", unix.MS_RDONLY|unix.MS_NODEV|unix.MS_NOSUID|unix.MS_NOEXEC, "size=1M,mode=0700"); err != nil {
 		return err
 	}
 	current, err := currentMaskMount()
-	if err != nil || current == nil || current.Type != "tmpfs" || current.Source != "tmpfs" || !current.ReadOnly {
+	if err != nil || current == nil || current.Type != "tmpfs" || current.Source != maskSource(state.Token) || !current.ReadOnly {
 		return errors.New("HOTPLUG_MASK_MOUNT_UNVERIFIED")
 	}
 	state.MountID = current.ID
 	if err = writeMaskState(*state); err != nil {
 		return err
 	}
-	if err = unix.Mount("tmpfs", MaskPath, "tmpfs", unix.MS_REMOUNT|unix.MS_NODEV|unix.MS_NOSUID|unix.MS_NOEXEC, "size=1M"); err != nil {
+	if err = unix.Mount(maskSource(state.Token), MaskPath, "tmpfs", unix.MS_REMOUNT|unix.MS_NODEV|unix.MS_NOSUID|unix.MS_NOEXEC, "size=1M"); err != nil {
 		return err
 	}
 	if err = os.WriteFile(filepath.Join(MaskPath, maskScript), []byte(maskFenceScript(maskRequest, maskAck)), 0644); err != nil {
 		return err
 	}
-	if err = unix.Mount("tmpfs", MaskPath, "tmpfs", unix.MS_REMOUNT|unix.MS_RDONLY|unix.MS_NODEV|unix.MS_NOSUID|unix.MS_NOEXEC, "size=1M"); err != nil {
+	if err = unix.Mount(maskSource(state.Token), MaskPath, "tmpfs", unix.MS_REMOUNT|unix.MS_RDONLY|unix.MS_NODEV|unix.MS_NOSUID|unix.MS_NOEXEC, "size=1M"); err != nil {
 		return err
 	}
 	current, err = currentMaskMount()
-	if err != nil || current == nil || current.ID != state.MountID || !current.ReadOnly {
+	if err != nil || !ownedMaskMount(*state, current) || !current.ReadOnly {
 		return errors.New("HOTPLUG_MASK_READONLY_UNVERIFIED")
 	}
 	return nil
@@ -323,7 +403,7 @@ func mountMask(state *maskState) error {
 
 func fenceMask(ctx context.Context, state maskState) error {
 	current, err := currentMaskMount()
-	if err != nil || current == nil || current.ID != state.MountID || !current.ReadOnly {
+	if err != nil || !ownedMaskMount(state, current) || state.MountID == 0 || !current.ReadOnly {
 		return errors.New("HOTPLUG_MASK_FENCE_MOUNT_CHANGED")
 	}
 	seq, err := os.ReadFile("/sys/kernel/uevent_seqnum")
@@ -385,12 +465,27 @@ func fenceMask(ctx context.Context, state maskState) error {
 	}
 }
 
-// BeginMask hides every block hotplug script from the system mount namespace.
-// Only one editor may own this global interruption. It stays active through
-// partitioning, formatting, and the planned mount handoff.
+// BeginMask keeps the existing single-device entry point for diagnostics.
 func BeginMask(ctx context.Context, parent string) (context.Context, *Mask, error) {
-	if !kernelBlockName.MatchString(parent) {
-		return ctx, nil, errors.New("HOTPLUG_MASK_PARENT_INVALID")
+	return BeginMasks(ctx, []string{parent})
+}
+
+// BeginMasks hides every block hotplug script in the system mount namespace.
+// One mask covers all signed parents through the planned mount handoff.
+func BeginMasks(ctx context.Context, parents []string) (context.Context, *Mask, error) {
+	if len(parents) == 0 {
+		return ctx, nil, errors.New("HOTPLUG_MASK_PARENTS_INVALID")
+	}
+	unique := make([]string, 0, len(parents))
+	seen := make(map[string]bool, len(parents))
+	for _, parent := range parents {
+		if !kernelBlockName.MatchString(parent) {
+			return ctx, nil, errors.New("HOTPLUG_MASK_PARENT_INVALID")
+		}
+		if !seen[parent] {
+			seen[parent] = true
+			unique = append(unique, parent)
+		}
 	}
 	if err := sameMountNamespace(); err != nil {
 		return ctx, nil, err
@@ -398,8 +493,10 @@ func BeginMask(ctx context.Context, parent string) (context.Context, *Mask, erro
 	if err := trustedMaskPaths(); err != nil {
 		return ctx, nil, err
 	}
-	if _, err := os.Stat(filepath.Join("/sys/class/block", parent, "uevent")); err != nil {
-		return ctx, nil, errors.New("HOTPLUG_MASK_PARENT_MISSING")
+	for _, parent := range unique {
+		if _, err := os.Stat(filepath.Join("/sys/class/block", parent, "uevent")); err != nil {
+			return ctx, nil, errors.New("HOTPLUG_MASK_PARENT_MISSING")
+		}
 	}
 	lock, err := lockMask(ctx)
 	if err != nil {
@@ -424,18 +521,22 @@ func BeginMask(ctx context.Context, parent string) (context.Context, *Mask, erro
 		lock.Close()
 		return ctx, nil, err
 	}
-	state := maskState{Token: hex.EncodeToString(nonce[:]), Parent: parent}
+	state := maskState{Token: hex.EncodeToString(nonce[:]), Parent: unique[0], Parents: unique}
 	if err = writeMaskState(state); err == nil {
 		err = mountMask(&state)
 	}
 	if err == nil {
-		err = fenceMask(ctx, state)
+		state.Armed = true
+		err = writeMaskState(state)
+	}
+	if err == nil {
+		err = fenceMaskParents(ctx, state, fenceMask)
 	}
 	if err != nil {
-		_ = unmountMask(state)
+		cleanupErr := restoreMask(context.Background(), state, fenceMask, unmountMask)
 		lock.Close()
 		watchPipe.Close()
-		return ctx, nil, err
+		return ctx, nil, errors.Join(err, cleanupErr)
 	}
 	guarded, cancel := context.WithCancel(ctx)
 	m := &Mask{state: state, lock: lock, pipe: watchPipe, cancel: cancel, done: make(chan struct{})}
@@ -455,14 +556,11 @@ func BeginMask(ctx context.Context, parent string) (context.Context, *Mask, erro
 // returns an error so the interrupted disk operation is not called complete.
 func (m *Mask) Close() error {
 	defer m.cancel()
-	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
-	defer cancel()
-	fenceErr := fenceMask(ctx, m.state)
-	unmountErr := unmountMask(m.state)
+	err := restoreMask(context.Background(), m.state, fenceMask, unmountMask)
 	close(m.done)
 	m.lock.Close()
 	m.pipe.Close()
-	return errors.Join(fenceErr, unmountErr)
+	return err
 }
 
 // RunMaskWatcher is invoked by this same executable in a separate process.
