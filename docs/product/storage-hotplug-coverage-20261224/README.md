@@ -118,7 +118,8 @@ RAID、tmpfs 遮盖均清理，原有 VG 仍为 3+14 个 LV；已恢复测试机
 ## 固件源码副本与构建
 
 源码副本位于上述 `/builders/projects/lighthost/work/quickstart-hotplug-firmware-25.12.6-20261224-r1/source/`。
-补丁从本仓库 `integration/istoreos-24.10/hotplug-policy.patch` 应用，C 文件复制到
+当时从本仓库应用的 `hotplug-policy.patch` 现已移除；以下是历史构建记录，
+不作为当前固件集成步骤。C 文件当时复制到
 `source/package/istoreos-files/block-hotplug-policy.c`。以
 `/builders/projects/lighthost/work/istoreos25-apk-x86_64-20261220-01/sdk` 为
 `TOPDIR`，在依赖 `libncursesw`、`libblkid`、`libubox` 已进入 SDK staging 后执行：
