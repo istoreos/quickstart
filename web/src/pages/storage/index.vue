@@ -61,7 +61,7 @@ import {useRoute,useRouter} from 'vue-router'
 import {useGettext} from '/@/plugins/i18n'
 import {useStorageQuery} from '../../storage/useStorageQuery'
 import {projectStorage} from '../../storage/projection'
-import {deviceName,regionUses,regionLabel,filesystemBlock,compareDevices} from '../../storage/diskLayout'
+import {deviceName,regionUses,regionLabel,filesystemBlock,compareDevicesSystemFirst} from '../../storage/diskLayout'
 import StorageDiskList from '../../storage/StorageDiskList.vue'
 import StorageDiskOverview from '../../storage/StorageDiskOverview.vue'
 import StorageLoopManager from '../../storage/StorageLoopManager.vue'
@@ -113,7 +113,7 @@ function openCapabilities(){closeMore();capabilitiesOpen.value=true}
 const title=(r:StorageResource)=>resourceAlias(r,resources.value)||dailyTitle(r,resources.value)
 const tab=computed(()=>tabs.some(t=>t.id===route.query.tab)?String(route.query.tab):'disks')
 const snapshot=computed(()=>query.state.snapshot), resources=computed(()=>snapshot.value?.resources||[])
-const projection=computed(()=>projectStorage(snapshot.value)), disks=computed(()=>projection.value.drives), physicalDisks=computed(()=>projection.value.physicalDisks),memberOwners=computed(()=>projection.value.memberOwners),memberDisks=computed(()=>physicalDisks.value.filter(disk=>memberOwners.value.has(disk.id))),visibleDevices=computed(()=>[...projection.value.manageableDevices,...(includeRaidMembers.value?memberDisks.value:[])].sort(compareDevices)), files=computed(()=>projection.value.files), arrays=computed(()=>projection.value.arrays)
+const projection=computed(()=>projectStorage(snapshot.value)), disks=computed(()=>projection.value.drives), physicalDisks=computed(()=>projection.value.physicalDisks),memberOwners=computed(()=>projection.value.memberOwners),memberDisks=computed(()=>physicalDisks.value.filter(disk=>memberOwners.value.has(disk.id))),visibleDevices=computed(()=>[...projection.value.manageableDevices,...(includeRaidMembers.value?memberDisks.value:[])].sort(compareDevicesSystemFirst)), files=computed(()=>projection.value.files), arrays=computed(()=>projection.value.arrays)
 const failedSources=computed(()=>{
  const current=snapshot.value
  if(!current)return []
@@ -203,7 +203,7 @@ const volumeSubpage=computed(()=>selected.value?.kind==='lv'&&['recovery','recov
 const detailHeading=computed(()=>{
  if(quickFileTarget.value)return quickFileHeading.value
  if(volumeResult.value)return volumeResult.value.summary?.name||volumeResult.value.name||$gettext('卷操作')
- if(volumeOperation.value)return ['delete-system-pool','finish-delete-system-pool'].includes(volumeOperation.value)&&reviewOpen.value?'核对删除存储池':reviewOpen.value&&volumeOperation.value==='create-system-volume'?'核对创建卷':$gettext(layoutLabels[volumeOperation.value])
+ if(volumeOperation.value)return ['delete-system-pool','finish-delete-system-pool'].includes(volumeOperation.value)&&reviewOpen.value?'核对删除存储池':reviewOpen.value&&volumeOperation.value==='recover-system-pool'?'核对恢复归属登记':reviewOpen.value&&volumeOperation.value==='create-system-volume'?'核对创建卷':$gettext(layoutLabels[volumeOperation.value])
  if(hostOpen.value)return $gettext('LightHost 存储')
  if(dockerOpen.value)return $gettext('Docker 存储')
  if(sandboxOpen.value)return $gettext('系统沙箱')
@@ -250,7 +250,7 @@ function onPending(key:string){submissionInFlight.value=true;pendingKey.value=ke
 function onRejected(key:string){if(pendingKey.value===key){pendingKey.value='';savePending('',[])}}
 function clearPending(){pendingKey.value='';savePending('',[]);closeResource()}
 function poolResultSourceId(resource?:StorageResource){if(!resource)return undefined;if(resource.kind==='disk'||resource.kind==='partition')return resource.id;if(resource.kind==='vg')return resource.parents[0];return resources.value.find(r=>r.kind==='vg'&&resource.parents.includes(r.id))?.parents[0]}
-function onSubmitted(id:string,summary?:VolumePlanSummary,action?:string){const kind=action||drafts.value[0]?.operation.kind||'',name=selected.value?title(selected.value):drafts.value[0]?.name||'存储卷',volumeId=summary?.id||selected.value?.details?.systemVolumeID,isVolume=!!volumeOperation.value;pendingKey.value='';savePending('',[]);drafts.value=[];volumeDraftBeforeReview=null;if(isVolume){volumeResult.value={id,summary,name,volumeId,action:kind,...(['delete-system-pool','finish-delete-system-pool'].includes(kind)?{poolId:selected.value?.id,sourceId:poolResultSourceId(selected.value)}:{})};reviewOpen.value=false;selectedId.value='';volumeOperation.value='';void query.refresh(true)}else{void query.refresh(true);showTask(id)}}
+function onSubmitted(id:string,summary?:VolumePlanSummary,action?:string){const kind=action||drafts.value[0]?.operation.kind||'',name=selected.value?title(selected.value):drafts.value[0]?.name||'存储卷',volumeId=summary?.id||selected.value?.details?.systemVolumeID,isVolume=!!volumeOperation.value;pendingKey.value='';savePending('',[]);drafts.value=[];volumeDraftBeforeReview=null;if(isVolume){volumeResult.value={id,summary,name,volumeId,action:kind,...(['recover-system-pool','delete-system-pool','finish-delete-system-pool'].includes(kind)?{poolId:selected.value?.id,sourceId:poolResultSourceId(selected.value)}:{})};reviewOpen.value=false;selectedId.value='';volumeOperation.value='';void query.refresh(true)}else{void query.refresh(true);showTask(id)}}
 async function volumeSettled(){await refreshAttention();await query.refresh(true);const id=volumeResult.value?.summary?.id,found=id?resources.value.filter(r=>r.kind==='lv'&&r.details?.systemVolumeID===id):[];if(found.length===1)highlightedId.value=found[0].id}
 function selectVolumeResult(resource:StorageResource){choose(resource);volumeResult.value=undefined}
 function operateVolumeResult(resource:StorageResource,action:string,event:Event){openVolumeOperation(resource,action,event);volumeResult.value=undefined}

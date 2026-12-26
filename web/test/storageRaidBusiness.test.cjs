@@ -63,6 +63,29 @@ test('native legacy wire omission of success and unmounted mountPoint stays comp
  api.List.GET=async()=>({data:{success:null,result:native.result}});await controls.refresh();assert.notEqual(state.listError,'');
 });
 
+test('known RAID rejection clears its receipt only after atomic server cancellation',async()=>{
+ const key='a'.repeat(32),taskId='b'.repeat(64),calls=[];
+ const transport=async(url,init)=>{calls.push({url,init});return {ok:true,json:async()=>({success:0,result:{id:taskId,plan:{request:{action:'cancelled-submission'}}}})}};
+ assert.deepEqual(plain(await domain.settleRejectedRaidSubmission(key,transport)),{cancelled:true,taskId});
+ assert.equal(calls.length,1);assert.equal(JSON.parse(calls[0].init.body).key,key);
+ const accepted=await domain.settleRejectedRaidSubmission(key,async()=>({ok:true,json:async()=>({success:0,result:{id:taskId,plan:{request:{action:'raid/create'}}}})}));
+ assert.deepEqual(plain(accepted),{cancelled:false,taskId});
+ await assert.rejects(domain.settleRejectedRaidSubmission(key,async()=>({ok:false,json:async()=>({success:-1000,error:'no decision'})})),/no decision/);
+ await assert.rejects(domain.settleRejectedRaidSubmission('invalid',transport),/提交标识无效/);
+ assert.equal(calls.length,1);
+});
+
+test('RAID success is terminal while missing replies keep the original submission key',()=>{
+ const key='a'.repeat(32),context={key,action:'delete',target:'/dev/md1'};
+ assert.deepEqual(plain(domain.parseRaidPendingReceipt(JSON.stringify(context))),context);
+ assert.deepEqual(plain(domain.parseRaidPendingReceipt(key)),{key});
+ assert.equal(domain.parseRaidPendingReceipt('{broken'),undefined);
+ assert.equal(domain.raidSubmissionOutcome({data:{success:0}}),'succeeded');
+ assert.equal(domain.raidSubmissionOutcome({data:{success:1,error:'failed'}}),'rejected');
+ assert.equal(domain.raidSubmissionOutcome({data:{detail:'incomplete'}}),'unknown');
+ assert.equal(domain.raidSubmissionOutcome(undefined),'unknown');
+});
+
 test('actual mounted native RAID resolves files from shared inventory despite missing legacy mountPoint',()=>{
  const snapshot=JSON.parse(fs.readFileSync(path.join(__dirname,'../../docs/product/storage-production-20261130/M5/manual-20261205/r3/raid-ui-r3-observe-r3/native-file-storage.json'),'utf8'));
  const array={path:'/dev/md1',childrens:[{path:'/dev/md1',filesystem:'ext4'}]};

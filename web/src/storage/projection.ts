@@ -1,5 +1,5 @@
 import type {StorageSnapshot,StorageResource} from './types'
-import {compareDevices} from './diskLayout'
+import {compareDevicesSystemFirst} from './diskLayout'
 
 // MD parents are member partitions. Resolve them to their physical disks for
 // the optional member view; never infer membership from /dev names.
@@ -35,11 +35,11 @@ export function poolForResource(resource:StorageResource,resources:StorageResour
 // details and future preflight; a truncated card is never an operation source.
 export function projectStorage(snapshot: StorageSnapshot | null | undefined) {
   const resources = snapshot?.resources || []
-  const drives = resources.filter(r => r.kind === 'disk').slice().sort(compareDevices)
+  const drives = resources.filter(r => r.kind === 'disk').slice().sort(compareDevicesSystemFirst)
   const physicalDisks = drives.filter(r => r.details?.blockType !== 'loop')
   const arrays = resources.filter(r => r.kind === 'md')
   const memberOwners=raidMemberOwners(resources)
-  const manageableDevices=[...physicalDisks.filter(r=>!memberOwners.has(r.id)),...arrays].sort(compareDevices)
+  const manageableDevices=[...physicalDisks.filter(r=>!memberOwners.has(r.id)),...arrays].sort(compareDevicesSystemFirst)
   const physicalIDs = new Set([...drives,...arrays].map(r => r.id))
   const byID = new Map(resources.map(r => [r.id, r]))
   const files = resources.filter(r => r.kind === 'filesystem' && r.filesystem === 'ext4' && !r.protected && r.owner === 'system' && r.parents.some(id => {

@@ -518,6 +518,18 @@ func validateRaidImpact(s inventory.Snapshot, path string, members []string, mem
 		return errors.New("MEMBER_MISMATCH: 设备不属于目标阵列")
 	}
 	if action == "raid/delete" {
+		// The provider refuses to stop an array with partitions. Reject the
+		// same layout during preflight so no doomed task is ever admitted.
+		for _, r := range s.Resources {
+			if r.Kind != "partition" {
+				continue
+			}
+			for _, parent := range r.Parents {
+				if parent == array.ID {
+					return errors.New("RAID_PARTITIONS_EXIST: 请先在硬盘与分区中释放用途并删除阵列分区")
+				}
+			}
+		}
 		seen := map[string]bool{}
 		for _, path := range members {
 			if seen[path] || !belongs(path) {

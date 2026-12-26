@@ -3,6 +3,7 @@
     <div class="plan-review-body">
     <h2 v-if="!poolDelete&&!singleVolumeOperation" id="storage-plan-title">{{ $gettext('检查并应用') }}</h2>
     <p v-if="poolDelete" class="storage-notice">永久删除系统存储池、VG 和 PV 标记；来源分区及分区表保留。完成后可返回硬盘与分区重新设置。</p>
+    <p v-else-if="poolRecover" class="storage-notice">只补回已核实空池的 Quickstart 归属登记。此步骤不会清空或格式化；删除存储池需要另行预检和确认。</p>
     <p v-else-if="!singleVolumeOperation">{{ $gettext('全部操作预检通过后才执行；失败会停止后续步骤，已完成步骤不会自动回滚。') }}</p>
     <div v-if="deleteVolume" class="plan-selected-volume"><small>已选中卷</small><strong>{{ preview?.volume?.name||drafts[0]?.name }}</strong><span v-if="preview?.volume">{{capacityLabel(preview.volume.bytes)}}</span></div>
     <p v-if="deleteVolume" class="plan-delete-warning">删除后，卷及其中的文件无法恢复。</p>
@@ -33,7 +34,7 @@
     </template>
     <p v-if="taskId" class="storage-notice">{{ $gettext('任务已持久接收，可在任务记录续看。') }} {{ taskId.slice(0,12) }} <button @click="$emit('task',taskId)">{{ $gettext('查看执行任务') }}</button></p>
     </div><footer class="plan-review-footer"><p v-if="error" ref="errorNotice" class="storage-notice" role="alert" tabindex="-1">{{error}}</p>
-      <label v-if="preview&&!deleteVolume" class="storage-check"><input v-model="acknowledged" type="checkbox" />{{poolDelete?'我已确认池内无卷，并核对来源分区与影响范围。':$gettext(preview.volume?'我已核对目标、影响范围和必要的备份。':preview.confirmation?'我已核对修改、清空及保留范围，并备份所需文件。':'我确认本次挂载或卸载影响；原文件保留。') }}</label>
+      <label v-if="preview&&!deleteVolume" class="storage-check"><input v-model="acknowledged" type="checkbox" />{{poolRecover?'我已核对来源和空池状态，同意仅恢复归属登记。':poolDelete?'我已确认池内无卷，并核对来源分区与影响范围。':$gettext(preview.volume?'我已核对目标、影响范围和必要的备份。':preview.confirmation?'我已核对修改、清空及保留范围，并备份所需文件。':'我确认本次挂载或卸载影响；原文件保留。') }}</label>
       <div><button :disabled="submitting||!!pendingKey" @click="$emit('back')">{{deleteVolume?'返回':backLabel}}</button>
       <button v-if="preview" :class="destructiveVolume?'plan-delete-button':'storage-primary-link'" :disabled="submitting || !!pendingKey || !preview.plan || !preview.confirmation&&deleteVolume || !deleteVolume&&!acknowledged || typed!==preview.confirmation" @click="apply">{{ submitting ? $gettext('提交中…') : confirmationLabel }}</button>
       </div></footer>
@@ -49,10 +50,11 @@ const props=withDefaults(defineProps<{drafts:{operation:LayoutDraft;name:string}
 const emit=defineEmits<{remove:[index:number];task:[id:string];submitted:[id:string,volume?:VolumePlanSummary,action?:string];pending:[key:string];submissionSettled:[];rejected:[key:string];back:[]}>()
 const {$gettext}=useGettext(),preview=ref<LayoutPreview|null>(null),busy=ref(false),submitting=ref(false),error=ref(''),typed=ref(''),acknowledged=ref(false),taskId=ref('')
 const poolDelete=computed(()=>props.drafts.length===1&&['delete-system-pool','finish-delete-system-pool'].includes(props.drafts[0].operation.kind))
+const poolRecover=computed(()=>props.drafts.length===1&&props.drafts[0].operation.kind==='recover-system-pool')
 const deleteVolume=computed(()=>props.drafts.length===1&&props.drafts[0].operation.kind==='delete-system-volume')
 const singleVolumeOperation=computed(()=>props.drafts.length===1&&(props.drafts[0].operation.kind.includes('system-volume')||props.drafts[0].operation.kind==='grow-system-filesystem'))
 const destructiveVolume=computed(()=>['delete-system-volume','reformat-system-volume'].includes(props.drafts[0]?.operation.kind))
-const confirmationLabel=computed(()=>poolDelete.value?'确认删除存储池':props.drafts[0]?.operation.kind==='create-system-volume'?'确认创建':singleVolumeOperation.value?'确认'+kindName(props.drafts[0].operation.kind):'应用这份计划')
+const confirmationLabel=computed(()=>poolRecover.value?'确认恢复归属登记':poolDelete.value?'确认删除存储池':props.drafts[0]?.operation.kind==='create-system-volume'?'确认创建':singleVolumeOperation.value?'确认'+kindName(props.drafts[0].operation.kind):'应用这份计划')
 const volumeInitializationText=computed(()=>{const v=preview.value?.volume;if(!v)return '';if(v.filesystemReady)return v.initialization==='mount'?'保留已有 EXT4，仅继续挂载与配置':'保留已有 EXT4，仅核对剩余步骤';if(props.drafts[0]?.operation.kind==='finish-system-volume'&&v.initialization==='raw')return '保留原未格式化卷，仅继续登记';return {raw:'仅创建卷，稍后设置',format:'仅格式化为 EXT4',mount:'格式化为 EXT4 并挂载'}[v.initialization]})
 const reviewPanel=ref<HTMLElement>(),checkButton=ref<HTMLButtonElement>(),errorNotice=ref<HTMLElement>()
 watch(error,value=>{if(value)void nextTick(()=>errorNotice.value?.focus({preventScroll:true}))})
