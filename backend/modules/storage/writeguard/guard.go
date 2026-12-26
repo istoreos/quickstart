@@ -23,6 +23,7 @@ type Request struct {
 	WholeDeviceReplacement *WholeDeviceReplacement      `json:"wholeDeviceReplacement,omitempty"`
 	MBRRebuild             *MBRRebuild                  `json:"mbrRebuild,omitempty"`
 	GPTRepair              *GPTRepair                   `json:"gptRepair,omitempty"`
+	UnknownInitialize      *UnknownInitialize           `json:"unknownInitialize,omitempty"`
 	RootSandboxClaim       *RootSandboxClaim            `json:"rootSandboxClaim,omitempty"`
 	MountBindings          map[string]FilesystemBinding `json:"mountBindings,omitempty"`
 	Action                 string                       `json:"action"`
@@ -54,6 +55,12 @@ func Evaluate(s inventory.Snapshot, req Request, allowed bool) (Check, error) {
 	}
 	if req.Action == "gpt-metadata-repair" {
 		return evaluateGPTRepair(s, req)
+	}
+	if req.Action == "unknown-initialize-gpt" {
+		return evaluateUnknownInitialize(s, req)
+	}
+	if req.UnknownInitialize != nil {
+		return result, deny("UNKNOWN_INITIALIZE_SCOPE_INVALID", "", "设备初始化证明不能用于其他操作")
 	}
 	if req.GPTRepair != nil {
 		return result, deny("GPT_REPAIR_SCOPE_INVALID", "", "分区表修复证明不能用于其他操作")

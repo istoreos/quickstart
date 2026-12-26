@@ -121,6 +121,14 @@ func runPinnedTool(ctx context.Context, phase, tool string, args []string, sourc
 // a loop source from being rebound while its child command is running.
 func (system System) RunBlock(ctx context.Context, phase, tool string, intent BlockIntent, args ...string) error {
 	expected := intent.Source
+	if intent.Request.Action == "unknown-initialize-gpt" {
+		proof := intent.Request.UnknownInitialize
+		if ctx.Value(editorExecutionKey{}) != true || tool != "parted" || expected.Kind != "md" && expected.Kind != "disk" || proof == nil || proof.DeviceID != expected.ID || proof.EdgeDigest != intent.UnknownDigest || len(args) != 4 || args[0] != "--script" || args[1] != expected.CurrentPath || args[2] != "mklabel" || args[3] != "gpt" || intent.GPTDigest != "" || intent.MBRDigest != "" {
+			return errors.New("UNKNOWN_INITIALIZE_COMMAND_INVALID")
+		}
+	} else if intent.UnknownDigest != "" {
+		return errors.New("UNKNOWN_INITIALIZE_SCOPE_INVALID")
+	}
 	if err := validateWholeDeviceReplacementCommand(ctx, tool, intent, args); err != nil {
 		return err
 	}
@@ -209,6 +217,12 @@ func (system System) RunBlock(ctx context.Context, phase, tool string, intent Bl
 		}
 		if err := verifyBlockScope(snapshot, intent); err != nil {
 			return err
+		}
+		if intent.Request.Action == "unknown-initialize-gpt" {
+			proof, err := probeUnknownMetadataFD(ctx, source, bytes)
+			if err != nil || proof != intent.UnknownDigest {
+				return errors.New("UNKNOWN_INITIALIZE_METADATA_CHANGED_AFTER_OPEN")
+			}
 		}
 		if replacement := intent.Request.WholeDeviceReplacement; replacement != nil {
 			fields, probeErr := pinnedBlkid(ctx, source)

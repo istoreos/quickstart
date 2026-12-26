@@ -39,6 +39,16 @@ func decodeStorage[T any](r *http.Request) (T, error) {
 	return input, nil
 }
 func RegisterEXT4Routes(router *httprouter.Router, planner *ext4.Service) {
+	httpapi.PostJSON(router, "/cgi-bin/luci/istore/storage/v1/editor/unknown-initialize/preview/", func(ctx context.Context, r *http.Request) (any, error) {
+		input, err := decodeStorageModel[models.StorageResourceRequest, struct {
+			ResourceID string `json:"resourceId"`
+		}](r)
+		if err != nil {
+			return nil, err
+		}
+		result, err := planner.PreflightUnknownInitialize(ctx, input.ResourceID, inventory.ForRequest(ctx, inventory.Snapshot{}).Has("authorization"))
+		return storageResponse(result), err
+	})
 	httpapi.PostJSON(router, "/cgi-bin/luci/istore/storage/v1/editor/gpt-diagnostics/", func(ctx context.Context, r *http.Request) (any, error) {
 		input, err := decodeStorageModel[models.StorageResourceRequest, struct {
 			ResourceID string `json:"resourceId"`

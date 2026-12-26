@@ -80,6 +80,7 @@ type BlockIntent struct {
 	Request             writeguard.Request
 	Fingerprint         string
 	GPTDigest           string
+	UnknownDigest       string
 	MBRDigest           string
 	UsageRevision       string
 	ClearFilesystemUUID string

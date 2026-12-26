@@ -173,3 +173,67 @@ func (s *Session) CreateArray(ctx context.Context, path, level string, members [
 	s.arrayStage = "created"
 	return nil
 }
+
+// InitializeNewArrayGPT is only available inside the signed create operation,
+// after the new MD's identity and members have been verified. A new array can
+// still expose old member payload; writing only an empty GPT here makes its
+// partition editor usable without weakening the unknown-metadata guard for
+// existing arrays.
+func (s *Session) InitializeNewArrayGPT(ctx context.Context, path string) error {
+	if s.binding.Request.Action != "raid/create" || s.arrayStage != "created" || path != s.arrayPath || s.createdMD == "" {
+		return errors.New("RAID_NEW_ARRAY_GPT_STAGE_INVALID")
+	}
+	before, err := s.before(ctx, true)
+	if err != nil {
+		return err
+	}
+	pin := s.pins[path]
+	array, ok := before.Resource(s.createdMD)
+	if !ok || pin == nil || pin.Resource.ID != array.ID || array.Kind != "md" || array.CurrentPath != path || array.Filesystem != "" || array.PartitionTable != "" || len(array.Mounts) != 0 || array.Protected || array.ReadOnly {
+		return errors.New("RAID_NEW_ARRAY_GPT_SOURCE_CHANGED")
+	}
+	ready, _ := s.initializationSnapshot(before, true).Resource(array.ID)
+	if issue := inventory.MDLayoutIssue(ready); issue != "" {
+		return errors.New("RAID_NEW_ARRAY_GPT_" + issue)
+	}
+	children := descendants(before, array.ID)
+	for _, resource := range before.Resources {
+		if resource.ID != array.ID && children[resource.ID] && resource.Kind != "unallocated-range" {
+			return errors.New("RAID_NEW_ARRAY_GPT_NOT_EMPTY")
+		}
+	}
+	s.arrayStage = "gpt-started"
+	if _, err = s.handles.Run(ctx, "初始化新阵列的空GPT", "parted", "--script", "--align", "optimal", pin.Alias(), "mklabel", "gpt"); err != nil {
+		return err
+	}
+	mutable := descendants(before, array.ID)
+	err = s.accept(ctx, before, transition{request: s.request, arrayID: array.ID, mutable: func(r inventory.Resource) bool { return mutable[r.ID] }, verify: func(after inventory.Snapshot) error {
+		current, ok := after.Resource(array.ID)
+		if !ok || current.PartitionTable != "gpt" || current.Filesystem != "" || len(current.Mounts) != 0 {
+			return pendingTransition
+		}
+		table, err := s.readTable(pin)
+		if err != nil {
+			return err
+		}
+		parts, err := table.Partitions()
+		if err != nil || len(parts) != 0 {
+			return errors.New("RAID_NEW_ARRAY_GPT_NOT_EMPTY")
+		}
+		afterChildren := descendants(after, array.ID)
+		for _, resource := range after.Resources {
+			if resource.ID != array.ID && afterChildren[resource.ID] && resource.Kind != "unallocated-range" {
+				return errors.New("RAID_NEW_ARRAY_GPT_UNEXPECTED_CHILD")
+			}
+		}
+		for id := range afterChildren {
+			mutable[id] = true
+		}
+		return nil
+	}})
+	if err != nil {
+		return err
+	}
+	s.arrayStage = "gpt-initialized"
+	return nil
+}
