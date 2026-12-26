@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && npm run builds",
-    "builds": "vite build && npm run zip",
+    "builds": "vite build && node scripts/build-open.mjs && npm run zip",
     "preview": "vite preview",
     "test": "cd .. && node --test web/test/*.test.cjs",
     "tsc": "vue-tsc --noEmit",

@@ -3,10 +3,10 @@
   <div class="launcher-preview-heading"><strong>{{t('首页快捷入口','Home shortcuts')}}</strong><span>{{ids.length}} / {{limit}}</span></div>
   <p class="launcher-editor-instructions" id="launcher-sort-help">{{t('拖动手柄调整顺序，点击 × 移除入口。键盘：空格拿起，方向键移动，回车放下。','Drag a handle to reorder; × removes a shortcut. Keyboard: Space to pick up, arrows to move, Enter to drop.')}}</p>
   <TransitionGroup v-if="ids.length" name="shortcut" tag="div" class="launcher-edit-grid" :style="{gridTemplateColumns:'repeat('+gridColumns+',minmax(0,1fr))'}">
-   <div v-for="id in displayed" :key="id" class="launcher-edit-tile" :class="{picked:gesture?.id===id,target:gesture&&displayed.indexOf(id)===gesture.target}" :data-editor-shortcut="id">
+   <div v-for="id in displayed" :key="id" class="launcher-edit-tile" :class="{picked:gesture?.id===id,target:gesture&&displayed.indexOf(id)===gesture.target}" :data-editor-shortcut="id" :title="name(id)">
     <button type="button" class="launcher-drag-handle" :aria-label="t('移动','Move ')+name(id)" aria-describedby="launcher-sort-help" :aria-pressed="gesture?.id===id" :data-shortcut-handle="id" @pointerdown="startPointer($event,id)" @keydown="key($event,id)"><span aria-hidden="true">⠿</span></button>
     <button type="button" class="launcher-remove" :data-remove-shortcut="id" :aria-label="t('移除','Remove ')+name(id)" :disabled="!!gesture" @click="$emit('remove',id)">×</button>
-    <span class="application-icon" :class="resolve(id).tone"><ApplicationArtwork :app="resolve(id)"/></span><strong>{{name(id)}}</strong>
+    <span class="application-icon" :class="resolve(id).tone"><ApplicationArtwork :app="resolve(id)"/></span><strong>{{compactShortcutLabel(name(id))}}</strong>
    </div>
   </TransitionGroup>
   <p v-else class="launcher-empty-preview">{{t('从下方添加一个入口，首页就从这里开始。','Add a shortcut below to make this space yours.')}}</p>
@@ -16,6 +16,7 @@
 <script setup lang="ts">
 import {computed,nextTick,onMounted,onUnmounted,ref,watch} from 'vue'
 import ApplicationArtwork from './ApplicationArtwork.vue'
+import {compactShortcutLabel} from './compactShortcutLabel'
 import {useLauncherCatalog} from './launcherContext'
 const {resolveEntry}=useLauncherCatalog()
 const props=defineProps<{ids:string[];columns:number;limit:number}>(),emit=defineEmits<{(e:'reorder',ids:string[]):void;(e:'remove',id:string):void}>()

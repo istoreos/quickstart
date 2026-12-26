@@ -19,6 +19,7 @@ import Source from '../components/action-softwaresource/index.vue'
 import StorageSandboxDialog from '../storage/StorageSandboxDialog.vue'
 import NetworkWidgetDialog from './NetworkWidgetDialog.vue'
 import {useLauncherCatalog} from './launcherContext'
+import {terminalDestination} from './toolDestination'
 const {entryAvailability}=useLauncherCatalog()
 import type {HomeApplication} from './homeApplications'
 const props=defineProps<{app:HomeApplication}>(),emit=defineEmits<{(e:'close'):void}>()
@@ -28,7 +29,7 @@ const title=computed(()=>t(props.app.zh,props.app.en)),close=()=>emit('close')
 const unavailable=computed(()=>entryAvailability(props.app)!=='available'?entryAvailability(props.app)==='unsupported'?t('当前固件不支持此功能。','This firmware does not support this tool.'):t('功能状态暂不可用，请稍后重试。','Tool status is unavailable. Try again later.'):props.app.tool==='dns'&&!network.status?.proto?t('网络信息尚未就绪，请稍后重试。','Network details are not ready. Try again later.'):'')
 const forms:Record<string,any>={lan:markRaw(Lan),dns:markRaw(Dns),source:markRaw(Source)}
 const form=computed(()=>forms[props.app.tool||''])
-const destination=computed(()=>props.app.tool==='terminal'?`${window.quickstart_configs?.ttyd?.ssl?'https':'http'}://${window.location.hostname}:${window.quickstart_configs?.ttyd?.port||7681}/`:props.app.path)
+const destination=computed(()=>props.app.tool==='terminal'?terminalDestination(window.location.hostname,window.quickstart_configs?.ttyd):props.app.path)
 const autoCheck=ref(!window.quickstart_configs?.update?.disable),busy=ref(false),message=ref('');let alive=true
 async function setAuto(enable:boolean){if(busy.value)return;busy.value=true;message.value='';try{const response=await request.System.AutoCheckUpdate.POST({enable});if(response.data.success!==0||response.data.error)throw new Error(response.data.error);autoCheck.value=enable;if(alive){window.quickstart_configs.update={...window.quickstart_configs.update,disable:!enable};message.value=t('设置已保存','Setting saved');if(enable)system.requestCheckUpdate()}}catch{message.value=t('保存失败，请重试','Could not save. Try again.')}finally{busy.value=false}}
 onUnmounted(()=>{alive=false})
