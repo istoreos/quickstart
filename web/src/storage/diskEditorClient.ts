@@ -9,6 +9,7 @@ export interface EditorOperation{id:string;kind:EditorDraft['kind'];original?:St
 export interface EditorPreparation{resourceId:string;state:'ready'|'needs-unmount';reasonCode?:string}
 export interface EditorStatus{scope:EditorScope;resources:StorageResource[];preparation?:EditorPreparation[];ready?:SignedPlan;unmount?:Ext4Preview}
 export interface EditorPreview{plan:SignedPlan;operations:EditorOperation[];preserved:StorageResource[];confirmation:string;initializeGPT:boolean;rebuildGPT?:boolean;steps:string[]}
+export interface UnknownInitializePreview{plan:SignedPlan;device:StorageResource;confirmation:string;steps:string[]}
 const base='/cgi-bin/luci/istore/storage/v1/'
 const signed=(p:SignedPlan)=>p&&typeof p.signature==='string'&&typeof p.expiresAt==='string'&&Number.isFinite(Date.parse(p.expiresAt))
 const decimal=(s:unknown):s is string=>typeof s==='string'&&/^(0|[1-9]\d*)$/.test(s)
@@ -49,6 +50,16 @@ export async function previewDisk(ready:SignedPlan,operations:EditorDraft[],sign
  return v
 }
 export async function recommendedMount(resourceId:string,signal?:AbortSignal):Promise<string>{const v=await request('editor/mount-point/',{resourceId},signal);if(!v||typeof v.mountPoint!=='string'||!v.mountPoint.startsWith('/mnt/'))throw new Error('推荐目录尚未确认');return v.mountPoint}
+export async function previewUnknownInitialize(resourceId:string):Promise<UnknownInitializePreview>{
+ const v=await request('editor/unknown-initialize/preview/',{resourceId}) as UnknownInitializePreview
+ if(!v||!signed(v.plan)||v.device?.id!==resourceId||!['disk','md'].includes(v.device.kind)||v.device.partitionTable||v.device.filesystem||!v.device.identity?.reliable||typeof v.confirmation!=='string'||!v.confirmation||!Array.isArray(v.steps)||v.steps.some(step=>typeof step!=='string'))throw new Error('设备初始化核对结果不完整，不能执行')
+ decodeResources([v.device]);return v
+}
+export async function submitUnknownInitialize(preview:UnknownInitializePreview,key:string,confirmation:string):Promise<string>{
+ const v=await request('layout/apply/',{plan:preview.plan,idempotencyKey:key,confirmation,acknowledged:true})
+ if(!v||typeof v.id!=='string'||!/^[a-f0-9]{64}$/.test(v.id))throw new Error('未取得任务标识，请先查询原任务，不要重复初始化')
+ return v.id
+}
 export async function submitDisk(preview:EditorPreview,key:string,confirmation:string,acknowledged:boolean):Promise<string>{
  const v=await request('layout/apply/',{plan:preview.plan,idempotencyKey:key,confirmation,acknowledged})
  if(!v||typeof v.id!=='string'||!/^[a-f0-9]{64}$/.test(v.id))throw new Error('未取得任务标识，请先查询原任务，不要重新应用')

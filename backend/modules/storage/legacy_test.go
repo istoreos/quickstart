@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 	"testing"
 
@@ -41,6 +42,22 @@ func legacyFixture() *legacyReader {
 		r.s.Resources = append(r.s.Resources, inventory.Resource{ID: path, CurrentPath: path, Kind: "disk", Capacity: inventory.Capacity{BlockBytes: &size}, Revision: "r1", Identity: inventory.Identity{Key: "serial:" + path, Reliable: true}, ReadState: inventory.Fresh})
 	}
 	return r
+}
+
+func TestRaidDeletePreflightRejectsArrayPartitionsBeforeTaskAdmission(t *testing.T) {
+	s := inventory.Snapshot{Resources: []inventory.Resource{
+		{ID: "array", Kind: "md", CurrentPath: "/dev/md1", Parents: []string{"first", "second"}},
+		{ID: "first", Kind: "partition", CurrentPath: "/dev/sdc1"},
+		{ID: "second", Kind: "partition", CurrentPath: "/dev/sdd1"},
+		{ID: "child", Kind: "partition", CurrentPath: "/dev/md1p1", Parents: []string{"array"}},
+	}}
+	if err := validateRaidImpact(s, "/dev/md1", []string{"/dev/sdc1", "/dev/sdd1"}, "", "", "raid/delete"); err == nil || !strings.Contains(err.Error(), "RAID_PARTITIONS_EXIST") {
+		t.Fatal("array partition was admitted for RAID deletion", err)
+	}
+	s.Resources = s.Resources[:3]
+	if err := validateRaidImpact(s, "/dev/md1", []string{"/dev/sdc1", "/dev/sdd1"}, "", "", "raid/delete"); err != nil {
+		t.Fatal("empty array was rejected", err)
+	}
 }
 
 type fakeLegacyMask struct{ parents *[]string }

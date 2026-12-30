@@ -2,9 +2,11 @@
   <section data-storage-raid>
     <div :inert="opened||recoveryOpen">
       <header class="storage-section-title"><div><h2>{{ $gettext('RAID 阵列') }}</h2><p class="storage-muted">查看阵列状态与成员；分区和卷在硬盘与分区中设置。</p></div><div class="storage-pool-tools"><button :disabled="!!writeReason('autofix')" :title="writeReason('autofix')" @click="open('autofix',undefined,$event)">{{ $gettext('扫描恢复') }}</button><button class="storage-primary-link" :disabled="!!writeReason('create')" :title="writeReason('create')" @click="open('create',undefined,$event)">{{ $gettext('＋ 创建阵列') }}</button></div></header>
-      <StoragePendingSubmission v-if="pendingKey" :key="pendingKey" :submission-key="pendingKey" @found="showTask" @cancelled="clearPending" />
+      <p v-if="pendingKey&&submissionInFlight" class="storage-raid-progress" role="status">{{ pendingOperationLabel }}{{ pendingContext?.target?' · '+pendingContext.target:'' }}：正在等待服务器返回，请勿重复提交。</p>
+      <StoragePendingSubmission v-else-if="pendingKey" :key="pendingKey" :submission-key="pendingKey" :operation-label="pendingOperationLabel" :target-label="pendingContext?.target" detailed @found-details="onPendingFound" @cancelled="onPendingCancelled" />
+      <div v-if="recentMessage" :class="recentResult?.kind==='succeeded'&&!recentNeedsReview?'storage-raid-complete':'storage-raid-progress'" role="status"><span>{{ recentMessage }}</span> <button v-if="recentNeedsReview" @click="refreshRaidStatus">重新检测</button><router-link v-else-if="recentResult?.kind==='succeeded'" :to="{path:'/storage',query:{tab:'jobs'}}">查看任务记录</router-link></div>
       <p v-if="state.listError" class="storage-notice" role="status">{{ state.listError }} · {{ $gettext('保留上次阵列记录，暂停修改。') }}</p>
-      <p v-if="baseReason" class="storage-notice">{{ baseReason }}</p>
+      <p v-if="baseReason&&!pendingKey" class="storage-notice">{{ baseReason }}</p>
       <p v-if="writeReason('create') && writeReason('create')!==baseReason" class="storage-muted">{{ $gettext('创建 RAID') }}：{{ writeReason('create') }}</p>
       <div v-if="!displayArrays.length" class="storage-empty storage-raid-empty"><span class="storage-raid-icon" aria-hidden="true">▤</span><h3>{{ $gettext(state.loading?'正在读取阵列…':state.listError?'当前阵列尚未核实':'还没有可见的 RAID 阵列') }}</h3><p>{{ $gettext(state.loading?'请稍候。':state.listError?'保留上次信息，读取恢复前暂停修改。':'可以使用多块可用硬盘创建阵列；已有阵列未显示时，先尝试扫描恢复。') }}</p><div v-if="!state.loading&&!state.listError"><button :disabled="!!writeReason('autofix')" @click="open('autofix',undefined,$event)">扫描恢复</button><button class="storage-primary-link" :disabled="!!writeReason('create')" @click="open('create',undefined,$event)">创建阵列</button></div></div>
       <article v-for="array in displayArrays" :key="array.path" :data-array-path="array.path" class="storage-raid-card">
@@ -48,7 +50,7 @@
                   <div v-for="action in memberActions" :key="action"><button class="storage-section-link" :disabled="!!writeReason(action,managedArray)" :title="writeReason(action,managedArray)" @click="open(action,managedArray,$event)"><span><strong>{{raidActionNames[action]}}</strong><small>{{actionDescription(action)}}</small></span><span aria-hidden="true">›</span></button><p v-if="writeReason(action,managedArray)&&writeReason(action,managedArray)!==baseReason&&writeReason(action,managedArray)!==memberEditReason(managedArray)&&!(action==='recover'&&!managedArray.status.includes('degraded'))" class="storage-muted">{{writeReason(action,managedArray)}}</p></div>
                   <button class="storage-section-link" @click="detailView='technical'"><span><strong>技术详情</strong><small>查看当前 RAID 设备的原始信息</small></span><span aria-hidden="true">›</span></button>
                 </section>
-                <button class="storage-text-action storage-danger" :disabled="!!writeReason('delete',managedArray)" @click="open('delete',managedArray,$event)">{{raidActionNames.delete}}</button><p v-if="writeReason('delete',managedArray)&&writeReason('delete',managedArray)!==baseReason" class="storage-muted">{{writeReason('delete',managedArray)}}</p><p class="storage-muted">任务结束不代表内核同步结束；RAID 不能代替独立备份。</p>
+                <button class="storage-text-action storage-danger" :disabled="!!writeReason('delete',managedArray)" @click="open('delete',managedArray,$event)">{{raidActionNames.delete}}</button><p v-if="writeReason('delete',managedArray)&&writeReason('delete',managedArray)!==baseReason" class="storage-muted">{{writeReason('delete',managedArray)}}</p><div v-if="arrayPartitions(managedArray).length" class="storage-raid-context"><strong>删除阵列前还有 {{arrayPartitions(managedArray).length}} 个分区</strong><p>请先核对并保留所需文件，再到硬盘与分区中逐个删除阵列分区。完成后返回这里删除 RAID；成员磁盘上的 RAID 元数据会在最后一步清除。</p><button class="storage-section-link storage-raid-context-action" :disabled="!arrayDevice(managedArray)||!!baseReason" @click="locateRaidStorage(managedArray)"><span><strong>前往阵列分区管理</strong><small>定位 {{managedArray.path}}，查看并处理现有分区</small></span><span aria-hidden="true">›</span></button></div><p class="storage-muted">任务结束不代表内核同步结束；RAID 不能代替独立备份。</p>
               </template>
             </template>
             <template v-else-if="draft">
@@ -95,10 +97,25 @@ import {useStorageQuery} from './useStorageQuery'
 import {storageReviewKey,capacityLabel} from './types'
 import StoragePendingSubmission from './StoragePendingSubmission.vue'
 import StorageRaidDiscovery from './StorageRaidDiscovery.vue'
-import {createRaidController,createRaidState,raidArrayReviewKey,retainedRaidRecords,raidFileStorage,newRaidDraft,buildRaidBody,prepareRaid,readRaidPending,saveRaidPending,type RaidDraft,type RaidApproval} from './raidController'
+import {createRaidController,createRaidState,raidArrayReviewKey,retainedRaidRecords,raidFileStorage,newRaidDraft,buildRaidBody,prepareRaid,readRaidPendingReceipt,saveRaidPending,settleRejectedRaidSubmission,raidSubmissionOutcome,type RaidDraft,type RaidApproval,type RaidPendingReceipt} from './raidController'
 import {raidLevels,raidStatus,memberEditReason,raidActionNames,raidRefreshMilliseconds,type RaidAction} from './raidRules'
 const emit=defineEmits<{modal:[open:boolean];settled:[]}>(),{$gettext}=useGettext(),router=useRouter(),query=useStorageQuery()
-const state=reactive(createRaidState()),controller=createRaidController(request.Raid,state),draft=ref<RaidDraft>(),approval=ref<RaidApproval>(),approvalBody=ref<Record<string,unknown>>(),acknowledged=ref(false),deleteName=ref(''),busy=ref(false),error=ref(''),pendingKey=ref(readRaidPending())
+const initialPending=readRaidPendingReceipt()
+const state=reactive(createRaidState()),controller=createRaidController(request.Raid,state),draft=ref<RaidDraft>(),approval=ref<RaidApproval>(),approvalBody=ref<Record<string,unknown>>(),acknowledged=ref(false),deleteName=ref(''),busy=ref(false),error=ref(''),pendingKey=ref(initialPending?.key||''),pendingContext=ref<RaidPendingReceipt|undefined>(initialPending),submissionInFlight=ref(false)
+const recentResult=ref<{kind:'succeeded'|'released';action?:RaidAction;target:string}>()
+const pendingOperationLabel=computed(()=>pendingContext.value?.action?raidActionNames[pendingContext.value.action]:'RAID 操作')
+const recentNeedsReview=computed(()=>recentResult.value?.kind==='succeeded'&&recentResult.value.action==='delete'&&(state.listError||query.state.readState!=='fresh'||state.arrays.some(array=>array.path===recentResult.value?.target)||!!query.state.snapshot?.resources.some(resource=>resource.kind==='md'&&resource.currentPath===recentResult.value?.target)))
+const recentMessage=computed(()=>{
+  const result=recentResult.value
+  if(!result)return ''
+  if(result.kind==='released')return state.loading||query.state.updating?'待确认标识已解除，正在重新读取阵列状态…':'待确认标识已解除；请以当前阵列列表为准。'
+  if(result.action==='delete'){
+    if(state.loading||query.state.updating)return `${result.target} 删除操作已完成，正在刷新阵列状态…`
+    if(recentNeedsReview.value)return `${result.target} 删除操作已完成，但设备状态尚未核实；请重新检测。`
+    return `${result.target} 已删除，阵列列表已更新。`
+  }
+  return `${result.action?raidActionNames[result.action]:'RAID 操作'}已完成，阵列状态已刷新。`
+})
 const displayArrays=computed(()=>retainedRaidRecords(state.arrays,query.state.snapshot?.resources||[]))
 const arrayDevice=(array:Disksinfo)=>query.state.snapshot?.resources.find(r=>r.kind==='md'&&r.currentPath===array.path)
 const arrayPartitions=(array:Disksinfo)=>query.state.snapshot?.resources.filter(r=>r.kind==='partition'&&r.parents.includes(arrayDevice(array)?.id||''))||[]
@@ -186,7 +203,7 @@ const impactText=computed(()=>{
   }
 })
 function focus(event?:Event){if(!ownsFocus){returnFocus=event?.currentTarget as HTMLElement|undefined;overflow=document.body.style.overflow;document.body.style.overflow='hidden';ownsFocus=true}void nextTick(()=>dialog.value?.focus())}
-function open(action:RaidAction,array?:Disksinfo,event?:Event){if(writeReason(action,array))return;backPath.value=detailPath.value;edit();draft.value=newRaidDraft(action,array);detailPath.value='';detailView.value='array';detailMember.value='';focus(event);if(['create','add'].includes(action))void controller.candidates()}
+function open(action:RaidAction,array?:Disksinfo,event?:Event){if(writeReason(action,array))return;recentResult.value=undefined;backPath.value=detailPath.value;edit();draft.value=newRaidDraft(action,array);detailPath.value='';detailView.value='array';detailMember.value='';focus(event);if(['create','add'].includes(action))void controller.candidates()}
 async function openDetail(array:Disksinfo,event?:Event,view:RaidDetailView='array',member=''){edit();draft.value=undefined;detailPath.value=array.path;detailView.value=view;detailMember.value=member;detail.value='';detailLoading.value=true;focus(event);const current=++generation;try{const data=await controller.detail(array.path);if(current===generation&&!disposed)detail.value=data}catch(e){if(current===generation&&!disposed)detail.value=String(e)}finally{if(current===generation&&!disposed)detailLoading.value=false}}
 function openMemberDetail(array:Disksinfo,member:string,event?:Event){void openDetail(array,event,'member',member)}
 function openStorageDetail(array:Disksinfo,event?:Event){void openDetail(array,event,'storage')}
@@ -198,12 +215,26 @@ async function prepare(){if(!draft.value||nextDisabled.value)return;const curren
 async function apply(){if(!draft.value||!approval.value||!approvalBody.value||busy.value||!acknowledged.value||(draft.value.action==='delete'&&deleteName.value!==draft.value.array?.name)||pendingKey.value||writeReason(draft.value.action,draft.value.array))return
   if(Date.now()>=Date.parse(approval.value.expiresAt)){edit();error.value=$gettext('核对已过期，请重新核对。');return}
   const bytes=crypto.getRandomValues(new Uint8Array(16)),key=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join(''),action=draft.value.action,body=approvalBody.value,ticket=approval.value.ticket
-  pendingKey.value=key;saveRaidPending(key);close(true)
-  try{const result=await controller.submit(action,body,ticket,key);if(!disposed&&result.data.success!==0)state.listError=result.data.detail||result.data.error||$gettext('请求失败，请先核对任务结果。')}
-  catch(e){if(!disposed)state.listError=$gettext('提交结果尚未确认，请查询原任务。')+' '+String(e)}
+  const target=draft.value.array?.path||''
+  pendingContext.value={key,action,target};pendingKey.value=key;submissionInFlight.value=true;saveRaidPending(key,{action,target});close(true)
+  try{
+    const result=await controller.submit(action,body,ticket,key)
+    if(disposed)return
+    const outcome=raidSubmissionOutcome(result)
+    if(outcome==='succeeded')await finishSuccessful(action,target)
+    else if(outcome==='rejected')await settleKnownRejection(key)
+    // An incomplete reply is unknown. Keep the same key for read-only lookup.
+  }
+  catch(e){if(!disposed){const reply=(e as {response?:{data?:{success?:number;detail?:string;error?:string}}})?.response?.data;if(reply&&reply.success!==undefined&&reply.success!==0)await settleKnownRejection(key)}}
+  finally{if(!disposed)submissionInFlight.value=false}
 }
-function clearPending(){pendingKey.value='';saveRaidPending('');void controller.refresh();emit('settled')}
+async function finishSuccessful(action:RaidAction,target:string){pendingKey.value='';pendingContext.value=undefined;saveRaidPending('');recentResult.value={kind:'succeeded',action,target};await Promise.all([controller.refresh(),query.refresh(true)]);emit('settled')}
+async function settleKnownRejection(key:string){try{const result=await settleRejectedRaidSubmission(key);if(disposed||pendingKey.value!==key)return;if(result.cancelled)onPendingCancelled();else showTask(result.taskId)}catch{/* Keep the original key for manual query or cancellation. */}}
+function clearPending(){pendingKey.value='';pendingContext.value=undefined;saveRaidPending('');void controller.refresh();void query.refresh(true);emit('settled')}
+function onPendingCancelled(){clearPending();recentResult.value={kind:'released',target:''}}
+function onPendingFound(task:{id:string;state?:string;plan?:{request?:{action?:string}}}){const action=task.plan?.request?.action?.replace(/^raid\//,'') as RaidAction|undefined;if(task.state==='succeeded'&&action&&['create','add','remove','recover','delete','autofix'].includes(action)&&!(action==='delete'&&!pendingContext.value?.target)){const target=pendingContext.value?.target||'';void finishSuccessful(action,target)}else showTask(task.id)}
 function showTask(id:string){clearPending();close(true);void router.push({path:'/storage',query:{tab:'jobs',task:id}})}
+async function refreshRaidStatus(){await Promise.all([controller.refresh(),query.refresh(true)])}
 function onKey(event:KeyboardEvent){if(event.key==='Escape'){event.preventDefault();close()}else if(event.key==='Tab'){const items=Array.from(dialog.value?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),[tabindex="0"]')||[]),first=items[0],last=items[items.length-1];if(event.shiftKey&&(document.activeElement===first||document.activeElement===dialog.value)){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}}
 function schedule(){clearTimeout(timer);if(!disposed)timer=setTimeout(async()=>{if(!document.hidden)await controller.refresh();schedule()},raidRefreshMilliseconds)}
 function visible(){if(!document.hidden)void controller.refresh()}
@@ -235,6 +266,7 @@ defineExpose({refreshAll:()=>controller.refresh()})
 .storage-raid-create-drawer .storage-drawer-body{padding:22px 28px}.storage-raid-create-drawer .storage-raid-create-footer{justify-content:flex-end;padding:16px 28px;border-bottom:0}.storage-raid-create-footer .storage-primary-link{min-width:94px}
 .storage-raid-recovery-summary{display:grid;grid-template-columns:84px minmax(0,1fr);gap:9px 12px;align-items:baseline;margin:16px 0;padding:16px;border:1px solid var(--storage-line,#dce2eb);border-radius:9px;background:var(--storage-surface-soft,#f7f9fc);font-size:13px}.storage-raid-recovery-summary span{color:var(--storage-muted,#66748b)}.storage-raid-recovery-summary strong{overflow-wrap:anywhere;font-weight:600}.storage-raid-layout-detail{margin:12px 0;font-size:12px;color:var(--storage-muted,#66748b)}.storage-raid-layout-detail summary{cursor:pointer;color:var(--storage-primary,#5362de)}.storage-raid-layout-detail p{margin:7px 0 0;line-height:1.5}
 .storage-raid-used-label{display:flex;align-items:center;justify-content:space-between;gap:12px}.storage-raid-used-label span:last-child{white-space:nowrap}
+.storage-raid-progress,.storage-raid-complete{padding:12px 16px;margin:16px 0;border-radius:8px;border:1px solid var(--qs-card-line,#dce2ea);background:var(--qs-card-soft,#f5f7fb)}.storage-raid-complete{border-color:#a4d8be;background:#edf8f2;color:#236846}
 .storage-raid-ok{background:#e8f7ef;color:#218556}
 .storage-raid-wait{display:flex;align-items:center;gap:11px;margin:16px 0 10px;padding:13px 14px;border:1px solid var(--storage-line,#dce2eb);border-radius:8px;background:var(--storage-surface-soft,#f7f9fc);font-size:12px}.storage-raid-wait>span:last-child{display:grid;gap:3px}.storage-raid-wait small{color:var(--storage-muted,#66748b);font-size:11px}.storage-raid-spinner{display:inline-block;flex:none;width:17px;height:17px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;animation:storage-raid-spin .8s linear infinite}.storage-raid-next .storage-raid-spinner{margin-right:8px}@keyframes storage-raid-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.storage-raid-spinner{animation-duration:2s}}
 @media(max-width:760px){.storage-raid-create-shade{padding:12px}.storage-raid-create-shade .storage-raid-create-drawer{width:100%;height:calc(100vh - 24px);max-height:calc(100vh - 24px)}.storage-raid-create-drawer .storage-raid-create-header,.storage-raid-create-drawer .storage-drawer-body,.storage-raid-create-drawer .storage-raid-create-footer{padding-left:18px;padding-right:18px}}

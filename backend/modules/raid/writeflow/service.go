@@ -55,6 +55,7 @@ type Store interface {
 	FindFreeMd(min int) int
 	CheckCreateDestination(context.Context, string) error
 	RunCreate(ctx context.Context, path, level string, members []string) error
+	InitializeNewArrayGPT(ctx context.Context, path string) error
 	ArrayUUID(ctx context.Context, path string) (string, error)
 	GenerateMdadmConfig(ctx context.Context, removedUUID string) error
 	UnmountMountPath(ctx context.Context, mountPath string) error
@@ -139,6 +140,12 @@ func (svc *Service) Create(ctx context.Context, input CreateInput) (string, erro
 	}
 	if err := svc.store.GenerateMdadmConfig(ctx, ""); err != nil {
 		return "", err
+	}
+	// The newly created MD may expose old bytes from its former member disks.
+	// Give it an empty GPT while the signed RAID create scope is still held;
+	// otherwise the partition editor correctly refuses to treat it as blank.
+	if err := svc.store.InitializeNewArrayGPT(ctx, path); err != nil {
+		return "", fmt.Errorf("PARTIAL_RAID_CREATE: 阵列与启动配置已建立，但阵列分区表初始化失败；请核对原任务，不要重新清盘: %w", err)
 	}
 
 	svc.store.WaitAfterCreate(ctx)

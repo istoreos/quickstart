@@ -23,6 +23,7 @@ type fakeStore struct {
 	eraseErr      error
 	makePartErr   error
 	runCreateErr  error
+	initGPTErr    error
 	runDeleteErr  error
 	runAddErr     error
 	runRemoveErr  error
@@ -108,6 +109,11 @@ func (store *fakeStore) RunCreate(ctx context.Context, path, level string, membe
 	command := writecommands.BuildCreateCommand(path, level, members)
 	store.events = append(store.events, "create:"+command)
 	return store.runCreateErr
+}
+
+func (store *fakeStore) InitializeNewArrayGPT(ctx context.Context, path string) error {
+	store.events = append(store.events, "init-gpt:"+path)
+	return store.initGPTErr
 }
 
 func (store *fakeStore) GenerateMdadmConfig(ctx context.Context, removedUUID string) error {
@@ -199,10 +205,29 @@ func TestCreatePreparesDisksCreatesArrayAndGeneratesConfig(t *testing.T) {
 		"wait-partition",
 		"create:mdadm -C /dev/md1 --run --quiet --homehost=any -n 2 -l 1 /dev/sda1 /dev/sdb1",
 		"gen-config",
+		"init-gpt:/dev/md1",
 		"wait-create",
 	}
 	if !reflect.DeepEqual(store.events, want) {
 		t.Fatalf("unexpected events:\nwant=%#v\ngot=%#v", want, store.events)
+	}
+}
+
+func TestCreateReportsPartialFailureWhenNewArrayGPTCannotBeInitialized(t *testing.T) {
+	store := &fakeStore{
+		freeMd:     1,
+		initGPTErr: errors.New("write failed"),
+		disks: map[string]*Disk{
+			"sda": {Path: "/dev/sda"},
+			"sdb": {Path: "/dev/sdb"},
+		},
+	}
+	_, err := NewService(store).Create(context.Background(), CreateInput{Level: "raid1", DevicePaths: []string{"/dev/sda", "/dev/sdb"}})
+	if err == nil || !strings.Contains(err.Error(), "PARTIAL_RAID_CREATE") {
+		t.Fatalf("expected partial failure, got %v", err)
+	}
+	if !reflect.DeepEqual(store.events[len(store.events)-2:], []string{"gen-config", "init-gpt:/dev/md1"}) {
+		t.Fatalf("created array config must be saved before GPT failure: %#v", store.events)
 	}
 }
 

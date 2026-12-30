@@ -125,6 +125,11 @@ func QualifiedSource(s inventory.Snapshot, r inventory.Resource) (ownership.Sour
 	return proof, nil
 }
 func poolGuard(op Operation) writeguard.Request {
+	if op.Kind == "recover-system-pool" {
+		// A missing registry cannot satisfy pool-delete ownership checks. This
+		// metadata-only recovery has its own strict domain proof and live recheck.
+		return writeguard.Request{Action: "system-lvm", Targets: []writeguard.Target{{ID: op.Target.ID, Mode: "maintain"}}, Capabilities: []string{"lvm", "thin"}}
+	}
 	if op.Kind == "delete-system-pool" || op.Kind == "finish-delete-system-pool" {
 		return writeguard.Request{Action: "system-lvm", Targets: []writeguard.Target{{ID: op.Target.ID, Mode: "pool-delete"}}, Capabilities: []string{"lvm", "thin"}}
 	}
@@ -185,6 +190,9 @@ func (m *Service) compile(ctx context.Context, s inventory.Snapshot, drafts []Dr
 	}
 	if draft.Kind == "finish-delete-system-pool" {
 		return m.compileFinishDeletePool(s, draft)
+	}
+	if draft.Kind == "recover-system-pool" {
+		return m.compileRecoverPool(s, draft)
 	}
 	if draft.Kind != "create-system-pool" {
 		return m.compileVolume(ctx, s, draft, strict)
@@ -279,7 +287,7 @@ func decode(plan execution.Plan) (Parameters, error) {
 		return p, errors.New("LVM_SIGNED_OPERATIONS_INVALID")
 	}
 	switch p.Operations[0].Kind {
-	case "create-system-pool", "delete-system-pool", "finish-delete-system-pool", "create-system-volume", "grow-system-volume", "delete-system-volume", "grow-system-filesystem", "finish-system-volume", "initialize-system-volume", "mount-system-volume", "unmount-system-volume", "release-system-volume-mount", "reformat-system-volume", "finish-reformat-system-volume":
+	case "create-system-pool", "recover-system-pool", "delete-system-pool", "finish-delete-system-pool", "create-system-volume", "grow-system-volume", "delete-system-volume", "grow-system-filesystem", "finish-system-volume", "initialize-system-volume", "mount-system-volume", "unmount-system-volume", "release-system-volume-mount", "reformat-system-volume", "finish-reformat-system-volume":
 	default:
 		return p, errors.New("LVM_SIGNED_OPERATIONS_INVALID")
 	}
@@ -294,7 +302,7 @@ func confirmation(p Parameters) string {
 			}
 			continue
 		}
-		if op.Kind == "create-system-pool" || op.Kind == "delete-system-pool" || op.Kind == "finish-delete-system-pool" {
+		if op.Kind == "create-system-pool" || op.Kind == "recover-system-pool" || op.Kind == "delete-system-pool" || op.Kind == "finish-delete-system-pool" {
 			names = append(names, op.Source.Name)
 		} else {
 			names = append(names, op.Target.Name)
@@ -323,6 +331,9 @@ func (m *Service) Preflight(ctx context.Context, drafts []Draft, allowed bool) (
 	}
 	if p.Operations[0].Kind == "delete-system-pool" {
 		steps = []string{"再次核实来源与空池状态", "删除 thin 存储池", "删除专属 VG", "移除来源 PV 标记", "移除系统池归属登记"}
+	}
+	if p.Operations[0].Kind == "recover-system-pool" {
+		steps = []string{"再次核实原 Quickstart 空池与实时 thin 状态", "恢复系统归属登记", "读取并核实恢复结果"}
 	}
 	if p.Operations[0].Kind == "finish-delete-system-pool" {
 		steps = []string{"核实原任务与已删除的 thin 池", "删除专属 VG", "移除来源 PV 标记", "移除系统池归属登记"}
@@ -360,6 +371,9 @@ func (m *Service) Apply(ctx context.Context, plan execution.Plan, key, typed str
 	}
 	if op.Kind == "delete-system-pool" || op.Kind == "finish-delete-system-pool" {
 		step = execution.Step{Name: "删除空的系统存储池", Run: func(ctx context.Context) error { return m.deletePool(ctx, op) }}
+	}
+	if op.Kind == "recover-system-pool" {
+		step = execution.Step{Name: "恢复空池归属登记", Run: func(ctx context.Context) error { return m.recoverPool(ctx, op) }}
 	}
 	if op.Kind == "create-system-pool" || op.Kind == "create-system-volume" || op.Kind == "initialize-system-volume" || op.Kind == "reformat-system-volume" || op.Kind == "finish-reformat-system-volume" {
 		original := step.Run
@@ -411,6 +425,9 @@ func (m *Service) Describe(s inventory.Snapshot) inventory.Snapshot {
 			candidates = []Draft{{Kind: "create-system-volume", ResourceID: r.ID, Name: "存储卷", Bytes: "16777216"}}
 			candidates = append(candidates, Draft{Kind: "create-system-volume", ResourceID: r.ID, Name: "存储卷", Bytes: "16777216", Initialization: "raw"}, Draft{Kind: "create-system-volume", ResourceID: r.ID, Name: "存储卷", Bytes: "16777216", Initialization: "format"})
 			candidates = append(candidates, Draft{Kind: "delete-system-pool", ResourceID: r.ID})
+			if r.Owner == "unknown" && !fresh(s, "system-ownership") {
+				candidates = append(candidates, Draft{Kind: "recover-system-pool", ResourceID: r.ID})
+			}
 		}
 		if r.Kind == "lv" {
 			if r.Details["systemVolumePurpose"] == "generic" {

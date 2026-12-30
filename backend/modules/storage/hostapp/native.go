@@ -96,6 +96,9 @@ func (n Native) Prerequisites(ctx context.Context, b appvolume.Binding) (string,
 	for current := b.Path; current != "/"; current = filepath.Dir(current) {
 		var st unix.Stat_t
 		if e = unix.Stat(current, &st); e != nil {
+			if current == b.Path && errors.Is(e, unix.ENOENT) {
+				continue // The owner creates this directory only after a signed plan.
+			}
 			return "", e
 		}
 		bits := st.Mode
@@ -110,6 +113,28 @@ func (n Native) Prerequisites(ctx context.Context, b appvolume.Binding) (string,
 	}
 	raw, e := trusted("/etc/lighthost/runtime.env", 16384)
 	if e != nil {
+		if errors.Is(e, os.ErrNotExist) {
+			helper, helperErr := trusted("/usr/sbin/lighthost-runtime-prepare", 128*1024)
+			if helperErr != nil {
+				return "", errors.New("LIGHTHOST_RUNTIME_PREPARE_MISSING: 请安装带首次初始化工具的 LightHost 软件包")
+			}
+			for _, name := range []string{"/usr/bin/incus", "/usr/sbin/incusd", "/usr/bin/lxcfs"} {
+				if _, helperErr = trusted(name, 128*1024*1024); helperErr != nil {
+					return "", errors.New("LIGHTHOST_RUNTIME_INCOMPLETE")
+				}
+			}
+			if _, markerErr := trusted(filepath.Join(b.Path, ".lighthost-apk-bootstrap"), 0); markerErr == nil {
+				_, helperErr = n.volume().Check(ctx, b, false)
+			} else if errors.Is(markerErr, os.ErrNotExist) {
+				_, helperErr = n.volume().Check(ctx, b, true)
+			} else {
+				return "", errors.New("LIGHTHOST_RUNTIME_TARGET_UNTRUSTED")
+			}
+			if helperErr != nil {
+				return "", helperErr
+			}
+			return digest(append(helper, []byte(b.Path)...)), nil
+		}
 		return "", errors.New("LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先由LightHost安装配套运行时")
 	}
 	runtime, e := parseOwnerRuntime(raw)
@@ -149,9 +174,32 @@ func (n Native) Prerequisites(ctx context.Context, b appvolume.Binding) (string,
 	return digest(append(raw, []byte(resolved)...)), nil
 }
 func (n Native) Check(ctx context.Context, b appvolume.Binding) (*string, error) {
-	return n.volume().Check(ctx, b, false)
+	value, err := n.volume().Check(ctx, b, false)
+	if errors.Is(err, os.ErrNotExist) {
+		return n.volume().Check(ctx, b, true)
+	}
+	return value, err
 }
 func (n Native) Prepare(ctx context.Context, b appvolume.Binding) (appvolume.Binding, error) {
+	if _, e := n.Prerequisites(ctx, b); e != nil {
+		return b, e
+	}
+	if _, e := os.Lstat("/etc/lighthost/runtime.env"); errors.Is(e, os.ErrNotExist) {
+		if _, e = n.Check(ctx, b); e != nil {
+			return b, e
+		}
+		snapshot := n.Reader.Snapshot(ctx, true)
+		if e = appvolume.CheckProof(snapshot, b, true, "lighthost-management"); e != nil {
+			return b, e
+		}
+		resource, ok := snapshot.Resource(b.ResourceID)
+		if !ok || resource.Details["majorMinor"] == "" {
+			return b, errors.New("LIGHTHOST_MANAGEMENT_DEVICE_UNKNOWN")
+		}
+		if _, e = command(ctx, "/usr/sbin/lighthost-runtime-prepare", b.Path, b.UUID, resource.Details["majorMinor"]); e != nil {
+			return b, e
+		}
+	}
 	if _, e := n.Prerequisites(ctx, b); e != nil {
 		return b, e
 	}
@@ -223,6 +271,19 @@ func (n Native) Configuration(ctx context.Context) (string, error) {
 		return "", errors.New("LIGHTHOST_PENDING_CONFIG: 请先在原生设置中保存或撤销更改")
 	}
 	return digest(raw), nil
+}
+func (n Native) CheckRegisteredConfig(ctx context.Context, s State) error {
+	path, e := command(ctx, "/sbin/uci", "-q", "get", "lighthost.@lighthost[0].data_dir")
+	if e != nil || strings.TrimSuffix(string(path), "\n") != s.Management.Path {
+		return registrationChanged()
+	}
+	if s.Pool != nil {
+		name, e := command(ctx, "/sbin/uci", "-q", "get", "lighthost.@lighthost[0].storage_pool")
+		if e != nil || strings.TrimSuffix(string(name), "\n") != s.Pool.Name {
+			return registrationChanged()
+		}
+	}
+	return nil
 }
 func (n Native) Configure(ctx context.Context, s State) (string, error) {
 	if _, e := n.Check(ctx, s.Management); e != nil {
@@ -438,7 +499,25 @@ func (n Native) CreatePool(ctx context.Context, proof PoolSource, name string) (
 func (n Native) CheckPool(ctx context.Context, p Pool) error {
 	s := n.Reader.Snapshot(ctx, true)
 	r, ok := s.Resource(p.SourceID)
-	if !ok || r.ReadState != inventory.Fresh || r.ReadOnly || r.Identity.Key != p.Identity || r.Details["pvUUID"] != p.PVUUID || r.Details["vgUUID"] != p.VGUUID {
+	if !ok {
+		// A partition on a disk without a hardware serial receives a new
+		// boot-scoped resource ID after reboot. The recorded PARTUUID plus
+		// PV/VG UUIDs can still identify the same dedicated Incus source.
+		// Never guess when more than one live partition matches.
+		if !strings.HasPrefix(p.SourceID, "partition:") || !strings.HasPrefix(p.Identity, "disk:") || p.PVUUID == "" || p.VGUUID == "" {
+			return errors.New("LIGHTHOST_POOL_SOURCE_MISSING_OR_CHANGED")
+		}
+		matches := 0
+		for _, candidate := range s.Resources {
+			if candidate.Kind == "partition" && candidate.Identity.Scope == "boot" && candidate.Identity.UUID != "" && strings.HasSuffix(p.Identity, ":"+candidate.Identity.UUID) && candidate.ReadState == inventory.Fresh && !candidate.ReadOnly && candidate.Details["pvUUID"] == p.PVUUID && candidate.Details["vgUUID"] == p.VGUUID {
+				r = candidate
+				matches++
+			}
+		}
+		if matches != 1 {
+			return errors.New("LIGHTHOST_POOL_SOURCE_MISSING_OR_CHANGED")
+		}
+	} else if r.ReadState != inventory.Fresh || r.ReadOnly || r.Identity.Key != p.Identity || r.Details["pvUUID"] != p.PVUUID || r.Details["vgUUID"] != p.VGUUID {
 		return errors.New("LIGHTHOST_POOL_SOURCE_MISSING_OR_CHANGED")
 	}
 	for _, vg := range s.Resources {
@@ -542,11 +621,16 @@ func (n Native) checkUnchangedSource(ctx context.Context, s inventory.Snapshot, 
 	return nil
 }
 
-// Installation checks the existing owner's configured runtime without creating
-// a directory or starting it. Per-target identity checks remain in Preflight.
+// Installation accepts the packaged first-run helper before the target exists.
+// Per-target identity checks and all writes remain in a signed handoff task.
 func (n Native) Installation(ctx context.Context) error {
 	runtime, e := readOwnerRuntime()
 	if e != nil {
+		if _, statErr := os.Lstat("/etc/lighthost/runtime.env"); errors.Is(statErr, os.ErrNotExist) {
+			if _, helperErr := trusted("/usr/sbin/lighthost-runtime-prepare", 128*1024); helperErr == nil {
+				return nil
+			}
+		}
 		return errors.New("LIGHTHOST_RUNTIME_NOT_INSTALLED: 请先完成LightHost配套运行时安装")
 	}
 	_, e = n.Prerequisites(ctx, appvolume.Binding{Path: runtime.root})

@@ -4,6 +4,12 @@ export type RegionUse='system'|'files'|'hosts'|'apps'|'raid'|'free'|'raw'
 export const regionUses: {kind:RegionUse;label:string}[]=[{kind:'files',label:'普通文件'},{kind:'hosts',label:'主机存储'},{kind:'apps',label:'应用存储'},{kind:'raid',label:'RAID 成员'},{kind:'free',label:'未分配'}]
 export function deviceName(r:StorageResource){return (r.currentPath||r.details?.kernelName||r.name||r.id).replace(/^\/dev\//,'')}
 export function compareDevices(a:StorageResource,b:StorageResource){return Number(a.details?.blockType==='loop')-Number(b.details?.blockType==='loop')||deviceName(a).localeCompare(deviceName(b),'en',{numeric:true})||a.id.localeCompare(b.id)}
+// Keep the familiar device-name order within each group. Only an identified
+// physical system disk moves ahead of RAID and other data devices.
+export function compareDevicesSystemFirst(a:StorageResource,b:StorageResource){
+ const system=(r:StorageResource)=>r.kind==='disk'&&r.details?.blockType!=='loop'&&r.protected
+ return Number(system(b))-Number(system(a))||compareDevices(a,b)
+}
 export function filesystemFor(r:StorageResource,resources:StorageResource[]){return r.kind==='filesystem'?r:resources.find(f=>f.kind==='filesystem'&&f.parents.includes(r.id))}
 export function filesystemBlock(r:StorageResource,resources:StorageResource[]){return r.kind==='filesystem'?resources.find(p=>r.parents.includes(p.id))||r:r}
 function descendants(r:StorageResource,resources:StorageResource[]){const seen=new Set([r.id]);let changed=true;while(changed){changed=false;for(const x of resources)if(!seen.has(x.id)&&x.parents.some(id=>seen.has(id))){seen.add(x.id);changed=true}}return resources.filter(x=>x.id!==r.id&&seen.has(x.id))}

@@ -126,5 +126,35 @@ export async function prepareRaid(action:RaidAction,body:Record<string,unknown>,
   return decodeRaidApproval(data.result)
 }
 const pendingStorage='quickstart.storage.raid.pending.v1'
-export function readRaidPending():string {try{const key=sessionStorage.getItem(pendingStorage)||'';return /^[a-f0-9]{32}$/.test(key)?key:''}catch{return ''}}
-export function saveRaidPending(key:string){try{if(key)sessionStorage.setItem(pendingStorage,key);else sessionStorage.removeItem(pendingStorage)}catch{/* The active page retains the original key. */}}
+export interface RaidPendingReceipt {key:string;action?:RaidAction;target?:string}
+export function parseRaidPendingReceipt(raw:string):RaidPendingReceipt|undefined {
+  if(/^[a-f0-9]{32}$/.test(raw))return {key:raw} // Older pages stored only the key.
+  try{
+    const value=JSON.parse(raw) as RaidPendingReceipt
+    if(!value||!(/^[a-f0-9]{32}$/).test(value.key)||value.action&&!['create','add','remove','recover','delete','autofix'].includes(value.action)||value.target&&(typeof value.target!=='string'||value.target.length>128))return undefined
+    return {key:value.key,...(value.action?{action:value.action}:{}),...(value.target?{target:value.target}:{})}
+  }catch{return undefined}
+}
+export function readRaidPendingReceipt():RaidPendingReceipt|undefined {try{return parseRaidPendingReceipt(sessionStorage.getItem(pendingStorage)||'')}catch{return undefined}}
+export function readRaidPending():string {return readRaidPendingReceipt()?.key||''}
+export function saveRaidPending(key:string,context?:Pick<RaidPendingReceipt,'action'|'target'>){try{if(key)sessionStorage.setItem(pendingStorage,context?JSON.stringify({key,...context}):key);else sessionStorage.removeItem(pendingStorage)}catch{/* The active page retains the original key. */}}
+
+// A completed legacy RAID response is authoritative: the backend only sends
+// success=0 after its durable task and final verification step have finished.
+// Missing or malformed replies remain unknown and must keep the original key.
+export function raidSubmissionOutcome(response:Envelope<unknown>|undefined):'succeeded'|'rejected'|'unknown' {
+  const body=response?.data
+  if(!body||typeof body.success!=='number'||!Number.isInteger(body.success))return 'unknown'
+  return body.success===0&&!body.error?'succeeded':'rejected'
+}
+
+// A known rejection still needs an atomic server decision before its browser
+// receipt can be cleared. An accepted task wins the race and is returned.
+export async function settleRejectedRaidSubmission(key:string,transport:typeof fetch=fetch):Promise<{cancelled:boolean;taskId:string}>{
+  if(!/^[a-f0-9]{32}$/.test(key))throw new Error('提交标识无效，请查询原任务。')
+  const response=await transport('/cgi-bin/luci/istore/storage/v1/submission/cancel/',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})})
+  const body=await response.json()
+  const task=body?.result
+  if(!response.ok||body?.success!==0||typeof task?.id!=='string'||!/^[a-f0-9]{64}$/.test(task.id))throw new Error(body?.detail||body?.error||'尚未确认原提交结果，请继续查询原任务。')
+  return {cancelled:task.plan?.request?.action==='cancelled-submission',taskId:task.id}
+}

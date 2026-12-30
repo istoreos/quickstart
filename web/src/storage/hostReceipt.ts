@@ -10,6 +10,7 @@ export function readHostReceipt(local:Storage,legacy:Storage){
  }catch{return {pending:'',taskId:'',acceptedKey:'',invalid:true}}
 }
 export function clearHostPending(local:Storage,legacy:Storage,key:string){if(local.getItem(hostPendingStore)===key)local.removeItem(hostPendingStore);if(legacy.getItem(hostPendingStore)===key)legacy.removeItem(hostPendingStore)}
+export function clearHostAccepted(local:Storage,legacy:Storage,id:string){const current=readHostReceipt(local,legacy);if(current.invalid||current.pending||current.taskId!==id)throw new Error('原任务回执已变化，请重新读取');local.removeItem(hostAcceptedStore)}
 export function acceptHostReceipt(local:Storage,legacy:Storage,key:string,id:string){
  const current=readHostReceipt(local,legacy)
  if(!keyPattern.test(key)||!idPattern.test(id)||current.invalid||current.pending!==key&&!( !current.pending&&current.acceptedKey===key&&current.taskId===id))throw new Error('原提交回执已变化，请先查询原任务。')

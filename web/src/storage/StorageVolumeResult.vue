@@ -6,6 +6,7 @@
    <p v-else-if="task?.state==='failed'||task?.state==='interrupted'" class="storage-notice" role="alert">{{task.error||'操作未全部完成，保留已完成步骤，不自动回滚。'}}</p>
    <p v-if="error" class="storage-notice" role="alert">{{error}} 请查询原任务，不要重复提交。</p>
    <p v-if="poolMode&&task?.state==='succeeded'&&poolDeleted">来源分区保留，LVM 标记已移除。现在可返回硬盘与分区重新设置。</p>
+   <p v-if="poolRecover&&task?.state==='succeeded'&&resultVerified">空池归属登记已恢复。可返回存储池继续核对；删除存储池需要单独确认。</p>
    <dl v-if="resource"><dt>卷容量上限</dt><dd>{{capacityLabel(resource.capacity.blockBytes)}}</dd><dt>文件系统</dt><dd>{{fresh&&resource.readState==='fresh'?(filesystem?.readState==='fresh'?filesystem.filesystem:resource.details?.systemVolumeState==='unformatted'?'尚未格式化':'尚未核实'):'尚未核实'}}</dd><dt>实际挂载目录</dt><dd>{{fresh&&filesystem?.readState==='fresh'?filesystem.mounts.join('、')||'未挂载':'尚未核实'}}</dd></dl>
    <p v-if="task?.state==='succeeded'&&!resultVerified" role="status">正在核对实际结果；尚未核实前不提供下一步操作。</p>
    <template v-if="verified&&resource"><p v-if="action==='release-system-volume-mount'">开机挂载配置已解除，卷和文件保留。返回卷详情后可重新核对删除资格。</p><p v-else-if="primary==='initialize-system-volume'">卷已创建，尚未格式化。可以稍后初始化，不需要重新创建 LV。</p><p v-else-if="primary==='mount-system-volume'">EXT4 已核实且保持未挂载。下一步挂载会保留文件和 UUID。</p><p v-else-if="primary==='open-files'">已核实实际挂载。可以打开目录保存文件，不会自动接入应用。</p>
@@ -33,12 +34,13 @@ const props=defineProps<{taskId:string;summary?:VolumePlanSummary;name:string;vo
 const task=ref<Awaited<ReturnType<typeof storageTask>>>(),error=ref(''),heading=ref<HTMLElement>(),finished=computed(()=>!!task.value&&!['queued','running'].includes(task.value.state))
 const candidates=computed(()=>props.summary?props.resources.filter(r=>r.kind==='lv'&&r.details?.systemVolumeID===props.summary!.id):[]),resource=computed(()=>candidates.value.length===1?candidates.value[0]:undefined),filesystem=computed(()=>resource.value?filesystemFor(resource.value,props.resources):undefined)
 const poolMode=computed(()=>['delete-system-pool','finish-delete-system-pool'].includes(props.action))
+const poolRecover=computed(()=>props.action==='recover-system-pool')
 const poolDeleted=computed(()=>poolMode.value&&props.fresh&&task.value?.state==='succeeded'&&!!props.sourceId&&!!props.poolId&&(props.poolId===props.sourceId||!props.resources.some(r=>r.id===props.poolId))&&props.resources.some(r=>r.id===props.sourceId&&r.readState==='fresh'&&!r.details?.pvUUID&&r.filesystem!=='LVM2_member'))
 const primary=computed(()=>resource.value?volumePrimaryAction(resource.value,props.resources):'view')
 const verified=computed(()=>!!props.summary&&verifiedVolumeResult(props.summary,props.action,props.resources,props.fresh,task.value?.state))
 const deleteVerified=computed(()=>props.action==='delete-system-volume'&&verifiedVolumeDeletion(props.volumeId,props.resources,props.fresh,task.value?.state))
-const resultVerified=computed(()=>poolMode.value?poolDeleted.value:props.action==='delete-system-volume'?deleteVerified.value:verified.value)
-const title=computed(()=>!task.value?'正在查询原任务…':!finished.value?'正在执行…':task.value.state!=='succeeded'?'操作未全部完成':poolMode.value?poolDeleted.value?'存储池已删除':'正在核对实际结果…':props.action==='delete-system-volume'?deleteVerified.value?'卷已删除':'正在核对实际结果…':verified.value?'操作已完成':'正在核对实际结果…')
+const resultVerified=computed(()=>poolRecover.value?props.fresh&&task.value?.state==='succeeded'&&props.resources.some(r=>r.id===props.poolId&&r.owner==='system'&&r.details?.systemOwnershipState==='verified'):poolMode.value?poolDeleted.value:props.action==='delete-system-volume'?deleteVerified.value:verified.value)
+const title=computed(()=>!task.value?'正在查询原任务…':!finished.value?'正在执行…':task.value.state!=='succeeded'?'操作未全部完成':poolRecover.value?resultVerified.value?'归属登记已恢复':'正在核对实际结果…':poolMode.value?poolDeleted.value?'存储池已删除':'正在核对实际结果…':props.action==='delete-system-volume'?deleteVerified.value?'卷已删除':'正在核对实际结果…':verified.value?'操作已完成':'正在核对实际结果…')
 const issue=(action:string)=>resource.value?operationIssue(resource.value,action,props.canManage&&props.fresh):'结果尚未核实'
 const stepState=(state:string)=>({pending:'待执行',running:'执行中',succeeded:'完成',failed:'失败','not-run':'未执行',interrupted:'结果待核实'} as Record<string,string>)[state]||state
 let timer:ReturnType<typeof setTimeout>|undefined,disposed=false

@@ -35,7 +35,7 @@ func TestLocationsRejectUnknownOrUnsafeMetadataWithoutLosingRecords(t *testing.T
 	}{
 		{"unmounted", func(s *inventory.Snapshot) { s.Resources[2].Mounts = nil }, "UNIQUE_MOUNT"},
 		{"multiple mounts", func(s *inventory.Snapshot) { s.Resources[2].Mounts = []string{"/mnt/a", "/mnt/b"} }, "UNIQUE_MOUNT"},
-		{"system", func(s *inventory.Snapshot) { s.Resources[0].Protected = true }, "SYSTEM_PROTECTED"},
+		{"system", func(s *inventory.Snapshot) { s.Resources[3].Protected = true }, "SYSTEM_PROTECTED"},
 		{"incus", func(s *inventory.Snapshot) { s.Resources[0].Owner = "incus" }, "TARGET_INCUS"},
 		{"read only", func(s *inventory.Snapshot) { s.Resources[0].ReadOnly = true }, "READ_ONLY"},
 		{"duplicate UUID", func(s *inventory.Snapshot) {
@@ -44,7 +44,7 @@ func TestLocationsRejectUnknownOrUnsafeMetadataWithoutLosingRecords(t *testing.T
 			s.Resources = append(s.Resources, clone)
 		}, "DUPLICATE_UUID"},
 		{"identity unknown", func(s *inventory.Snapshot) { s.Resources[0].Identity.Reliable = false }, "IDENTITY_UNKNOWN"},
-		{"no source", func(s *inventory.Snapshot) { s.Resources[2].Parents = nil }, "IDENTITY_REQUIRED"},
+		{"no source", func(s *inventory.Snapshot) { s.Resources[2].Parents = nil }, "MANAGEMENT_LV_REQUIRED"},
 		{"capacity unknown", func(s *inventory.Snapshot) { s.Resources[2].Capacity.AvailableBytes = nil }, "CAPACITY_UNKNOWN"},
 		{"insufficient", func(s *inventory.Snapshot) { s.Resources[2].Capacity.AvailableBytes = ptr("805306367") }, "SPACE_INSUFFICIENT"},
 		{"stale inventory", func(s *inventory.Snapshot) { s.ReadState = inventory.Stale }, "INVENTORY_UNCONFIRMED"},
@@ -92,7 +92,7 @@ func TestGenericManagementAndLegacyVolumesShareTheOriginalHandoff(t *testing.T) 
 		t.Fatal(preview, err)
 	}
 	catalogue := service.Locations(context.Background(), true)
-	if len(catalogue.Items) != 2 || catalogue.Items[0].Resource.ID != "fs" || !catalogue.Items[1].Eligible {
+	if len(catalogue.Items) != 2 || catalogue.Items[0].Resource.ID != "fs" || !catalogue.Items[0].Eligible || catalogue.Items[1].Resource.ID != "management-fs" || !catalogue.Items[1].Eligible {
 		t.Fatal(catalogue)
 	}
 	if len(p.calls) != 0 {
@@ -110,5 +110,18 @@ func TestGenericManagementAndLegacyVolumesShareTheOriginalHandoff(t *testing.T) 
 	draft.MountPoint = ""
 	if _, err = service.Preflight(context.Background(), draft, true); err == nil {
 		t.Fatal("Incus LV accepted")
+	}
+}
+
+func TestOrdinaryEXT4IsNotAnInitialManagementVolume(t *testing.T) {
+	s, _, _, r := setup(t)
+	r.s.Resources[2].Parents = []string{"management"}
+	r.s.Resources[2].Capacity.AvailableBytes = ptr("1073741824")
+	if _, err := s.Preflight(context.Background(), Draft{Kind: "management", ResourceID: "fs"}, true); err == nil || !strings.Contains(err.Error(), "MANAGEMENT_LV_REQUIRED") {
+		t.Fatal(err)
+	}
+	locations := s.Locations(context.Background(), true)
+	if len(locations.Items) != 1 || locations.Items[0].Eligible || !strings.Contains(locations.Items[0].Reason, "MANAGEMENT_LV_REQUIRED") {
+		t.Fatal(locations)
 	}
 }

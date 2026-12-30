@@ -9,6 +9,19 @@ test('captured inventory keeps all data and shares one natural disk order with h
  assert.deepEqual(Array.from(projection.drives.slice(12,16),r=>r.currentPath),['/dev/loop8','/dev/loop9','/dev/loop10','/dev/loop11']);
  assert.equal(JSON.stringify(snapshot.resources),original);
 });
+test('physical system disk comes first while RAID, data disks and loops retain their default order',()=>{
+ const resources=[
+  {id:'array',kind:'md',currentPath:'/dev/md1',parents:[],protected:false},
+  {id:'data-b',kind:'disk',currentPath:'/dev/sdb',parents:[],protected:false,details:{blockType:'disk'}},
+  {id:'system',kind:'disk',currentPath:'/dev/sdc',parents:[],protected:true,details:{blockType:'disk'}},
+  {id:'data-a',kind:'disk',currentPath:'/dev/sda',parents:[],protected:false,details:{blockType:'disk'}},
+  {id:'loop',kind:'disk',currentPath:'/dev/loop0',parents:[],protected:true,details:{blockType:'loop'}},
+ ];
+ const original=JSON.stringify(resources),view=projectStorage({resources});
+ assert.deepEqual(Array.from(view.drives,r=>r.id),['system','data-a','data-b','loop']);
+ assert.deepEqual(Array.from(view.manageableDevices,r=>r.id),['system','array','data-a','data-b']);
+ assert.equal(JSON.stringify(resources),original);
+});
 test('captured geometry is ordered by sectors, with whole-device EXT4 visible',()=>{
  const sda=snapshot.resources.find(r=>r.currentPath==='/dev/sda'&&r.kind==='disk'),parts=diskRegions(sda,snapshot.resources);
  assert.ok(parts.length>1);for(let i=1;i<parts.length;i++)if(parts[i-1].extent&&parts[i].extent)assert.ok(BigInt(parts[i-1].extent.startSector)<=BigInt(parts[i].extent.startSector));

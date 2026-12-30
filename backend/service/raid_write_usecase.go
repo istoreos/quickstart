@@ -63,6 +63,9 @@ func (store raidWriteFlowStore) FindFreeMd(min int) int {
 func (store raidWriteFlowStore) RunCreate(ctx context.Context, path, level string, members []string) error {
 	return store.session.CreateArray(ctx, path, level, members)
 }
+func (store raidWriteFlowStore) InitializeNewArrayGPT(ctx context.Context, path string) error {
+	return store.session.InitializeNewArrayGPT(ctx, path)
+}
 func (store raidWriteFlowStore) GenerateMdadmConfig(ctx context.Context, removedUUID string) error {
 	if _, err := store.session.Snapshot(ctx); err != nil {
 		return err
