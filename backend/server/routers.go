@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/istoreos/quickstart/backend/modules/homeconfig"
+	"github.com/istoreos/quickstart/backend/modules/network/egress"
 	"github.com/istoreos/quickstart/backend/modules/storage"
 	"github.com/istoreos/quickstart/backend/modules/storage/attention"
 	"github.com/istoreos/quickstart/backend/modules/storage/execution"
@@ -16,6 +17,7 @@ func RouterInit(serviceBackend *service.ServiceBackend) http.Handler {
 	router := httprouter.New()
 
 	registerNetworkRoutes(router, serviceBackend)
+	egress.RegisterRoutes(router, egress.Default())
 	registerSystemRoutes(router, serviceBackend)
 	registerAppRoutes(router, serviceBackend)
 	registerRaidRoutes(router, serviceBackend)

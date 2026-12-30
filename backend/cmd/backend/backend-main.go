@@ -17,6 +17,7 @@ import (
 	"github.com/istoreos/quickstart/backend/dhns"
 	"github.com/istoreos/quickstart/backend/internal/storageguard"
 	"github.com/istoreos/quickstart/backend/models"
+	"github.com/istoreos/quickstart/backend/modules/network/egress"
 	"github.com/istoreos/quickstart/backend/modules/storage/hotplug"
 	"github.com/istoreos/quickstart/backend/modules/storage/loopdisk"
 	"github.com/istoreos/quickstart/backend/modules/storage/lvm"
@@ -79,6 +80,13 @@ func startMain(httpAddr, unixAddr string) error {
 		}
 	}()
 	serviceBackend.StartLANPolicyReconciliation(policyContext)
+	go func() {
+		ctx, cancel := context.WithTimeout(policyContext, 60*time.Second)
+		defer cancel()
+		if err := egress.Default().Reconcile(ctx); err != nil && policyContext.Err() == nil {
+			log.Println("system egress reconciliation pending:", err)
+		}
+	}()
 	if serviceBackend.StorageMaintenance != nil {
 		go serviceBackend.RunStorageMaintenance(policyContext)
 	}
@@ -124,6 +132,15 @@ func startMain(httpAddr, unixAddr string) error {
 }
 
 func main() {
+	if len(os.Args) >= 2 && os.Args[1] == "egress-reconcile" {
+		ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+		defer cancel()
+		if err := egress.Default().Reconcile(ctx); err != nil {
+			log.Println("system egress reconciliation pending:", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if len(os.Args) >= 2 && os.Args[1] == "hotplug-mask-watch" {
 		os.Exit(hotplug.RunMaskWatcher())
 	}

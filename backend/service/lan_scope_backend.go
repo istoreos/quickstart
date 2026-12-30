@@ -56,6 +56,25 @@ func (backend *ServiceBackend) PrepareLANRequest(ctx context.Context, request *h
 	if err != nil {
 		return nil, err
 	}
+	if write && strings.HasPrefix(request.URL.Path, "/cgi-bin/luci/istore/lanctrl/v2/device-network-policy/") {
+		// A cross-product plan binds the exact logical LAN generation. Read it
+		// again at the write boundary so a deleted/recreated LAN cannot inherit
+		// a stale policy merely because its networkId was reused.
+		raw, readErr := io.ReadAll(io.LimitReader(request.Body, (1<<20)+1))
+		if readErr != nil || len(raw) > 1<<20 {
+			return nil, &PolicyError{Code: "invalid_network", Message: "网络请求无效"}
+		}
+		request.Body = io.NopCloser(bytes.NewReader(raw))
+		var input struct {
+			ExpectedNetworkVersion string `json:"expectedNetworkVersion"`
+		}
+		if json.Unmarshal(raw, &input) != nil {
+			return nil, &PolicyError{Code: "invalid_network", Message: "网络请求无效"}
+		}
+		if input.ExpectedNetworkVersion != "" && input.ExpectedNetworkVersion != scope.Version {
+			return nil, &PolicyError{Code: "conflict", Message: "局域网已变化，请重新预览"}
+		}
+	}
 	ctx = withLANScope(ctx, scope)
 	ctx = context.WithValue(ctx, lanScopeResolverKey{}, backend.lanScopeModule())
 	metadata := strings.HasSuffix(request.URL.Path, "/management-probe/") || strings.HasSuffix(request.URL.Path, "/network-webhook/") || request.URL.Path == "/cgi-bin/luci/istore/lanctrl/v2/device-profile/" || request.URL.Path == "/cgi-bin/luci/istore/lanctrl/v2/device-classification/" || request.URL.Path == "/cgi-bin/luci/istore/lanctrl/v2/devices/"

@@ -209,6 +209,26 @@ func TestLANRequestBoundaryRejectsUnsafeOrUnavailableTargets(t *testing.T) {
 	}
 }
 
+func TestDeviceNetworkPolicyRejectsReusedLANVersionBeforeWrite(t *testing.T) {
+	backend := &ServiceBackend{lanScopes: testLANScopeModule()}
+	path := "/cgi-bin/luci/istore/lanctrl/v2/device-network-policy/apply/"
+	for _, tc := range []struct {
+		version string
+		ok      bool
+	}{{"stale-version", false}, {"lan-version", true}} {
+		body := `{"networkId":"lan","deviceId":"mac:aa:bb:cc:dd:ee:ff","expectedNetworkVersion":"` + tc.version + `"}`
+		request := httptest.NewRequest(http.MethodPost, path, strings.NewReader(body))
+		_, err := backend.PrepareLANRequest(context.Background(), request)
+		if (err == nil) != tc.ok {
+			t.Fatalf("version=%q error=%v", tc.version, err)
+		}
+		readback, readErr := io.ReadAll(request.Body)
+		if readErr != nil || string(readback) != body {
+			t.Fatalf("request body changed: %q / %v", readback, readErr)
+		}
+	}
+}
+
 func TestLANConcurrentRequestsHaveIndependentContexts(t *testing.T) {
 	backend := &ServiceBackend{lanScopes: testLANScopeModule()}
 	var workers sync.WaitGroup
