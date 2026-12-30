@@ -191,6 +191,10 @@ func (s *Service) Status(ctx context.Context, session string) Status {
 		out.Reason = e.Error()
 		return out
 	}
+	if e = s.provider.CheckRegisteredConfig(ctx, st); e != nil {
+		out.Reason = e.Error()
+		return out
+	}
 	out.CanPlan = installationError == nil && (st.Phase != "active" || st.Pool == nil)
 	_, e = s.provider.Check(ctx, st.Management)
 	if e == nil && st.Pool != nil {

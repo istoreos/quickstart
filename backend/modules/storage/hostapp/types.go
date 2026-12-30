@@ -77,6 +77,7 @@ type Status struct {
 type Provider interface {
 	Installation(context.Context) error
 	Configuration(context.Context) (string, error)
+	CheckRegisteredConfig(context.Context, State) error
 	Source(context.Context, inventory.Snapshot, inventory.Resource) (PoolSource, error)
 	Prerequisites(context.Context, appvolume.Binding) (string, error)
 	Check(context.Context, appvolume.Binding) (*string, error)

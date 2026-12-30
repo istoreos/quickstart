@@ -130,10 +130,40 @@ func CheckProof(s inventory.Snapshot, b Binding, target bool, purpose string) er
 	// A completed expansion does not change the UUID or directory binding and
 	// must not prevent the already attached application from starting.
 	actual.FilesystemBytes = b.FilesystemBytes
+	// RAID member device numbers and boot-scoped disk identities can change
+	// after reboot or replacement. The stable array, PV partition, VG, LV and
+	// filesystem identities still pin the application's actual data source.
+	// Keep direct-disk bindings strict: they have no array identity to anchor
+	// this exception.
+	if raidBackedVolume(b.Ancestry) && raidBackedVolume(actual.Ancestry) {
+		b.Ancestry = withoutRAIDMembers(b.Ancestry)
+		actual.Ancestry = withoutRAIDMembers(actual.Ancestry)
+	}
 	if !reflect.DeepEqual(actual, b) {
 		return errors.New("APP_VOLUME_IDENTITY_CHANGED")
 	}
 	return nil
+}
+
+func raidBackedVolume(ancestry []string) bool {
+	md, pv, vg := false, false, false
+	for _, item := range ancestry {
+		md = md || strings.HasPrefix(item, "md:") && strings.Contains(item, "|md:")
+		pv = pv || strings.HasPrefix(item, "partition:") && strings.Contains(item, "|md:")
+		vg = vg || strings.HasPrefix(item, "vg:") && strings.Contains(item, "|vg:")
+	}
+	return md && pv && vg
+}
+
+func withoutRAIDMembers(ancestry []string) []string {
+	stable := make([]string, 0, len(ancestry))
+	for _, item := range ancestry {
+		if strings.HasPrefix(item, "disk:") && strings.Contains(item, "|boot:") || strings.HasPrefix(item, "partition:") && strings.Contains(item, "|disk:") {
+			continue
+		}
+		stable = append(stable, item)
+	}
+	return stable
 }
 
 // Docker data and LightHost management files have distinct registered purposes.

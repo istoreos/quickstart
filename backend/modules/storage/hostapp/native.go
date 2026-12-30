@@ -272,6 +272,19 @@ func (n Native) Configuration(ctx context.Context) (string, error) {
 	}
 	return digest(raw), nil
 }
+func (n Native) CheckRegisteredConfig(ctx context.Context, s State) error {
+	path, e := command(ctx, "/sbin/uci", "-q", "get", "lighthost.@lighthost[0].data_dir")
+	if e != nil || strings.TrimSuffix(string(path), "\n") != s.Management.Path {
+		return registrationChanged()
+	}
+	if s.Pool != nil {
+		name, e := command(ctx, "/sbin/uci", "-q", "get", "lighthost.@lighthost[0].storage_pool")
+		if e != nil || strings.TrimSuffix(string(name), "\n") != s.Pool.Name {
+			return registrationChanged()
+		}
+	}
+	return nil
+}
 func (n Native) Configure(ctx context.Context, s State) (string, error) {
 	if _, e := n.Check(ctx, s.Management); e != nil {
 		return "", e
@@ -486,7 +499,25 @@ func (n Native) CreatePool(ctx context.Context, proof PoolSource, name string) (
 func (n Native) CheckPool(ctx context.Context, p Pool) error {
 	s := n.Reader.Snapshot(ctx, true)
 	r, ok := s.Resource(p.SourceID)
-	if !ok || r.ReadState != inventory.Fresh || r.ReadOnly || r.Identity.Key != p.Identity || r.Details["pvUUID"] != p.PVUUID || r.Details["vgUUID"] != p.VGUUID {
+	if !ok {
+		// A partition on a disk without a hardware serial receives a new
+		// boot-scoped resource ID after reboot. The recorded PARTUUID plus
+		// PV/VG UUIDs can still identify the same dedicated Incus source.
+		// Never guess when more than one live partition matches.
+		if !strings.HasPrefix(p.SourceID, "partition:") || !strings.HasPrefix(p.Identity, "disk:") || p.PVUUID == "" || p.VGUUID == "" {
+			return errors.New("LIGHTHOST_POOL_SOURCE_MISSING_OR_CHANGED")
+		}
+		matches := 0
+		for _, candidate := range s.Resources {
+			if candidate.Kind == "partition" && candidate.Identity.Scope == "boot" && candidate.Identity.UUID != "" && strings.HasSuffix(p.Identity, ":"+candidate.Identity.UUID) && candidate.ReadState == inventory.Fresh && !candidate.ReadOnly && candidate.Details["pvUUID"] == p.PVUUID && candidate.Details["vgUUID"] == p.VGUUID {
+				r = candidate
+				matches++
+			}
+		}
+		if matches != 1 {
+			return errors.New("LIGHTHOST_POOL_SOURCE_MISSING_OR_CHANGED")
+		}
+	} else if r.ReadState != inventory.Fresh || r.ReadOnly || r.Identity.Key != p.Identity || r.Details["pvUUID"] != p.PVUUID || r.Details["vgUUID"] != p.VGUUID {
 		return errors.New("LIGHTHOST_POOL_SOURCE_MISSING_OR_CHANGED")
 	}
 	for _, vg := range s.Resources {

@@ -100,7 +100,8 @@ func (p *provider) Configuration(context.Context) (string, error) {
 	defer p.mu.Unlock()
 	return p.config, nil
 }
-func (p *provider) Start(context.Context, State) error { return p.record("start") }
+func (p *provider) CheckRegisteredConfig(context.Context, State) error { return nil }
+func (p *provider) Start(context.Context, State) error                 { return p.record("start") }
 func (p *provider) Verify(_ context.Context, _ State, _ string, checkpoint func(string, string) error) (string, error) {
 	if e := p.record("verify"); e != nil {
 		return "", e
